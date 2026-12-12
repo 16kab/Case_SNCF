@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 11, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 16, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -34,7 +34,7 @@ En cours :
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
 | O-28 | Rendus : audit, page d'entrée, page de lecture et Process montés (D-054 à D-057, D-062). Restent : l'avant / après (captures de l'agent 4), les rapports du Contrôleur, les captures des échanges, le recomptage des chiffres du Process quand la mémoire est figée, la relecture par Alexis des textes reformulés (liste dans `rendus/RAPPORT.md`, rubrique 3). Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
-| O-26 | Tranché (D-058) : Z-1 à Z-8 validés. En cours chez l'agent 4 : `design/extensions.css`, mise en forme de la page, captures aux trois formats. À contrôler : le premier écran tablette avec trois trains arrêtés (boutons de 80 px). | — |
+| O-26 | **À voir par Alexis : la page refondue stylée** (`refonte/index.html?heure=11:48`, captures dans `design/captures/`). En cours chez l'agent 4 : `DESIGN.md`, passes d'unslop, adapt et harden. Choix à confirmer : légende en bas de page, « Reste 32 min » avant l'heure limite, texte courant en graisse 400 (WCS donne 300), bouton « Annuler ». Puis lancement du Contrôleur. | Lancer le Contrôleur dès la fin des passes de surface |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 

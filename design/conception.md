@@ -332,3 +332,26 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 - Skill : impeccable `shape`, mode Operate. Sa phase d'entretien est remplacée par les points « À trancher » transmis au Pilote ; sa phase de direction visuelle attend le design system SNCF.
 - Le fil de fer est écrit à la main, sans recherche modern-web-guidance : il sera jeté.
 - Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures s'écrit en phase B.
+
+## 8. Ce que la construction a changé (12/12/2026, 16 h 12)
+
+Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page construite s'en écarte sur les points suivants ; aucun ne touche à une décision d'Alexis.
+
+| Sujet | Sur le fil de fer | Sur la page | Raison |
+|---|---|---|---|
+| Questions du § 7 | Cinq questions préparées | Tranchées : points Z-1 à Z-8, validés par Alexis (D-058) | Détail et options écartées dans `RAPPORT.md`, § 3 ; rôles dans `design/extensions.css` |
+| Bandeau | Bandeau avec menu, 77 px en paysage | Bandeau blanc de `wcs-header`, 65 px, logo SNCF Groupe, menu sur le modèle de `wcs-tabs` | Z-8 |
+| Légende des compteurs | Sous les compteurs | En bas de page | Elle se lit une fois ; en haut elle prenait 50 px du premier écran de la tablette |
+| Échéance | « À prévenir avant 12 h 20 · Reste 32 min » | « Reste 32 min », puis « pour prévenir le client, avant 12 h 20 » | Le temps qui reste se lit d'abord |
+| Texte d'un train arrêté | Train, marchandise, client, arrêt, cause sur cinq à six lignes | Quatre lignes : train et parcours ; marchandise et client ; étiquette « Arrêté depuis… » et lieu ; cause | Faire tenir trois trains arrêtés dans le premier écran de la tablette |
+| Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |
+| Boutons | 64 px et 56 px | Au doigt : 80 px pour le parcours « Prévenir le client », 56 px pour le reste ; à la souris : 48 px | Z-4, option C |
+| Scénario | Parcours de 50 à 150 min, 38 trains ajoutés hors du créneau du prototype | Parcours de 70 à 210 min ; 4 des 38 trains ajoutés partent entre 9 h 40 et 11 h 15 ; relevé de la veille réécrit | À 11 h 48 la page ne montrait que 4 trains en circulation et aucun en retard |
+
+Mesures de la page construite (tactile simulé sur les deux formats tablette) :
+
+| Format | Entièrement visible à l'ouverture, à 11 h 48 |
+|---|---|
+| Tablette paysage 1194 × 834 | Bandeau, compteurs (236 px), trains arrêtés (665 px), incidents ouverts (607 px). Avec trois trains arrêtés : 832 px, sans marge |
+| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (391 px), trains arrêtés (1041 px) |
+| Écran 24″ 1920 × 1080 | Toute la page (998 px) |

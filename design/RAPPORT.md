@@ -1,38 +1,59 @@
 # Rapport de l'agent 4 — Concepteur-intégrateur
 
-12/12/2026 · départ donné à 15 h 11 pour la structure (phase A, hors marque) · version 1 remise à 15 h 19 · version 2 remise à 15 h 33 · **mise à jour remise à 15 h 44 (mail ou téléphone, série de la veille), en attente de la décision d'Alexis**.
+12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · **page stylée remise à 16 h 12, en attente du regard d'Alexis**.
 
 ## 1. Résultat
 
-- `design/conception.md`, version 3, validée par Alexis sauf T-8a : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario de données sur 24 heures, choix techniques.
-- `design/fil-de-fer.html`, version 3 (menu à six entrées, définitions en légende) : fil de fer basse fidélité, sans couleur ni police de marque. Page figée à 11 h 48 ; les quatre compteurs portent des chiffres d'illustration.
-- `design/fil-de-fer-etats.html` : la ligne d'un train arrêté à chaque étape de « Prévenir le client » (téléphone ou mail), avec les deux options de fin.
-- `design/captures/fil-de-fer-*.png` : six captures du fil de fer, trois formats × premier écran et page entière, et une capture de la planche d'états.
-- `design/fil-de-fer-mesures.json` : position des blocs, taille des boutons, débordements.
-- `design/outils/captures.mjs` : script de capture, repris de celui de l'audit avec une mesure générique.
-- `design/v1/` : les versions 1 et 2 (conception, fil de fer, captures de la v1), gardées comme trace.
+- `refonte/index.html`, `styles.css`, `app.js`, `data.js` : la page d'accueil refondue. Statique, sans dépendance, à ouvrir telle quelle. Elle suit l'horloge du poste ; `?heure=11:48` force une heure pour la démonstration.
+- `design/extensions.css` : ce que l'outil ajoute à la marque (statuts du métier, cibles au doigt, deux densités), préfixe `--metier-`, chaque ligne rattachée à D-058.
+- `design/conception.md`, version 3 (validée) : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario sur 24 heures.
+- `design/mesures-contraste.md` : les mesures du point 5 (contrastes, écarts entre aplats, sensibilité au reflet, taille physique des cibles).
+- `design/essais-parcours.json` : 54 essais passés dans Chromium, tous réussis ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
+- `design/captures/refonte-1148-*.png` : la page à 11 h 48 aux trois formats (premier écran et page entière) ; `essai-*.png` : chaque étape de « Prévenir le client », le délai dépassé, trois trains arrêtés sur tablette, trois autres heures ; `refonte-etats-interactifs.png` : repos, survol, appui et focus de chaque élément.
+- `design/outils/` : `generer-scenario.mjs`, `mesures-contraste.mjs`, `captures.mjs`, `essais-parcours.mjs`.
+- Fil de fer et versions précédentes : `design/fil-de-fer*.html`, `design/v1/`.
 
-Non fait, par consigne : le point 5 (zones grises de la marque) et tout rendu visuel, qui attendent le design system SNCF validé. Le scénario sur 24 heures n'est pas écrit : sa taille est à trancher. Aucun fichier dans `refonte/`.
+Non fait à cette heure : `DESIGN.md`, les neuf passes d'unslop et le passage d'impeccable `adapt` / `harden` sur la page stylée. Aucun essai sur une vraie tablette.
 
 ## 2. Preuves
 
-- **Lu** : `CLAUDE.md`, la fiche 4, `case/brief.md`, `PRODUCT.md`, `audit/audit.md`, `audit/annexes.md`, `audit/RAPPORT.md`, `case/prototype/index.html` et `data.js`, `brand/sncf/zones-grises.md` (pour préparer les questions, sans rien en retenir), `memoire/ETAT.md`.
+- **Lu** : `CLAUDE.md`, la fiche 4, `case/brief.md`, `PRODUCT.md`, `audit/audit.md`, `audit/annexes.md`, `audit/RAPPORT.md`, le prototype, `brand/sncf/referentiel.md`, `zones-grises.md`, `tokens.css`, `design-system.md`, et le code des composants WCS dans la copie du dépôt faite par 2a (`button`, `alert`, `badge`, `card`, `list-item`, `header`, `tabs`, `com-nav`, `style/focus-outline.scss`).
 - **Chaque bloc de la page** renvoie à un verbatim ou à un problème numéroté de l'audit (`conception.md`, § 2 et 4).
-- **Fil de fer v3 mesuré** aux trois formats validés, Chromium 1248 du poste : aucun débordement horizontal. Tablette paysage : bandeau et menu, compteurs, trains arrêtés (bas à 750 px) et incidents ouverts (623 px) tiennent dans la fenêtre de 834 px. Portrait : compteurs et trains arrêtés tiennent (1016 px sur 1194), les incidents ouverts sont coupés ; les six entrées du menu tiennent sur un rang. Écran 24″ : toute la page tient (1043 px sur 1080). Les trois captures de premier écran ont été regardées.
-- **Version 1** : totaux recalculés sur les dix trains de `data.js` (165 min de retard cumulé, identique à l'audit).
-- **Coordonnées fictives vérifiées** le 12/12/2026 avant d'être écrites : racine `02 61 91` réservée par l'Arcep aux œuvres audiovisuelles (décision n° 2018-0881, section 2.5.12, fiche Légifrance) ; domaine `.example` réservé par la RFC 2606. Limite : la version consolidée de la décision Arcep n'a pas été relue.
+- **Aucune valeur en dur** : `refonte/styles.css` n'emploie que des rôles de `brand/sncf/tokens.css` et des rôles `--metier-`. Contrôlé par 2a (script, 16 h 05) pour les rôles de la marque. Seules longueurs écrites : les deux seuils de requête de conteneur (900 px, point de rupture de WCS), où CSS n'accepte pas de variable.
+- **Essais dans Chromium 1248** (`design/outils/essais-parcours.mjs`, 54 réussis sur 54) :
+  - le parcours « Prévenir le client » → « Téléphone » ou « Mail » → « Client prévenu » ou « Pas joint, réessayer », « Retour », « Annuler », avec le décompte qui continue jusqu'à la confirmation ;
+  - le délai dépassé ; la mémoire du navigateur gardée au rechargement et effacée quand le jour change ; « Réinitialiser » ;
+  - le menu (une entrée sans page répond), les déplis, l'ordre de tabulation, l'activation au clavier ;
+  - quatre heures de la journée (0 h 05, 11 h 48, 12 h 32, 21 h 48), une heure invalide, pas d'heure forcée ;
+  - aucun débordement horizontal, aucune erreur dans la console.
+- **États de chaque élément interactif** (repos, survol, appui, focus), forcés par le navigateur, mesurés et regardés sur `refonte-etats-interactifs.png` : contraste du texte de 10,97:1 à 17,16:1 dans tous les états, contour de focus WCS présent partout.
+- **Cibles** : à la souris, 48 px au moins ; au doigt (tactile simulé, la page voit bien un pointeur grossier), 80 px pour le parcours « Prévenir le client », 56 px au moins pour le reste, 16 px entre deux boutons du parcours.
+- **Premier écran, tablette en paysage (1194 × 834, tactile)** : bandeau, compteurs, trains arrêtés (bas à 665 px) et incidents ouverts (607 px) tiennent. Avec **trois trains arrêtés** (un troisième ajouté dans l'essai seulement), le bloc finit à 832 px sur 834 : il tient, sans marge. **Portrait** : compteurs et trains arrêtés tiennent (1041 px sur 1194), les incidents commencent. **24″** : toute la page tient (998 px sur 1080).
+- **Calculs** : l'état de la page vérifié sans navigateur à vingt-quatre heures de la journée (compteurs, arrêts, incidents) ; `data.js` vérifié par script (48 trains, identifiants uniques, chaque arrêt après le départ et avant l'arrivée, dernière arrivée à 23 h 30).
+- **Coordonnées fictives vérifiées** le 12/12/2026 : racine `02 61 91` réservée par l'Arcep aux œuvres audiovisuelles (décision n° 2018-0881) ; domaine `.example` réservé par la RFC 2606. Limite : la version consolidée de la décision Arcep n'a pas été relue.
 - **Non vérifié** :
-  - le lien d'appel et l'ouverture de la messagerie sur une vraie tablette ;
-  - les chiffres des quatre compteurs du fil de fer v2 sont des illustrations, pas des calculs ;
-  - la variante à cinq compteurs n'est pas capturée, sa largeur est calculée ;
-  - aucun essai sur tablette réelle, au soleil, avec des gants ;
-  - la vraisemblance ferroviaire des données ajoutées repose sur ma connaissance générale, sans source.
+  - l'ouverture réelle du téléphone et de la messagerie : dans les essais, le lien est neutralisé (voir § 5) ;
+  - aucun essai sur tablette réelle, au soleil, avec des gants ; le tactile est simulé par le navigateur ;
+  - aucun essai avec un lecteur d'écran ; les annonces sont écrites dans la page, pas écoutées ;
+  - la mise à jour de minuit et celle de chaque minute sont lues dans le code et essayées par la mémoire du navigateur, pas attendues en temps réel ;
+  - la vraisemblance ferroviaire des données ajoutées (lieux, durées) repose sur ma connaissance générale, sans source ;
+  - le seuil de 15 mm pour les gants vient d'une source de seconde main (norme non lue).
 
 ## 3. À trancher
 
-T-1 à T-10 sont tranchés, T-8a compris (option B, D-052). Restent les huit points du **point 5 : ce que la marque ne dit pas**, numérotés Z-1 à Z-8. Mesures : `design/mesures-contraste.md`, produit par `design/outils/mesures-contraste.mjs` (contraste WCAG 2.x, APCA à titre indicatif, écart entre aplats en vision normale et simulée, sensibilité au reflet, taille physique des cibles). Toutes les couleurs citées sont des valeurs du référentiel ; je ne propose aucune couleur hors marque.
+Plus rien n'attend de décision. Les huit points du point 5 (Z-1 à Z-8) ont été validés tels que proposés (D-058, « ok pour tous les Z ») ; ils restent ci-dessous parce qu'ils portent les options écartées et ce que chaque choix coûte.
 
-Ce que j'ai lu avant de proposer : `brand/sncf/referentiel.md`, `zones-grises.md`, `tokens.css`, et le code des composants WCS dans la copie du dépôt faite par 2a (`button`, `alert`, `badge`, `card`, `list-item`, `header`, `tabs`, `com-nav`, `style/focus-outline.scss`).
+Choix que j'ai faits en construisant, sur lesquels Alexis peut revenir :
+
+- **Scénario densifié à 16 h 10.** Le Pilote a vu qu'à 11 h 48 la page montrait 0 train en retard et 4 en circulation. Cause : mes durées de parcours trop courtes. J'ai allongé les durées (70 à 210 min), déplacé quatre départs du soir vers la fin de matinée (LO-40343, 40348, 40350, 40355) et réécrit le relevé de la veille pour que les trois sens de la comparaison se voient. Toujours 48 trains. À 11 h 48 : 2 arrêtés, 4 en retard, 60 %, 10 en circulation.
+- **Légende des compteurs en bas de page.** Elle se lit une fois ; en haut, elle prenait 50 px du premier écran de la tablette.
+- **« Reste 32 min » avant « avant 12 h 20 ».** Le temps qui reste est ce qui se lit d'abord ; l'heure limite passe en détail.
+- **Le bloc des trains arrêtés n'a pas de titre en aplat.** Contour de 2 px et titre plus grand : la couleur reste aux statuts.
+- **Texte courant en graisse 400.** WCS donne 300 au texte courant (relevé par 2a) ; je garde 400, plus lisible au soleil (Z-3).
+- **Pas d'étiquette de statut dans WCS.** Celle de la page est composée avec la recette de `wcs-alert` et la forme de `wcs-badge` ; elle est déclarée comme un ajout dans `design/extensions.css`.
+- **Menu** : un appui sur une entrée sans page affiche « La page … n'est pas réalisée dans cet exercice ».
+
+Mesures du point 5 : `design/mesures-contraste.md`, produit par `design/outils/mesures-contraste.mjs`. Toutes les couleurs citées sont des valeurs du référentiel.
 
 ### Z-1 — Statuts du métier, à partir des quatre statuts de WCS
 
@@ -121,11 +142,6 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 | **A (recommandée)** : bandeau blanc, comme `wcs-header` | Logo en couleurs sur blanc (8,86:1 à 5,11:1) ; focus WCS visible partout ; page courante marquée par un trait de 4 px à la couleur de marque, comme `wcs-tabs` | La couleur de marque n'apparaît plus que dans les boutons, les liens et le trait du menu |
 | B : bandeau à la couleur de marque | Texte blanc à 11,98:1 | Le logo SNCF Groupe y est illisible (1,35:1 à 2,35:1) ; le focus WCS aussi (1,17:1), il faut un focus blanc hors recette WCS ; aucun composant WCS ne fait ce bandeau |
 
-### Deux choix de conception sur lesquels Alexis peut revenir
-
-- **Menu** : un appui sur une entrée sans page affiche « La page … n'est pas réalisée dans cet exercice », plutôt que des entrées inertes et grisées.
-- **Compteurs** : définitions sorties des cartes, réunies dans une ligne de légende.
-
 ## 4. Décisions d'Alexis
 
 | Date | Décision | Ses mots (transmis par le Pilote) |
@@ -142,6 +158,9 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 | 12/12/2026 | D-049 : toutes mes recommandations sont suivies (T-1, T-2, T-2a, T-3, T-4, T-4a, T-4b, T-4d, T-4e, T-5, T-7, T-9, T-10) ; le menu reçoit deux entrées de plus, Planning et Carte réseau. | « un onglet planning et carte réseau serait intéressant a avoir je pense dans le menu. Je suis tes recommandations sur tous les T. » |
 | 12/12/2026 | D-052 : T-8a, option B. Après « Téléphone » ou « Mail », la ligne affiche l'appel ou le message lancé, avec « Client prévenu » et « Pas joint, réessayer » ; le décompte continue jusqu'à la confirmation. | « Le déroulé proposé : je propsoe l'option B » |
 | 12/12/2026 | D-053 : la marque est WCS, déclinaison « SNCF Groupe », bleu  ; Rail Logistics Europe n'est pas retenu. | « Gardons les valeurs WCS alors, cloturons le point. » |
+| 12/12/2026 | D-058 : Z-1 à Z-8 validés tels que proposés (statuts, vert et ambre, soleil, gants en option C, deux densités, pas de tableau, focus WCS, bandeau blanc). | « ok pour tous les Z » |
+| 12/12/2026 | D-061 : design system SNCF et troisième série de rôles validés. | « M1 vlidé / M2 validé » |
+| 12/12/2026 | Renumérotation de l'audit : « Clavier et lecteurs d'écran » devient le problème 9, « Langues et formats mélangés » le 10. Renvois échangés dans `conception.md` (cinq lignes). | « classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup » |
 | 12/12/2026 | D-045 : aucun bandeau, carte ou alerte avec un filet d'accent épais sur le côté. | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » (dit sur la page d'essai de la marque) |
 
 ## 5. Ce qui n'a pas marché
@@ -159,6 +178,16 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 - **Un bloc mal placé dans le fil de fer v1.** Sur 24″, le bloc replié flottait en bas de la colonne de droite. Vu sur la capture, corrigé.
 - **La skill impeccable n'est pas suivie à la lettre.** `shape` demande un entretien avec l'utilisateur puis un choix de direction visuelle. L'entretien passe par le Pilote ; la direction visuelle attend le design system. L'outil demande aussi de brancher son détecteur automatique : non fait, par décision (`CLAUDE.md`).
 
+- **Scénario trop maigre à l'heure des captures.** À 11 h 48, 0 train en retard et 4 en circulation : je n'avais vérifié que la cohérence des données, pas ce que la page montrait. C'est le Pilote qui l'a vu. Corrigé dans le générateur (durées, quatre départs déplacés, relevé de la veille).
+- **Le générateur a échoué quatre fois avant de passer** : un train arrivait après minuit, un autre était arrêté avant son départ, un incident inventé n'était pas sur le parcours de son train, puis aucun train n'était en route pour le dernier arrêt après l'allongement des durées. Chaque cas est devenu un garde-fou du script.
+- **Bleu sur bleu au survol du menu.** Quand le bandeau est passé au blanc, mon survol gardait un fond bleu foncé sous un texte foncé (1,11:1). C'est le défaut qu'Alexis avait vu sur la page d'essai de la marque. Trouvé par l'essai des états, pas à l'œil ; le menu suit maintenant `wcs-tabs`.
+- **« Pas joint, réessayer » remettait le client à « prévenu »** quand le scénario le disait prévenu avant un « Annuler ». Vu en relisant le code pendant le diagnostic d'un essai, corrigé.
+- **Un essai raté pour une mauvaise raison.** Après un clic sur un lien d'appel, Chromium sans écran n'accepte plus aucun clic. Hypothèse vérifiée en empêchant l'ouverture du lien dans le script d'essai seulement. Conséquence : l'ouverture réelle du téléphone et de la messagerie n'est pas essayée.
+- **Deux essais mal écrits** : ils lisaient la ligne du mauvais train une fois l'ordre changé, et un élément gardait le focus au moment de mesurer son état de repos. Corrigés dans le script, pas dans la page.
+- **Première mise en page trop étroite sur tablette** : le texte d'un train arrêté tenait sur six lignes. Resserré à quatre (marchandise et client sur une ligne, « Cause : » retiré), ce qui fait tenir trois trains arrêtés dans le premier écran.
+- **Bandeau à la couleur de marque repris sans vérifier le composant.** Ma première feuille de style suivait le rôle de `tokens.css`, bleu à ce moment-là. En lisant `wcs-header`, il est blanc, et le logo SNCF Groupe est illisible sur le bleu (1,35 à 2,35:1). Devenu le point Z-8.
+- **Outils** : `npx` ne se lance pas depuis Git Bash sur ce poste (passé par PowerShell) ; le paramètre de simulation tactile refusait la valeur 0 ; une commande de mise à jour de ce rapport s'est bloquée parce que le shell a pris des accents graves pour des commandes (arrêtée, refaite par un script en fichier, rapport intact).
+
 ## 6. Prompts clés
 
 Consigne d'Alexis dans cette session, mot pour mot :
@@ -173,3 +202,7 @@ Ses cinq retours sur le fil de fer v1, puis ses quatre réponses sur le client e
 - Agent 4 → Pilote : cinq incohérences relevées dans la fiche. A changé : la fiche 4 et `CLAUDE.md` ont été corrigés, le déploiement se fait depuis la racine.
 - Pilote → agent 4, 15 h 11 : départ pour la structure seule, sans valeur de marque. A changé : la conception est découpée en deux temps, le fil de fer est en noir et blanc.
 - Pilote → agent 4 : les cinq retours d'Alexis, avec quatre remarques du Pilote (hier vaut aujourd'hui si le scénario se rejoue ; scénario utile à toute heure ; remise à zéro de « client prévenu » ; heure à pouvoir forcer). A changé : `data.js` devient un scénario sur 24 heures, et quatre points à trancher s'ajoutent.
+- Pilote → agent 4, 15 h 56 : à 11 h 48, 0 train en retard et 4 en circulation. A changé : le scénario (durées, quatre départs, relevé de la veille).
+- Pilote → agent 4 : réserve sur Z-4 (24 px de plus par train arrêté), demande d'un premier écran à trois trains arrêtés. A changé : le texte d'un train arrêté passe de six à quatre lignes, la légende descend en bas de page.
+- Agent 2a → agent 4, 16 h 05 : le bandeau de `tokens.css` passe au blanc de `wcs-header` ; WCS donne 300 au texte courant. A changé : le menu suit `wcs-tabs` ; la graisse 400 est gardée et déclarée comme un choix.
+- Pour coder, les guides de Modern Web Guidance (navigation, adaptation au tactile, mise en page par conteneur, accessibilité) ont fixé les motifs HTML et CSS de la page.
