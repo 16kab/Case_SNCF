@@ -367,7 +367,9 @@ button { font: inherit; color: inherit; }
 .arret {
   display: grid;
   gap: var(--espace-s) var(--espace-l);
-  align-items: center;
+  /* Le texte du train reste en haut de sa ligne : il ne bouge pas quand le parcours s'ouvre
+     à côté de lui (rapport 1 du Contrôleur, m1). L'action, elle, se centre tant qu'elle est plus courte. */
+  align-items: start;
   padding: var(--espace-m) var(--espace-l);
 }
 .arret + .arret { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
@@ -382,7 +384,7 @@ button { font: inherit; color: inherit; }
 .arret-detail { font-size: var(--metier-texte-secondaire); color: var(--couleur-texte-secondaire); }
 .arret-detail b { font-weight: var(--graisse-moyenne); color: var(--couleur-texte); }
 
-.arret-action { display: grid; gap: var(--metier-ecart-cibles); text-align: center; }
+.arret-action { display: grid; gap: var(--metier-ecart-cibles); align-self: center; text-align: center; }
 /* L'échéance n'est pas une cible : elle se colle au bouton qu'elle explique. */
 .arret-action > p { margin-block-end: calc(var(--espace-s) - var(--metier-ecart-cibles)); line-height: var(--interligne-moyen); }
 
@@ -525,6 +527,14 @@ button { font: inherit; color: inherit; }
 .ligne-bouton:focus-visible,
 .repli-bouton:focus-visible { outline-offset: calc(-1 * var(--espace-xs)); }
 
+/* Au doigt, deux lignes appuyables ne se touchent pas : 16 px entre elles, comme entre les boutons
+   du parcours (D-058, Z-4 ; rapport 1 du Contrôleur, M1 ; Alexis, 12/12 : « M1 : B »).
+   Le filet reste, au milieu de l'écart. À la souris, rien ne change. */
+@media (pointer: coarse) {
+  .ligne-bouton,
+  .repli-bouton { margin-block: calc(var(--metier-ecart-cibles) / 2); }
+}
+
 .ligne-repere { font-weight: var(--graisse-forte); font-variant-numeric: tabular-nums; }
 .ligne-texte { font-weight: var(--graisse-moyenne); }
 .ligne-detail { display: block; font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
@@ -547,13 +557,16 @@ button { font: inherit; color: inherit; }
 .ligne-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .ligne-contact > .contact,
 .ligne-contact > .detail { grid-column: 1 / -1; }
+/* Deux cibles sur la même ligne : l'écart entre cibles les sépare (16 px au doigt, D-058 ;
+   rapport 1 du Contrôleur, M1). La ligne rend à droite ce que l'écart lui prend. */
+.ligne-contact > .ligne-bouton { padding-inline-end: var(--espace-s); }
 
 .bouton-icone {
   display: inline-grid;
   place-items: center;
   inline-size: var(--metier-cible);
   block-size: var(--metier-cible);
-  margin-inline-end: var(--espace-l);
+  margin-inline: var(--metier-ecart-cibles) var(--espace-l);
   padding: 0;
   border: var(--bordure-fine) solid var(--couleur-bouton-secondaire-bordure);
   border-radius: var(--rayon-base);
