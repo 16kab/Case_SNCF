@@ -18,7 +18,7 @@ Opus 5.5 · 12/12/2026
   3. plus d'espace sous la légende des gravités (`--espace-7` à l'écran, `--espace-3` à l'impression) ;
   4. « Fermée au clavier et aux lecteurs d'écran » passe en 9 (majeur), « Anglais et français mêlés » en 10 (mineur) : bande, fiches `#p9`/`#p10` et renvois de la page 2 (« Émojis… » → P8, P10 ; « Tri par urgence… » → P5, P9).
 - **Pas de repère 1** : le problème 1 (tablette) ne se voit pas sur la capture 24″. Les anciens repères b (premier train, 1 394 px) et c (incident critique, 1 458 px) sont retirés : ils illustraient tous deux le problème 2, que le pli et le chiffre « 1 394 px » montrent déjà.
-- `audit/audit.md` n'est pas modifié (dossier de l'Auditeur) : la numérotation 9/10 y reste l'ancienne. Voir « À trancher ».
+- `audit/audit.md` : l'Auditeur a inversé 9 et 10 de son côté (R-16, 16 h 02). La numérotation est la même partout.
 
 **Point d'arrêt 4 : page de lecture des fichiers .md** (D-054)
 
@@ -107,11 +107,11 @@ Opus 5.5 · 12/12/2026
 
 ## 3. À trancher
 
-**R-16. Numérotation 9/10 dans `audit/audit.md`.** Le site place maintenant « clavier et lecteurs d'écran » en 9 et « anglais et français mêlés » en 10 ; le fichier de l'Auditeur garde l'ordre inverse, et la page de lecture l'affiche tel quel. Je n'écris pas dans `audit/`.
-- (A) Le Pilote demande à l'Auditeur d'inverser 9 et 10 dans `audit/audit.md`.
-- (B) On laisse l'écart, signalé par une phrase sous la bande : « ordre revu après l'audit ».
+**R-18. Salted sur le bouton de la page courante.** Dans l'en-tête, le bouton de la page où l'on est (« Audit » sur l'audit, « Process » sur le Process) est en Salted, sans survol. C'est voulu : `construction-du-site.md` § 4.5 relève la « rubrique active du menu » en Salted sur le site d'Artefact, et `design-system.md` liste « l'état actif » parmi les quatre usages de Salted. Ce n'est pas un survol resté dans la capture, qui est prise sans pointeur. La page d'entrée n'a pas de bouton courant, d'où la différence. Le Pilote fait remarquer que D-046 ne parle que du survol.
+- (A) Garder : c'est l'usage du site, et la page courante se lit sans dépendre de la couleur.
+- (B) Retirer : la page courante n'est plus marquée que pour les lecteurs d'écran (`aria-current`).
 
-Recommandation : (A). Alexis a demandé « fais de même dans les docs » ; un lecteur qui clique « audit complet » doit retrouver les mêmes numéros.
+Recommandation : (A).
 
 **R-17. Repère du problème 1.** Il n'apparaît pas sur la capture 24″.
 - (A) Rien de plus : le problème 1 reste en tête de la liste des plaintes.
@@ -233,7 +233,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, via le Pilote (D-054) : les fichiers `.md` s'ouvrent dans une page de lecture aux gabarits du site, avec un lien « Voir le fichier brut ».
 
 - 12/12, via le Pilote : R-15, « Très bien (a) ». Les plaintes restent en tête.
-- 12/12, 16 h, via le Pilote : plaintes dans l'ordre 1 2 3 4 ; repères numérotés au lieu de a b c d, légende retirée ; plus d'espace sous la légende des gravités ; le 10 passe en 9 avec les autres majeurs, « de même dans les docs ». Appliqué (voir point d'arrêt 5) ; pour `audit/audit.md`, voir R-16.
+- 12/12, 16 h, via le Pilote : plaintes dans l'ordre 1 2 3 4 ; repères numérotés au lieu de a b c d, légende retirée ; plus d'espace sous la légende des gravités ; le 10 passe en 9 avec les autres majeurs, « de même dans les docs ». Appliqué (voir point d'arrêt 5).
+- 12/12, 16 h 06, via le Pilote : R-16, option (A). L'Auditeur a inversé 9 et 10 dans `audit/audit.md` et `audit/RAPPORT.md` à 16 h 02. Vérifié : titres 9 « Clavier et lecteurs d'écran » et 10 « Langues et formats mélangés » ; liens relancés, tous résolus. R-17 soumis à Alexis.
 
 ## 5. Ce qui n'a pas marché
 
