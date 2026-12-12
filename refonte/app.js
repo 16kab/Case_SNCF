@@ -28,10 +28,10 @@ const GRAVITES = ['Critique', 'Haute', 'Moyenne', 'Basse'];
 
 // "11:48" → 708 (minutes depuis minuit)
 const minutes = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-// 708 → "11 h 48"
-const heure = (m) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+// 708 → "11 h 48". Espaces insécables : une heure ne se coupe pas en fin de ligne.
+const heure = (m) => `${Math.floor(m / 60)}\u00a0h\u00a0${String(m % 60).padStart(2, '0')}`;
 // 156 → "2 h 36" ; 28 → "28 min"
-const duree = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`);
+const duree = (m) => (m < 60 ? `${m}\u00a0min` : `${Math.floor(m / 60)}\u00a0h\u00a0${String(m % 60).padStart(2, '0')}`);
 const nombre = (n) => n.toLocaleString('fr-FR');
 const pluriel = (n, mot) => `${nombre(n)} ${mot}${n > 1 ? 's' : ''}`;
 
@@ -214,7 +214,8 @@ function lienMail(s) {
     'Nous vous tiendrons informé de la reprise.', '',
     'La régulation',
   ].join('\n');
-  return `mailto:${client.courriel}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  const simple = (texte) => texte.replace(/\u00a0/g, ' ');
+  return `mailto:${client.courriel}?subject=${encodeURIComponent(simple(objet))}&body=${encodeURIComponent(simple(corps))}`;
 }
 
 // La partie droite d'un train arrêté : l'échéance et l'action, selon l'état.
@@ -225,36 +226,36 @@ function gabaritAction(s) {
     `<button type="button" class="bouton ${classe}" data-action="${action}" data-train="${id}" data-cle="${action}-${id}"${extra}>${texte}</button>`;
   const echeance = info.etat === 'depasse'
     ? `<p class="echeance">${etiquette('critique-plein', 'error', 'Délai dépassé')} depuis ${duree(-info.reste)}<br><span class="echeance-detail">Limite : ${heure(info.limite)}</span></p>`
-    : `<p class="echeance">À prévenir avant ${heure(info.limite)}<br>Reste ${duree(info.reste)}</p>`;
+    : `<p class="echeance">Reste ${duree(info.reste)}<br><span class="echeance-detail">pour prévenir le client, avant ${heure(info.limite)}</span></p>`;
 
   if (info.etat === 'prevenu') {
-    return `<p class="prevenu">${etiquette('succes', 'check_circle', 'Client prévenu')}<br>par ${e(info.par)} à ${heure(info.a)}<br>
-      <span class="echeance-detail">${duree(info.apres)} après l'arrêt</span></p>
+    return `<p class="prevenu">${etiquette('succes', 'check_circle', 'Client prévenu')}<br>
+      <span class="echeance-detail">par ${e(info.par)} à ${heure(info.a)}, ${duree(info.apres)} après l'arrêt</span></p>
       ${bouton('annuler', 'Annuler', 'bouton-secondaire', ` aria-label="Annuler : client de ${id} prévenu"`)}`;
   }
   if (info.etat === 'en-cours') {
     return `${echeance}
       <p class="echeance-detail">${info.par === 'mail' ? 'Mail ouvert' : 'Appel lancé'} à ${heure(info.a)}</p>
-      ${bouton('confirmer', 'Client prévenu', 'bouton-principal')}
-      ${bouton('reessayer', 'Pas joint, réessayer', 'bouton-secondaire')}`;
+      ${bouton('confirmer', 'Client prévenu', 'bouton-principal bouton-parcours')}
+      ${bouton('reessayer', 'Pas joint, réessayer', 'bouton-secondaire bouton-parcours')}`;
   }
   if (vue.choixOuvert === train.id) {
     return `${echeance}
-      <a class="bouton bouton-principal bouton-double" href="${e(lienTelephone(client))}" data-action="moyen" data-moyen="téléphone" data-train="${id}" data-cle="telephone-${id}">${icone('call')}<b>Téléphone</b><span>${e(client.telephone)}</span></a>
-      <a class="bouton bouton-principal bouton-double" href="${e(lienMail(s))}" data-action="moyen" data-moyen="mail" data-train="${id}" data-cle="mail-${id}">${icone('mail')}<b>Mail</b><span>message déjà rédigé</span></a>
+      <a class="bouton bouton-principal bouton-parcours bouton-double" href="${e(lienTelephone(client))}" data-action="moyen" data-moyen="téléphone" data-train="${id}" data-cle="telephone-${id}">${icone('call')}<b>Téléphone</b><span>${e(client.telephone)}</span></a>
+      <a class="bouton bouton-principal bouton-parcours bouton-double" href="${e(lienMail(s))}" data-action="moyen" data-moyen="mail" data-train="${id}" data-cle="mail-${id}">${icone('mail')}<b>Mail</b><span>message déjà rédigé</span></a>
       ${bouton('retour', 'Retour', 'bouton-secondaire')}`;
   }
-  return `${echeance}${bouton('prevenir', 'Prévenir le client', 'bouton-principal', ` aria-label="Prévenir le client de ${id}"`)}`;
+  return `${echeance}${bouton('prevenir', 'Prévenir le client', 'bouton-principal bouton-parcours', ` aria-label="Prévenir le client de ${id}"`)}`;
 }
 
 function gabaritArrete(s) {
   const { train, client, arret, incident, info } = s;
   return `<li class="arret">
     <div class="arret-texte">
-      <p class="arret-train">${e(train.id)} · ${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}</p>
-      <p>Client : ${e(client.nom)}</p>
+      <p class="arret-train">${e(train.id)} · ${e(train.de)} → ${e(train.vers)}</p>
+      <p>${e(train.marchandise)} · client : ${e(client.nom)}</p>
       <p>${etiquette('critique-plein', 'error', `Arrêté depuis ${duree(info.depuis)}`)} à ${e(arret.lieu)}, depuis ${heure(minutes(arret.debut))}</p>
-      <p>Cause : ${e(incident.titre)}, à ${e(incident.lieu)}</p>
+      <p>${e(incident.titre)}, à ${e(incident.lieu)}</p>
     </div>
     <div class="arret-action">${gabaritAction(s)}</div>
   </li>`;
@@ -288,10 +289,10 @@ function gabaritTrain(s) {
 
 function gabaritIncident(i) {
   const touche = i.trains.length ? ` · touche ${i.trains.map(e).join(', ')}` : '';
+  const etat = i.statut === 'Résolu' ? `Résolu à ${heure(minutes(i.resolu))}` : e(i.statut);
   return `<li class="ligne ligne-incident">
     <span class="ligne-gravite">${etiquette(...GRAVITE[i.gravite], e(i.gravite))}</span>
-    <span class="ligne-texte">${e(i.titre)}<span class="ligne-detail">${e(i.lieu)} · depuis ${heure(minutes(i.ouvert))}${touche}</span></span>
-    <span class="ligne-statut">${i.statut === 'Résolu' ? etiquette('succes', 'check_circle', 'Résolu') : e(i.statut)}</span>
+    <span class="ligne-texte">${e(i.titre)}<span class="ligne-detail">${etat} · ${e(i.lieu)} · depuis ${heure(minutes(i.ouvert))}${touche}</span></span>
   </li>`;
 }
 

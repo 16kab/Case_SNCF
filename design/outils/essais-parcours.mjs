@@ -79,8 +79,19 @@ const cliquer = async (selecteur) => {
   await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', x: p.x, y: p.y, button: 'left', clickCount: 1 });
   await pause(150);
 };
+// Un appui au doigt, quand le tactile est simulé.
+const cliquerTactile = async (selecteur) => {
+  const p = await centre(selecteur);
+  if (!p) throw new Error(`Élément absent : ${selecteur}`);
+  await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: p.x, y: p.y }] });
+  await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await pause(200);
+};
 const texte = (selecteur) => js(`document.querySelector(${JSON.stringify(selecteur)})?.textContent.replace(/\\s+/g, ' ').trim() ?? null`);
 const cle = (c) => `[data-cle="${c}"]`;
+// Le texte de la colonne d'action d'un train arrêté (l'ordre des trains change avec l'urgence).
+const action = (train) => js(`document.querySelector('.arret-action [data-train="${train}"]')?.closest('.arret-action').textContent.replace(/\\s+/g, ' ').trim() ?? null`);
+const tactile = (oui) => cdp('Emulation.setTouchEmulationEnabled', oui ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
 
 const essais = [];
 const verifier = (nom, condition, constat) => {
@@ -112,8 +123,8 @@ try {
   await cliquer(cle('prevenir-LO-40346'));
   await cliquer(cle('telephone-LO-40346'));
   await pause(300);
-  verifier('« Téléphone » : la page reste ouverte et note l\'appel', /Appel lancé à 11 h 48/.test(await texte('#arretes .arret-action')), await texte('#arretes .arret-action'));
-  verifier('le décompte continue pendant l\'appel', /Reste 32 min/.test(await texte('#arretes .arret-action')), null);
+  verifier('« Téléphone » : la page reste ouverte et note l\'appel', /Appel lancé à 11 h 48/.test(await action('LO-40346')), await action('LO-40346'));
+  verifier('le décompte continue pendant l\'appel', /Reste 32 min/.test(await action('LO-40346')), null);
   verifier('le titre compte toujours un client à prévenir', (await texte('#titre-arretes')).includes('1 client à prévenir'), await texte('#titre-arretes'));
   await photo('essai-2-appel-lance');
 
@@ -121,19 +132,19 @@ try {
   verifier('« Pas joint, réessayer » rouvre les deux choix', (await js('document.querySelectorAll("#arretes a.bouton").length')) === 2, null);
   await cliquer(cle('mail-LO-40346'));
   await pause(300);
-  verifier('« Mail » : la page note le mail ouvert', /Mail ouvert à 11 h 48/.test(await texte('#arretes .arret-action')), await texte('#arretes .arret-action'));
+  verifier('« Mail » : la page note le mail ouvert', /Mail ouvert à 11 h 48/.test(await action('LO-40346')), await action('LO-40346'));
   await cliquer(cle('confirmer-LO-40346'));
-  verifier('« Client prévenu » : la ligne le dit, avec le moyen et l\'heure', /Client prévenu par mail à 11 h 48/.test(await texte('#arretes .arret-action')), await texte('#arretes .arret-action'));
+  verifier('« Client prévenu » : la ligne le dit, avec le moyen et l\'heure', /Client prévenu par mail à 11 h 48/.test(await action('LO-40346')), await action('LO-40346'));
   verifier('le titre passe à « clients prévenus »', (await texte('#titre-arretes')) === 'Trains arrêtés · clients prévenus', await texte('#titre-arretes'));
   verifier('l\'annonce pour lecteur d\'écran est écrite', /LO-40346/.test(await texte('#annonce')), await texte('#annonce'));
   await photo('essai-3-client-prevenu');
 
   // ------------------------------------------------------------------ 2. Mémoire du navigateur
   await aller(url('11:48'));
-  verifier('après rechargement, le client reste prévenu', /Client prévenu par mail/.test(await texte('#arretes .arret-action')), await texte('#arretes .arret-action'));
+  verifier('après rechargement, le client reste prévenu', /Client prévenu par mail/.test(await action('LO-40346')), await action('LO-40346'));
   await js(`(() => { const m = JSON.parse(localStorage.getItem('tableau-de-marche')); m.jour = '2000-01-01'; localStorage.setItem('tableau-de-marche', JSON.stringify(m)); })()`);
   await aller(url('11:48'));
-  verifier('si le jour a changé, la mémoire est effacée', (await js(`!!document.querySelector('${cle('prevenir-LO-40346')}')`)) === true, await texte('#arretes .arret-action'));
+  verifier('si le jour a changé, la mémoire est effacée', (await js(`!!document.querySelector('${cle('prevenir-LO-40346')}')`)) === true, await action('LO-40346'));
 
   // ------------------------------------------------------------------ 3. Annuler, délai dépassé
   await cliquer(cle('annuler-LO-40339'));
@@ -201,6 +212,7 @@ try {
     return { texte: s.color, fond, contraste: r(s.color, fond), contour: s.outlineStyle === 'none' ? null : s.outlineWidth + ' ' + s.outlineStyle + ' ' + s.outlineColor,
       hauteur: Math.round(b.height), largeur: Math.round(b.width), boite: { x: Math.max(0, b.x - 10), y: Math.max(0, b.y + scrollY - 10), width: b.width + 20, height: b.height + 20 } };
   })()`);
+  await js('document.activeElement?.blur()');
   const { root } = await cdp('DOM.getDocument');
   const elements = [
     ['Bouton principal « Prévenir le client »', cle('retour-LO-40346'), null],
@@ -253,14 +265,33 @@ try {
   const hauteur = await js('document.documentElement.scrollHeight');
   await photo('refonte-etats-interactifs', { x: 0, y: 0, width: 1500, height: hauteur });
 
-  // Cibles : hauteur de chaque élément actionnable, à la taille tablette.
+  // Cibles : taille de chaque élément actionnable, à la souris puis au doigt (D-058, Z-4).
+  const relever = () => js('[...document.querySelectorAll("a[href], button")].filter((el) => el.offsetParent && !el.classList.contains("evitement")).map((el) => ({ texte: el.textContent.trim().slice(0, 28), parcours: el.classList.contains("bouton-parcours"), h: Math.round(el.getBoundingClientRect().height), l: Math.round(el.getBoundingClientRect().width) }))');
   await aller(url('11:48'));
-  const cibles = await js('[...document.querySelectorAll("a[href], button")].filter((el) => el.offsetParent).map((el) => ({ texte: el.textContent.trim().slice(0, 28), h: Math.round(el.getBoundingClientRect().height), l: Math.round(el.getBoundingClientRect().width) }))');
-  const petites = cibles.filter((c) => c.h < 48 || c.l < 48);
-  verifier('cibles : toutes à 48 px au moins dans les deux sens (hors lien d\'évitement)', petites.filter((c) => c.texte !== 'Aller au contenu').length === 0, petites);
+  const ciblesSouris = await relever();
+  verifier('cibles à la souris : 48 px au moins dans les deux sens', ciblesSouris.every((c) => c.h >= 48 && c.l >= 48), ciblesSouris.filter((c) => c.h < 48 || c.l < 48));
+  await tactile(true);
+  await aller(url('11:48'));
+  verifier('tactile simulé : la page voit un pointeur grossier', (await js('matchMedia("(pointer: coarse)").matches')) === true, null);
+  await cliquerTactile(cle('prevenir-LO-40346'));
+  const ciblesDoigt = await relever();
+  verifier('cibles au doigt : 80 px au moins pour le parcours « Prévenir le client »', ciblesDoigt.filter((c) => c.parcours).length >= 2 && ciblesDoigt.filter((c) => c.parcours).every((c) => c.h >= 80), ciblesDoigt.filter((c) => c.parcours));
+  verifier('cibles au doigt : 56 px au moins pour tout le reste', ciblesDoigt.every((c) => c.h >= 56 && c.l >= 56), ciblesDoigt.filter((c) => c.h < 56 || c.l < 56));
+  const ecarts = await js('(() => { const b = [...document.querySelectorAll(".arret-action .bouton")].map((el) => el.getBoundingClientRect()); return b.slice(1).map((r, i) => Math.round(r.top - b[i].bottom)); })()');
+  verifier('cibles au doigt : 16 px au moins entre deux boutons du parcours', ecarts.length > 0 && ecarts.every((e) => e >= 16), ecarts);
+  await photo('essai-6-tactile-choix-du-moyen');
+
+  // Trois trains arrêtés en même temps (réserve du Pilote sur Z-4). Le scénario n'en a jamais plus de deux :
+  // un troisième arrêt est ajouté ICI, dans la page ouverte par l'essai, et nulle part ailleurs.
+  await aller(url('11:48'));
+  await js(`arrets.push({ train: 'LO-40334', debut: '11:30', fin: '12:10', lieu: 'Redon', incident: 'INC-06', prevenuA: null, prevenuPar: null }); afficher();`);
+  const trois = await js('(() => { const r = document.querySelector(".bloc-arretes").getBoundingClientRect(); const lignes = [...document.querySelectorAll("#arretes .arret")].map((el) => Math.round(el.getBoundingClientRect().bottom)); return { trains: lignes.length, bas_du_bloc: Math.round(r.bottom), bas_de_chaque_train: lignes, fenetre: innerHeight }; })()');
+  verifier('trois trains arrêtés, tablette en paysage : le bloc tient dans le premier écran', trois.trains === 3 && trois.bas_du_bloc <= trois.fenetre, trois);
+  await photo('essai-7-trois-trains-arretes-tablette-paysage');
+  await tactile(false);
 
   verifier('aucune erreur dans la console pendant les essais', erreursDePage.length === 0, erreursDePage);
-  writeFileSync(join(sortie, 'essais-parcours.json'), JSON.stringify({ date: new Date().toLocaleString('fr-FR'), essais, etats: releve, cibles }, null, 2));
+  writeFileSync(join(sortie, 'essais-parcours.json'), JSON.stringify({ date: new Date().toLocaleString('fr-FR'), essais, etats: releve, ciblesSouris, ciblesDoigt, troisTrainsArretes: trois }, null, 2));
 } finally {
   ws.close();
   navigateur.kill();

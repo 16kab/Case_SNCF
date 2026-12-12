@@ -9,6 +9,16 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
+**Point d'arrêt 6 : page Process, version finale** (12/12, 16 h 15)
+
+- `rendus/process.html` + `process.css`, en quatre blocs :
+  1. **quatre chiffres** comptés dans `memoire/` : 7 sessions, 62 décisions, 24 prompts, 8 changements de direction ;
+  2. **ce qui n'a pas marché** : les huit titres de `memoire/ce-qui-na-pas-marche.md` (version de 16 h 08), tels quels, avec leurs heures, et « ce qui reste non vérifié » ;
+  3. **qui a fait quoi** : une ligne par agent, avec son rôle (tableau « Qui écrit où » de `CLAUDE.md`), son modèle et son effort (`memoire/ETAT.md`), sa fiche et son rapport ;
+  4. **tous les fichiers**, en six groupes sur deux colonnes. Ajoutés depuis le gabarit : brief, synthèse du brief, provenance des skills, relevés et comparaison de la marque SNCF, construction du site d'Artefact, spécimens, annexes de l'audit, conception, mesures de contraste, extensions, captures de vérification du Pilote.
+- La rangée de chiffres passe dans `rendus.css`, commune à l'audit et au Process.
+- Les chiffres sont écrits en dur : à recompter juste avant la mise en ligne.
+
 **Point d'arrêt 5 : page d'entrée, tête de l'audit reprise** (12/12, 16 h)
 
 - `rendus/index.html` + `index.css` : titre « Refonte du Tableau de marche », chapeau, trois lignes dans l'ordre de R-0 : 01 Page refondue (`../refonte/`), 02 Audit & recos, 03 Configuration IA et process. Au survol ou au focus d'une ligne, sa pilule s'inverse et passe en Salted.
@@ -72,6 +82,13 @@ Opus 5.5 · 12/12/2026
 
 ## 2. Preuves
 
+**Point d'arrêt 6**
+
+- `rendus/verification/rendus-process-1440.png` et `rendus-process-390.png` : document de la largeur de la fenêtre aux deux formats, pas de débordement.
+- `rendus/verification/lire-ce-qui-na-pas-marche-1440.png` : le fichier réécrit s'affiche ; les sous-listes de l'entrée 3 sont rendues sur deux niveaux.
+- `verifier-liens.mjs` : tous les liens des quatre pages résolus. L'audit reste à 2 pages A4 après le déplacement des chiffres dans `rendus.css`.
+- Non vérifié : que `.claude/skills-provenance.md` est bien servi en ligne. `.vercelignore` n'exclut que `.claude/skills/`, mais un dossier dont le nom commence par un point peut être filtré au déploiement.
+
 **Point d'arrêt 5**
 
 - `rendus/verification/rendus-entree-1440.png` et `rendus-entree-390.png` : page d'entrée ; à 390 px, document de 390 px, pas de débordement.
@@ -129,6 +146,7 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
 - page 1 : titre, chapeau, titres raccourcis des douze problèmes, constats et pistes des problèmes 1 à 6 ;
 - tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture, textes des quatre chiffres, total de la bande ;
 - page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
+- page Process : chapeau ; textes des quatre chiffres ; introductions des trois blocs ; rôles des agents 2a, 2b et 6, adaptés de `CLAUDE.md` (« Idem pour la DA des rendus », « Site de rendus à la DA Artefact 3000 ») ; seconde ligne de « ce qui reste non vérifié », qui renvoie à « qui a fait quoi » au lieu d'énumérer les dossiers ; libellés des quatre captures.
 
 **R-0. Plan du site et découpage du contenu.**
 
@@ -249,6 +267,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 - **Page 2 sur trois pages** au premier export. Corrigé en passant le bilan en lignes « élément — raison » à l'impression (R-12).
 - **Captures téléphone vides.** `capture-mobile.mjs` échouait par moments : fichier de port de Chromium verrouillé (EBUSY), puis navigation interrompue (`net::ERR_ABORTED`) qui laissait une page blanche de 980 px, capturée comme si c'était la page. Corrigé : nouvelles tentatives, et le script affiche l'adresse réellement chargée.
 - **Exposant « 9e »** détaché du chiffre dans la légende de la capture. Remplacé par du texte, puis la légende a été retirée (décision de 16 h).
+- **Process sur une colonne à 1440 px.** Deux colonnes de largeur courte (514 px) plus l'écart ne tiennent pas dans le bloc (1 042 px) : l'index des fichiers tombait sur une seule colonne, très longue. Vu sur la capture ; passé à deux colonnes fixes dès 870 px.
+- **Titres repris d'un fichier qui a changé.** J'ai monté la liste des échecs sur l'ancienne version de `ce-qui-na-pas-marche.md` (15 entrées) ; le Pilote l'avait réécrite à 16 h 08 à la demande d'Alexis. Refait avec les huit nouveaux titres. Les chiffres et les titres sont recopiés, pas lus en direct : ils sont à recompter avant la mise en ligne.
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
@@ -263,4 +283,5 @@ Reçues par le Pilote avant ce point d'arrêt :
 - Pilote → agent 6, 12/12 : un seul projet Vercel, liens relatifs. Le problème des fichiers bruts et des polices disparaît.
 - Agent 6 → Pilote, 12/12 : mention visible « document non officiel », demandée avant de monter un en-tête avec le logo. Retenue par Alexis.
 - Agent 4 → agent 6, 12/12 : bilan de conception validé (D-049). Feu vert demandé au Pilote (R-11).
+- Pilote → agent 6, 12/12, 16 h 09 : `ce-qui-na-pas-marche.md` réécrit (huit changements de direction). La liste du Process est refaite sur ces titres.
 - Pilote → agent 6, 12/12 : feu vert pour la page 2. Logo absent de sa capture, contraire à D-043. Logo inséré dans la page, page 2 montée.

@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 09, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 11, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -32,7 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | Tranché (D-056, D-057, D-062) : tête de l'audit et page d'entrée en place, Salted pour la page courante. Reste : la relecture par Alexis des textes condensés (liste dans `rendus/RAPPORT.md`), l'avant / après quand la page refondue est stylée, la version finale du Process. | — |
+| O-28 | Rendus : audit, page d'entrée, page de lecture et Process montés (D-054 à D-057, D-062). Restent : l'avant / après (captures de l'agent 4), les rapports du Contrôleur, les captures des échanges, le recomptage des chiffres du Process quand la mémoire est figée, la relecture par Alexis des textes reformulés (liste dans `rendus/RAPPORT.md`, rubrique 3). Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
 | O-26 | Tranché (D-058) : Z-1 à Z-8 validés. En cours chez l'agent 4 : `design/extensions.css`, mise en forme de la page, captures aux trois formats. À contrôler : le premier écran tablette avec trois trains arrêtés (boutons de 80 px). | — |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |

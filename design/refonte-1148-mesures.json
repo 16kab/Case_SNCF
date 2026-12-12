@@ -13,55 +13,55 @@
       {
         "nom": "Tableau de marche",
         "haut": 0,
-        "bas": 64,
+        "bas": 65,
         "largeur": 1920,
-        "hauteur": 64,
+        "hauteur": 65,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Situation, comparée à hier à la même heure",
-        "haut": 80,
-        "bas": 232,
+        "haut": 81,
+        "bas": 231,
         "largeur": 1872,
-        "hauteur": 152,
+        "hauteur": 150,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 248,
-        "bas": 600,
+        "haut": 247,
+        "bas": 589,
         "largeur": 1114,
-        "hauteur": 352,
+        "hauteur": 342,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 248,
-        "bas": 529,
+        "haut": 247,
+        "bas": 507,
         "largeur": 742,
-        "hauteur": 281,
+        "hauteur": 260,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 616,
-        "bas": 955,
+        "haut": 605,
+        "bas": 918,
         "largeur": 1114,
-        "hauteur": 339,
+        "hauteur": 313,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Le reste",
-        "haut": 616,
-        "bas": 788,
+        "haut": 605,
+        "bas": 753,
         "largeur": 742,
-        "hauteur": 172,
+        "hauteur": 148,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "FOOTER",
-        "haut": 979,
-        "bas": 1051,
+        "haut": 942,
+        "bas": 1014,
         "largeur": 1920,
         "hauteur": 72,
         "entier_au_premier_ecran": true
@@ -70,108 +70,108 @@
     "boutons": [
       {
         "texte": "Aller au contenu",
-        "haut": -74,
-        "bas": -33,
-        "largeur": 165,
-        "hauteur": 41
+        "haut": -69,
+        "bas": -30,
+        "largeur": 150,
+        "hauteur": 38
       },
       {
         "texte": "Accueil",
-        "haut": 4,
-        "bas": 60,
-        "largeur": 92,
-        "hauteur": 56
+        "haut": 0,
+        "bas": 64,
+        "largeur": 86,
+        "hauteur": 64
       },
       {
         "texte": "Trains",
-        "haut": 4,
-        "bas": 60,
-        "largeur": 79,
-        "hauteur": 56
+        "haut": 0,
+        "bas": 64,
+        "largeur": 74,
+        "hauteur": 64
       },
       {
         "texte": "Incidents",
-        "haut": 4,
-        "bas": 60,
-        "largeur": 106,
-        "hauteur": 56
+        "haut": 0,
+        "bas": 64,
+        "largeur": 98,
+        "hauteur": 64
       },
       {
         "texte": "Clients",
-        "haut": 4,
-        "bas": 60,
-        "largeur": 88,
-        "hauteur": 56
+        "haut": 0,
+        "bas": 64,
+        "largeur": 82,
+        "hauteur": 64
       },
       {
         "texte": "Planning",
-        "haut": 4,
-        "bas": 60,
-        "largeur": 102,
-        "hauteur": 56
+        "haut": 0,
+        "bas": 64,
+        "largeur": 94,
+        "hauteur": 64
       },
       {
         "texte": "Carte réseau",
-        "haut": 4,
-        "bas": 60,
-        "largeur": 136,
-        "hauteur": 56
+        "haut": 0,
+        "bas": 64,
+        "largeur": 124,
+        "hauteur": 64
       },
       {
         "texte": "Prévenir le client",
-        "haut": 367,
-        "bas": 423,
+        "haut": 369,
+        "bas": 417,
         "largeur": 288,
-        "hauteur": 56
+        "hauteur": 48
       },
       {
         "texte": "Annuler",
-        "haut": 530,
-        "bas": 586,
+        "haut": 527,
+        "bas": 575,
         "largeur": 288,
-        "hauteur": 56
+        "hauteur": 48
       },
       {
         "texte": "LO-40330\n      Angers → Saumur · Céréale",
-        "haut": 666,
-        "bas": 723,
+        "haut": 653,
+        "bas": 705,
         "largeur": 1112,
-        "hauteur": 57
+        "hauteur": 52
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
-        "haut": 724,
-        "bas": 781,
+        "haut": 706,
+        "bas": 758,
         "largeur": 1112,
-        "hauteur": 57
+        "hauteur": 52
       },
       {
         "texte": "LO-40350\n      Angers → Nantes · ChimieC",
-        "haut": 782,
-        "bas": 839,
+        "haut": 759,
+        "bas": 811,
         "largeur": 1112,
-        "hauteur": 57
+        "hauteur": 52
       },
       {
         "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
-        "haut": 840,
-        "bas": 896,
+        "haut": 812,
+        "bas": 864,
         "largeur": 1112,
-        "hauteur": 57
+        "hauteur": 52
       },
       {
         "texte": "LO-40343\n      Nantes → Le Mans · AcierA",
-        "haut": 897,
-        "bas": 954,
+        "haut": 865,
+        "bas": 917,
         "largeur": 1112,
-        "hauteur": 57
+        "hauteur": 52
       },
       {
-        "texte": "Trains à l'heure en circulation · 4",
-        "haut": 617,
-        "bas": 673,
+        "texte": "Trains à l'heure en circulation · 4expan",
+        "haut": 606,
+        "bas": 654,
         "largeur": 740,
-        "hauteur": 56
+        "hauteur": 48
       },
       {
         "texte": "LO-40348\n      Saint-Nazaire → Angers · ",
@@ -202,11 +202,11 @@
         "hauteur": 0
       },
       {
-        "texte": "Trains arrivés aujourd'hui · 14",
-        "haut": 674,
-        "bas": 730,
+        "texte": "Trains arrivés aujourd'hui · 14expand_mo",
+        "haut": 655,
+        "bas": 703,
         "largeur": 740,
-        "hauteur": 56
+        "hauteur": 48
       },
       {
         "texte": "LO-40250\n      Angers → Saint-Nazaire · ",
@@ -307,21 +307,22 @@
         "hauteur": 0
       },
       {
-        "texte": "Incidents résolus aujourd'hui · 4",
-        "haut": 731,
-        "bas": 787,
+        "texte": "Incidents résolus aujourd'hui · 4expand_",
+        "haut": 704,
+        "bas": 752,
         "largeur": 740,
-        "hauteur": 56
+        "hauteur": 48
       },
       {
         "texte": "Réinitialiser la démonstration",
-        "haut": 991,
-        "bas": 1039,
-        "largeur": 224,
+        "haut": 954,
+        "bas": 1002,
+        "largeur": 198,
         "hauteur": 48
       }
     ],
-    "plus_petit_texte_px": 16
+    "plus_petit_texte_px": 14,
+    "pointeur_tactile": false
   },
   "tablette-11p-paysage-1194x834": {
     "fenetre": {
@@ -330,64 +331,64 @@
     },
     "page": {
       "largeur": 1194,
-      "hauteur": 1306
+      "hauteur": 1353
     },
     "debordement_horizontal": false,
     "blocs": [
       {
         "nom": "Tableau de marche",
         "haut": 0,
-        "bas": 64,
+        "bas": 65,
         "largeur": 1194,
-        "hauteur": 64,
+        "hauteur": 65,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Situation, comparée à hier à la même heure",
-        "haut": 80,
-        "bas": 281,
+        "haut": 81,
+        "bas": 289,
         "largeur": 1146,
-        "hauteur": 201,
+        "hauteur": 208,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 297,
-        "bas": 747,
+        "haut": 305,
+        "bas": 788,
         "largeur": 678,
-        "hauteur": 450,
+        "hauteur": 484,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 297,
-        "bas": 636,
+        "haut": 305,
+        "bas": 660,
         "largeur": 452,
-        "hauteur": 339,
+        "hauteur": 355,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 763,
-        "bas": 1179,
+        "haut": 804,
+        "bas": 1217,
         "largeur": 678,
-        "hauteur": 416,
+        "hauteur": 413,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 763,
-        "bas": 935,
+        "haut": 804,
+        "bas": 976,
         "largeur": 452,
         "hauteur": 172,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1203,
-        "bas": 1305,
+        "haut": 1241,
+        "bas": 1352,
         "largeur": 1194,
-        "hauteur": 102,
+        "hauteur": 110,
         "entier_au_premier_ecran": false
       }
     ],
@@ -401,99 +402,99 @@
       },
       {
         "texte": "Accueil",
-        "haut": 4,
-        "bas": 60,
+        "haut": 0,
+        "bas": 64,
         "largeur": 92,
-        "hauteur": 56
+        "hauteur": 64
       },
       {
         "texte": "Trains",
-        "haut": 4,
-        "bas": 60,
+        "haut": 0,
+        "bas": 64,
         "largeur": 79,
-        "hauteur": 56
+        "hauteur": 64
       },
       {
         "texte": "Incidents",
-        "haut": 4,
-        "bas": 60,
+        "haut": 0,
+        "bas": 64,
         "largeur": 106,
-        "hauteur": 56
+        "hauteur": 64
       },
       {
         "texte": "Clients",
-        "haut": 4,
-        "bas": 60,
+        "haut": 0,
+        "bas": 64,
         "largeur": 88,
-        "hauteur": 56
+        "hauteur": 64
       },
       {
         "texte": "Planning",
-        "haut": 4,
-        "bas": 60,
+        "haut": 0,
+        "bas": 64,
         "largeur": 102,
-        "hauteur": 56
+        "hauteur": 64
       },
       {
         "texte": "Carte réseau",
-        "haut": 4,
-        "bas": 60,
+        "haut": 0,
+        "bas": 64,
         "largeur": 136,
-        "hauteur": 56
+        "hauteur": 64
       },
       {
         "texte": "Prévenir le client",
-        "haut": 447,
-        "bas": 503,
+        "haut": 459,
+        "bas": 539,
         "largeur": 288,
-        "hauteur": 56
+        "hauteur": 80
       },
       {
         "texte": "Annuler",
-        "haut": 659,
-        "bas": 715,
+        "haut": 690,
+        "bas": 770,
         "largeur": 288,
-        "hauteur": 56
+        "hauteur": 80
       },
       {
         "texte": "LO-40330\n      Angers → Saumur · Céréale",
-        "haut": 813,
-        "bas": 870,
+        "haut": 852,
+        "bas": 908,
         "largeur": 676,
         "hauteur": 57
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
-        "haut": 871,
-        "bas": 947,
+        "haut": 909,
+        "bas": 985,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "LO-40350\n      Angers → Nantes · ChimieC",
-        "haut": 948,
-        "bas": 1024,
+        "haut": 986,
+        "bas": 1062,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
-        "haut": 1025,
-        "bas": 1101,
+        "haut": 1063,
+        "bas": 1139,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "LO-40343\n      Nantes → Le Mans · AcierA",
-        "haut": 1102,
-        "bas": 1178,
+        "haut": 1140,
+        "bas": 1216,
         "largeur": 676,
         "hauteur": 76
       },
       {
-        "texte": "Trains à l'heure en circulation · 4",
-        "haut": 764,
-        "bas": 820,
+        "texte": "Trains à l'heure en circulation · 4expan",
+        "haut": 805,
+        "bas": 861,
         "largeur": 450,
         "hauteur": 56
       },
@@ -526,9 +527,9 @@
         "hauteur": 0
       },
       {
-        "texte": "Trains arrivés aujourd'hui · 14",
-        "haut": 821,
-        "bas": 877,
+        "texte": "Trains arrivés aujourd'hui · 14expand_mo",
+        "haut": 862,
+        "bas": 918,
         "largeur": 450,
         "hauteur": 56
       },
@@ -631,21 +632,22 @@
         "hauteur": 0
       },
       {
-        "texte": "Incidents résolus aujourd'hui · 4",
-        "haut": 878,
-        "bas": 934,
+        "texte": "Incidents résolus aujourd'hui · 4expand_",
+        "haut": 919,
+        "bas": 975,
         "largeur": 450,
         "hauteur": 56
       },
       {
         "texte": "Réinitialiser la démonstration",
-        "haut": 1245,
-        "bas": 1293,
+        "haut": 1284,
+        "bas": 1340,
         "largeur": 224,
-        "hauteur": 48
+        "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 16
+    "plus_petit_texte_px": 16,
+    "pointeur_tactile": true
   },
   "tablette-11p-portrait-834x1194": {
     "fenetre": {
@@ -654,64 +656,64 @@
     },
     "page": {
       "largeur": 834,
-      "hauteur": 2008
+      "hauteur": 2169
     },
     "debordement_horizontal": false,
     "blocs": [
       {
         "nom": "Tableau de marche",
         "haut": 0,
-        "bas": 104,
+        "bas": 106,
         "largeur": 834,
-        "hauteur": 104,
+        "hauteur": 106,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Situation, comparée à hier à la même heure",
-        "haut": 120,
-        "bas": 451,
+        "haut": 122,
+        "bas": 466,
         "largeur": 786,
-        "hauteur": 331,
+        "hauteur": 344,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 467,
-        "bas": 1018,
+        "haut": 482,
+        "bas": 1176,
         "largeur": 786,
-        "hauteur": 551,
+        "hauteur": 694,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 1034,
-        "bas": 1315,
+        "haut": 1192,
+        "bas": 1471,
         "largeur": 786,
-        "hauteur": 281,
+        "hauteur": 279,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 1331,
-        "bas": 1670,
+        "haut": 1487,
+        "bas": 1823,
         "largeur": 786,
-        "hauteur": 339,
+        "hauteur": 337,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 1686,
-        "bas": 1858,
+        "haut": 1839,
+        "bas": 2011,
         "largeur": 786,
         "hauteur": 172,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1882,
-        "bas": 2007,
+        "haut": 2035,
+        "bas": 2168,
         "largeur": 834,
-        "hauteur": 125,
+        "hauteur": 133,
         "entier_au_premier_ecran": false
       }
     ],
@@ -725,99 +727,99 @@
       },
       {
         "texte": "Accueil",
-        "haut": 48,
-        "bas": 104,
-        "largeur": 128,
+        "haut": 49,
+        "bas": 105,
+        "largeur": 131,
         "hauteur": 56
       },
       {
         "texte": "Trains",
-        "haut": 48,
-        "bas": 104,
-        "largeur": 128,
+        "haut": 49,
+        "bas": 105,
+        "largeur": 131,
         "hauteur": 56
       },
       {
         "texte": "Incidents",
-        "haut": 48,
-        "bas": 104,
-        "largeur": 128,
+        "haut": 49,
+        "bas": 105,
+        "largeur": 131,
         "hauteur": 56
       },
       {
         "texte": "Clients",
-        "haut": 48,
-        "bas": 104,
-        "largeur": 128,
+        "haut": 49,
+        "bas": 105,
+        "largeur": 131,
         "hauteur": 56
       },
       {
         "texte": "Planning",
-        "haut": 48,
-        "bas": 104,
-        "largeur": 128,
+        "haut": 49,
+        "bas": 105,
+        "largeur": 131,
         "hauteur": 56
       },
       {
         "texte": "Carte réseau",
-        "haut": 48,
-        "bas": 104,
-        "largeur": 128,
+        "haut": 49,
+        "bas": 105,
+        "largeur": 131,
         "hauteur": 56
       },
       {
         "texte": "Prévenir le client",
-        "haut": 698,
-        "bas": 754,
+        "haut": 745,
+        "bas": 825,
         "largeur": 750,
-        "hauteur": 56
+        "hauteur": 80
       },
       {
         "texte": "Annuler",
-        "haut": 948,
-        "bas": 1004,
+        "haut": 1082,
+        "bas": 1162,
         "largeur": 750,
-        "hauteur": 56
+        "hauteur": 80
       },
       {
         "texte": "LO-40330\n      Angers → Saumur · Céréale",
-        "haut": 1381,
-        "bas": 1438,
+        "haut": 1534,
+        "bas": 1591,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
-        "haut": 1439,
-        "bas": 1496,
+        "haut": 1592,
+        "bas": 1649,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40350\n      Angers → Nantes · ChimieC",
-        "haut": 1497,
-        "bas": 1554,
+        "haut": 1650,
+        "bas": 1707,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
-        "haut": 1555,
-        "bas": 1611,
+        "haut": 1708,
+        "bas": 1764,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40343\n      Nantes → Le Mans · AcierA",
-        "haut": 1612,
-        "bas": 1669,
+        "haut": 1765,
+        "bas": 1822,
         "largeur": 784,
         "hauteur": 57
       },
       {
-        "texte": "Trains à l'heure en circulation · 4",
-        "haut": 1687,
-        "bas": 1743,
+        "texte": "Trains à l'heure en circulation · 4expan",
+        "haut": 1840,
+        "bas": 1896,
         "largeur": 784,
         "hauteur": 56
       },
@@ -850,9 +852,9 @@
         "hauteur": 0
       },
       {
-        "texte": "Trains arrivés aujourd'hui · 14",
-        "haut": 1744,
-        "bas": 1800,
+        "texte": "Trains arrivés aujourd'hui · 14expand_mo",
+        "haut": 1897,
+        "bas": 1953,
         "largeur": 784,
         "hauteur": 56
       },
@@ -955,20 +957,21 @@
         "hauteur": 0
       },
       {
-        "texte": "Incidents résolus aujourd'hui · 4",
-        "haut": 1801,
-        "bas": 1857,
+        "texte": "Incidents résolus aujourd'hui · 4expand_",
+        "haut": 1954,
+        "bas": 2010,
         "largeur": 784,
         "hauteur": 56
       },
       {
         "texte": "Réinitialiser la démonstration",
-        "haut": 1947,
-        "bas": 1995,
+        "haut": 2100,
+        "bas": 2156,
         "largeur": 224,
-        "hauteur": 48
+        "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 16
+    "plus_petit_texte_px": 16,
+    "pointeur_tactile": true
   }
 }

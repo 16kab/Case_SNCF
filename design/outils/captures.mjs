@@ -103,7 +103,7 @@ try {
   for (const f of FORMATS) {
     await s.envoyer('Emulation.setDeviceMetricsOverride', { width: f.largeur, height: f.hauteur, deviceScaleFactor: 1, mobile: false });
     // Les deux formats tablette sont capturés en tactile : la page règle ses cibles sur le type de pointeur.
-    await s.envoyer('Emulation.setTouchEmulationEnabled', { enabled: !!f.tactile, maxTouchPoints: f.tactile ? 5 : 0 });
+    await s.envoyer('Emulation.setTouchEmulationEnabled', f.tactile ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
     const charge = s.unefois('Page.loadEventFired');
     await s.envoyer('Page.navigate', { url });
     await charge;

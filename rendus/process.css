@@ -39,6 +39,14 @@
   border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
 }
 .echecs-liste li::marker { color: var(--couleur-texte-secondaire); }
+.echecs-liste--simple { list-style: none; padding-left: 0; }
+.echecs-liste--simple li { color: var(--couleur-texte-secondaire); }
+.echec-heure {
+  display: block;
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
 
 /* ---------- Qui a fait quoi : une ligne par agent ---------- */
 .agents { list-style: none; padding: 0; border-top: var(--rendu-trait) solid var(--couleur-bordure-forte); }

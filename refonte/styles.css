@@ -351,9 +351,11 @@ button { font: inherit; color: inherit; }
 .echeance, .prevenu {
   font-size: var(--metier-texte-essentiel);
   font-weight: var(--metier-essentiel-graisse);
-  line-height: var(--interligne-large);
+  line-height: var(--interligne-moyen);
   color: var(--metier-essentiel-texte);
 }
+/* « Client prévenu » et « Délai dépassé » se lisent à la taille de l'échéance. */
+.echeance .etiquette, .prevenu .etiquette { font-size: inherit; font-weight: inherit; }
 .echeance-detail { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
 
 /* Boutons : wcs-button (rayon de base, marge de 3 × 8 px en grande taille, contour de 1 px).
@@ -363,7 +365,7 @@ button { font: inherit; color: inherit; }
   align-items: center;
   justify-content: center;
   gap: var(--espace-s);
-  min-block-size: var(--metier-cible-parcours);
+  min-block-size: var(--metier-cible);
   padding: var(--espace-xs) var(--espace-xl);
   border: var(--bordure-fine) solid transparent;
   border-radius: var(--rayon-base);
@@ -374,6 +376,9 @@ button { font: inherit; color: inherit; }
   text-decoration: none;
   cursor: pointer;
 }
+
+/* Les actions du parcours « Prévenir le client » : 80 px au doigt (D-058, Z-4 option C). */
+.bouton-parcours { min-block-size: var(--metier-cible-parcours); }
 
 .bouton-principal {
   background: var(--couleur-bouton-principal-fond);
@@ -431,7 +436,7 @@ button { font: inherit; color: inherit; }
   padding: var(--espace-s) var(--espace-l);
   line-height: var(--interligne-moyen);
 }
-.ligne-incident { grid-template-columns: calc(2 * var(--espace-5xl)) 1fr auto; }
+.ligne-incident { grid-template-columns: calc(2 * var(--espace-5xl)) 1fr; }
 
 .ligne-bouton {
   grid-template-columns: 9ch 1fr auto auto;
