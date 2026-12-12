@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 45, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 46, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -9,7 +9,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 **Phase : exercice en cours. Structure validée à 15 h 44 ; construction commencée pour ce qui ne dépend pas de la marque ; marque SNCF encore à arrêter ; rendus commencés.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
 
 En cours :
-- 2a relève le site de Rail Logistics Europe, désigné par Alexis comme référence (D-048), et prépare la liste des valeurs à valider une par une, depuis 15 h 42.
+- 2a a remis la version Rail Logistics Europe à 15 h 46 et attend Alexis : huit valeurs à valider une par une, la couleur principale, les icônes (O-20).
 - 2b a terminé (design system Artefact 3000 validé, D-046).
 - 6 a reçu le départ à 15 h 42 : plan du site, propositions sur les manques, gabarits.
 - 3 a terminé : audit validé par Alexis (D-036).
@@ -25,7 +25,7 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | **Marque SNCF** : référence = site de Rail Logistics Europe (D-048). 2a prépare la liste des valeurs observées à valider une par une, l'assemblage avec WCS et une page d'essai en vert. Icônes : comparatif prêt, pas tranché. Logo : SNCF, RLE ou les deux, à voir sur le relevé. | Attendre la remise de 2a. Point de vigilance : le vert de marque à côté du vert « à l'heure ». Icônes : Material Icons. |
+| O-20 | **2a attend** (`brand/sncf/RAPPORT.md`, « À trancher » ; `brand/sncf/page-test.html`). Huit valeurs observées sur rle-group.com à valider une par une. Couleur principale : (a) `#00894f`, sous le seuil AA avec du blanc et confondu avec le vert « succès » ; (b) `#005b35`, 8,24:1, distinct du statut ; (c) bleu WCS, RLE seulement en logo et pied de page. Logo : RLE en en-tête, RLE et SNCF Groupe en pied de page, comme le site. Icônes : pas tranché. | (b). Valider les valeurs 2, 3, 4, 5, 7 et 8 ; ne pas retenir `#00894f` pour les actions ; focus à revoir par l'agent 4 pour le plein soleil. Icônes : Material Icons. |
 | O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. | — |
@@ -41,7 +41,7 @@ En cours :
 | Agent | Modèle · effort | Fiche | Statut |
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
-| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Relevé du site de RLE et page d'essai en vert, depuis 15 h 42 |
+| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Version RLE remise à 15 h 46, attend Alexis** (huit valeurs, couleur principale, icônes) |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | **Structure validée ; construction hors marque depuis 15 h 44** (effort high à régler par Alexis) |

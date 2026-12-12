@@ -44,7 +44,7 @@
 .probleme-titre {
   font-size: var(--taille-action);
   line-height: var(--interligne-action);
-  flex: 1 1 20ch;
+  flex: 1 1 auto;
 }
 
 .probleme-verbatim {

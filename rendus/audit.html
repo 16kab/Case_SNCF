@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Audit & recos — Tableau de marche</title>
+  <link rel="stylesheet" href="../brand/artefact3000/tokens.css">
+  <link rel="stylesheet" href="rendus.css">
+  <link rel="stylesheet" href="audit.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="./" aria-label="Artefact 3000 — sommaire des rendus"><span class="logo" role="img" aria-label="Artefact 3000"></span></a>
+    <div class="entete-droite">
+      <p class="mention">Case de recrutement, document non officiel</p>
+      <nav aria-label="Rendus">
+        <ul class="navigation">
+          <li><a class="pilule" href="audit.html" aria-current="page">Audit</a></li>
+          <li><a class="pilule" href="process.html">Process</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenu">
+    <!-- PAGE 1 : problèmes classés. Contenu condensé de audit/audit.md (classement validé par Alexis le 12/12/2026).
+         Texte reformulé par l'agent 6 : à relire par Alexis. -->
+    <section class="section" aria-labelledby="titre-problemes">
+      <div class="lecture">
+        <h1 class="titre-page" id="titre-problemes">Audit du prototype Tableau de marche</h1>
+        <p class="chapeau">Douze problèmes, classés par impact sur les régulateurs et régulatrices. Les quatre premiers répondent chacun à un verbatim du brief ; les suivants en sont des causes ou des aggravations. Preuves et mesures : <a href="../audit/audit.md">audit complet</a>.</p>
+      </div>
+      <p class="legende-gravite">
+        <span>Gravité :</span>
+        <span class="etiquette" data-gravite="bloquant">Bloquant</span> tâche impossible
+        <span class="etiquette" data-gravite="majeur">Majeur</span> risque d'erreur ou temps perdu à chaque ouverture
+        <span class="etiquette" data-gravite="mineur">Mineur</span> gêne contournable
+      </p>
+
+      <ol class="problemes">
+        <li class="probleme">
+          <span class="probleme-numero" aria-hidden="true">1</span>
+          <div>
+            <div class="probleme-tete">
+              <h2 class="probleme-titre">Sur tablette, l'essentiel sort de l'écran</h2>
+              <span class="etiquette" data-gravite="bloquant">Bloquant</span>
+            </div>
+            <p class="probleme-verbatim">« Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. »</p>
+            <p class="probleme-constat">Aucun point de rupture : le menu garde 288 px, les colonnes Écart et Statut sont hors champ, les textes font 10 à 12 px avec 2,54:1 de contraste au mieux. Aucune des 42 commandes apparentes ne fait quoi que ce soit.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Concevoir pour la tablette : moins de choses, plus grandes, plus contrastées.</p>
+          </div>
+        </li>
+
+        <li class="probleme">
+          <span class="probleme-numero" aria-hidden="true">2</span>
+          <div>
+            <div class="probleme-tete">
+              <h2 class="probleme-titre">« Tout roule ! », et aucun problème au premier écran</h2>
+              <span class="etiquette" data-gravite="bloquant">Bloquant</span>
+            </div>
+            <p class="probleme-verbatim">« Quand j'ouvre l'outil, je veux savoir en cinq secondes ce qui ne va pas. »</p>
+            <p class="probleme-constat">Le message est écrit en dur, alors que les données comptent un train bloqué, un annulé, quatre en retard et un incident critique ouvert. Le premier train apparaît à 1 394 px du haut, sur un écran de 1 080.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Ce qui ne va pas occupe le premier écran ; tout message d'état est calculé à partir des données.</p>
+          </div>
+        </li>
+
+        <li class="probleme">
+          <span class="probleme-numero" aria-hidden="true">3</span>
+          <div>
+            <div class="probleme-tete">
+              <h2 class="probleme-titre">Rien n'aide à prévenir le client dans l'heure</h2>
+              <span class="etiquette" data-gravite="bloquant">Bloquant</span>
+            </div>
+            <p class="probleme-verbatim">« Quand un train est arrêté, il faut que je prévienne le client dans l'heure. Aujourd'hui je le fais de tête. »</p>
+            <p class="probleme-constat">Le train bloqué est neuvième sur dix, signalé par une pastille violette de 10 px. Ni client, ni heure d'arrêt, ni délai restant, ni lien avec l'incident qui le touche.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Chaque train arrêté porte son client, l'heure d'arrêt et le temps restant pour prévenir. Ces champs sont à ajouter aux données, et à signaler.</p>
+          </div>
+        </li>
+
+        <li class="probleme">
+          <span class="probleme-numero" aria-hidden="true">4</span>
+          <div>
+            <div class="probleme-tete">
+              <h2 class="probleme-titre">Impossible de savoir si c'est pire qu'hier</h2>
+              <span class="etiquette" data-gravite="majeur">Majeur</span>
+            </div>
+            <p class="probleme-verbatim">« Les camemberts, je ne les lis jamais. Je veux savoir si c'est pire qu'hier. »</p>
+            <p class="probleme-constat">Toutes les variations sont vertes et fléchées vers le haut, « Retard cumulé +12 % » compris, sans dire à quoi elles se comparent. Aucune donnée de la veille. Un camembert sans valeurs occupe un tiers de la largeur.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Une comparaison nommée à la veille, dont le sens, mieux ou pire, vient de la donnée.</p>
+          </div>
+        </li>
+
+        <li class="probleme">
+          <span class="probleme-numero" aria-hidden="true">5</span>
+          <div>
+            <div class="probleme-tete">
+              <h2 class="probleme-titre">Rien n'est trié : le grave et l'anodin pèsent pareil</h2>
+              <span class="etiquette" data-gravite="majeur">Majeur</span>
+            </div>
+            <p class="probleme-constat">Trains dans l'ordre des départs, incidents ouverts et résolus mêlés, gravité donnée par une barre de couleur de 8 px sans mot, huit indicateurs de même taille dont plusieurs hors régulation.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Trier par urgence, reléguer le résolu et le hors métier, dire la gravité avec un mot.</p>
+          </div>
+        </li>
+
+        <li class="probleme">
+          <span class="probleme-numero" aria-hidden="true">6</span>
+          <div>
+            <div class="probleme-tete">
+              <h2 class="probleme-titre">Des chiffres qui se contredisent, sans date ni heure</h2>
+              <span class="etiquette" data-gravite="majeur">Majeur</span>
+            </div>
+            <p class="probleme-constat">Ponctualité affichée à 94,2 % quand six trains listés sur dix sont en difficulté ; « Incidents ouverts : 12 » pour sept incidents listés, dont quatre non résolus ; aucune heure de mise à jour ; « En route » et « Retard » se recouvrent.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Des indicateurs calculés sur les mêmes données que les listes, des statuts qui s'excluent.</p>
+          </div>
+        </li>
+
+        <li class="probleme probleme--court">
+          <span class="probleme-numero" aria-hidden="true">7</span>
+          <div class="probleme-tete">
+            <h2 class="probleme-titre">Une animation d'entrée fait attendre près de deux secondes, à chaque ouverture</h2>
+            <span class="etiquette" data-gravite="majeur">Majeur</span>
+          </div>
+        </li>
+        <li class="probleme probleme--court">
+          <span class="probleme-numero" aria-hidden="true">8</span>
+          <div class="probleme-tete">
+            <h2 class="probleme-titre">Le décor et les fonctions sans objet prennent la place de l'information</h2>
+            <span class="etiquette" data-gravite="majeur">Majeur</span>
+          </div>
+        </li>
+        <li class="probleme probleme--court">
+          <span class="probleme-numero" aria-hidden="true">9</span>
+          <div class="probleme-tete">
+            <h2 class="probleme-titre">Anglais et français mêlés, nombres au format américain, contenus de remplissage</h2>
+            <span class="etiquette" data-gravite="mineur">Mineur</span>
+          </div>
+        </li>
+        <li class="probleme probleme--court">
+          <span class="probleme-numero" aria-hidden="true">10</span>
+          <div class="probleme-tete">
+            <h2 class="probleme-titre">Fermée au clavier et aux lecteurs d'écran</h2>
+            <span class="etiquette" data-gravite="majeur">Majeur</span>
+          </div>
+        </li>
+        <li class="probleme probleme--court">
+          <span class="probleme-numero" aria-hidden="true">11</span>
+          <div class="probleme-tete">
+            <h2 class="probleme-titre">Aucune trace de l'identité SNCF</h2>
+            <span class="etiquette" data-gravite="constat">Constat</span>
+          </div>
+        </li>
+        <li class="probleme probleme--court">
+          <span class="probleme-numero" aria-hidden="true">12</span>
+          <div class="probleme-tete">
+            <h2 class="probleme-titre">La page dépend de quatre services extérieurs</h2>
+            <span class="etiquette" data-gravite="mineur">Mineur</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PAGE 2 : arbitrages. Attend design/conception.md validé (agent 4). Rien n'est rédigé ici avant. -->
+    <section class="section" aria-labelledby="titre-arbitrages">
+      <h2 class="titre-section" id="titre-arbitrages">Arbitrages : supprimé, ajouté, pourquoi</h2>
+      <p class="en-attente lecture">En attente de la conception validée.</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="pied-interieur">
+      <div>
+        <p>Alexis, UX/AI Designer — Artefact 3000</p>
+        <p>Case de recrutement, document non officiel · 12/12/2026</p>
+      </div>
+      <a class="pilule" href="process.html">Voir le process</a>
+    </div>
+  </footer>
+</body>
+</html>

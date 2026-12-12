@@ -21,47 +21,47 @@
       {
         "nom": "Situation comparée à hier à la même heure",
         "haut": 93,
-        "bas": 252,
+        "bas": 230,
         "largeur": 1872,
-        "hauteur": 158,
+        "hauteur": 137,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 268,
-        "bas": 611,
+        "haut": 246,
+        "bas": 589,
         "largeur": 1114,
         "hauteur": 343,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 268,
-        "bas": 542,
+        "haut": 246,
+        "bas": 520,
         "largeur": 742,
         "hauteur": 274,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 627,
-        "bas": 994,
+        "haut": 605,
+        "bas": 973,
         "largeur": 1114,
         "hauteur": 368,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Le reste",
-        "haut": 627,
-        "bas": 797,
+        "haut": 605,
+        "bas": 775,
         "largeur": 742,
         "hauteur": 170,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "FOOTER",
-        "haut": 1018,
-        "bas": 1065,
+        "haut": 997,
+        "bas": 1043,
         "largeur": 1920,
         "hauteur": 47,
         "entier_au_premier_ecran": true
@@ -70,20 +70,20 @@
     "boutons": [
       {
         "texte": "Prévenir le client",
-        "haut": 396,
-        "bas": 460,
+        "haut": 375,
+        "bas": 439,
         "largeur": 260,
         "hauteur": 64
       },
       {
         "texte": "Annuler",
-        "haut": 540,
-        "bas": 596,
+        "haut": 518,
+        "bas": 574,
         "largeur": 301,
         "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 14
+    "plus_petit_texte_px": 16
   },
   "tablette-11p-paysage-1194x834": {
     "fenetre": {
@@ -92,7 +92,7 @@
     },
     "page": {
       "largeur": 1194,
-      "hauteur": 1244
+      "hauteur": 1222
     },
     "debordement_horizontal": false,
     "blocs": [
@@ -107,47 +107,47 @@
       {
         "nom": "Situation comparée à hier à la même heure",
         "haut": 93,
-        "bas": 302,
+        "bas": 280,
         "largeur": 1146,
-        "hauteur": 208,
+        "hauteur": 187,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 318,
-        "bas": 772,
+        "haut": 296,
+        "bas": 750,
         "largeur": 678,
         "hauteur": 454,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 318,
-        "bas": 644,
+        "haut": 296,
+        "bas": 623,
         "largeur": 452,
         "hauteur": 327,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 788,
-        "bas": 1173,
+        "haut": 766,
+        "bas": 1152,
         "largeur": 678,
         "hauteur": 385,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 788,
-        "bas": 958,
+        "haut": 766,
+        "bas": 936,
         "largeur": 452,
         "hauteur": 170,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1197,
-        "bas": 1244,
+        "haut": 1176,
+        "bas": 1222,
         "largeur": 1194,
         "hauteur": 47,
         "entier_au_premier_ecran": false
@@ -156,20 +156,20 @@
     "boutons": [
       {
         "texte": "Prévenir le client",
-        "haut": 469,
-        "bas": 533,
+        "haut": 448,
+        "bas": 512,
         "largeur": 260,
         "hauteur": 64
       },
       {
         "texte": "Annuler",
-        "haut": 668,
-        "bas": 724,
+        "haut": 647,
+        "bas": 703,
         "largeur": 301,
         "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 14
+    "plus_petit_texte_px": 16
   },
   "tablette-11p-portrait-834x1194": {
     "fenetre": {
@@ -178,7 +178,7 @@
     },
     "page": {
       "largeur": 834,
-      "hauteur": 1968
+      "hauteur": 1946
     },
     "debordement_horizontal": false,
     "blocs": [
@@ -193,47 +193,47 @@
       {
         "nom": "Situation comparée à hier à la même heure",
         "haut": 157,
-        "bas": 463,
+        "bas": 441,
         "largeur": 786,
-        "hauteur": 305,
+        "hauteur": 284,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 479,
-        "bas": 1037,
+        "haut": 457,
+        "bas": 1016,
         "largeur": 786,
         "hauteur": 559,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 1053,
-        "bas": 1327,
+        "haut": 1032,
+        "bas": 1306,
         "largeur": 786,
         "hauteur": 274,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 1343,
-        "bas": 1711,
+        "haut": 1322,
+        "bas": 1689,
         "largeur": 786,
         "hauteur": 368,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 1727,
-        "bas": 1897,
+        "haut": 1705,
+        "bas": 1875,
         "largeur": 786,
         "hauteur": 170,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1921,
-        "bas": 1968,
+        "haut": 1899,
+        "bas": 1946,
         "largeur": 834,
         "hauteur": 47,
         "entier_au_premier_ecran": false
@@ -242,19 +242,19 @@
     "boutons": [
       {
         "texte": "Prévenir le client",
-        "haut": 715,
-        "bas": 779,
+        "haut": 693,
+        "bas": 757,
         "largeur": 752,
         "hauteur": 64
       },
       {
         "texte": "Annuler",
-        "haut": 966,
-        "bas": 1022,
+        "haut": 945,
+        "bas": 1001,
         "largeur": 752,
         "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 14
+    "plus_petit_texte_px": 16
   }
 }

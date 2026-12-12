@@ -1,6 +1,10 @@
 # Rapport de l'agent 2a, Référent marque SNCF
 
-**État au 12/12/2026, 15 h 30 : étapes 1 à 5 faites.**
+**État au 12/12/2026, vers 16 h : RLE désigné comme référence de DA par Alexis.**
+- 8 valeurs observées attendent sa validation une par une (« À trancher »).
+- `page-test.html` : version verte. `page-test-wcs-groupe.html` : version bleue.
+
+**Avant (15 h 30) : étapes 1 à 5 faites.**
 - Le référentiel n'est pas validé : Alexis veut d'abord juger la charte sur une page.
 - `tokens.css` (provisoire), `page-test.html` et `comparatif-icones.html` sont faits.
 - Le relevé dans le code des sites (niveau 3) est fait, mais un seul site sur six a pu être lu.
@@ -41,6 +45,31 @@ Non vérifié :
 
 ## 3. À trancher
 
+### Valeurs RLE à valider une par une (proposition du 12/12/2026)
+
+Toutes sont de l'**observation** (rle-group.com/fr, CSS servi le 12/12/2026 ; détail dans `releve-sites.md`). Elles sont dans le bloc `[data-accent="rle"]` de `tokens.css` et visibles dans `page-test.html` ; la version bleue est dans `page-test-wcs-groupe.html`.
+
+| N° | Valeur | Rôle proposé | Source sur le site | Mesure |
+|---|---|---|---|---|
+| 1 | `#00894f` | couleur principale : bouton principal, accent | fond de `.btn-primary`, 30 décl. | blanc dessus : **4,48:1, juste sous AA** (4,5:1) pour un texte de moins de 18,7 px en gras. Écart avec le succès WCS `#008566` : **ΔE 3,9, presque indiscernable** ; avec `#00b388` : ΔE 13,0 |
+| 2 | `#005b35` | survol et appui du principal, titres, pied de page | `.btn-primary:hover`, `.footer`, `.banner__title`, 44 décl. | blanc dessus et lui sur blanc : 8,24:1 (AAA). Écart avec `#008566` : ΔE 13,6 |
+| 3 | `#e0f1ed` | fond du bandeau, surface d'accent claire | `.banner`, `.home-cards` | `#005b35` dessus : 7,05:1 ; noir dessus : 17,97:1 |
+| 4 | `#000000` | texte et bordure du bouton secondaire, liens dans le texte | `.btn-secondary`, `.wysiwyg a` | 21:1 (WCS : `#333333`, 12,63:1) |
+| 5 | bouton secondaire **rempli** au survol (fond `#005b35`, texte blanc) | comportement RLE, différent de WCS (fond clair) | `.btn-secondary:hover` | 8,24:1 |
+| 6 | focus 2 px `#00894f` | contour de focus | `.contact__form input:focus` | 4,48:1 sur blanc (au-dessus des 3:1 exigés pour un élément graphique) |
+| 7 | logo RLE en couleurs, en en-tête | logo de la page | `.bg-logo_header` (sprite PNG du site) | droits non établis, comme pour le logo SNCF |
+| 8 | pied de page `#005b35` avec logos RLE et SNCF Groupe en blanc | pied de page | `.footer`, `.bg-logo_rle`, `.bg-logo_sncf_groupe` | blanc sur `#005b35` : 8,24:1 |
+
+**Concordent déjà avec WCS** : la police Avenir (RLE la sert en 400, 800 et 900) et le rayon de 10 px des boutons.
+
+**Restent WCS, faute de mieux chez RLE**, qui n'a que les valeurs d'usine de Bootstrap ou rien : gris de texte, statuts, échelle de tailles, espacements, composants (alerte, badge, tableau), tailles de bouton compactes.
+
+**Point à trancher en plus.** Dans un outil où le vert veut dire « à l'heure », le vert de marque `#00894f` et le vert de succès WCS `#008566` sont presque identiques (ΔE 3,9).
+- a. Garder `#00894f` en marque, et traiter les statuts par libellé et icône autant que par couleur.
+- b. Réserver le vert aux statuts, et prendre `#005b35` comme couleur principale (8,24:1, ΔE 13,6).
+- c. Garder le bleu WCS en principal, et RLE seulement en logo et pied de page.
+- Je mesure, je ne dérive pas de couleur. Recommandation : b. Le vert foncé reste celui de RLE et passe le contraste AAA, et il se distingue du statut.
+
 1. **Valider le référentiel**, après avoir regardé `page-test.html`.
 2. **Icônes**, avec `comparatif-icones.html` :
    - a. Material Icons. Licence Apache 2.0, dessin régulier aux petites tailles, cinq styles. Mais pas d'icône « retard » ni « perturbation ».
@@ -69,6 +98,8 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 | 12/12/2026 | Logo : (b), le fichier du dépôt WCS avec la mention « exercice fictif » | Transmis par le Pilote |
 | 12/12/2026 | Icônes : pas tranché ; « montre moi un comparatif des deux types d'icones » | Transmis par le Pilote |
 | 12/12/2026 | Convention des variables : cinq ajouts, valables pour les deux marques (D-039) | Proposés par l'agent 2b |
+| 12/12/2026 | Pas de bordure latérale épaisse sur les alertes (D-045) | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » |
+| 12/12/2026 | Le site de RLE devient la référence de DA : D-032 (« RLE documentée, pas appliquée ») est renversé ; valeurs observées à valider une par une | « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr » |
 
 ## 5. Ce qui n'a pas marché
 
@@ -93,6 +124,9 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 - Alexis, avec une capture de la page « Identités de marque » : « le probleme de S1 c'est que meme moi je n'y ai pas acces, il faut un compte sncf employé mais y'a l'identité RLE qui pourrait nous allerr vu qu'on cible les régulateurs. Quelles sont tes recommandations ? »
 - Alexis : « go pour le 1. Concernant le 2. on va prendre la solution a »
 - Alexis, par le Pilote : « concernant les valeurs du wcs, fait moi très rapidement une landing page en utilisant cette charte pour etre sur que c'est al bonne et qu'on part pas sur du faux »
+- Alexis, par le Pilote : « le bouton principal en hover, le texte est bleu sur fond bleu, ca va pas. Et fait une double vérification avec le site de la sncf dans son code pour etre sur que le code que tu as es le bon. les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca »
+- Alexis, par le Pilote : « la page du groupe sncf n'a rien à voir avec la DA que tu m'as filé. Enfin si mais ils ont quand meme le vert en couleur principale. Tu sais quoi, navigue sur tous les sites de la sncf, et vérifie les constantes »
+- Alexis, par le Pilote : « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr »
 - Alexis, par le Pilote : « de quand date l'ancien kit métier ? s'il est trop daté, on va récupérer les bonnes valeurs du DS dans les sites de la sncf »
 
 ## Échanges avec d'autres agents
