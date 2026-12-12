@@ -75,14 +75,15 @@ a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underlin
   gap: var(--espace-2) var(--espace-5);
 }
 
+/* Le tracé est inséré dans chaque page (rendus/outils/inserer-logo.mjs) : en masque CSS, il disparaissait
+ * en ouverture locale (file://), constat du Pilote le 12/12. Couleur : currentColor, donc --couleur-texte. */
+.lien-logo { display: block; color: var(--couleur-texte); }
 .logo {
   display: block;
   width: var(--rendu-logo-largeur);
   max-width: 100%;
+  height: auto;
   aspect-ratio: var(--rendu-logo-ratio);
-  background-color: var(--couleur-texte);
-  -webkit-mask: url("../brand/artefact3000/logo.svg") no-repeat center / contain;
-  mask: url("../brand/artefact3000/logo.svg") no-repeat center / contain;
 }
 
 .entete-droite {
@@ -242,8 +243,7 @@ a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underlin
   .titre-section { font-size: var(--taille-carte); line-height: var(--interligne-action); margin-bottom: var(--espace-3); }
   .chapeau { margin-top: var(--espace-2); }
   .etiquette { min-height: 0; padding-block: 0; }
-  .etiquette[data-gravite="bloquant"],
-  .logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .etiquette[data-gravite="bloquant"] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .pied { background: none; color: var(--couleur-texte); padding: var(--espace-3) 0 0; border-top: var(--rendu-trait) solid var(--couleur-bordure); }
   .pied-interieur { max-width: none; }
   a { text-decoration: none; }

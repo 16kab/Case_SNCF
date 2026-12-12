@@ -1,0 +1,38 @@
+/*
+ * Page Process : liste des fichiers bruts, par groupe. Gabarit provisoire.
+ * Agent 6, 12/12/2026. Rôles de tokens.css et extensions --rendu- de rendus.css uniquement.
+ */
+
+.groupes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--largeur-courte)), 1fr));
+  align-items: start;
+  gap: var(--espace-8) var(--espace-6);
+  margin-top: var(--espace-8);
+}
+
+.groupe-titre {
+  font-size: var(--taille-action);
+  line-height: var(--interligne-action);
+  padding-bottom: var(--espace-2);
+  border-bottom: var(--rendu-trait) solid var(--couleur-bordure-forte);
+}
+
+.fichiers { list-style: none; padding: 0; }
+.fichiers li {
+  padding-block: var(--espace-2);
+  border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.fichiers a { text-decoration-color: var(--couleur-bordure); }
+@media (hover: hover) {
+  .fichiers a:hover { text-decoration-color: var(--couleur-bordure-forte); }
+}
+
+.a-verifier {
+  color: var(--couleur-texte-secondaire);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.groupe > .a-verifier { padding-top: var(--espace-2); }

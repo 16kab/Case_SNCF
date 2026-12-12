@@ -70,6 +70,67 @@
 }
 .probleme--court .probleme-numero { font-weight: var(--graisse-normale); }
 
+/* Repère du verbatim (V1 à V4), repris par les raisons de la page 2 */
+.code {
+  font-style: normal;
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* ------------------------------------------------------------------
+ * Page 2 : bilan en tableaux à deux colonnes (R-12, proposé). Filets gris, pas de fond, pas de couleur.
+ * ------------------------------------------------------------------ */
+.renvois {
+  margin-top: var(--espace-2);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.bilan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--largeur-courte)), 1fr));
+  align-items: start;
+  gap: var(--espace-7) var(--espace-6);
+  margin-top: var(--espace-6);
+}
+
+.bilan table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.bilan caption {
+  text-align: left;
+  font-size: var(--taille-action);
+  line-height: var(--interligne-action);
+  padding-bottom: var(--espace-2);
+}
+.bilan th {
+  text-align: left;
+  font-weight: var(--graisse-normale);
+  font-size: var(--taille-etiquette);
+  line-height: var(--interligne-etiquette);
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+  padding-bottom: var(--espace-1);
+}
+.bilan td {
+  vertical-align: top;
+  padding: var(--espace-2) var(--espace-3) var(--espace-2) 0;
+  border-top: var(--rendu-trait) solid var(--couleur-bordure);
+}
+.bilan td + td { color: var(--couleur-texte-secondaire); width: 45%; padding-right: 0; }
+
+.a-trancher {
+  margin-top: var(--espace-6);
+  padding: var(--espace-3) var(--espace-4);
+  border: var(--rendu-trait) solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-petit);
+}
+
 .en-attente {
   padding: var(--espace-5);
   border: var(--rendu-trait) solid var(--couleur-bordure);
@@ -100,4 +161,19 @@
   .probleme-numero { font-weight: var(--graisse-moyenne); }
   .probleme-verbatim, .probleme-constat, .probleme-piste { margin-top: 0; }
   .probleme--court { padding-block: var(--espace-1); }
+
+  .renvois { margin-top: 0; font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  /* À l'impression, chaque ligne devient « élément — raison » et les quatre tableaux coulent sur deux colonnes. */
+  .bilan { display: block; columns: 2; column-gap: var(--espace-5); margin-top: var(--espace-2); }
+  .bilan table, .bilan tbody, .bilan tr, .bilan caption { display: block; }
+  .bilan thead { display: none; }
+  .bilan table { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .bilan table + table { margin-top: var(--espace-3); }
+  .bilan caption { font-size: var(--taille-texte-petit); line-height: var(--interligne-legende); padding-bottom: var(--espace-1); break-after: avoid; }
+  .bilan tr { padding-block: var(--espace-1); border-top: var(--rendu-trait) solid var(--couleur-bordure); break-inside: avoid; }
+  .bilan td { display: inline; padding: 0; border: 0; }
+  .bilan td + td { width: auto; }
+  .bilan td + td::before { content: " — "; }
+  .bilan a { text-decoration: none; }
+  .a-trancher { margin-top: var(--espace-3); padding: var(--espace-2) var(--espace-3); }
 }

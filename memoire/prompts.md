@@ -211,3 +211,10 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > Je suis tes recommandations sur tous les T.
 
 *Ce que ça a changé :* décision D-049. La conception est arrêtée après deux versions du fil de fer ; la construction commence.
+
+### Prompt 20 — la marque SNCF est close
+
+> Le déroulé proposé : je propsoe l'option B,
+> Gardons les valeurs WCS alors, cloturons le point.
+
+*Ce que ça a changé :* décisions D-052 et D-053. La marque SNCF a demandé cinq allers-retours : choix de WCS « groupe », page d'essai, doute né du site du groupe, piste du site de l'entité fret, puis retour à WCS une fois son auteur prouvé. Le référentiel final est le même que celui de 14 h 57 ; ce qui a changé, c'est le niveau de preuve.

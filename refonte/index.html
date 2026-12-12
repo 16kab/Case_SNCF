@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Accueil | Tableau de marche</title>
+  <!-- Valeurs de la marque (seule source), puis extensions propres à l'outil métier, puis la page. -->
+  <link rel="stylesheet" href="../brand/sncf/tokens.css">
+  <link rel="stylesheet" href="../design/extensions.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- Bandeau : nom de l'outil, menu, date et heure -->
+  <header class="bandeau">
+    <h1 class="bandeau-nom">Tableau de marche</h1>
+
+    <nav class="menu" aria-label="Principal">
+      <ul>
+        <li><a href="./" aria-current="page">Accueil</a></li>
+        <!-- Pas de page derrière ces entrées (périmètre : une seule page).
+             Ce ne sont donc pas des liens ; l'appui affiche un message qui le dit. -->
+        <li><button type="button" aria-disabled="true" data-action="menu" data-cle="menu-trains">Trains</button></li>
+        <li><button type="button" aria-disabled="true" data-action="menu" data-cle="menu-incidents">Incidents</button></li>
+        <li><button type="button" aria-disabled="true" data-action="menu" data-cle="menu-clients">Clients</button></li>
+        <li><button type="button" aria-disabled="true" data-action="menu" data-cle="menu-planning">Planning</button></li>
+        <li><button type="button" aria-disabled="true" data-action="menu" data-cle="menu-carte">Carte réseau</button></li>
+      </ul>
+    </nav>
+
+    <p class="horloge"><span id="date"></span> <time id="heure"></time></p>
+    <p class="reponse-menu" id="reponse-menu" role="status" hidden></p>
+  </header>
+
+  <main class="page" id="contenu">
+    <noscript><p class="vide">Cette page calcule la situation à partir de l'heure : elle a besoin de JavaScript.</p></noscript>
+
+    <!-- 1. Combien, et par rapport à hier ? (verbatims 1 et 2) -->
+    <section class="situation">
+      <h2 class="visuellement-cache">Situation, comparée à hier à la même heure</h2>
+      <ul class="compteurs" role="list" id="compteurs"></ul>
+      <p class="legende" id="legende"></p>
+    </section>
+
+    <div class="blocs">
+
+      <!-- 2. Trains arrêtés et clients à prévenir (verbatims 1 et 4) -->
+      <section class="bloc bloc-arretes">
+        <h2 id="titre-arretes">Trains arrêtés</h2>
+        <ol class="arrets" role="list" id="arretes"></ol>
+      </section>
+
+      <!-- 3. Incidents ouverts, du plus grave au moins grave (verbatim 1) -->
+      <section class="bloc bloc-incidents">
+        <h2 id="titre-incidents">Incidents ouverts</h2>
+        <ol class="lignes" role="list" id="incidents"></ol>
+      </section>
+
+      <!-- 4. Les autres trains qui posent problème (verbatim 1) -->
+      <section class="bloc bloc-trains">
+        <h2 id="titre-trains">Autres trains à surveiller</h2>
+        <ol class="lignes" role="list" id="trains"></ol>
+      </section>
+
+      <!-- 5. Le reste, replié (« le reste, je m'en fiche ») -->
+      <section class="bloc bloc-reste">
+        <h2 class="visuellement-cache">Le reste</h2>
+        <div id="reste"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pied">
+    <p>Exercice fictif, non affilié à SNCF. Scénario d'exemple rejoué chaque jour ; clients, numéros et adresses inventés.</p>
+    <p><span id="heure-forcee" hidden></span>
+      <button type="button" class="lien-bouton" data-action="reinitialiser" data-cle="reinitialiser">Réinitialiser la démonstration</button></p>
+  </footer>
+
+  <!-- Annonces pour les lecteurs d'écran : client prévenu, délai dépassé. Pas à chaque minute. -->
+  <p class="visuellement-cache" id="annonce" aria-live="polite"></p>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
