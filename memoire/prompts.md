@@ -371,3 +371,14 @@ Ce que ça a changé : la page validée est rouverte sur le portrait (D-080) ; l
 > c'est déjà co sur vercel à casesncf.vercel.app. mais y'a une grande barre blanche en bas et il me faut une possibilité de switch rapidement entre l'audit et l'app que je propose
 
 Ce que ça a changé : le site était déjà en ligne par GitHub, sans les polices ; le déploiement passe par le poste (D-081).
+
+### 38. 17 h 38 — après la mise en ligne
+
+> fait ouvrir la page refondue dans un nouvel onglet, mais audit et process reste sur l'onglet
+> supprime le doublon c'est pas grave
+
+> corrige ca : « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. » en rajoutant qu'en plus y'a très peu d'informations à l'écran pour un outil technique et utilitaire, qui doit etre sa fonction première"
+>
+> On a tout finit sinon ?
+
+Ce que ça a changé : le verdict d'ensemble de l'audit dit aussi que le prototype montre trop peu pour un outil de travail (D-082).
