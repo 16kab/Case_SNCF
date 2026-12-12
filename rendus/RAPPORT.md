@@ -7,9 +7,25 @@ Opus 5.5 · 12/12/2026
 - Point d'arrêt 4 : page de lecture des fichiers `.md`.
 - Point d'arrêt 5 : page d'entrée ; tête de l'audit reprise selon les décisions de 16 h.
 - Points d'arrêt 6 et 7 : passe de cohérence ; Process repris.
-- Point d'arrêt 8 : l'audit en langage clair ; PDF à 4 pages, en attente (R-20).
+- Point d'arrêt 8 : l'audit en langage clair ; PDF à 4 pages, puis raccourci (R-20, D-078).
+- Point d'arrêt 9 : mise à jour finale après la validation de la page (D-079) ; Process recompté.
 
 ## 1. Résultat
+
+**Point d'arrêt 9 : mise à jour finale après la validation de la page (D-079, 17 h 17)**
+
+- Audit :
+  - capture « après » : celle de la page finale (17 h 11, plus récente que `refonte/`, modifié à 17 h 10) ;
+  - « Version en cours, pas encore validée » retirée ; texte alternatif complété (les autres trains et leur bouton pour appeler) ;
+  - constats raccourcis de l'Auditeur montés ; bilan raccourci (D-078).
+  - **PDF : 2 pages A4**, mesuré. Page 1 : 1 032 px sur 1 032, sans marge. Page 2 : 996 px, 36 px de marge. La moindre ligne ajoutée en page 1 la fait déborder.
+- Process, recompté sur la mémoire à 17 h 35 :
+  - 79 décisions, dont 9 du Pilote sur délégation ; 35 prompts ;
+  - 13 changements de direction : les 13 en cartes, cinq ajoutées avec les mots d'Alexis ;
+  - frise portée à seize étapes, jusqu'à 17 h 17 ;
+  - liens vers les deux rapports du Contrôleur ; groupe « Contrôle » de trois fichiers ;
+  - ligne « captures des échanges à venir » retirée : `memoire/captures/` n'existe pas.
+- Vérifié : liens des quatre pages ; pas de débordement à 1440 ni à 390 px (accueil, audit, Process).
 
 **Point d'arrêt 8 : l'audit en langage clair** (12/12, 17 h 10 – 17 h 30 ; demande d'Alexis : « faut parler dans un langage qui peut etre comprehensible »)
 
@@ -204,14 +220,33 @@ Recommandation : (A) pour l'instant ; la place sous les chiffres est réservée 
 
 Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : les voir reliés aux problèmes dit en une ligne ce que l'audit a vu. La capture reste visible dès le premier écran sur ordinateur. Passer à (B) prend deux minutes.
 
-**Textes reformulés par l'agent 6, à relire par Alexis sur la page (R-9, R-13)** :
-- page 1 : titre, chapeau, titres raccourcis des douze problèmes. *[Constats et pistes : remplacés à 17 h 20 par le texte de l'Auditeur en langage clair ; ce ne sont plus mes reformulations.]*
-- **page 2, bilan réécrit en langage clair (17 h 20)** : phrase sur l'appareil de référence ; les douze lignes « Supprimé » ; les quatorze lignes « Ajouté », d'après la liste proposée par le Pilote ; les raisons de « Conservé » ; les lignes « Données modifiées » ;
-- tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture, textes des quatre chiffres, total de la bande ;
-- page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
-- avant / après : titre, légendes et textes alternatifs des deux captures ;
-- Process version 3 : chapeau, textes des chiffres, introductions des blocs, boîtes et liaisons du schéma, quatre règles, neuf libellés de la frise, note « reste non vérifié », descriptions des six fichiers principaux ; libellé « Dans ce fichier » du sommaire de la page de lecture ;
-- page Process : chapeau ; textes des quatre chiffres ; introductions des trois blocs ; rôles des agents 2a, 2b et 6, adaptés de `CLAUDE.md` (« Idem pour la DA des rendus », « Site de rendus à la DA Artefact 3000 ») ; seconde ligne de « ce qui reste non vérifié », qui renvoie à « qui a fait quoi » au lieu d'énumérer les dossiers ; libellés des quatre captures.
+**Textes à relire par Alexis, une seule liste dans l'ordre des pages (état de 17 h 40)**
+
+Écrits ou reformulés par moi, sauf mention. Les textes de l'Auditeur (constats et pistes) et les mots d'Alexis sont collés tels quels : ils ne sont pas dans cette liste.
+
+1. **Accueil des rendus** (`index.html`) : titre, mention, textes des trois liens.
+2. **Audit, page 1** (`audit.html`) :
+   - titre, chapeau ;
+   - « Quatre plaintes, quatre problèmes » : titres raccourcis ; légende de la capture 24″ ;
+   - textes des quatre chiffres ;
+   - avant / après : titre, légendes (« validée par Alexis »), textes alternatifs des deux captures, ligne « Autres formats » ;
+   - total de la bande de gravité, légende des gravités ;
+   - titres raccourcis des douze problèmes.
+3. **Audit, page 2**, bilan réécrit en langage clair puis raccourci (D-076, D-078) :
+   - phrase sur l'appareil de référence ;
+   - « Supprimé » : douze lignes ;
+   - « Ajouté » : dix lignes, d'après la liste du Pilote, dont deux fusionnées ;
+   - « Conservé » : cinq lignes ;
+   - « Données modifiées » : huit lignes ;
+   - ligne de décision « Client prévenu » (T-8a) ; ligne « Ce que le prototype fait correctement ».
+4. **Process** (`process.html`) :
+   - chapeau ; textes des quatre chiffres (79, 35, 13 recomptés à 17 h 35) ;
+   - introductions des blocs ; boîtes et liaisons du schéma ; quatre règles condensées de `CLAUDE.md` ;
+   - seize libellés de la frise ;
+   - titres des treize changements de direction, repris du fichier ; lignes « Décision » des cartes 1 et 8 ;
+   - note « Reste non vérifié » ;
+   - descriptions des six fichiers principaux, noms des groupes repliés.
+5. **Page de lecture** (`lire.html`) : libellé « Dans ce fichier » du sommaire ; intitulés des fiches du registre.
 
 **R-0. Plan du site et découpage du contenu.**
 
@@ -344,6 +379,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - **Titres repris d'un fichier qui a changé.** J'ai monté la liste des échecs sur l'ancienne version de `ce-qui-na-pas-marche.md` (15 entrées) ; le Pilote l'avait réécrite à 16 h 08 à la demande d'Alexis. Refait avec les huit nouveaux titres. Les chiffres et les titres sont recopiés, pas lus en direct : ils sont à recompter avant la mise en ligne.
 - **Un chiffre affirmé sans vérifier.** J'ai écrit « 62 décisions, toutes tranchées par Alexis » en lisant le chapeau du registre tel qu'il était alors (« Rien n'y entre sans l'accord d'Alexis » ; il a été corrigé depuis), sans lire la colonne « Tranché par ». Six sont du Pilote, par délégation. Relevé par le Pilote, corrigé.
 - **L'audit ne tient plus sur deux pages.** Les textes en langage clair sont plus longs, et les cartes 7 à 12 ont reçu un constat : 4 pages A4. Le resserrage de la mise en page n'a gagné que 110 px. Rien n'est coupé ; la question est posée au Pilote (R-20).
+- **Un « 2 pages » faux, vu avant de l'annoncer.** Pendant le resserrage, l'export a donné 2 pages alors que la page 1 dépassait encore : la légende des gravités sortait du cadre à droite, et Chromium réduit alors toute la page pour la faire entrer. Vu sur la capture, la légende a été corrigée ; le vrai décompte est revenu à 3. Mon script de mesure oubliait aussi l'en-tête et le pied ; il les compte maintenant.
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
