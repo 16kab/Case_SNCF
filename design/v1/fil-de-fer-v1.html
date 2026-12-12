@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fil de fer — Tableau de marche (structure seule)</title>
+  <!--
+    FIL DE FER BASSE FIDÉLITÉ — agent 4, phase A, 12/12/2026.
+    Ce fichier montre la structure et l'ordre des blocs, rien d'autre.
+    - Aucune valeur de marque : noir, blanc, gris, police par défaut du navigateur.
+    - Les tailles (texte, hauteur des boutons et des lignes) sont des hypothèses de travail
+      pour vérifier que tout tient au premier écran ; les seuils définitifs restent à trancher.
+    - Contenu écrit à la main à partir des données proposées dans design/conception.md (§ 4).
+      Ce n'est pas la base de code de la page refondue : il sera jeté.
+  -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: sans-serif; font-size: 18px; line-height: 1.35; color: #000; background: #fff; }
+    h1, h2, p, ul, ol, table { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+
+    /* Bandeau : nom de l'outil, date, heure de la situation */
+    .bandeau { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; padding: 12px 24px; border-bottom: 2px solid #000; }
+    .bandeau h1 { font-size: 22px; }
+    .bandeau .pousse { margin-left: auto; }
+
+    .page { padding: 16px 24px 24px; display: grid; gap: 16px; }
+
+    /* Compteurs comparés à hier */
+    .compteurs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .compteur { border: 1px solid #000; padding: 10px 14px; }
+    .compteur .nombre { font-size: 34px; font-weight: bold; line-height: 1.1; }
+    .compteur .hier { font-weight: bold; }
+    .legende { font-size: 16px; color: #444; }
+
+    /* Deux colonnes dès qu'il y a la place, une seule sinon */
+    .blocs { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .bloc { border: 1px solid #000; }
+    .bloc h2 { font-size: 20px; padding: 10px 14px; border-bottom: 1px solid #000; background: #e6e6e6; }
+    .bloc.urgent { border-width: 3px; }
+    .bloc.urgent h2 { background: #000; color: #fff; }
+
+    /* Train arrêté : trois zones, la dernière est l'échéance et l'action */
+    .arret { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 12px 14px; border-bottom: 1px solid #000; align-items: center; }
+    .arret:last-child { border-bottom: 0; }
+    .arret .train { font-weight: bold; font-size: 20px; }
+    .arret .echeance { font-weight: bold; font-size: 22px; }
+    .arret .action { display: grid; gap: 6px; justify-items: stretch; min-width: 230px; text-align: center; }
+    .bouton { font: inherit; font-weight: bold; min-height: 64px; padding: 0 20px; border: 3px solid #000; background: #fff; }
+    .bouton.principal { background: #000; color: #fff; }
+    .bouton.discret { min-height: 56px; border-width: 1px; font-weight: normal; }
+
+    /* Listes de lignes dépliables */
+    .ligne { display: grid; grid-template-columns: 9ch 1fr auto; gap: 4px 14px; padding: 0 14px; min-height: 56px; align-items: center; border-bottom: 1px solid #999; }
+    .ligne:last-child { border-bottom: 0; }
+    .ligne .statut { font-weight: bold; text-align: right; }
+    .ligne .detail { color: #444; font-size: 16px; }
+    .repli { padding: 0 14px; min-height: 56px; display: flex; align-items: center; border-top: 1px solid #999; }
+    .note { font-size: 16px; color: #444; padding: 8px 14px; }
+
+    .pied { padding: 12px 24px; border-top: 1px solid #000; font-size: 16px; color: #444; }
+
+    /* Tablette paysage et écran 24 pouces : deux colonnes */
+    @media (min-width: 1100px) {
+      .blocs { grid-template-columns: 1.5fr 1fr; grid-template-areas: "arretes incidents" "trains replis"; align-items: start; }
+      .z-arretes { grid-area: arretes; } .z-incidents { grid-area: incidents; } .z-trains { grid-area: trains; } .z-replis { grid-area: replis; }
+    }
+    /* Tablette portrait : compteurs sur deux rangs, action sous le texte */
+    @media (max-width: 1099px) {
+      .compteurs { grid-template-columns: repeat(2, 1fr); }
+      .arret { grid-template-columns: 1fr; }
+      .arret .action { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="bandeau">
+    <h1>Tableau de marche</h1>
+    <p>Mardi 11 août 2026</p>
+    <p><strong>Situation à 11 h 48</strong></p>
+    <p class="pousse">10 trains suivis</p>
+  </header>
+
+  <main class="page">
+
+    <!-- 1. Combien, et est-ce pire qu'hier ? (verbatims 1 et 2) -->
+    <section aria-label="Situation comparée à hier à la même heure">
+      <ul class="compteurs">
+        <li class="compteur"><p>Trains arrêtés</p><p class="nombre">2</p><p class="hier">Pire qu'hier : +2</p></li>
+        <li class="compteur"><p>Trains en retard</p><p class="nombre">4</p><p class="hier">Pire qu'hier : +2</p></li>
+        <li class="compteur"><p>Retard cumulé au départ</p><p class="nombre">165 min</p><p class="hier">Pire qu'hier : +69 min</p></li>
+        <li class="compteur"><p>Incidents ouverts</p><p class="nombre">4</p><p class="hier">Mieux qu'hier : −1</p></li>
+      </ul>
+      <p class="legende">Comparaison avec hier, lundi 10 août, à 11 h 48. En retard : 5 min et plus au départ.</p>
+    </section>
+
+    <div class="blocs">
+
+      <!-- 2. Trains arrêtés et clients à prévenir (verbatims 1 et 4) -->
+      <section class="bloc urgent z-arretes">
+        <h2>Trains arrêtés · 1 client à prévenir</h2>
+        <ol>
+          <li class="arret">
+            <div>
+              <p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p>
+              <p>Client : Carrières du Couesnon</p>
+              <p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 28 min</p>
+              <p>Cause : Signalisation HS - PN 214, à Savenay</p>
+            </div>
+            <div class="action">
+              <p class="echeance">À prévenir avant 12 h 20<br>Reste 32 min</p>
+              <button class="bouton principal" type="button">Client prévenu</button>
+            </div>
+          </li>
+          <li class="arret">
+            <div>
+              <p class="train">LO-40339 · Nantes → Angers · Conteneurs</p>
+              <p>Client : Terminal Loire Conteneurs</p>
+              <p>Arrêté depuis 9 h 12 à Ancenis, soit 2 h 36</p>
+              <p>Cause : Caténaire endommagée, à Ancenis</p>
+            </div>
+            <div class="action">
+              <p>Client prévenu à 9 h 40<br>28 min après l'arrêt</p>
+              <button class="bouton discret" type="button">Annuler</button>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 3. Incidents ouverts, du plus grave au moins grave (verbatim 1) -->
+      <section class="bloc z-incidents">
+        <h2>Incidents ouverts · 4</h2>
+        <ol>
+          <li class="ligne"><span><strong>Critique</strong></span><span>Signalisation HS - PN 214<br><span class="detail">Savenay · depuis 10 h 47 · touche LO-40346</span></span><span class="statut">Ouvert</span></li>
+          <li class="ligne"><span><strong>Haute</strong></span><span>Caténaire endommagée<br><span class="detail">Ancenis · depuis 9 h 12 · touche LO-40339</span></span><span class="statut">Ouvert</span></li>
+          <li class="ligne"><span><strong>Haute</strong></span><span>Défaut radio sol-train<br><span class="detail">Saint-Nazaire · depuis 6 h 10</span></span><span class="statut">Ouvert</span></li>
+          <li class="ligne"><span><strong>Moyenne</strong></span><span>Wagon frein bloqué<br><span class="detail">Angers St-Serge · depuis 8 h 30</span></span><span class="statut">En cours</span></li>
+        </ol>
+      </section>
+
+      <!-- 4. Les autres trains qui posent problème, du plus grave au moins grave (verbatim 1) -->
+      <section class="bloc z-trains">
+        <h2>Autres trains à surveiller · 5</h2>
+        <ol>
+          <li class="ligne"><span><strong>LO-40330</strong></span><span>Angers → Saumur · Céréales<br><span class="detail">Coopérative du Val d'Authion · départ prévu 7 h 40</span></span><span class="statut">Annulé</span></li>
+          <li class="ligne"><span><strong>LO-40334</strong></span><span>Saint-Nazaire → Rennes · Acier<br><span class="detail">Aciéries de l'Estuaire · parti à 8 h 58 au lieu de 8 h 10</span></span><span class="statut">Retard 48 min</span></li>
+          <li class="ligne"><span><strong>LO-40318</strong></span><span>Saint-Nazaire → Angers · Conteneurs<br><span class="detail">Terminal Loire Conteneurs · parti à 6 h 49 au lieu de 6 h 15</span></span><span class="statut">Retard 34 min</span></li>
+          <li class="ligne"><span><strong>LO-40325</strong></span><span>Le Mans → Tours · Automobiles<br><span class="detail">Logistique Auto Maine · parti à 7 h 23 au lieu de 7 h 05</span></span><span class="statut">Retard 18 min</span></li>
+          <li class="ligne"><span><strong>LO-40341</strong></span><span>Tours → Le Mans · Chimie<br><span class="detail">Chimie du Val de Loire · parti à 9 h 31 au lieu de 9 h 20</span></span><span class="statut">Retard 11 min</span></li>
+        </ol>
+        <p class="note">Chaque ligne se déplie : locomotive, wagons, tonnage, conducteur.</p>
+      </section>
+
+      <!-- 5. Le reste, replié (« le reste, je m'en fiche ») -->
+      <section class="bloc z-replis" aria-label="Le reste">
+        <p class="repli" style="border-top:0">▸ 3 trains à l'heure</p>
+        <p class="repli">▸ 2 incidents résolus aujourd'hui</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pied">
+    Exercice fictif, non affilié à SNCF. Données d'exemple figées au 11/08/2026 à 11 h 48 ; noms de clients inventés.
+  </footer>
+
+</body>
+</html>

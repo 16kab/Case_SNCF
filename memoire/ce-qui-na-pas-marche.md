@@ -61,3 +61,9 @@ Pendant la préparation, le Pilote a daté plusieurs entrées de la mémoire san
 - Les bandeaux d'alerte à bordure latérale épaisse sont un tic d'interface générée, que la liste d'unslop permet de repérer. Ni 2a ni le Pilote ne l'ont signalé. Alexis l'a fait retirer.
 - Ce que le Pilote en retient : une page se contrôle en l'ouvrant et en survolant ses éléments, ou en capturant ses états ; et une page de marque passe elle aussi par la liste des tics avant d'être montrée.
 - Même constat sur la structure, quelques minutes plus tôt : le Pilote a recommandé « option A partout » sur treize points, et Alexis en a renversé quatre. L'hypothèse « client prévenu » était présentée comme un fait ; il a fallu sa question pour la faire apparaître.
+
+**15. Une charte officielle, mais pas celle que montre le site** (15 h 33).
+- 2a a trouvé le design system WCS, publié par SNCF, et le Pilote a recommandé sa déclinaison « SNCF Groupe », en bleu `#003865`. Alexis l'a retenue (D-032).
+- Le recoupement avec les sites en ligne avait échoué : cinq sites sur six refusent la lecture automatisée, et le seul lu, celui de Rail Logistics Europe, était vert. Le Pilote a quand même recommandé de valider sur WCS seul.
+- Alexis a ouvert le site du groupe dans son navigateur : le vert y est la couleur principale. Une source officielle et datée ne suffisait donc pas ; il fallait la confronter à ce que la marque montre réellement, et c'est la page d'essai demandée par Alexis qui l'a permis.
+- Suite : relevé élargi des sites et de leurs constantes, puis nouvelle décision sur la déclinaison.

@@ -7,6 +7,9 @@
 <title>Page de test de la charte SNCF Groupe (WCS) — exercice fictif</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
+  /* Icônes des alertes : wcs-alert utilise Material Icons. Copie locale, licence Apache 2.0. */
+  @font-face { font-family: "Material Icons"; src: url("polices/material-icons/MaterialIcons-Regular.ttf") format("truetype"); font-display: block; }
+
   /* Page de test de la charte. N'utilise que les rôles de tokens.css.
      Seules valeurs propres à la page : largeurs de mise en page (ch, %),
      qui ne sont ni des couleurs, ni des polices, ni des rayons, ni des espacements. */
@@ -38,9 +41,9 @@
   /* Bandeau d'ouverture */
   .ouverture { background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); padding-block: var(--espace-5xl); }
   .ouverture h1 { font-family: var(--police-titre); font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-l); max-width: 30ch; }
-  .ouverture p { font-size: var(--taille-texte-grand); font-weight: var(--graisse-legere); margin: 0 0 var(--espace-2xl); max-width: 60ch; }
-  .ouverture .bouton-primaire { background: var(--couleur-surface); color: var(--couleur-accent); }
-  .ouverture .bouton-secondaire { border-color: var(--couleur-texte-inverse); color: var(--couleur-texte-inverse); }
+  .ouverture p { font-size: var(--taille-texte-grand); font-weight: var(--graisse-legere); margin: 0; max-width: 60ch; }
+  /* Pas de bouton dans le bandeau : WCS ne prévoit aucune variante de bouton sur surface de marque
+     (modes plain, stroked, clear seulement : src/components/button/button-interface.ts). */
 
   section { padding-block: var(--espace-4xl); }
   section + section { border-top: var(--bordure-fine) solid var(--couleur-bordure); }
@@ -51,10 +54,12 @@
 
   /* Boutons */
   .rangee { display: flex; flex-wrap: wrap; gap: var(--espace-l); align-items: center; }
+  /* Boutons d'après wcs-button (src/components/button/button.scss) : taille m = hauteur size.m 40px,
+     marge intérieure 2 × spacing.base, police label-1, graisse medium, rayon base ; mode stroked = contour 1px. */
   .bouton {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--hauteur-composant-m); padding-inline: var(--espace-xl);
-    border-radius: var(--rayon-base); border: var(--bordure-moyenne) solid transparent;
+    min-height: var(--hauteur-composant-m); padding-inline: var(--espace-l);
+    border-radius: var(--rayon-base); border: var(--bordure-fine) solid transparent;
     font-family: var(--police-texte); font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne);
     text-decoration: none; cursor: pointer;
   }
@@ -64,11 +69,16 @@
   .bouton-secondaire { background: transparent; border-color: var(--couleur-accent); color: var(--couleur-accent); }
   .bouton-secondaire:hover, .bouton-secondaire.force-survol { background: var(--couleur-accent-fond-survol); border-color: var(--couleur-accent-survol); color: var(--couleur-accent-survol); }
   .bouton-secondaire:active, .bouton-secondaire.force-appui { background: var(--couleur-accent-fond-appui); border-color: var(--couleur-accent-appui); color: var(--couleur-accent-appui); }
+  .bouton-sans-fond { background: transparent; color: var(--couleur-accent); }
+  .bouton-sans-fond:hover, .bouton-sans-fond.force-survol { background: var(--couleur-accent-fond-survol); color: var(--couleur-accent-survol); }
+  .bouton-sans-fond:active, .bouton-sans-fond.force-appui { background: var(--couleur-accent-fond-appui); color: var(--couleur-accent-appui); }
   .bouton:disabled { background: var(--couleur-action-desactivee); border-color: var(--couleur-action-desactivee); color: var(--couleur-texte-desactive); cursor: not-allowed; }
+  .bouton-secondaire:disabled, .bouton-sans-fond:disabled { background: transparent; border-color: var(--couleur-bordure); } /* border.action.secondary.disabled = #d7d7d7 */
+  .bouton-sans-fond:disabled { border-color: transparent; }
   .bouton.force-focus { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
   .etat { display: grid; gap: var(--espace-xs); justify-items: start; }
   .etat span { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
-  .bouton.grand { min-height: var(--hauteur-composant-xl); font-size: var(--taille-etiquette); }
+  .bouton.grand { min-height: var(--hauteur-composant-l); padding-inline: var(--espace-xl); } /* taille l : size.l 48px, 3 × spacing.base */
 
   /* Cartes */
   .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr)); gap: var(--espace-xl); }
@@ -80,28 +90,30 @@
 
   /* Statuts */
   .statuts { display: grid; gap: var(--espace-l); }
-  .alerte { display: grid; grid-template-columns: auto 1fr; gap: var(--espace-l); align-items: start; padding: var(--espace-l) var(--espace-xl); border-radius: var(--rayon-base); border-left: var(--bordure-epaisse) solid; }
-  .alerte strong { display: block; font-weight: var(--graisse-forte); }
-  .alerte p { margin: 0; }
-  .alerte .signe { inline-size: var(--hauteur-composant-xs); block-size: var(--hauteur-composant-xs); border-radius: var(--rayon-plein); display: grid; place-items: center; font-weight: var(--graisse-tres-forte); color: var(--couleur-texte-inverse); }
-  .alerte.critique { background: var(--couleur-critique-fond); border-color: var(--couleur-critique); }
-  .alerte.critique .signe { background: var(--couleur-critique); }
-  .alerte.critique strong { color: var(--couleur-critique); }
-  .alerte.avertissement { background: var(--couleur-avertissement-fond); border-color: var(--couleur-avertissement); }
-  .alerte.avertissement .signe { background: var(--couleur-avertissement); color: var(--couleur-texte); }
-  .alerte.avertissement strong { color: var(--couleur-avertissement-texte); }
-  .alerte.succes { background: var(--couleur-succes-fond); border-color: var(--couleur-succes); }
-  .alerte.succes .signe { background: var(--couleur-succes-surface); }
-  .alerte.succes strong { color: var(--couleur-succes); }
-  .alerte.information { background: var(--couleur-information-fond); border-color: var(--couleur-information); }
-  .alerte.information .signe { background: var(--couleur-information); }
-  .alerte.information strong { color: var(--couleur-information); }
-  .etiquettes { display: flex; flex-wrap: wrap; gap: var(--espace-s); margin-top: var(--espace-xl); }
-  .etiquette { padding: var(--espace-xs) var(--espace-m); border-radius: var(--rayon-plein); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); }
-  .etiquette.critique { background: var(--couleur-critique); color: var(--couleur-texte-inverse); }
-  .etiquette.avertissement { background: var(--couleur-avertissement); color: var(--couleur-texte); }
-  .etiquette.succes { background: var(--couleur-succes-surface); color: var(--couleur-texte-inverse); }
-  .etiquette.information { background: var(--couleur-information); color: var(--couleur-texte-inverse); }
+  /* Alertes d'après wcs-alert (src/components/alert/alert.scss) : fond du statut, contour 1px
+     sur tout le pourtour, rayon base, marge intérieure et écart spacing.base-150 (12px),
+     icône Material (check_circle, info, error, warning) colorée par statut,
+     titre text.primary en graisse heavy, taille base ; sous-titre text.secondary, roman, caption-2 (14px). */
+  .alerte { display: grid; grid-template-columns: auto 1fr; gap: var(--espace-m); align-items: start; padding: var(--espace-m); border-radius: var(--rayon-base); border: var(--bordure-fine) solid; }
+  .alerte strong { display: block; color: var(--couleur-texte); font-size: var(--taille-texte); font-weight: var(--graisse-forte); }
+  .alerte p { margin: 0; color: var(--couleur-texte-secondaire); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-normale); }
+  .alerte .icone { font-family: "Material Icons"; font-size: var(--hauteur-composant-xs); line-height: 1; font-feature-settings: "liga"; font-style: normal; }
+  .alerte.critique { background: var(--couleur-critique-fond-alerte); border-color: var(--couleur-critique); }
+  .alerte.critique .icone { color: var(--couleur-critique-icone); }
+  .alerte.avertissement { background: var(--couleur-avertissement-fond-alerte); border-color: var(--couleur-avertissement); }
+  .alerte.avertissement .icone { color: var(--couleur-avertissement-icone); }
+  .alerte.succes { background: var(--couleur-succes-fond-alerte); border-color: var(--couleur-succes); }
+  .alerte.succes .icone { color: var(--couleur-succes-icone); }
+  .alerte.information { background: var(--couleur-information-fond-alerte); border-color: var(--couleur-information); }
+  .alerte.information .icone { color: var(--couleur-information-icone); }
+  /* Badges d'après wcs-badge (src/components/badge/badge.scss) : taille m = 3 × size.base (24px),
+     label-2 (14px), graisse medium, marge 1 × spacing.base, rayon base (ou plein si « rounded »).
+     Deux couleurs seulement : surface.brand + foreground.primary (blanc), ou « lighter » :
+     surface.accent.lighter + foreground.inverse (#333333). Aucun badge de statut dans WCS. */
+  .etiquettes { display: flex; flex-wrap: wrap; gap: var(--espace-s); margin-top: var(--espace-xl); align-items: center; }
+  .badge { display: inline-flex; align-items: center; min-height: var(--hauteur-composant-xs); padding-inline: var(--espace-s); border-radius: var(--rayon-base); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); }
+  .badge.arrondi { border-radius: var(--rayon-plein); }
+  .badge.clair { background: var(--couleur-surface-accent-legere); color: var(--couleur-texte); }
 
   /* Échelle typographique */
   .echelle { display: grid; gap: var(--espace-m); }
@@ -139,18 +151,14 @@
   <div class="ouverture">
     <div class="conteneur">
       <h1>Une page d'accueil générique à la charte SNCF Groupe</h1>
-      <p>Cette page sert à juger la charte à l'œil : couleurs, police Avenir, tailles, rayons et statuts, tels que les donne le design system WCS. Elle ne préfigure aucune mise en page.</p>
-      <div class="rangee">
-        <a class="bouton bouton-primaire grand" href="#boutons">Action principale</a>
-        <a class="bouton bouton-secondaire grand" href="#cartes">Action secondaire</a>
-      </div>
+      <p>Cette page sert à juger la charte à l'œil : couleurs, police Avenir, tailles, rayons et statuts, tels que les donne le design system WCS. Elle ne préfigure aucune mise en page. Pas de bouton sur ce bandeau : WCS ne prévoit pas de bouton sur fond de marque.</p>
     </div>
   </div>
 
   <section id="boutons">
     <div class="conteneur">
       <h2>Boutons et liens</h2>
-      <p class="chapeau">Bouton principal plein, bouton secondaire au contour, rayon de base de 10 px. Les états sont forcés pour être vus d'un coup d'œil ; survolez aussi les vrais boutons.</p>
+      <p class="chapeau">Les trois modes de WCS : plein, contour (1 px) et sans fond. Rayon de base de 10 px, taille m (40 px) par défaut. Les états sont forcés pour être vus d'un coup d'œil ; survolez aussi les vrais boutons.</p>
       <div class="rangee">
         <div class="etat"><button class="bouton bouton-primaire">Valider</button><span>repos</span></div>
         <div class="etat"><button class="bouton bouton-primaire force-survol">Valider</button><span>survol</span></div>
@@ -164,6 +172,17 @@
         <div class="etat"><button class="bouton bouton-secondaire force-appui">Annuler</button><span>appui</span></div>
         <div class="etat"><button class="bouton bouton-secondaire force-focus">Annuler</button><span>focus clavier</span></div>
         <div class="etat"><button class="bouton bouton-secondaire" disabled>Annuler</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee" style="margin-top: var(--espace-xl)">
+        <div class="etat"><button class="bouton bouton-sans-fond">Plus tard</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-survol">Plus tard</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-appui">Plus tard</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-focus">Plus tard</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond" disabled>Plus tard</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee" style="margin-top: var(--espace-xl)">
+        <div class="etat"><button class="bouton bouton-primaire grand">Valider</button><span>taille l (48 px)</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire grand">Annuler</button><span>taille l (48 px)</span></div>
       </div>
       <p style="margin-top: var(--espace-2xl)">Un paragraphe avec <a href="#cartes">un lien dans le texte</a>, puis <a href="#statuts">un second lien</a> pour juger le soulignement et la couleur de lien.</p>
     </div>
@@ -199,18 +218,19 @@
   <section id="statuts">
     <div class="conteneur">
       <h2>Les quatre statuts de la marque</h2>
-      <p class="chapeau">Couleurs sémantiques de WCS, telles quelles. Le titre de l'alerte succès est en vert <code>#00b388</code> sur fond clair : c'est l'une des deux valeurs qui échouent au contraste.</p>
+      <p class="chapeau">Les alertes telles que le composant WCS les compose : fond du statut, contour fin sur tout le pourtour, icône Material colorée, titre et texte en gris de la marque. L'icône d'avertissement ambre ne mesure que 1,98:1 sur son fond.</p>
       <div class="statuts">
-        <div class="alerte critique" role="note"><span class="signe" aria-hidden="true">!</span><div><strong>Critique</strong><p>Message de démonstration pour un statut critique.</p></div></div>
-        <div class="alerte avertissement" role="note"><span class="signe" aria-hidden="true">!</span><div><strong>Avertissement</strong><p>Message de démonstration pour un avertissement.</p></div></div>
-        <div class="alerte succes" role="note"><span class="signe" aria-hidden="true">✓</span><div><strong>Succès</strong><p>Message de démonstration pour un succès.</p></div></div>
-        <div class="alerte information" role="note"><span class="signe" aria-hidden="true">i</span><div><strong>Information</strong><p>Message de démonstration pour une information.</p></div></div>
+        <div class="alerte critique" role="note"><i class="icone" aria-hidden="true">error</i><div><strong>Critique</strong><p>Message de démonstration pour un statut critique.</p></div></div>
+        <div class="alerte avertissement" role="note"><i class="icone" aria-hidden="true">warning</i><div><strong>Avertissement</strong><p>Message de démonstration pour un avertissement.</p></div></div>
+        <div class="alerte succes" role="note"><i class="icone" aria-hidden="true">check_circle</i><div><strong>Succès</strong><p>Message de démonstration pour un succès.</p></div></div>
+        <div class="alerte information" role="note"><i class="icone" aria-hidden="true">info</i><div><strong>Information</strong><p>Message de démonstration pour une information.</p></div></div>
       </div>
       <div class="etiquettes">
-        <span class="etiquette critique">Critique</span>
-        <span class="etiquette avertissement">Avertissement</span>
-        <span class="etiquette succes">Succès</span>
-        <span class="etiquette information">Information</span>
+        <span class="badge">Badge</span>
+        <span class="badge arrondi">Badge arrondi</span>
+        <span class="badge clair">Badge clair</span>
+        <span class="badge clair arrondi">Badge clair arrondi</span>
+        <span class="note">Les badges WCS n'ont pas de couleur de statut.</span>
       </div>
     </div>
   </section>

@@ -192,6 +192,18 @@
   --couleur-information: var(--ref-couleur-bleu-800);            /* foreground / border.information */
   --couleur-information-fond: var(--ref-couleur-bleu-100);       /* surface.information.lightest */
 
+  /* Alertes, telles que le composant wcs-alert les compose (src/components/alert/alert.scss) :
+     fond = surface.<statut>.lighter (lightest pour critique), contour 1px border.<statut>,
+     icône Material colorée en surface.<statut>.default, titre text.primary, sous-titre text.secondary. */
+  --couleur-critique-fond-alerte: var(--ref-couleur-critical-100);      /* surface.critical.lightest */
+  --couleur-avertissement-fond-alerte: var(--ref-couleur-ambre-200);    /* surface.warning.lighter */
+  --couleur-succes-fond-alerte: var(--ref-couleur-vert-200);            /* surface.success.lighter */
+  --couleur-information-fond-alerte: var(--ref-couleur-bleu-200);       /* surface.information.lighter */
+  --couleur-critique-icone: var(--ref-couleur-critical-500);            /* surface.critical.default */
+  --couleur-avertissement-icone: var(--ref-couleur-ambre-500);          /* surface.warning.default — 1,98:1 sur son fond */
+  --couleur-succes-icone: var(--ref-couleur-vert-600);                  /* surface.success.default */
+  --couleur-information-icone: var(--ref-couleur-bleu-700);             /* surface.information.default */
+
   /* Police */
   --police-texte: var(--ref-police-avenir);
   --police-titre: var(--ref-police-avenir);

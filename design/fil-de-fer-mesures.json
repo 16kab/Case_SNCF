@@ -13,55 +13,55 @@
       {
         "nom": "Tableau de marche",
         "haut": 0,
-        "bas": 56,
+        "bas": 77,
         "largeur": 1920,
-        "hauteur": 56,
+        "hauteur": 77,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Situation comparée à hier à la même heure",
-        "haut": 72,
-        "bas": 201,
+        "haut": 93,
+        "bas": 252,
         "largeur": 1872,
-        "hauteur": 130,
+        "hauteur": 158,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 217,
-        "bas": 560,
+        "haut": 268,
+        "bas": 611,
         "largeur": 1114,
         "hauteur": 343,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 217,
-        "bas": 491,
+        "haut": 268,
+        "bas": 542,
         "largeur": 742,
         "hauteur": 274,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 576,
-        "bas": 944,
+        "haut": 627,
+        "bas": 994,
         "largeur": 1114,
         "hauteur": 368,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Le reste",
-        "haut": 576,
-        "bas": 690,
+        "haut": 627,
+        "bas": 797,
         "largeur": 742,
-        "hauteur": 114,
+        "hauteur": 170,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "FOOTER",
-        "haut": 968,
-        "bas": 1014,
+        "haut": 1018,
+        "bas": 1065,
         "largeur": 1920,
         "hauteur": 47,
         "entier_au_premier_ecran": true
@@ -69,21 +69,21 @@
     ],
     "boutons": [
       {
-        "texte": "Client prévenu",
-        "haut": 346,
-        "bas": 410,
-        "largeur": 253,
+        "texte": "J'ai prévenu le client",
+        "haut": 396,
+        "bas": 460,
+        "largeur": 260,
         "hauteur": 64
       },
       {
         "texte": "Annuler",
-        "haut": 489,
-        "bas": 545,
-        "largeur": 230,
+        "haut": 540,
+        "bas": 596,
+        "largeur": 260,
         "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 16
+    "plus_petit_texte_px": 14
   },
   "tablette-11p-paysage-1194x834": {
     "fenetre": {
@@ -92,62 +92,62 @@
     },
     "page": {
       "largeur": 1194,
-      "hauteur": 1070
+      "hauteur": 1195
     },
     "debordement_horizontal": false,
     "blocs": [
       {
         "nom": "Tableau de marche",
         "haut": 0,
-        "bas": 56,
+        "bas": 77,
         "largeur": 1194,
-        "hauteur": 56,
+        "hauteur": 77,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Situation comparée à hier à la même heure",
-        "haut": 72,
-        "bas": 201,
+        "haut": 93,
+        "bas": 302,
         "largeur": 1146,
-        "hauteur": 130,
+        "hauteur": 208,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 217,
-        "bas": 598,
+        "haut": 318,
+        "bas": 723,
         "largeur": 678,
-        "hauteur": 381,
+        "hauteur": 405,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 217,
-        "bas": 544,
+        "haut": 318,
+        "bas": 644,
         "largeur": 452,
         "hauteur": 327,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 614,
-        "bas": 1000,
+        "haut": 739,
+        "bas": 1125,
         "largeur": 678,
         "hauteur": 385,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 614,
-        "bas": 728,
+        "haut": 739,
+        "bas": 909,
         "largeur": 452,
-        "hauteur": 114,
-        "entier_au_premier_ecran": true
+        "hauteur": 170,
+        "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1024,
-        "bas": 1070,
+        "haut": 1149,
+        "bas": 1195,
         "largeur": 1194,
         "hauteur": 47,
         "entier_au_premier_ecran": false
@@ -155,21 +155,21 @@
     ],
     "boutons": [
       {
-        "texte": "Client prévenu",
-        "haut": 357,
-        "bas": 421,
-        "largeur": 253,
+        "texte": "J'ai prévenu le client",
+        "haut": 469,
+        "bas": 533,
+        "largeur": 260,
         "hauteur": 64
       },
       {
         "texte": "Annuler",
-        "haut": 519,
-        "bas": 575,
-        "largeur": 230,
+        "haut": 644,
+        "bas": 700,
+        "largeur": 260,
         "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 16
+    "plus_petit_texte_px": 14
   },
   "tablette-11p-portrait-834x1194": {
     "fenetre": {
@@ -178,83 +178,83 @@
     },
     "page": {
       "largeur": 834,
-      "hauteur": 1792
+      "hauteur": 1968
     },
     "debordement_horizontal": false,
     "blocs": [
       {
         "nom": "Tableau de marche",
         "haut": 0,
-        "bas": 56,
+        "bas": 141,
         "largeur": 834,
-        "hauteur": 56,
+        "hauteur": 141,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Situation comparée à hier à la même heure",
-        "haut": 72,
-        "bas": 321,
+        "haut": 157,
+        "bas": 463,
         "largeur": 786,
-        "hauteur": 250,
+        "hauteur": 305,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 337,
-        "bas": 896,
+        "haut": 479,
+        "bas": 1037,
         "largeur": 786,
         "hauteur": 559,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 912,
-        "bas": 1186,
+        "haut": 1053,
+        "bas": 1327,
         "largeur": 786,
         "hauteur": 274,
-        "entier_au_premier_ecran": true
+        "entier_au_premier_ecran": false
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 1202,
-        "bas": 1570,
+        "haut": 1343,
+        "bas": 1711,
         "largeur": 786,
         "hauteur": 368,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 1586,
-        "bas": 1700,
+        "haut": 1727,
+        "bas": 1897,
         "largeur": 786,
-        "hauteur": 114,
+        "hauteur": 170,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1724,
-        "bas": 1792,
+        "haut": 1921,
+        "bas": 1968,
         "largeur": 834,
-        "hauteur": 68,
+        "hauteur": 47,
         "entier_au_premier_ecran": false
       }
     ],
     "boutons": [
       {
-        "texte": "Client prévenu",
-        "haut": 574,
-        "bas": 638,
+        "texte": "J'ai prévenu le client",
+        "haut": 715,
+        "bas": 779,
         "largeur": 752,
         "hauteur": 64
       },
       {
         "texte": "Annuler",
-        "haut": 825,
-        "bas": 881,
+        "haut": 966,
+        "bas": 1022,
         "largeur": 752,
         "hauteur": 56
       }
     ],
-    "plus_petit_texte_px": 16
+    "plus_petit_texte_px": 14
   }
 }

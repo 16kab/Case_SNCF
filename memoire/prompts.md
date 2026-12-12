@@ -180,3 +180,10 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca
 
 *Ce que ça a changé :* décision D-045. La page d'essai a servi à ce pour quoi Alexis l'avait demandée : un défaut de contraste et un tic visuel sont apparus à l'œil, que ni 2a ni le Pilote n'avaient relevés sur la capture.
+
+### Prompt 17 — le site du groupe contredit la charte relevée
+
+> la page du groupe sncf n'a rien à voir avec la DA que tu m'as filé. Enfin si mais ils ont quand meme le vert en couleur principale.
+> Tu sais quoi, navigue sur tous les sites de la sncf, et vérifie les constantes
+
+*Ce que ça a changé :* le référentiel SNCF, construit sur la déclinaison « SNCF Groupe » de WCS (bleu), n'est plus tenu pour acquis. 2a élargit le relevé à tous les sites officiels qui répondent et cherche ce qui est constant d'un site à l'autre.
