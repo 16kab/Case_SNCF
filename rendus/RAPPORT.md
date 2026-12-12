@@ -6,6 +6,18 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
+**Point d'arrêt 3 : un audit lisible d'un coup d'œil** (demande d'Alexis, 12/12)
+
+- En tête de `rendus/audit.html`, à l'écran, quatre éléments tirés de `audit/audit.md` et `audit/mesures.json` :
+  1. **Quatre plaintes, quatre problèmes** : chaque verbatim, le problème qui y répond (lien vers sa fiche) et sa gravité.
+  2. **Capture annotée** : `audit/captures/ecran-24p-1920x1080-page-entiere.png`, avec le pli du premier écran à 1 080 px (dessous, voile dérivé du fond) et quatre repères placés d'après les mesures : « Tout roule ! » ; premier train à 1 394 px ; incident critique à 1 458 px ; train bloqué à 1 819 px.
+  3. **Quatre chiffres** : 1 394 px (P2) ; 0 colonne client sur 11 (P3) ; 1,7 s d'animation (P7) ; 42 éléments d'apparence cliquable qui ne font rien (P1).
+  4. **Bande des douze problèmes** par rang, avec le traitement de gravité de R-2, et le total : 3 bloquants · 6 majeurs · 2 mineurs · 1 constat.
+- Aucune couleur ajoutée, aucun graphique : les seules images sont la capture de l'Auditeur et les étiquettes du site.
+- **À l'impression** : les éléments 1 à 3 disparaissent, la bande de gravité reste (une ligne). L'export reste à 2 pages.
+- **Avant / après** : emplacement prévu sous les chiffres, en attente des captures de la page refondue.
+- R-10 appliqué : une ligne « ce que le prototype fait correctement » en bas de la page 2.
+
 **Point d'arrêt 2**
 
 - `rendus/audit.html`, page 2 : le bilan de `design/conception.md`, version 3 (D-049), § 1, § 4 et § 5.
@@ -47,6 +59,17 @@ Opus 5.5 · 12/12/2026
 - **Non vérifié** : lecture d'écran réelle ; rendu sur Safari et Firefox ; impression sur une vraie imprimante.
 
 ## 3. À trancher
+
+**R-15. Ce qu'on montre en premier** (choix de fond, deux options).
+- (A) **Les quatre plaintes d'abord**, la capture annotée à côté sur grand écran et dessous sur téléphone. **Montée.** Le lecteur part des utilisateurs : chaque plainte mène à son problème.
+- (B) **La capture annotée d'abord**, les plaintes ensuite. Le lecteur voit le prototype et le pli du premier écran avant de lire quoi que ce soit.
+
+Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : les voir reliés aux problèmes dit en une ligne ce que l'audit a vu. La capture reste visible dès le premier écran sur ordinateur. Passer à (B) prend deux minutes.
+
+**Textes reformulés par l'agent 6, à relire par Alexis sur la page (R-9, R-13)** :
+- page 1 : titre, chapeau, titres raccourcis des douze problèmes, constats et pistes des problèmes 1 à 6 ;
+- tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture (a à d), textes des quatre chiffres, total de la bande ;
+- page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
 
 **R-0. Plan du site et découpage du contenu.**
 
@@ -147,7 +170,10 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, via le Pilote : T-8a, option B. Le client est considéré comme prévenu après confirmation, et le décompte continue d'ici là. En page 2, la mention « à trancher » est remplacée par une ligne de décision. La raison reprise est celle de `conception.md` § 3. Export retesté : 2 pages.
 - 12/12, via le Pilote : marque de la page refondue, WCS déclinaison « SNCF Groupe » (bleu), validée. Une comparaison avec le site de Rail Logistics Europe a été faite puis écartée. À citer en ces termes si la page Process en parle (détail : `brand/sncf/RAPPORT.md`). Rien d'ajouté pour l'instant.
 
-Décisions sur R-0 à R-14 : en attente.
+- 12/12, via le Pilote (D-055) : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ». R-0 à R-14 validés selon mes recommandations. R-9 et R-13 : Alexis relira ses textes sur la page avant l'envoi. R-14 : traité par le Pilote (`vercel.json`).
+- 12/12, via le Pilote (D-054) : les fichiers `.md` s'ouvrent dans une page de lecture aux gabarits du site, avec un lien « Voir le fichier brut ».
+
+Décision sur R-15 : en attente.
 
 ## 5. Ce qui n'a pas marché
 
@@ -156,12 +182,16 @@ Décisions sur R-0 à R-14 : en attente.
 - **Deux défauts vus sur la capture téléphone et corrigés** : le logo collé au bord haut (l'en-tête n'avait pas de marge verticale) ; la légende des gravités, qui séparait une étiquette de son explication.
 - **Modern Web Guidance** n'a pas de guide pour les feuilles d'impression : la règle `@page` est écrite sans guide. Le guide sur le soulignement des liens est bloqué (fonction expérimentale) : je ne l'ai pas utilisé, le soulignement est standard.
 - **Logo absent dans la capture du Pilote.** Le logo était un masque CSS pointant vers `logo.svg`. Un masque est chargé en mode CORS : il s'affiche en ligne, mais pas quand la page est ouverte directement depuis le disque (`file://`). Je n'avais vérifié que par mon serveur local. Corrigé : le tracé est inséré dans la page. Pour éviter une recopie à la main de 4 000 caractères (ma première tentative en altérait quelques nombres), un script le recopie depuis `logo.svg`.
+- **Capture téléphone écrasée.** `verifier.mjs` réécrivait la capture téléphone par l'ancienne méthode (fenêtre d'environ 500 px), après `capture-mobile.mjs` : une capture fausse a failli passer pour bonne. Le format téléphone est retiré de `verifier.mjs`.
+- **Troisième page pour une ligne.** Après l'ajout de la ligne R-10, la seconde ligne du pied de page passait en page 3. À l'impression, signature et mention tiennent maintenant sur une ligne.
 - **Page 2 sur trois pages** au premier export. Corrigé en passant le bilan en lignes « élément — raison » à l'impression (R-12).
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
 
 - Alexis, via le Pilote, 12/12 : « go pour b mais le poste c'est UX/AI Designer ».
+- Alexis, via le Pilote, 12/12 : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ».
+- Alexis, via le Pilote, 12/12 : « ah, les docs de l'audit, quand je clique sur memoire/ce-qui-na-pas-marche.md, je veux une vraie interface, pas juste une ouverture d'un .md tout moche ».
 
 **Échanges qui ont changé le travail**
 

@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 54, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 57, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -11,7 +11,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 En cours :
 - 2a termine le design system SNCF sur WCS « SNCF Groupe » (`tokens.css`, `design-system.md`, `specimen.html`), depuis 15 h 52 (D-053).
 - 2b a terminé (design system Artefact 3000 validé, D-046).
-- 6 reprend l'audit pour le rendre visuel et digeste (D-055), puis fait la page de lecture des `.md` (D-054), puis la page d'entrée et le Process ; depuis 15 h 54.
+- 6 a repris la tête de l'audit (15 h 57) et fait maintenant la page de lecture des `.md`, puis la page d'entrée et le Process.
 - 3 a terminé : audit validé par Alexis (D-036).
 - 4 construit la page et prépare son point 5 (statuts, soleil, gants) depuis 15 h 52. Alexis doit passer l'effort à high dans sa session.
 
@@ -32,7 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | Tranché (D-055) : forme des rendus validée. Reste : la relecture par Alexis des textes condensés (R-9, R-13) avant l'envoi, et le contrôle de la reprise visuelle de l'audit. | À voir à la remise de l'agent 6 |
+| O-28 | **Rendus, R-15** : en tête de l'audit, les quatre plaintes d'abord avec la capture à côté (monté), ou la capture d'abord. Et l'ordre des quatre plaintes : ordre des verbatims du brief (monté) ou rang des problèmes. Reste aussi la relecture par Alexis des textes condensés (liste dans `rendus/RAPPORT.md`). | (A) les plaintes d'abord ; les ranger par rang de problème, la tablette en premier |
 | O-29 | Rendus : page de lecture des fichiers `.md` à la DA (D-054), demandée à l'agent 6 après la page 2 de l'audit. | À contrôler sur `ce-qui-na-pas-marche.md` et `decisions.md`, ordinateur et téléphone |
 | O-26 | Structure validée (D-049), T-8a tranché (D-052). À venir : le point 5 de l'agent 4 (statuts du métier, contraste en plein soleil, cibles avec des gants, extensions `--metier-`). | À voir à la remise |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |

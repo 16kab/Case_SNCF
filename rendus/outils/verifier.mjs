@@ -41,7 +41,8 @@ function lancer(args) {
 
 const pdf = join(sortie, `${nom}.pdf`);
 await lancer([`--print-to-pdf=${resolve(pdf)}`, '--no-pdf-header-footer']);
-const formats = [['ordinateur', '1440,2400'], ['telephone', '390,3200']];
+// Téléphone : voir capture-mobile.mjs (--window-size ne descend pas sous ~500 px en mode sans interface).
+const formats = [['ordinateur', '1440,2400']];
 for (const [f, taille] of formats) {
   await lancer([`--screenshot=${resolve(join(sortie, `${nom}-${f}.png`))}`, `--window-size=${taille}`]);
 }
