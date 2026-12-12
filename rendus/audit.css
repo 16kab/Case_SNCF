@@ -121,33 +121,7 @@
 }
 .capture-legende li { display: flex; align-items: center; gap: var(--espace-2); }
 
-/* Chiffres tirés de l'audit */
-.chiffres {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espace-8) * 4)), 1fr));
-  gap: var(--espace-5) var(--espace-6);
-}
-.chiffre {
-  display: grid;
-  align-content: start;
-  gap: var(--espace-1);
-  padding-top: var(--espace-3);
-  border-top: var(--rendu-trait) solid var(--couleur-bordure-forte);
-}
-.chiffre-valeur {
-  font-size: var(--taille-titre-3);
-  line-height: var(--interligne-titre-3);
-  font-weight: var(--graisse-legere);
-}
-.chiffre-texte { font-size: var(--taille-texte-petit); line-height: var(--interligne-texte-petit); }
-.chiffre-lien {
-  justify-self: start;
-  font-size: var(--taille-legende);
-  line-height: var(--interligne-legende);
-  color: var(--couleur-texte-secondaire);
-}
+/* Chiffres tirés de l'audit : composant commun, dans rendus.css */
 
 /* Bande des douze problèmes, par rang et par gravité (écran et impression) */
 .bande-gravite {

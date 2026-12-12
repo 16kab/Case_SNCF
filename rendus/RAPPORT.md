@@ -235,6 +235,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, via le Pilote : R-15, « Très bien (a) ». Les plaintes restent en tête.
 - 12/12, 16 h, via le Pilote : plaintes dans l'ordre 1 2 3 4 ; repères numérotés au lieu de a b c d, légende retirée ; plus d'espace sous la légende des gravités ; le 10 passe en 9 avec les autres majeurs, « de même dans les docs ». Appliqué (voir point d'arrêt 5).
 - 12/12, 16 h 06, via le Pilote : R-16, option (A). L'Auditeur a inversé 9 et 10 dans `audit/audit.md` et `audit/RAPPORT.md` à 16 h 02. Vérifié : titres 9 « Clavier et lecteurs d'écran » et 10 « Langues et formats mélangés » ; liens relancés, tous résolus. R-17 soumis à Alexis.
+- 12/12, via le Pilote : « R17 : A / R18 : A ». R-17 : rien de plus, la capture garde les repères 2, 3 et 4. R-18 : Salted reste sur le bouton de la page courante ; D-046 est complété par D-062. Rien à changer dans les pages.
 
 ## 5. Ce qui n'a pas marché
 

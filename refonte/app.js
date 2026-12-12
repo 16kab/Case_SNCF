@@ -178,13 +178,27 @@ const vue = {
 const $ = (id) => document.getElementById(id);
 // Tout texte venu des données passe par ici avant d'entrer dans la page.
 const e = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const MOTS_SENS = { degradation: 'Dégradation', amelioration: 'Amélioration', stable: 'Stable' };
+// Icône décorative (Material Icons, police locale) : le mot est toujours écrit à côté.
+const icone = (nom) => `<span class="icone" aria-hidden="true">${nom}</span>`;
+// Étiquette de statut : une forme (design/extensions.css), une icône et un mot. Jamais la couleur seule.
+const etiquette = (forme, nomIcone, texte) => `<span class="etiquette etiquette-${forme}">${icone(nomIcone)}${texte}</span>`;
+const SENS = {
+  degradation: ['critique-clair', 'error_outline', 'Dégradation'],
+  amelioration: ['succes', 'check_circle', 'Amélioration'],
+  stable: ['neutre', 'drag_handle', 'Stable'],
+};
+const GRAVITE = {
+  Critique: ['critique-plein', 'error'],
+  Haute: ['critique-clair', 'error_outline'],
+  Moyenne: ['avertissement', 'warning'],
+  Basse: ['neutre', 'info'],
+};
 
 function gabaritCompteur(c) {
   return `<li class="compteur">
     <p class="compteur-nom">${e(c.nom)}</p>
     <p class="compteur-valeur">${e(c.valeur)}${c.rapport ? ` <span class="compteur-rapport">${e(c.rapport)}</span>` : ''}</p>
-    <p class="compteur-hier">${c.sens ? `<span class="sens sens-${c.sens}">${MOTS_SENS[c.sens]}</span> ` : ''}${e(c.texte)}</p>
+    <p class="compteur-hier">${c.sens ? `${etiquette(...SENS[c.sens])} ` : ''}${e(c.texte)}</p>
   </li>`;
 }
 
@@ -210,11 +224,11 @@ function gabaritAction(s) {
   const bouton = (action, texte, classe, extra = '') =>
     `<button type="button" class="bouton ${classe}" data-action="${action}" data-train="${id}" data-cle="${action}-${id}"${extra}>${texte}</button>`;
   const echeance = info.etat === 'depasse'
-    ? `<p class="echeance"><span class="etiquette etiquette-forte">Délai dépassé</span> depuis ${duree(-info.reste)}<br><span class="echeance-detail">Limite : ${heure(info.limite)}</span></p>`
+    ? `<p class="echeance">${etiquette('critique-plein', 'error', 'Délai dépassé')} depuis ${duree(-info.reste)}<br><span class="echeance-detail">Limite : ${heure(info.limite)}</span></p>`
     : `<p class="echeance">À prévenir avant ${heure(info.limite)}<br>Reste ${duree(info.reste)}</p>`;
 
   if (info.etat === 'prevenu') {
-    return `<p class="prevenu"><span class="etiquette">Client prévenu</span> par ${e(info.par)} à ${heure(info.a)}<br>
+    return `<p class="prevenu">${etiquette('succes', 'check_circle', 'Client prévenu')}<br>par ${e(info.par)} à ${heure(info.a)}<br>
       <span class="echeance-detail">${duree(info.apres)} après l'arrêt</span></p>
       ${bouton('annuler', 'Annuler', 'bouton-secondaire', ` aria-label="Annuler : client de ${id} prévenu"`)}`;
   }
@@ -226,8 +240,8 @@ function gabaritAction(s) {
   }
   if (vue.choixOuvert === train.id) {
     return `${echeance}
-      <a class="bouton bouton-principal bouton-double" href="${e(lienTelephone(client))}" data-action="moyen" data-moyen="téléphone" data-train="${id}" data-cle="telephone-${id}">Téléphone<span>${e(client.telephone)}</span></a>
-      <a class="bouton bouton-principal bouton-double" href="${e(lienMail(s))}" data-action="moyen" data-moyen="mail" data-train="${id}" data-cle="mail-${id}">Mail<span>message déjà rédigé</span></a>
+      <a class="bouton bouton-principal bouton-double" href="${e(lienTelephone(client))}" data-action="moyen" data-moyen="téléphone" data-train="${id}" data-cle="telephone-${id}">${icone('call')}<b>Téléphone</b><span>${e(client.telephone)}</span></a>
+      <a class="bouton bouton-principal bouton-double" href="${e(lienMail(s))}" data-action="moyen" data-moyen="mail" data-train="${id}" data-cle="mail-${id}">${icone('mail')}<b>Mail</b><span>message déjà rédigé</span></a>
       ${bouton('retour', 'Retour', 'bouton-secondaire')}`;
   }
   return `${echeance}${bouton('prevenir', 'Prévenir le client', 'bouton-principal', ` aria-label="Prévenir le client de ${id}"`)}`;
@@ -239,7 +253,7 @@ function gabaritArrete(s) {
     <div class="arret-texte">
       <p class="arret-train">${e(train.id)} · ${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}</p>
       <p>Client : ${e(client.nom)}</p>
-      <p>Arrêté depuis ${heure(minutes(arret.debut))} à ${e(arret.lieu)}, soit ${duree(info.depuis)}</p>
+      <p>${etiquette('critique-plein', 'error', `Arrêté depuis ${duree(info.depuis)}`)} à ${e(arret.lieu)}, depuis ${heure(minutes(arret.debut))}</p>
       <p>Cause : ${e(incident.titre)}, à ${e(incident.lieu)}</p>
     </div>
     <div class="arret-action">${gabaritAction(s)}</div>
@@ -260,7 +274,8 @@ function gabaritTrain(s) {
     <button type="button" class="ligne-bouton" data-action="deplier" data-train="${id}" data-cle="deplier-${id}" aria-expanded="${ouvert}" aria-controls="detail-${id}">
       <span class="ligne-repere">${id}</span>
       <span class="ligne-texte">${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}<span class="ligne-detail">${e(client.nom)} · ${horaire}</span></span>
-      <span class="ligne-statut${statut === 'annule' || s.enRetard ? ' etiquette' : ''}">${mot}</span>
+      <span class="ligne-statut">${statut === 'annule' ? etiquette('neutre', 'cancel', mot) : s.enRetard ? etiquette('avertissement', 'warning', mot) : mot}</span>
+      ${icone(ouvert ? 'expand_less' : 'expand_more')}
     </button>
     <dl class="detail" id="detail-${id}"${ouvert ? '' : ' hidden'}>
       <div><dt>Locomotive</dt><dd>${e(train.loco)}</dd></div>
@@ -274,9 +289,9 @@ function gabaritTrain(s) {
 function gabaritIncident(i) {
   const touche = i.trains.length ? ` · touche ${i.trains.map(e).join(', ')}` : '';
   return `<li class="ligne ligne-incident">
-    <span class="ligne-repere">${e(i.gravite)}</span>
+    <span class="ligne-gravite">${etiquette(...GRAVITE[i.gravite], e(i.gravite))}</span>
     <span class="ligne-texte">${e(i.titre)}<span class="ligne-detail">${e(i.lieu)} · depuis ${heure(minutes(i.ouvert))}${touche}</span></span>
-    <span class="ligne-statut">${e(i.statut)}</span>
+    <span class="ligne-statut">${i.statut === 'Résolu' ? etiquette('succes', 'check_circle', 'Résolu') : e(i.statut)}</span>
   </li>`;
 }
 
@@ -285,7 +300,7 @@ function gabaritRepli(cle, titre, lignes) {
   if (!lignes.length) return `<p class="repli-vide">${titre} : aucun</p>`;
   const ouvert = vue.replisOuverts.has(cle);
   return `<div class="repli">
-    <button type="button" class="repli-bouton" data-action="repli" data-repli="${cle}" data-cle="repli-${cle}" aria-expanded="${ouvert}" aria-controls="repli-${cle}">${titre} · ${nombre(lignes.length)}</button>
+    <button type="button" class="repli-bouton" data-action="repli" data-repli="${cle}" data-cle="repli-${cle}" aria-expanded="${ouvert}" aria-controls="repli-${cle}"><span>${titre} · ${nombre(lignes.length)}</span>${icone(ouvert ? 'expand_less' : 'expand_more')}</button>
     <ul class="lignes" role="list" id="repli-${cle}"${ouvert ? '' : ' hidden'}>${lignes.join('')}</ul>
   </div>`;
 }

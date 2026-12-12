@@ -4,14 +4,22 @@
 
    Règles de ce fichier :
    - couleurs, polices, tailles, espacements, rayons et bordures viennent des
-     rôles de brand/sncf/tokens.css. Aucune valeur en dur, aucune variable --ref-.
-     Seules exceptions : les seuils des requêtes de conteneur, où CSS n'accepte
-     pas de variable ; ils reprennent un point de rupture de la marque.
+     rôles de brand/sncf/tokens.css (la marque) et de design/extensions.css
+     (préfixe --metier- : ce que l'outil ajoute, décision D-058).
+     Aucune valeur en dur, aucune variable --ref-. Seules exceptions : les
+     seuils des requêtes de conteneur, où CSS n'accepte pas de variable ; ils
+     reprennent un point de rupture de la marque.
    - les formes reprennent le code des composants WCS cités en commentaire ;
-   - les statuts du métier se lisent par le mot et la forme : leur couleur
-     attend une décision (design/RAPPORT.md, Z-1) ;
+   - un statut se lit toujours par un mot et une icône, jamais par la couleur seule ;
    - aucune animation : la page s'ouvre trente à quarante fois par jour.
    ========================================================================== */
+
+/* Icônes : Material Icons, copie locale (licence Apache 2.0, D-051). Rien ne vient d'un serveur extérieur. */
+@font-face {
+  font-family: "Material Icons";
+  src: url("../brand/sncf/polices/material-icons/MaterialIcons-Regular.ttf") format("truetype");
+  font-display: block;
+}
 
 /* --------------------------------------------------------------------------
    Base
@@ -24,7 +32,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--police-texte);
-  font-size: var(--taille-texte-moyen);
+  font-size: var(--metier-texte);
   font-weight: var(--graisse-normale);
   line-height: var(--interligne-large);
   color: var(--couleur-texte);
@@ -35,6 +43,7 @@ body {
 h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2 { text-wrap: balance; }
+p, .ligne-texte { text-wrap: pretty; }
 button { font: inherit; color: inherit; }
 
 /* L'attribut hidden doit gagner sur les display posés plus bas. */
@@ -42,7 +51,7 @@ button { font: inherit; color: inherit; }
 
 /* Focus : celui de WCS (src/style/focus-outline.scss), tirets de 2 px décalés de 4 px. */
 :focus-visible {
-  outline: var(--bordure-moyenne) dashed var(--couleur-focus);
+  outline: var(--bordure-moyenne) var(--bordure-style-focus) var(--couleur-focus);
   outline-offset: var(--espace-xs);
 }
 
@@ -58,6 +67,7 @@ button { font: inherit; color: inherit; }
 /* Lien d'évitement : hors de la vue tant qu'il n'a pas le focus. */
 .evitement {
   position: absolute;
+  z-index: 1;
   inset-block-start: var(--espace-s);
   inset-inline-start: var(--espace-s);
   padding: var(--espace-s) var(--espace-l);
@@ -68,98 +78,126 @@ button { font: inherit; color: inherit; }
 }
 .evitement:focus-visible { transform: none; }
 
+/* Icône : même réglage que le spécimen de la marque (24 px de référence). */
+.icone {
+  display: inline-block;
+  flex: none;
+  font-family: "Material Icons";
+  font-size: var(--hauteur-composant-xs);
+  font-style: normal;
+  font-weight: var(--graisse-normale);
+  line-height: 1;
+  font-feature-settings: "liga";
+  white-space: nowrap;
+  text-transform: none;
+}
+
 /* --------------------------------------------------------------------------
-   Bandeau : nom de l'outil, menu, date et heure
-   Hauteur de wcs-header : 8 × 8 px. Fond : rôle « bandeau » de tokens.css,
-   en attente de la décision Z-8 (blanc comme wcs-header, ou couleur de marque).
+   Bandeau : wcs-header (fond blanc, filet bas de 1 px, 64 px de haut, logo de
+   32 px, titre de 16 px en medium). Décision D-058, Z-8.
    -------------------------------------------------------------------------- */
 
 .bandeau {
   container: bandeau / inline-size;
   background: var(--couleur-bandeau-fond);
   color: var(--couleur-bandeau-texte);
+  border-block-end: var(--bordure-fine) solid var(--couleur-bandeau-bordure);
 }
 
 .bandeau-contenu {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--espace-xl);
+  gap: 0 var(--espace-l);
   min-block-size: var(--espace-5xl);
   padding-inline: var(--espace-xl);
 }
 
-/* Sur le fond du bandeau, le focus prend la couleur de son texte pour rester visible. */
-.bandeau :focus-visible { outline-color: var(--couleur-bandeau-texte); }
+.bandeau-logo { display: block; block-size: var(--hauteur-composant-s); inline-size: auto; }
 
 .bandeau-nom {
   font-family: var(--police-titre);
-  font-size: var(--taille-titre-5);
-  font-weight: var(--graisse-forte);
+  font-size: var(--taille-etiquette);
+  font-weight: var(--graisse-moyenne);
   line-height: var(--interligne-moyen);
   color: var(--couleur-bandeau-titre);
   white-space: nowrap;
 }
 
-.menu ul { display: flex; flex-wrap: wrap; gap: var(--espace-xs); }
+/* Menu : wcs-tabs (texte à la couleur d'action, fond clair au survol, trait de 4 px sous la page courante). */
+.menu { margin-inline-start: var(--espace-l); }
+.menu ul { display: flex; flex-wrap: wrap; }
 
 .menu a,
 .menu button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: var(--hauteur-composant-xl);
+  /* Toute la hauteur du bandeau : le trait de la page courante se pose sur son filet. */
+  min-block-size: var(--espace-5xl);
   padding-inline: var(--espace-l);
-  /* Le trait du bas marque la page courante ; celui du haut, transparent, garde le texte centré. */
-  border: 0 solid transparent;
-  border-block-width: var(--bordure-epaisse);
+  border: 0;
+  border-start-start-radius: var(--rayon-base);
+  border-start-end-radius: var(--rayon-base);
   background: transparent;
+  color: var(--couleur-accent);
   font-weight: var(--graisse-moyenne);
   text-decoration: none;
-  color: inherit;
   white-space: nowrap;
   cursor: pointer;
 }
 
-/* Page courante : trait de 4 px (indicateur de wcs-tabs) et graisse forte, pas la couleur seule. */
-.menu [aria-current="page"] {
-  border-block-end-color: currentColor;
-  font-weight: var(--graisse-forte);
+/* Page courante : un trait, pas la couleur seule (elle est aussi déclarée par aria-current). */
+.menu [aria-current="page"] { font-weight: var(--graisse-forte); }
+.menu [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--bordure-epaisse);
+  border-radius: var(--rayon-plein);
+  background: currentColor;
 }
 
 @media (hover: hover) {
   .menu a:hover,
-  .menu button:hover { background: var(--couleur-accent-survol); }
+  .menu button:hover { background: var(--couleur-accent-fond-survol); color: var(--couleur-accent-survol); }
 }
 .menu a:active,
-.menu button:active { background: var(--couleur-accent-appui); }
+.menu button:active { background: var(--couleur-accent-fond-appui); color: var(--couleur-accent-appui); }
+.menu a:focus-visible,
+.menu button:focus-visible { outline-offset: calc(-1 * var(--espace-xs)); }
 
 .horloge {
   margin-inline-start: auto;
   text-align: end;
   line-height: var(--interligne-moyen);
-  font-size: var(--taille-texte);
+  font-size: var(--metier-texte-secondaire);
+  color: var(--couleur-texte-secondaire);
 }
 .horloge time {
   display: block;
   font-size: var(--taille-titre-4);
   font-weight: var(--graisse-forte);
   font-variant-numeric: tabular-nums;
+  color: var(--couleur-bandeau-titre);
 }
 
 .reponse-menu {
   flex-basis: 100%;
   order: 4;
   padding-block: var(--espace-s);
-  font-size: var(--taille-texte);
+  border-block-start: var(--bordure-fine) solid var(--couleur-bandeau-bordure);
+  font-size: var(--metier-texte-secondaire);
 }
 
 /* Bandeau étroit (tablette en portrait) : le menu passe sous le nom et l'heure, sur toute la largeur. */
 @container bandeau (max-width: 899px) {
-  .menu { order: 3; flex-basis: 100%; }
+  .menu { order: 3; flex-basis: 100%; margin-inline-start: 0; border-block-start: var(--bordure-fine) solid var(--couleur-bandeau-bordure); }
   .menu ul { flex-wrap: nowrap; }
   .menu li { flex: 1; display: flex; }
-  .menu a, .menu button { flex: 1; padding-inline: var(--espace-xs); }
+  .menu a, .menu button { flex: 1; min-block-size: var(--metier-cible); padding-inline: var(--espace-xs); border-radius: 0; }
 }
 
 /* --------------------------------------------------------------------------
@@ -172,6 +210,52 @@ button { font: inherit; color: inherit; }
 }
 
 .page-contenu { display: grid; gap: var(--espace-l); }
+
+/* --------------------------------------------------------------------------
+   Étiquettes de statut (extension de l'outil, D-058, Z-1)
+   Forme de wcs-badge (rayon de base, graisse medium), recette de couleur de wcs-alert.
+   -------------------------------------------------------------------------- */
+
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-2xs) var(--espace-s);
+  border: var(--bordure-fine) solid transparent;
+  border-radius: var(--rayon-base);
+  font-size: var(--metier-texte-secondaire);
+  font-weight: var(--graisse-moyenne);
+  line-height: var(--interligne-moyen);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* Icône à 1,5 fois la taille du texte, comme dans wcs-button. */
+.etiquette .icone { font-size: 1.5em; }
+
+.etiquette-critique-plein {
+  background: var(--metier-critique-plein-fond);
+  border-color: var(--metier-critique-plein-fond);
+  color: var(--metier-critique-plein-texte);
+  font-weight: var(--metier-essentiel-graisse);
+}
+.etiquette-critique-clair {
+  background: var(--metier-critique-clair-fond);
+  border-color: var(--metier-critique-clair-contour);
+  color: var(--metier-critique-clair-texte);
+}
+.etiquette-avertissement {
+  background: var(--metier-avertissement-fond);
+  border-color: var(--metier-avertissement-contour);
+  color: var(--metier-avertissement-texte);
+}
+.etiquette-neutre {
+  background: var(--metier-neutre-fond);
+  border-color: var(--metier-neutre-contour);
+  color: var(--metier-neutre-texte);
+}
+/* Succès : une icône verte et du texte, sans aplat ni contour. */
+.etiquette-succes { padding-inline: 0; color: var(--metier-succes-texte); }
+.etiquette-succes .icone { color: var(--metier-succes-icone); }
 
 /* --------------------------------------------------------------------------
    Compteurs comparés à hier (carte : wcs-card en mode « flat »)
@@ -188,7 +272,7 @@ button { font: inherit; color: inherit; }
   background: var(--couleur-surface);
 }
 
-.compteur-nom { font-size: var(--taille-texte); font-weight: var(--graisse-moyenne); color: var(--couleur-texte-secondaire); }
+.compteur-nom { font-weight: var(--graisse-moyenne); color: var(--couleur-texte-secondaire); }
 
 .compteur-valeur {
   font-family: var(--police-titre);
@@ -196,8 +280,9 @@ button { font: inherit; color: inherit; }
   font-weight: var(--graisse-forte);
   line-height: var(--interligne-moyen);
   font-variant-numeric: tabular-nums;
+  color: var(--metier-essentiel-texte);
 }
-.compteur-rapport { font-size: var(--taille-texte); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+.compteur-rapport { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
 
 .compteur-hier {
   display: flex;
@@ -205,22 +290,10 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: var(--espace-xs) var(--espace-s);
   margin-block-start: var(--espace-xs);
-  font-size: var(--taille-texte);
+  font-size: var(--metier-texte-secondaire);
 }
 
-/* Sens de la comparaison : par le mot et la forme (plein, contour, tirets). */
-.sens {
-  padding-inline: var(--espace-s);
-  border: var(--bordure-moyenne) solid transparent;
-  border-radius: var(--rayon-base);
-  font-weight: var(--graisse-forte);
-  white-space: nowrap;
-}
-.sens-degradation { background: var(--couleur-texte); color: var(--couleur-texte-inverse); }
-.sens-amelioration { border-color: var(--couleur-texte); }
-.sens-stable { border: var(--bordure-fine) dashed var(--couleur-bordure-forte); font-weight: var(--graisse-normale); }
-
-.legende { font-size: var(--taille-texte); color: var(--couleur-texte-secondaire); }
+.legende { font-size: var(--metier-texte-secondaire); color: var(--couleur-texte-secondaire); }
 
 /* --------------------------------------------------------------------------
    Blocs
@@ -241,22 +314,17 @@ button { font: inherit; color: inherit; }
   border-start-end-radius: var(--rayon-base);
   background: var(--couleur-surface-secondaire);
   font-family: var(--police-titre);
-  font-size: var(--taille-titre-5);
+  font-size: var(--taille-titre-6);
   font-weight: var(--graisse-forte);
   line-height: var(--interligne-moyen);
   color: var(--couleur-titre);
 }
 
-/* Le bloc des trains arrêtés est le plus appuyé de la page : contour fort, titre inversé. */
-.bloc-arretes { border: var(--bordure-moyenne) solid var(--couleur-texte); }
-.bloc-arretes > h2 {
-  border-radius: 0;
-  border-block-end-color: var(--couleur-texte);
-  background: var(--couleur-texte);
-  color: var(--couleur-texte-inverse);
-}
+/* Le bloc des trains arrêtés est le premier de la page : contour plus marqué, titre plus grand. */
+.bloc-arretes { border: var(--bordure-moyenne) solid var(--metier-contour-action); }
+.bloc-arretes > h2 { font-size: var(--taille-titre-5); border-block-end-color: var(--metier-contour-action); }
 
-.vide, .repli-vide { padding: var(--espace-m) var(--espace-l); color: var(--couleur-texte-secondaire); }
+.vide, .repli-vide { padding: var(--espace-m) var(--espace-l); color: var(--metier-calme-texte); }
 
 /* --------------------------------------------------------------------------
    Trains arrêtés et « Prévenir le client »
@@ -270,36 +338,36 @@ button { font: inherit; color: inherit; }
 }
 .arret + .arret { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
 
-.arret-train { font-size: var(--taille-texte-grand); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); }
-
-.arret-action { display: grid; gap: var(--espace-s); text-align: center; }
-
-.echeance, .prevenu { font-size: var(--taille-texte-grand); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); }
-.echeance-detail { font-size: var(--taille-texte); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
-
-/* Étiquette : forme de wcs-badge (rayon, graisse). Sans couleur de statut pour l'instant. */
-.etiquette {
-  display: inline-block;
-  padding-inline: var(--espace-s);
-  border: var(--bordure-fine) solid var(--couleur-bordure-forte);
-  border-radius: var(--rayon-base);
-  font-weight: var(--graisse-moyenne);
-  white-space: nowrap;
+.arret-texte { display: grid; gap: var(--espace-xs); }
+.arret-train {
+  font-size: var(--metier-texte-essentiel);
+  font-weight: var(--metier-essentiel-graisse);
+  line-height: var(--interligne-moyen);
+  color: var(--metier-essentiel-texte);
 }
-.etiquette-forte { border-color: var(--couleur-texte); background: var(--couleur-texte); color: var(--couleur-texte-inverse); }
 
-/* Boutons : wcs-button (rayon de base, graisse medium, marge de 3 × 8 px en grande taille).
-   Hauteur : la plus grande taille de composant de la marque, en attente de la décision Z-4. */
+.arret-action { display: grid; gap: var(--metier-ecart-cibles); text-align: center; }
+
+.echeance, .prevenu {
+  font-size: var(--metier-texte-essentiel);
+  font-weight: var(--metier-essentiel-graisse);
+  line-height: var(--interligne-large);
+  color: var(--metier-essentiel-texte);
+}
+.echeance-detail { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+
+/* Boutons : wcs-button (rayon de base, marge de 3 × 8 px en grande taille, contour de 1 px).
+   Hauteur : 48 px à la souris, 80 px au doigt pour ce parcours (D-058, Z-4 option C). */
 .bouton {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-block-size: var(--hauteur-composant-xl);
+  gap: var(--espace-s);
+  min-block-size: var(--metier-cible-parcours);
   padding: var(--espace-xs) var(--espace-xl);
   border: var(--bordure-fine) solid transparent;
   border-radius: var(--rayon-base);
-  font-size: var(--taille-texte-moyen);
+  font-size: var(--metier-texte-essentiel);
   font-weight: var(--graisse-moyenne);
   line-height: var(--interligne-moyen);
   text-align: center;
@@ -307,7 +375,11 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
 }
 
-.bouton-principal { background: var(--couleur-bouton-principal-fond); color: var(--couleur-bouton-principal-texte); }
+.bouton-principal {
+  background: var(--couleur-bouton-principal-fond);
+  color: var(--couleur-bouton-principal-texte);
+  font-weight: var(--metier-essentiel-graisse);
+}
 .bouton-principal:active { background: var(--couleur-bouton-principal-fond-appui); }
 
 .bouton-secondaire {
@@ -331,8 +403,16 @@ button { font: inherit; color: inherit; }
   }
 }
 
-/* « Téléphone » et « Mail » : le moyen, et dessous ce qu'il va faire. */
-.bouton-double span { font-size: var(--taille-texte); font-weight: var(--graisse-normale); }
+/* « Téléphone » et « Mail » : l'icône, le moyen, et dessous ce que l'appui va faire. */
+.bouton-double {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--espace-m);
+  row-gap: 0;
+  text-align: start;
+}
+.bouton-double .icone { grid-row: span 2; }
+.bouton-double span:not(.icone) { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); }
 
 /* --------------------------------------------------------------------------
    Lignes (incidents, trains) : wcs-list-item (filet de 1 px, titre en heavy,
@@ -344,14 +424,14 @@ button { font: inherit; color: inherit; }
 .ligne-bouton,
 .ligne-incident {
   display: grid;
-  grid-template-columns: 9ch 1fr auto;
   gap: var(--espace-xs) var(--espace-m);
   align-items: center;
   inline-size: 100%;
-  min-block-size: var(--hauteur-composant-xl);
+  min-block-size: var(--metier-ligne);
   padding: var(--espace-s) var(--espace-l);
   line-height: var(--interligne-moyen);
 }
+.ligne-incident { grid-template-columns: calc(2 * var(--espace-5xl)) 1fr auto; }
 
 .ligne-bouton {
   grid-template-columns: 9ch 1fr auto auto;
@@ -360,11 +440,8 @@ button { font: inherit; color: inherit; }
   text-align: start;
   cursor: pointer;
 }
-/* Repère du dépli, en attendant les icônes : plus (fermé), moins (ouvert). */
-.ligne-bouton::after,
-.repli-bouton::after { content: "+"; inline-size: 1ch; font-weight: var(--graisse-forte); text-align: center; }
-.ligne-bouton[aria-expanded="true"]::after,
-.repli-bouton[aria-expanded="true"]::after { content: "−"; }
+.ligne-bouton > .icone,
+.repli-bouton > .icone { color: var(--couleur-accent); }
 
 @media (hover: hover) {
   .ligne-bouton:hover,
@@ -377,9 +454,10 @@ button { font: inherit; color: inherit; }
 .ligne-bouton:focus-visible,
 .repli-bouton:focus-visible { outline-offset: calc(-1 * var(--espace-xs)); }
 
-.ligne-repere { font-weight: var(--graisse-forte); }
-.ligne-detail { display: block; font-size: var(--taille-texte); color: var(--couleur-texte-secondaire); }
-.ligne-statut { font-weight: var(--graisse-forte); text-align: end; white-space: nowrap; }
+.ligne-repere { font-weight: var(--graisse-forte); font-variant-numeric: tabular-nums; }
+.ligne-texte { font-weight: var(--graisse-moyenne); }
+.ligne-detail { display: block; font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+.ligne-statut { text-align: end; white-space: nowrap; color: var(--metier-calme-texte); }
 
 .detail {
   display: flex;
@@ -387,7 +465,7 @@ button { font: inherit; color: inherit; }
   gap: var(--espace-s) var(--espace-xl);
   padding: var(--espace-m) var(--espace-l);
   background: var(--couleur-surface-secondaire);
-  font-size: var(--taille-texte);
+  font-size: var(--metier-texte-secondaire);
 }
 .detail dt { color: var(--couleur-texte-secondaire); }
 .detail dd { font-weight: var(--graisse-forte); }
@@ -407,9 +485,10 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: var(--espace-m);
   inline-size: 100%;
-  min-block-size: var(--hauteur-composant-xl);
+  min-block-size: var(--metier-cible);
   padding: var(--espace-s) var(--espace-l);
   border: 0;
+  border-radius: var(--rayon-base);
   background: transparent;
   font-weight: var(--graisse-moyenne);
   text-align: start;
@@ -430,11 +509,11 @@ button { font: inherit; color: inherit; }
   padding: var(--espace-m) var(--espace-xl);
   background: var(--couleur-pied-fond);
   color: var(--couleur-pied-texte);
-  font-size: var(--taille-texte);
+  font-size: var(--metier-texte-secondaire);
 }
 
 .lien-bouton {
-  min-block-size: var(--hauteur-composant-l);
+  min-block-size: var(--metier-cible);
   padding-inline: var(--espace-s);
   border: 0;
   background: transparent;

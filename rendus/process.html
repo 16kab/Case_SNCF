@@ -24,8 +24,9 @@
     </div>
   </header>
 
-  <!-- GABARIT, version provisoire : la page se finalise en dernier (rapports du Contrôleur et du Pilote, captures).
-       Elle renvoie aux fichiers bruts tels qu'ils sont, par liens relatifs ; elle ne les réécrit pas. -->
+  <!-- La page renvoie aux fichiers bruts tels qu'ils sont, par liens relatifs ; elle ne les réécrit pas.
+       Chiffres et titres des impasses relevés dans memoire/ le 12/12 à 16 h 10 : à recompter juste avant la mise en ligne.
+       Rôles des agents : tableau « Qui écrit où » de CLAUDE.md ; modèles et efforts : memoire/ETAT.md. -->
   <main class="contenu">
     <section class="section" aria-labelledby="titre-process">
       <div class="lecture">
@@ -33,73 +34,218 @@
         <p class="chapeau">Tout ce qui a été donné à l'outil pour le guider, tel quel : instructions, fiches des agents, référentiels et variables, décisions, prompts, rapports. Ce qui n'a pas marché vient en premier.</p>
       </div>
 
-      <div class="groupes">
-        <section class="groupe" aria-labelledby="g-echecs">
-          <h2 class="groupe-titre" id="g-echecs">Ce qui n'a pas marché</h2>
-          <ul class="fichiers">
-            <li><a href="lire.html?f=memoire/ce-qui-na-pas-marche.md">memoire/ce-qui-na-pas-marche.md</a></li>
-            <li>Rubrique 5 de chaque rapport d'agent, ci-dessous</li>
-          </ul>
-        </section>
+      <ul class="chiffres" aria-label="Le process en chiffres">
+        <li class="chiffre">
+          <span class="chiffre-valeur">7</span>
+          <span class="chiffre-texte">sessions, une par agent, qui se parlent par fichiers et par messages</span>
+          <a class="chiffre-lien" href="#agents">Qui a fait quoi</a>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre-valeur">61</span>
+          <span class="chiffre-texte">décisions, toutes tranchées par Alexis</span>
+          <a class="chiffre-lien" href="lire.html?f=memoire/decisions.md">memoire/decisions.md</a>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre-valeur">23</span>
+          <span class="chiffre-texte">consignes d'Alexis qui ont changé le cours du travail, mot pour mot</span>
+          <a class="chiffre-lien" href="lire.html?f=memoire/prompts.md">memoire/prompts.md</a>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre-valeur">15</span>
+          <span class="chiffre-texte">impasses et corrections consignées, sans compter celles des rapports d'agents</span>
+          <a class="chiffre-lien" href="#echecs">Ce qui n'a pas marché</a>
+        </li>
+      </ul>
+    </section>
 
+    <section class="section-suite" id="echecs" aria-labelledby="titre-echecs">
+      <div class="lecture">
+        <h2 class="titre-section" id="titre-echecs">Ce qui n'a pas marché</h2>
+        <p class="intro-bloc">Les titres de <a href="lire.html?f=memoire/ce-qui-na-pas-marche.md">memoire/ce-qui-na-pas-marche.md</a>, tels quels. Chaque entrée y dit ce qui s'est passé, ce qu'on a fait à la place et ce qu'on en retient. Chaque agent tient aussi les siens, rubrique 5 de son rapport.</p>
+      </div>
+      <div class="echecs">
+        <div class="echecs-groupe">
+          <h3 class="echecs-titre">Préparation, hors chrono</h3>
+          <ol class="echecs-liste">
+            <li>La commande <code>/brainstorming</code> n'existait pas.</li>
+            <li>Le brief Notion était illisible par l'outil.</li>
+            <li>La première lecture du prototype ne montrait ni le code ni les données.</li>
+            <li>taste-skill, installée puis écartée.</li>
+            <li>Une affirmation du Pilote, fausse, corrigée au tour suivant.</li>
+            <li>La règle d'invocation de superpowers ne convenait pas.</li>
+            <li>Le dépôt GitHub introuvable par déduction.</li>
+            <li>Une ligne de lancement donnée « par exemple », reprise dans toutes les sessions.</li>
+            <li>Des trous dans les fiches, trouvés par les agents eux-mêmes.</li>
+            <li>Un défaut d'architecture passé inaperçu jusqu'à la dernière relecture.</li>
+            <li>Des heures notées de tête.</li>
+          </ol>
+        </div>
+        <div class="echecs-groupe">
+          <h3 class="echecs-titre">Pendant l'exercice</h3>
+          <ol class="echecs-liste" start="12">
+            <li>Ce que les agents ont déclaré eux-mêmes.</li>
+            <li>Une police choisie avant d'avoir lu sa licence.</li>
+            <li>Une capture regardée trop vite.</li>
+            <li>Une charte officielle, mais pas celle que montre le site.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-suite" id="agents" aria-labelledby="titre-agents">
+      <div class="lecture">
+        <h2 class="titre-section" id="titre-agents">Qui a fait quoi</h2>
+        <p class="intro-bloc">Une session par agent, chacune avec sa fiche de mission et son dossier. Les agents se parlent directement ; les décisions passent par le Pilote, qui les présente à Alexis et renvoie sa réponse mot pour mot. Règles communes : <a href="lire.html?f=CLAUDE.md">CLAUDE.md</a>.</p>
+      </div>
+      <ol class="agents">
+        <li class="agent">
+          <span class="agent-numero">1</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Pilote</h3>
+            <p class="agent-role">État, registre des décisions, journal, prompts clés, ce qui n'a pas marché, temps</p>
+          </div>
+          <p class="agent-modele">Fable 5.2 · high</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/1-pilote.md">Fiche</a> <a href="lire.html?f=memoire/ETAT.md">État du projet</a></p>
+        </li>
+        <li class="agent">
+          <span class="agent-numero">2a</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Référent marque SNCF</h3>
+            <p class="agent-role">Sources, référentiel, zones grises, puis design system de la page refondue</p>
+          </div>
+          <p class="agent-modele">Opus 5.5 · high</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/2a-marque-sncf.md">Fiche</a> <a href="lire.html?f=brand/sncf/RAPPORT.md">Rapport</a></p>
+        </li>
+        <li class="agent">
+          <span class="agent-numero">2b</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Référent marque Artefact 3000</h3>
+            <p class="agent-role">Sources, référentiel, zones grises, puis design system des rendus</p>
+          </div>
+          <p class="agent-modele">Opus 5.5 · medium</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/2b-marque-artefact3000.md">Fiche</a> <a href="lire.html?f=brand/artefact3000/RAPPORT.md">Rapport</a></p>
+        </li>
+        <li class="agent">
+          <span class="agent-numero">3</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Auditeur</h3>
+            <p class="agent-role">Audit du prototype</p>
+          </div>
+          <p class="agent-modele">Fable 5.2 · high</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/3-auditeur.md">Fiche</a> <a href="lire.html?f=audit/RAPPORT.md">Rapport</a></p>
+        </li>
+        <li class="agent">
+          <span class="agent-numero">4</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Concepteur-intégrateur</h3>
+            <p class="agent-role">Conception, puis page refondue</p>
+          </div>
+          <p class="agent-modele">Fable 5.2 · xhigh puis high</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/4-concepteur-integrateur.md">Fiche</a> <a href="lire.html?f=design/RAPPORT.md">Rapport</a></p>
+        </li>
+        <li class="agent">
+          <span class="agent-numero">5</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Contrôleur</h3>
+            <p class="agent-role">Rapports de contrôle ; ne modifie rien ailleurs</p>
+          </div>
+          <p class="agent-modele">Opus 5.5 · high</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/5-controleur.md">Fiche</a> <span class="a-verifier">Rapports à venir</span></p>
+        </li>
+        <li class="agent">
+          <span class="agent-numero">6</span>
+          <div class="agent-corps">
+            <h3 class="agent-nom">Intégrateur des rendus</h3>
+            <p class="agent-role">Ce site, à la DA d'Artefact 3000</p>
+          </div>
+          <p class="agent-modele">Opus 5.5 · high</p>
+          <p class="agent-liens"><a href="lire.html?f=agents/6-integrateur-rendus.md">Fiche</a> <a href="lire.html?f=rendus/RAPPORT.md">Rapport</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section-suite" id="fichiers" aria-labelledby="titre-fichiers">
+      <div class="lecture">
+        <h2 class="titre-section" id="titre-fichiers">Tous les fichiers</h2>
+        <p class="intro-bloc">Les fichiers du dossier, tels qu'ils ont été écrits pendant le travail. Les <code>.md</code> s'ouvrent dans une page de lecture, avec un lien vers le fichier brut.</p>
+      </div>
+
+      <div class="groupes">
         <section class="groupe" aria-labelledby="g-instructions">
-          <h2 class="groupe-titre" id="g-instructions">Instructions données à l'outil</h2>
+          <h3 class="groupe-titre" id="g-instructions">Instructions données à l'outil</h3>
           <ul class="fichiers">
             <li><a href="lire.html?f=CLAUDE.md">CLAUDE.md</a></li>
-            <li><a href="lire.html?f=agents/LANCEMENT.md">agents/LANCEMENT.md</a></li>
-            <li><a href="lire.html?f=agents/1-pilote.md">agents/1-pilote.md</a></li>
-            <li><a href="lire.html?f=agents/2a-marque-sncf.md">agents/2a-marque-sncf.md</a></li>
-            <li><a href="lire.html?f=agents/2b-marque-artefact3000.md">agents/2b-marque-artefact3000.md</a></li>
-            <li><a href="lire.html?f=agents/3-auditeur.md">agents/3-auditeur.md</a></li>
-            <li><a href="lire.html?f=agents/4-concepteur-integrateur.md">agents/4-concepteur-integrateur.md</a></li>
-            <li><a href="lire.html?f=agents/5-controleur.md">agents/5-controleur.md</a></li>
-            <li><a href="lire.html?f=agents/6-integrateur-rendus.md">agents/6-integrateur-rendus.md</a></li>
+            <li><a href="lire.html?f=case/brief.md">case/brief.md</a></li>
+            <li><a href="lire.html?f=memoire/SYNTHESE-BRIEF.md">memoire/SYNTHESE-BRIEF.md</a></li>
             <li><a href="lire.html?f=PRODUCT.md">PRODUCT.md</a></li>
-          </ul>
-        </section>
-
-        <section class="groupe" aria-labelledby="g-marques">
-          <h2 class="groupe-titre" id="g-marques">Référentiels de marque et variables</h2>
-          <ul class="fichiers">
-            <li><a href="lire.html?f=brand/sncf/sources.md">brand/sncf/sources.md</a></li>
-            <li><a href="lire.html?f=brand/sncf/referentiel.md">brand/sncf/referentiel.md</a></li>
-            <li><a href="lire.html?f=brand/sncf/reflexes-vs-verifie.md">brand/sncf/reflexes-vs-verifie.md</a></li>
-            <li><a href="lire.html?f=brand/sncf/zones-grises.md">brand/sncf/zones-grises.md</a></li>
-            <li><a href="../brand/sncf/tokens.css">brand/sncf/tokens.css</a></li>
-            <li><a href="lire.html?f=brand/artefact3000/sources.md">brand/artefact3000/sources.md</a></li>
-            <li><a href="lire.html?f=brand/artefact3000/referentiel.md">brand/artefact3000/referentiel.md</a></li>
-            <li><a href="lire.html?f=brand/artefact3000/zones-grises.md">brand/artefact3000/zones-grises.md</a></li>
-            <li><a href="lire.html?f=brand/artefact3000/design-system.md">brand/artefact3000/design-system.md</a></li>
-            <li><a href="../brand/artefact3000/tokens.css">brand/artefact3000/tokens.css</a></li>
+            <li><a href="lire.html?f=agents/LANCEMENT.md">agents/LANCEMENT.md</a></li>
+            <li><a href="lire.html?f=.claude/skills-provenance.md">.claude/skills-provenance.md</a></li>
           </ul>
         </section>
 
         <section class="groupe" aria-labelledby="g-decisions">
-          <h2 class="groupe-titre" id="g-decisions">Décisions, prompts, temps</h2>
+          <h3 class="groupe-titre" id="g-decisions">Décisions, prompts, temps</h3>
           <ul class="fichiers">
             <li><a href="lire.html?f=memoire/decisions.md">memoire/decisions.md</a></li>
             <li><a href="lire.html?f=memoire/prompts.md">memoire/prompts.md</a></li>
             <li><a href="lire.html?f=memoire/journal.md">memoire/journal.md</a></li>
+            <li><a href="lire.html?f=memoire/ce-qui-na-pas-marche.md">memoire/ce-qui-na-pas-marche.md</a></li>
             <li><a href="lire.html?f=memoire/temps.md">memoire/temps.md</a></li>
             <li><a href="lire.html?f=memoire/ETAT.md">memoire/ETAT.md</a></li>
           </ul>
         </section>
 
-        <section class="groupe" aria-labelledby="g-rapports">
-          <h2 class="groupe-titre" id="g-rapports">Rapports des agents</h2>
+        <section class="groupe" aria-labelledby="g-sncf">
+          <h3 class="groupe-titre" id="g-sncf">Marque SNCF</h3>
           <ul class="fichiers">
-            <li><a href="lire.html?f=brand/sncf/RAPPORT.md">brand/sncf/RAPPORT.md</a></li>
-            <li><a href="lire.html?f=brand/artefact3000/RAPPORT.md">brand/artefact3000/RAPPORT.md</a></li>
-            <li><a href="lire.html?f=audit/RAPPORT.md">audit/RAPPORT.md</a></li>
-            <li><a href="lire.html?f=design/RAPPORT.md">design/RAPPORT.md</a></li>
-            <li><span class="a-verifier">controle/ : rapports du Contrôleur, à venir</span></li>
-            <li><a href="lire.html?f=rendus/RAPPORT.md">rendus/RAPPORT.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/sources.md">brand/sncf/sources.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/00-reflexes.md">brand/sncf/00-reflexes.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/reflexes-vs-verifie.md">brand/sncf/reflexes-vs-verifie.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/releve-sites.md">brand/sncf/releve-sites.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/releve-sites-elargi.md">brand/sncf/releve-sites-elargi.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/comparaison-declinaisons-wcs.md">brand/sncf/comparaison-declinaisons-wcs.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/referentiel.md">brand/sncf/referentiel.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/zones-grises.md">brand/sncf/zones-grises.md</a></li>
+            <li><a href="lire.html?f=brand/sncf/design-system.md">brand/sncf/design-system.md</a></li>
+            <li><a href="../brand/sncf/tokens.css">brand/sncf/tokens.css</a></li>
+            <li><a href="../brand/sncf/specimen.html">brand/sncf/specimen.html</a></li>
+          </ul>
+        </section>
+
+        <section class="groupe" aria-labelledby="g-artefact">
+          <h3 class="groupe-titre" id="g-artefact">Marque Artefact 3000</h3>
+          <ul class="fichiers">
+            <li><a href="lire.html?f=brand/artefact3000/sources.md">brand/artefact3000/sources.md</a></li>
+            <li><a href="lire.html?f=brand/artefact3000/releve-texte.md">brand/artefact3000/releve-texte.md</a></li>
+            <li><a href="lire.html?f=brand/artefact3000/referentiel.md">brand/artefact3000/referentiel.md</a></li>
+            <li><a href="lire.html?f=brand/artefact3000/construction-du-site.md">brand/artefact3000/construction-du-site.md</a></li>
+            <li><a href="lire.html?f=brand/artefact3000/zones-grises.md">brand/artefact3000/zones-grises.md</a></li>
+            <li><a href="lire.html?f=brand/artefact3000/design-system.md">brand/artefact3000/design-system.md</a></li>
+            <li><a href="../brand/artefact3000/tokens.css">brand/artefact3000/tokens.css</a></li>
+            <li><a href="../brand/artefact3000/specimen.html">brand/artefact3000/specimen.html</a></li>
+          </ul>
+        </section>
+
+        <section class="groupe" aria-labelledby="g-conception">
+          <h3 class="groupe-titre" id="g-conception">Audit et conception</h3>
+          <ul class="fichiers">
+            <li><a href="lire.html?f=audit/audit.md">audit/audit.md</a></li>
+            <li><a href="lire.html?f=audit/annexes.md">audit/annexes.md</a></li>
+            <li><a href="lire.html?f=design/conception.md">design/conception.md</a></li>
+            <li><a href="lire.html?f=design/mesures-contraste.md">design/mesures-contraste.md</a></li>
+            <li><a href="../design/extensions.css">design/extensions.css</a></li>
           </ul>
         </section>
 
         <section class="groupe" aria-labelledby="g-captures">
-          <h2 class="groupe-titre" id="g-captures">Captures des échanges</h2>
-          <p class="a-verifier">Emplacement prévu : memoire/captures/. Qui les fait : en attente de la décision d'Alexis.</p>
+          <h3 class="groupe-titre" id="g-captures">Captures</h3>
+          <ul class="fichiers">
+            <li><a href="../memoire/verifications/specimen-artefact3000-1440px.png">Spécimen Artefact 3000, vérifié par le Pilote</a></li>
+            <li><a href="../memoire/verifications/specimen-sncf-wcs-1440px.png">Spécimen SNCF (WCS), vérifié par le Pilote</a></li>
+            <li><a href="../memoire/verifications/page-test-sncf-version-rle-1440px.png">Page d'essai SNCF, version Rail Logistics Europe non retenue</a></li>
+            <li><a href="../memoire/verifications/rendus-audit-1440px-point-1.png">Audit, premier état du site de rendus</a></li>
+          </ul>
+          <p class="a-verifier">Captures des échanges entre sessions : à venir, dans memoire/captures/.</p>
         </section>
       </div>
     </section>

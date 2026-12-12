@@ -241,3 +241,9 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > Et classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup
 
 *Ce que ça a changé :* décisions D-056 et D-057. En regardant la page plutôt que le texte, Alexis a vu qu'un problème mineur était classé avant un majeur : le classement de l'audit, pourtant validé, est corrigé dans tous les fichiers.
+
+### Prompt 24 — ce qui n'a pas marché, c'est ce qu'on a décidé de changer
+
+> Ce qui n'a pas marché : retire toute la partie préparation, ce qui les intéresse  c'est mes décisions prisent avec toi, la où on est revenu sur notre travail par exemple, nos changements de directions
+
+*Ce que ça a changé :* le fichier listait surtout des pannes d'outillage. Il raconte maintenant les huit moments où Alexis a renversé une proposition ou changé de cap, avec ses mots.

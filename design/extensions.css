@@ -4,13 +4,75 @@
 
    Ce que la marque ne fournit pas et que l'outil ajoute : statuts du métier,
    cibles tactiles, densité. Préfixe --metier-. Chaque rôle pointe vers un rôle
-   de brand/sncf/tokens.css et porte en commentaire la décision d'Alexis qui
-   le fonde. Rien ici ne modifie la marque.
+   de brand/sncf/tokens.css : aucune couleur, aucune taille n'est inventée ici.
+   Rien dans ce fichier ne modifie la marque.
 
-   ÉTAT : vide. Les points Z-1 à Z-8 (design/RAPPORT.md, § 3) sont envoyés à
-   Alexis ; aucun rôle n'est écrit avant sa décision. D'ici là, la page ne
-   distingue les statuts que par le mot et la forme.
+   Décision qui fonde tout le fichier : D-058, Alexis, 12/12/2026 à 16 h 04,
+   « ok pour tous les Z » (points Z-1 à Z-8 de design/RAPPORT.md, mesures dans
+   design/mesures-contraste.md). Le point Z concerné est rappelé sur chaque ligne.
    ========================================================================== */
 
 :root {
+  /* ----- Statuts du métier (Z-1). WCS n'a pas d'étiquette de statut : celle-ci reprend
+     la recette de wcs-alert (fond clair, contour de 1 px, icône, texte). ----- */
+
+  /* Train arrêté, délai dépassé, incident « Critique » : étiquette pleine. Blanc sur rouge, 5,96:1. */
+  --metier-critique-plein-fond: var(--couleur-critique);              /* D-058, Z-1 */
+  --metier-critique-plein-texte: var(--couleur-texte-inverse);        /* D-058, Z-1 */
+
+  /* Incident « Haute », comparaison « Dégradation » : étiquette claire. Rouge sur fond clair, 5,46:1. */
+  --metier-critique-clair-fond: var(--couleur-critique-fond-alerte);  /* D-058, Z-1 */
+  --metier-critique-clair-texte: var(--couleur-critique);             /* D-058, Z-1 */
+  --metier-critique-clair-contour: var(--couleur-critique);           /* D-058, Z-1 */
+
+  /* Train en retard, incident « Moyenne » : étiquette claire, jamais d'aplat ambre (Z-1, choix b).
+     Texte et icône dans le brun que WCS nomme foreground.warning, 9,27:1 ; l'ambre, qui échoue
+     au contraste (2,16:1), ne reste que dans le contour, où il ne porte aucune information (Z-2). */
+  --metier-avertissement-fond: var(--couleur-avertissement-fond-alerte);  /* D-058, Z-1 */
+  --metier-avertissement-texte: var(--couleur-avertissement-texte);       /* D-058, Z-2 */
+  --metier-avertissement-contour: var(--couleur-avertissement);           /* D-058, Z-2 */
+
+  /* Train annulé, incident « Basse », comparaison « Stable » : étiquette neutre. 12,63:1, contour 4,56:1. */
+  --metier-neutre-fond: var(--couleur-surface);                       /* D-058, Z-1 */
+  --metier-neutre-texte: var(--couleur-texte);                        /* D-058, Z-1 */
+  --metier-neutre-contour: var(--couleur-bordure-forte);              /* D-058, Z-1 */
+
+  /* Client prévenu, incident résolu, comparaison « Amélioration » : icône verte et texte, sans aplat.
+     Le vert est celui que WCS nomme surface.success.default (4,62:1) ; le vert à 2,69:1 n'est jamais utilisé (Z-2). */
+  --metier-succes-icone: var(--couleur-succes-icone);                 /* D-058, Z-1 et Z-2 */
+  --metier-succes-texte: var(--couleur-texte);                        /* D-058, Z-1 */
+
+  /* À l'heure, arrivé, prévu : texte seul, pas de vert (Z-1, choix a). 8,21:1. */
+  --metier-calme-texte: var(--couleur-texte-secondaire);              /* D-058, Z-1 */
+
+  /* ----- Lisibilité (Z-3) : ce qui se lit pour agir est en texte primaire (12,63:1) et en graisse forte. ----- */
+  --metier-essentiel-texte: var(--couleur-texte);                     /* D-058, Z-3 */
+  --metier-essentiel-graisse: var(--graisse-forte);                   /* D-058, Z-3 */
+  /* Contour d'un élément actionnable : jamais la bordure courante seule (1,44:1). */
+  --metier-contour-action: var(--couleur-bordure-forte);              /* D-058, Z-3 */
+
+  /* ----- Cibles et densité à la souris (Z-4, Z-5) : les tailles de wcs-button et du texte courant. ----- */
+  --metier-cible-parcours: var(--hauteur-composant-l);                /* D-058, Z-4 : 48 px, plus grand bouton WCS */
+  --metier-cible: var(--hauteur-composant-l);                         /* D-058, Z-4 : 48 px */
+  --metier-ecart-cibles: var(--espace-s);                             /* D-058, Z-4 : 8 px */
+  --metier-ligne: var(--hauteur-composant-l);                         /* D-058, Z-5 : lignes de 48 px */
+  --metier-texte: var(--taille-texte);                                /* D-058, Z-5 : 16 px */
+  --metier-texte-secondaire: var(--taille-etiquette-petite);          /* D-058, Z-5 : 14 px ; le 12 px n'est jamais utilisé */
+  --metier-texte-essentiel: var(--taille-texte-moyen);                /* D-058, Z-3 : 18 px */
+}
+
+/* ----- Au doigt, avec ou sans gants (Z-4, option C ; Z-5). Détecté par le type de pointeur,
+   pas par la largeur de l'écran. ----- */
+@media (pointer: coarse) {
+  :root {
+    /* 80 px, soit 15,3 mm sur une tablette de 11 pouces : hors tailles de composant de la marque,
+       composé de deux de ses valeurs (56 + 24). Pour « Prévenir le client » et la suite du parcours. */
+    --metier-cible-parcours: calc(var(--hauteur-composant-xl) + var(--espace-xl));  /* D-058, Z-4 option C */
+    --metier-cible: var(--hauteur-composant-xl);                      /* D-058, Z-4 : 56 px pour le reste */
+    --metier-ecart-cibles: var(--espace-l);                           /* D-058, Z-4 : 16 px, soit 3 mm */
+    --metier-ligne: var(--hauteur-composant-xl);                      /* D-058, Z-5 : lignes de 56 px au moins */
+    --metier-texte: var(--taille-texte-moyen);                        /* D-058, Z-5 : 18 px */
+    --metier-texte-secondaire: var(--taille-texte);                   /* D-058, Z-5 : 16 px */
+    --metier-texte-essentiel: var(--taille-texte-grand);              /* D-058, Z-3 : 20 px */
+  }
 }

@@ -1,15 +1,71 @@
 /*
- * Page Process : liste des fichiers bruts, par groupe. Gabarit provisoire.
+ * Page Process : chiffres, ce qui n'a pas marché, qui a fait quoi, index des fichiers bruts.
  * Agent 6, 12/12/2026. Rôles de tokens.css et extensions --rendu- de rendus.css uniquement.
+ * Aucune couleur ajoutée : filets, tailles et gris secondaire du design system.
  */
 
-.groupes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--largeur-courte)), 1fr));
-  align-items: start;
-  gap: var(--espace-8) var(--espace-6);
-  margin-top: var(--espace-8);
+.section .chiffres { margin-top: var(--espace-8); }
+
+/* Blocs qui suivent le titre de page : même écart qu'entre deux sections, sans saut de page à l'impression */
+.section-suite { margin-top: var(--rendu-espace-section); }
+
+.intro-bloc {
+  margin-bottom: var(--espace-6);
+  color: var(--couleur-texte-secondaire);
 }
+
+/* ---------- Ce qui n'a pas marché : deux listes numérotées, préparation puis exercice ---------- */
+.echecs, .groupes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espace-7) var(--espace-6);
+}
+/* Deux colonnes dès 870 px (point de rupture déjà utilisé par l'audit) : deux largeurs courtes ne tiennent pas dans le bloc */
+@media (min-width: 870px) {
+  .echecs, .groupes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.echecs-titre {
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+  padding-bottom: var(--espace-2);
+  border-bottom: var(--rendu-trait) solid var(--couleur-bordure-forte);
+}
+/* Numéros natifs de la liste (attribut start : ceux du fichier source), en gris secondaire */
+.echecs-liste { padding: 0 0 0 var(--espace-7); list-style: decimal; }
+.echecs-liste li {
+  padding-block: var(--espace-3);
+  border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
+}
+.echecs-liste li::marker { color: var(--couleur-texte-secondaire); }
+
+/* ---------- Qui a fait quoi : une ligne par agent ---------- */
+.agents { list-style: none; padding: 0; border-top: var(--rendu-trait) solid var(--couleur-bordure-forte); }
+.agent {
+  display: grid;
+  grid-template-columns: var(--rendu-marge-numero) minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: var(--espace-5);
+  padding-block: var(--espace-4);
+  border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
+}
+.agent-numero { color: var(--couleur-texte-secondaire); }
+.agent-nom { font-size: var(--taille-action); line-height: var(--interligne-action); }
+.agent-role, .agent-modele, .agent-liens {
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.agent-role, .agent-modele { color: var(--couleur-texte-secondaire); }
+.agent-liens { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); }
+
+@media (max-width: 869px) {
+  .agent { grid-template-columns: var(--espace-7) minmax(0, 1fr); row-gap: var(--espace-1); }
+  .agent-modele, .agent-liens { grid-column: 2; }
+}
+
+/* ---------- Tous les fichiers, par groupe ---------- */
+.groupes { row-gap: var(--espace-8); }
 
 .groupe-titre {
   font-size: var(--taille-action);
@@ -24,10 +80,11 @@
   border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
   font-size: var(--taille-texte-petit);
   line-height: var(--interligne-texte-petit);
+  overflow-wrap: anywhere;
 }
-.fichiers a { text-decoration-color: var(--couleur-bordure); }
+.fichiers a, .agent-liens a, .chiffre-lien { text-decoration-color: var(--couleur-bordure); }
 @media (hover: hover) {
-  .fichiers a:hover { text-decoration-color: var(--couleur-bordure-forte); }
+  .fichiers a:hover, .agent-liens a:hover, .chiffre-lien:hover { text-decoration-color: var(--couleur-bordure-forte); }
 }
 
 .a-verifier {
@@ -36,3 +93,5 @@
   line-height: var(--interligne-texte-petit);
 }
 .groupe > .a-verifier { padding-top: var(--espace-2); }
+
+code { font-family: var(--police-texte); }

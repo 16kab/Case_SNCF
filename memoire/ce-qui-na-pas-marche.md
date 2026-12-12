@@ -1,69 +1,65 @@
 # Ce qui n'a pas marché
 
-Le brief le demande : « Partagez aussi ce qui n'a pas marché. » Chaque entrée dit ce qui s'est passé, ce qu'on a fait à la place, et ce qu'on en retient. Rien n'est lissé.
+Le brief le demande : « Partagez aussi ce qui n'a pas marché. » Ce fichier retient les moments où Alexis est revenu sur une proposition de l'outil, et ceux où le travail a changé de direction. Chaque entrée dit ce qui était proposé, ce qu'Alexis a décidé et ce que ça a changé. Les numéros « D- » renvoient à `memoire/decisions.md`, les heures viennent de l'horloge du poste.
 
-## 2026-12-12 — Préparation
+Les incidents de préparation (installation des outils, lecture du brief, réglage des fiches) ont été retirés de ce fichier le 12/12 à 16 h 08, à la demande d'Alexis. Ils restent dans `memoire/journal.md` et dans l'historique du dépôt.
 
-**1. La commande `/brainstorming` n'existait pas.**
-Alexis a ouvert la session avec `/brainstorming`, qui appartient à superpowers, pas encore installé. La commande n'a pas tourné. Le travail a continué sans elle ; elle est disponible depuis l'installation.
-*À retenir :* installer l'outillage avant de s'appuyer dessus.
+## 2026-12-12 — Les changements de direction
 
-**2. Le brief Notion était illisible par l'outil.**
-La première lecture de la page n'a renvoyé qu'un mot : « Notion ». La page se construit dans le navigateur. Contournement : interrogation directe de l'interface publique de la page, puis copie du texte dans `case/brief.md`. Le tableau des livrables a demandé un second passage, ses cellules n'étant pas sorties au premier.
-*À retenir :* ne pas travailler sur un résumé du brief ; avoir le texte complet en local.
+**1. La police des rendus, choisie avant d'avoir lu sa licence** (14 h 57, tranché à 15 h 11).
+- Ce qui était parti : Alexis avait retenu PP Neue Montreal pour le site de rendus, sur recommandation du Pilote. Personne n'avait lu la licence.
+- Ce qui a coincé : le référent de la marque Artefact a lu la licence des fichiers d'essai. Elle interdit de déposer les fichiers sur internet, et le dépôt du projet est public.
+- Ce qu'Alexis a décidé : la police est servie par le site, mais ses fichiers n'entrent jamais dans le dépôt (D-035). Un agent avait demandé au Pilote de lever le filtre en s'appuyant sur une décision rapportée ; le Pilote a refusé et reposé la question à Alexis.
+- Ce qu'on en retient : la licence se lit avant le choix, pas après.
 
-**3. La première lecture du prototype ne montrait ni le code ni les données.**
-L'outil de lecture de pages a rendu le texte visible, sans les lignes du tableau ni les styles. Contournement : téléchargement direct de `index.html` et `data.js`.
+**2. Trois sessions qui attendaient chacune une réponse** (15 h 12).
+- Ce qui était prévu : chaque agent présentait ses points à trancher à Alexis dans sa propre session.
+- Ce qui a coincé : trois agents se sont arrêtés en même temps, et Alexis passait d'une fenêtre à l'autre.
+- Ce qu'Alexis a décidé : « demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation » (D-038). Depuis, les agents envoient leurs points au Pilote, qui les regroupe et renvoie la réponse mot pour mot.
+- Ce qu'on en retient : la méthode écrite avant le départ a tenu moins de quarante minutes ; elle a été changée dans `CLAUDE.md` en cours de route.
 
-**4. taste-skill, installée puis écartée.**
-Elle faisait partie des cinq skills demandées. À la lecture, elle est écrite pour des sites vitrines : une section par écran, entrée animée, photographies, et un contrôle de fin de tour qui impose ces règles. Elle a été mise de côté pour la page métier.
+**3. La structure de la page : « option A partout », quatre points renversés** (15 h 29).
+- Ce qui était proposé : le concepteur avait posé treize points, et le Pilote recommandait de suivre l'option A sur tous.
+- Ce qu'Alexis a renversé (D-044) :
+  - la formulation « Pire qu'hier : +2 », jugée « horrible » : la comparaison dépend maintenant du sens, « Dégradation » ou « Amélioration » ;
+  - le compteur « Incidents ouverts », qui doublait la liste de droite : remplacé par la ponctualité et les trains en circulation ;
+  - l'absence de menu : la page a un menu, même sans pages derrière ;
+  - l'heure figée à 11 h 48 : l'heure est réelle et les chiffres suivent l'heure du poste.
+- Une hypothèse présentée comme un fait : le fil de fer montrait un état « client prévenu », que le brief ne décrit pas. Il a fallu la question d'Alexis (« comment tu sais que ca fonctionne comme ca, et c'est qui le client ») pour que ce soit dit. Il a ensuite précisé le fonctionnement lui-même : le client est celui de la marchandise, et « Prévenir le client » ouvre deux choix, mail ou téléphone (D-047).
+- Ce qu'on en retient : une recommandation en bloc cache les points faibles. Les suivantes ont été données point par point, avec les réserves.
 
-**5. Une affirmation du Pilote, fausse, corrigée au tour suivant.**
-Le Pilote avait d'abord laissé à taste-skill un rôle de relecture des micro-textes. Après vérification, ses listes de tics d'écriture sont en anglais uniquement : ce rôle ne tenait pas pour une interface en français. Corrigé et dit à Alexis.
-*À retenir :* vérifier avant d'attribuer un rôle à un outil, même mineur.
+**4. La page d'essai SNCF : bleu sur bleu, et un tic d'interface générée** (15 h 30).
+- Ce qui était présenté : le Pilote avait regardé une capture de la page d'essai et l'avait montrée à Alexis sans réserve.
+- Ce qu'Alexis a vu en ouvrant la page : au survol, le bouton principal devenait bleu sur fond bleu. Et les bandeaux d'alerte avaient une bordure épaisse sur le côté : « fait bcp bcp trop ia, retire moi ca ».
+- D'où ça venait : le référent de marque avait ajouté trois éléments que le design system de SNCF ne contient pas. Retirés (D-045).
+- Ce qu'on en retient : une capture ne montre pas les survols. Une page se contrôle en l'ouvrant, et une page de marque passe elle aussi par la liste des tics d'IA avant d'être montrée.
 
-**6. La règle d'invocation de superpowers ne convenait pas.**
-Superpowers demande d'invoquer toute skill qui pourrait s'appliquer, « même à 1 % ». Avec quatre skills de design installées, cela les aurait toutes déclenchées ensemble. Remplacée par une table « quelle skill pour quelle étape » dans `CLAUDE.md`.
+**5. La marque SNCF : cinq allers-retours pour revenir au point de départ** (14 h 57 à 15 h 52).
+- Premier choix : le design system WCS, publié par SNCF, dans sa déclinaison « SNCF Groupe », en bleu (D-032). Le Pilote recommandait de le valider alors que le recoupement avec les sites avait échoué : cinq sites sur six refusent la lecture automatisée, et nous ne l'avons pas contournée.
+- Le doute : Alexis a ouvert le site du groupe dans son navigateur. « la page du groupe sncf n'a rien à voir avec la DA que tu m'as filé » : le vert y domine.
+- Le changement de cap : Alexis a désigné le site de Rail Logistics Europe, l'entité fret, comme référence (D-048, 15 h 42). Une seconde page d'essai, verte, a été montée.
+- Le retour : Alexis a demandé qui était vraiment l'auteur de WCS. Une fois prouvé que c'est SNCF (extension `.sncf`, registre de l'IANA) et les deux pages d'essai comparées : « Gardons les valeurs WCS alors, cloturons le point » (D-053, 15 h 52).
+- Ce que ça a coûté : cinquante-cinq minutes, pour un référentiel final identique au premier. Ce que ça a apporté : la preuve de l'auteur, et une version verte documentée mais non retenue.
+- Ce qu'on en retient : une source officielle ne suffit pas, il faut la confronter à ce que la marque montre. Et la question de l'auteur aurait dû être réglée avant de recommander.
 
-**7. Le dépôt GitHub introuvable par déduction.**
-Le Pilote a tenté de retrouver le dépôt à partir du nom git local : échec. Alexis a donné l'URL.
+**6. Un audit exact, mais illisible d'un coup d'œil** (15 h 53 à 16 h 00).
+- Ce qui était monté : la page d'audit des rendus, entièrement en texte, et des liens qui ouvraient les fichiers du process en texte brut.
+- Ce qu'Alexis a demandé : « je veux une vraie interface, pas juste une ouverture d'un .md tout moche » (D-054), puis un audit « visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir » (D-055).
+- Ce qui a changé : une page de lecture pour les fichiers ; en tête de l'audit, les quatre plaintes des régulateurs reliées aux problèmes, la capture annotée du prototype et quatre chiffres. Puis, sur sa relecture, les plaintes rangées par rang et les repères en chiffres plutôt qu'en lettres (D-056).
+- Ce qu'on en retient : nous avions appliqué aux régulateurs l'exigence des cinq secondes, sans l'appliquer à notre propre rendu.
 
-**8. Une ligne de lancement donnée « par exemple », reprise dans toutes les sessions.**
-Le Pilote a donné une seule ligne de lancement, celle de l'agent 2a, en la présentant comme un exemple. Collée telle quelle, elle désignait toutes les sessions comme l'agent 2a. Alexis l'a signalé. Aucun fichier n'avait encore été écrit. Correction : `agents/LANCEMENT.md`, avec une ligne par session, qui nomme l'agent.
-*À retenir :* une consigne destinée à être copiée se donne complète, pas sous forme d'exemple à adapter.
+**7. Le classement de l'audit, corrigé après sa validation** (16 h 00).
+- Ce qui était validé depuis 15 h 10 : douze problèmes classés, dont un mineur au rang 9, placé avant un majeur au rang 10.
+- Ce qu'Alexis a vu : la bande de gravité de la page d'audit affichait les rangs côte à côte, et l'anomalie sautait aux yeux. « classe la 10 en 9 pour la regrouper avec les autres majeur » (D-057).
+- Ce qu'on en retient : ni l'auditeur ni le Pilote ne l'avaient relevé dans le texte. C'est la mise en forme qui l'a fait apparaître.
 
-**9. Des trous dans les fiches, trouvés par les agents eux-mêmes.**
-En demandant un accusé de réception avec « toute incohérence relevée », le Pilote a reçu plusieurs corrections utiles avant le démarrage : une skill demandée dans une fiche mais absente de la table autorisée (`harden`) ; les tokens de marque et les fichiers bruts rangés hors des dossiers mis en ligne, donc introuvables une fois déployés ; personne de désigné pour les captures d'écran des échanges ; un niveau d'effort que les agents ne peuvent pas vérifier eux-mêmes.
-*À retenir :* faire relire une consigne par celui qui va l'exécuter, avant de lancer le travail.
+**8. Un bandeau bleu qui ne venait pas de la marque** (16 h 04).
+- Ce qui était en place : le fichier de variables de la marque SNCF donnait au bandeau de la page un fond bleu.
+- Ce que le concepteur a trouvé en lisant le code du design system : l'en-tête de SNCF est blanc. Sur du bleu, le logo du groupe tombe à 1,35:1 de contraste. Le bleu venait de la page d'essai du référent, pas d'un composant.
+- Ce qu'Alexis a décidé : bandeau blanc (D-058). Les variables ont été corrigées (D-059).
+- Ce qu'on en retient : un choix de mise en page s'était glissé dans le fichier censé ne contenir que la marque. La règle « ce que la marque fournit d'un côté, nos arbitrages de l'autre » a tenu parce qu'un second agent a relu le code d'origine.
 
-**10. Un défaut d'architecture passé inaperçu jusqu'à la dernière relecture.**
-impeccable range son contexte dans deux fichiers à la racine du projet, un seul jeu pour tout le dossier. Or le projet porte deux marques : SNCF pour la page, Artefact 3000 pour les rendus. Le Pilote avait attribué impeccable à quatre agents sans voir que le dernier aurait travaillé avec le contexte de la mauvaise marque. Trouvé en relisant le fonctionnement de la skill, avant tout démarrage. Corrigé par une règle de propriété de ces fichiers et en retirant impeccable à l'agent des rendus.
-*À retenir :* avant de confier un outil à plusieurs agents, regarder ce qu'il écrit et où.
+## Ce qui reste non vérifié
 
-**11. Des heures notées de tête.**
-Pendant la préparation, le Pilote a daté plusieurs entrées de la mémoire sans lire l'horloge. Certaines étaient fausses de vingt à trente minutes. Sans conséquence (le chrono n'était pas lancé), mais un relevé de temps doit être exact. Corrigé au départ : toutes les heures viennent désormais de l'horloge du poste.
-
-## 2026-12-12 — Exercice, étape 1
-
-**12. Ce que les agents ont déclaré eux-mêmes** (détail dans leurs `RAPPORT.md`).
-- Auditeur : deux séries de captures prises trop tôt et supprimées, parce que la page affiche des chiffres faux pendant près de deux secondes à l'ouverture (c'est devenu un problème de l'audit) ; une mesure et un comptage faux, corrigés ; la skill impeccable pas suivie à la lettre (un sous-agent au lieu de deux, `PRODUCT.md` écrit avant validation) ; des consignes de l'outil non relayées (avis de télémétrie, invitation à installer son crochet automatique), soumises à Alexis à la place.
-- Référent SNCF : la page marque du groupe SNCF refuse la lecture automatisée ; premières valeurs rapportées par des sous-agents et non lues sur les fichiers d'origine, reprises ensuite par script sur les fichiers bruts.
-- Référent Artefact 3000 : lecture du code du site refusée par le contrôle des permissions, puis autorisée par Alexis dans sa session ; le site du groupe répond « trop de requêtes ».
-
-**13. Une police choisie avant d'avoir lu sa licence** (14 h 57).
-- Alexis a retenu PP Neue Montreal pour les rendus. Un premier lot de fichiers venait d'un site tiers (cufonfonts.com) : écarté par 2b au profit des fichiers d'essai officiels de l'éditeur.
-- En lisant la licence fournie avec ces fichiers, 2b a relevé qu'elle interdit l'usage sur un site public et le dépôt des fichiers sur internet. Or les rendus sont un site Vercel, déployé depuis un dépôt public.
-- Corrigé avant tout dégât : aucun fichier de police n'est entré dans le dépôt ; `.gitignore` et `.vercelignore` les refusent désormais (D-033). Le mode d'intégration est soumis à Alexis.
-- Ce que le Pilote en retient : sa recommandation initiale (« sans embarquer de police payante ») ne disait pas de lire la licence avant de choisir. La vérification de licence aurait dû figurer dans la fiche de 2b.
-
-**14. Une capture regardée trop vite** (15 h 30).
-- Le Pilote a regardé la capture de la page d'essai SNCF et l'a présentée à Alexis sans réserve. Une capture ne montre pas les survols : le bouton principal du bandeau devenait bleu sur bleu au survol, et c'est Alexis qui l'a vu en ouvrant la page.
-- Les bandeaux d'alerte à bordure latérale épaisse sont un tic d'interface générée, que la liste d'unslop permet de repérer. Ni 2a ni le Pilote ne l'ont signalé. Alexis l'a fait retirer.
-- Ce que le Pilote en retient : une page se contrôle en l'ouvrant et en survolant ses éléments, ou en capturant ses états ; et une page de marque passe elle aussi par la liste des tics avant d'être montrée.
-- Même constat sur la structure, quelques minutes plus tôt : le Pilote a recommandé « option A partout » sur treize points, et Alexis en a renversé quatre. L'hypothèse « client prévenu » était présentée comme un fait ; il a fallu sa question pour la faire apparaître.
-
-**15. Une charte officielle, mais pas celle que montre le site** (15 h 33).
-- 2a a trouvé le design system WCS, publié par SNCF, et le Pilote a recommandé sa déclinaison « SNCF Groupe », en bleu `#003865`. Alexis l'a retenue (D-032).
-- Le recoupement avec les sites en ligne avait échoué : cinq sites sur six refusent la lecture automatisée, et le seul lu, celui de Rail Logistics Europe, était vert. Le Pilote a quand même recommandé de valider sur WCS seul.
-- Alexis a ouvert le site du groupe dans son navigateur : le vert y est la couleur principale. Une source officielle et datée ne suffisait donc pas ; il fallait la confronter à ce que la marque montre réellement, et c'est la page d'essai demandée par Alexis qui l'a permis.
-- Suite : relevé élargi des sites et de leurs constantes, puis nouvelle décision sur la déclinaison.
+- Aucun essai au soleil ni avec des gants : les tailles et les contrastes de la tablette reposent sur des calculs et des normes, pas sur un test.
+- Les erreurs que chaque agent a déclarées lui-même sont dans la rubrique 5 de son `RAPPORT.md` (`audit/`, `brand/sncf/`, `brand/artefact3000/`, `design/`, `rendus/`).

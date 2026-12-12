@@ -19,8 +19,8 @@ if (!chrome || !url || !sortie) {
 // Dimensions retenues pour l'audit (justification dans audit/audit.md).
 const FORMATS = [
   { nom: 'ecran-24p-1920x1080', largeur: 1920, hauteur: 1080 },
-  { nom: 'tablette-11p-paysage-1194x834', largeur: 1194, hauteur: 834 },
-  { nom: 'tablette-11p-portrait-834x1194', largeur: 834, hauteur: 1194 },
+  { nom: 'tablette-11p-paysage-1194x834', largeur: 1194, hauteur: 834, tactile: true },
+  { nom: 'tablette-11p-portrait-834x1194', largeur: 834, hauteur: 1194, tactile: true },
 ];
 
 const PORT = 9333;
@@ -102,6 +102,8 @@ try {
 
   for (const f of FORMATS) {
     await s.envoyer('Emulation.setDeviceMetricsOverride', { width: f.largeur, height: f.hauteur, deviceScaleFactor: 1, mobile: false });
+    // Les deux formats tablette sont capturés en tactile : la page règle ses cibles sur le type de pointeur.
+    await s.envoyer('Emulation.setTouchEmulationEnabled', { enabled: !!f.tactile, maxTouchPoints: f.tactile ? 5 : 0 });
     const charge = s.unefois('Page.loadEventFired');
     await s.envoyer('Page.navigate', { url });
     await charge;
@@ -115,11 +117,13 @@ try {
     await photo('premier-ecran');
     const { result } = await s.envoyer('Runtime.evaluate', { expression: `(${mesurer.toString()})()`, returnByValue: true });
     resultats[f.nom] = result.value;
+    const pointeur = await s.envoyer('Runtime.evaluate', { expression: 'matchMedia("(pointer: coarse)").matches', returnByValue: true });
+    resultats[f.nom].pointeur_tactile = pointeur.result.value;
     await photo('page-entiere', {
       captureBeyondViewport: true,
       clip: { x: 0, y: 0, width: f.largeur, height: result.value.page.hauteur, scale: 1 },
     });
-    console.log(`${f.nom} : page de ${result.value.page.hauteur} px de haut, débordement horizontal : ${result.value.debordement_horizontal}`);
+    console.log(`${f.nom} : page de ${result.value.page.hauteur} px de haut, débordement horizontal : ${result.value.debordement_horizontal}, pointeur tactile : ${pointeur.result.value}`);
   }
   s.fermer();
   writeFileSync(join(sortie, `${prefixe}mesures.json`), JSON.stringify(resultats, null, 2));
