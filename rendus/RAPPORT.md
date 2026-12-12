@@ -12,12 +12,12 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
-**Résultat final (12/12, passe finale après la réouverture du chrono à 17 h 47, D-084 ; heure de fin donnée par le Pilote au dernier signal)**
+**Résultat final (12/12 ; fin de l'exercice à 17 h 55, 3 h 21 depuis 14 h 34)**
 
 En ligne sur casesncf.vercel.app (`/rendus/`), déployé par le Pilote depuis le poste (D-081). Quatre pages, aux couleurs d'Artefact 3000 :
 - `index.html` : accueil, trois rendus ;
 - `audit.html` : le verdict d'Alexis, les douze problèmes en langage clair, puis ce qui a été supprimé, ajouté ou conservé, et pourquoi. **2 pages A4 à l'impression**, mesurées (page 1 : 18 px de marge ; page 2 : 36 px) ;
-- `process.html` : méthode en schéma ; frise de 21 étapes jusqu'à 17 h 47 ; 12 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 84 décisions dont 9 du Pilote, 39 prompts ;
+- `process.html` : méthode en schéma ; frise de 21 étapes jusqu'à 17 h 55 ; 12 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 84 décisions dont 9 du Pilote, 39 prompts ;
 - `lire.html` : page de lecture des `.md`, avec sommaire et registre en fiches.
 
 Commun aux quatre pages : la pilule « Page refondue » ouvre la page dans un nouvel onglet ; le pied de page touche le bas de la fenêtre.
@@ -414,6 +414,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 - Alexis, via le Pilote, 12/12 : « cartes 7 à 12 : constat seul ».
 
 **Échanges qui ont changé le travail**
+
+- Pilote → agent 6, 12/12, 17 h 55, Alexis : « on termine, corrige la frise pour juste dire que la fin est la a 17h55 sans mentionnée 17h42 ». Frise : ligne de 17 h 42 retirée ; 17 h 47 sans mention du chrono ; dernière ligne « 17 h 55 · Fin de l'exercice, 3 h 21 depuis 14 h 34 ». Carte 12 inchangée. Liens et débordements revérifiés.
 
 - Pilote → agent 6, 12/12, vers 17 h 50, passe finale (Contrôleur `controle/rapport-3.md`, Auditeur `audit/coherence-finale.md`) :
   - audit : deux trains du prototype sont arrêtés une partie de la matinée, ce qui est maintenant signalé dans « Conservé » et dans « Données modifiées » ; l'écart avec hier se lit « sous les compteurs » et non « pour chaque compteur » ;

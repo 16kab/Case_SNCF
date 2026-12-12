@@ -1,26 +1,26 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 50, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 55, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice rouvert à 17 h 47 par Alexis (D-084), après un arrêt du chrono à 17 h 42. En cours : entrée « Analyse » au menu (D-083) et passe finale de cohérence. Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).** Chrono lancé à 14 h 34 (`temps.md`).
+**Phase : exercice terminé le 12/12 à 17 h 55, en 3 h 21 (chrono lancé à 14 h 34, `temps.md`). Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).**
 
 - Page refondue validée par Alexis (D-079 ; portrait, D-080), contrôlée deux fois (`controle/rapport-1.md`, `rapport-2.md`).
-- Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (compteurs refaits à la clôture).
+- Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (84 décisions dont 9 du Pilote, 39 prompts, 12 changements de direction).
+- Entrée « Analyse » au menu (D-083) et passe finale de cohérence (D-084) : `audit/coherence-finale.md`, `controle/rapport-3.md`, écarts corrigés par leurs propriétaires. Limite : passe faite par recherche de mots, sans relecture suivie.
 - Mise en ligne (D-081) : projet Vercel `case_sncf` (avec un tiret bas ; l'adresse, elle, s'écrit `casesncf`). Les déploiements par GitHub sont coupés dans `vercel.json` : le dépôt ne contient pas les polices. Toute mise à jour du site se fait par `vercel deploy --prod` depuis ce poste, dossier lié au projet `case_sncf`.
 - Non vérifié par personne : vraie tablette, soleil, gants, lecteur d'écran, ouverture réelle du téléphone et du mail, trois trains arrêtés au premier écran.
 
 ## Prochaine action
 
-0. En cours : entrée « Analyse » (agent 4), puis bilan et captures (agent 6) ; passe finale par l'Auditeur (`audit/coherence-finale.md`) et le Contrôleur (`controle/rapport-3.md`) ; corrections par chaque propriétaire ; dernier recomptage du Process, heure de fin, envoi en ligne.
 1. Rien ne bouge sans une demande d'Alexis. Après toute modification : commit, puis envoi par la CLI, puis vérifier en ligne qu'une police répond.
 2. Restitution, à préparer par Alexis avant l'entretien : 45 minutes dont 10 de modification en direct. Avant de montrer la page : « Réinitialiser la démonstration » ; `?heure=11:48` ou `?heure=12:32` pour choisir le moment.
 3. À dire en restitution : les limites ci-dessus ; la légende retirée (le problème 6 n'a plus de réponse à l'écran sur les définitions) ; « Délai dépassé » à 5,96:1 ; le bleu de la marque repose sur le design system WCS seul.
 
-## Points ouverts (clos au 12/12 à 17 h 42, sauf la passe finale en cours)
+## Points ouverts (tous clos au 12/12 à 17 h 55)
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
