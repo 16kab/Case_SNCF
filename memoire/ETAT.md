@@ -11,7 +11,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 En cours :
 - 2a termine le design system SNCF sur WCS « SNCF Groupe » (`tokens.css`, `design-system.md`, `specimen.html`), depuis 15 h 52 (D-053).
 - 2b a terminé (design system Artefact 3000 validé, D-046).
-- 6 a passé son point d'arrêt 1 à 15 h 48 (page 1 de l'audit montée) et continue sur la page 2 ; onze points de forme attendent Alexis (O-28).
+- 6 a passé son point d'arrêt 2 à 15 h 53 : les deux pages de l'audit sont montées, gabarit Process fait. Il attend Alexis sur R-0 à R-13 (O-28) et doit faire la page de lecture des `.md` (O-29).
 - 3 a terminé : audit validé par Alexis (D-036).
 - 4 construit la page et prépare son point 5 (statuts, soleil, gants) depuis 15 h 52. Alexis doit passer l'effort à high dans sa session.
 
@@ -32,7 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | **6 attend** (`rendus/RAPPORT.md`, rubrique 3 ; `rendus/audit.html`). R-0 plan du site ; R-1 liste numérotée ou tableau ; R-2 gravité par étiquette sans couleur ; R-3 colonne de lecture ; R-4 espace entre sections ; R-5 traits ; R-6 impression (papier blanc, corps 9 pt) ; R-7 verbatims en italique gris ; R-8 signature en Neue Montreal ; R-9 **textes condensés à relire par Alexis** ; R-10 une ligne sur ce que le prototype fait correctement. | Suivre l'agent 6 sur R-0 à R-8 et R-10. R-9 : relecture par Alexis. Réserve : 9 pt à l'impression est petit, à revoir une fois la page 2 remplie. |
+| O-28 | **6 attend** (`rendus/RAPPORT.md` ; `rendus/audit.html`). R-0 plan ; R-1 liste numérotée ; R-2 gravité par étiquette ; R-3 colonne ; R-4 espace ; R-5 traits ; R-6 corps à 9 pt à l'impression, ou bilan raccourci ; R-7 verbatims ; R-8 signature ; R-10 ligne sur ce que le prototype fait bien ; R-12 forme du bilan ; **R-9 et R-13 : textes condensés à relire par Alexis.** | Suivre l'agent 6. R-6 : garder 9 pt plutôt que couper le bilan, puisque l'écran reste la lecture principale. |
 | O-29 | Rendus : page de lecture des fichiers `.md` à la DA (D-054), demandée à l'agent 6 après la page 2 de l'audit. | À contrôler sur `ce-qui-na-pas-marche.md` et `decisions.md`, ordinateur et téléphone |
 | O-26 | Structure validée (D-049), T-8a tranché (D-052). À venir : le point 5 de l'agent 4 (statuts du métier, contraste en plein soleil, cibles avec des gants, extensions `--metier-`). | À voir à la remise |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
@@ -48,7 +48,7 @@ En cours :
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Construit la page ; point 5 (zones grises) ouvert à 15 h 52 |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
-| 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Point d'arrêt 1 passé à 15 h 48 ; monte la page 2 de l'audit ; attend Alexis sur la forme |
+| 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | **Point d'arrêt 2 à 15 h 53**, attend Alexis sur la forme et les textes ; page de lecture des `.md` à faire |
 
 ## Points d'arrêt prévus
 
