@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Tableau de Marche</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    * { outline: none !important; }
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); }
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 0.8s ease forwards; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    .card-hover { transition: all 0.4s ease; }
+    .card-hover:hover { transform: scale(1.05) translateY(-4px); box-shadow: 0 25px 50px -12px rgba(99,102,241,0.35); }
+    .gradient-text { background: linear-gradient(90deg,#6366f1,#a855f7,#ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 min-h-screen">
+
+  <!-- Sidebar -->
+  <div class="fixed left-0 top-0 h-full w-72 bg-gradient-to-b from-indigo-900 via-purple-900 to-indigo-950 text-white p-6 shadow-2xl">
+    <div class="flex items-center gap-3 mb-10">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-xl">🚂</div>
+      <span class="text-xl font-bold">RailFlow AI</span>
+    </div>
+    <div class="space-y-1 text-sm">
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/20 cursor-pointer">📊 Dashboard</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">🚆 Trains</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">🗺️ Carte réseau</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">⚠️ Incidents</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">🚃 Wagons</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">👷 Personnel</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">📦 Clients</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">📅 Planning</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">📈 Analytics</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">🌱 RSE</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">📄 Rapports</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">🔔 Notifications</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">⚙️ Settings</div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 cursor-pointer">❓ Help Center</div>
+    </div>
+    <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-gradient-to-r from-pink-500/30 to-purple-500/30 text-xs">
+      <p class="font-semibold mb-1">✨ Upgrade to Pro</p>
+      <p class="text-white/60">Débloquez les prédictions IA de retard</p>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="ml-72 p-8">
+
+    <!-- Topbar -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="relative w-96">
+        <input type="text" placeholder="Search anything..." class="w-full pl-10 pr-4 py-3 rounded-2xl glass shadow-lg text-sm border-0">
+        <span class="absolute left-3 top-3 text-gray-400">🔍</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="relative cursor-pointer w-11 h-11 rounded-full glass shadow-lg flex items-center justify-center">
+          🔔<span class="absolute -top-1 -right-1 bg-pink-500 text-white text-[10px] rounded-full px-1.5 animate-pulse">99+</span>
+        </div>
+        <div class="cursor-pointer w-11 h-11 rounded-full glass shadow-lg flex items-center justify-center">🌙</div>
+        <img src="https://i.pravatar.cc/100" class="w-11 h-11 rounded-full ring-4 ring-purple-300">
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="fade-in rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 p-10 text-white shadow-2xl mb-8 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-2xl"></div>
+      <div class="absolute right-40 bottom-0 w-40 h-40 bg-pink-300/20 rounded-full blur-xl"></div>
+      <h1 class="text-4xl font-extrabold mb-2">Welcome back, Admin! 👋</h1>
+      <p class="text-white/80 text-lg mb-6">Voici un aperçu de vos opérations ferroviaires aujourd'hui. Tout roule ! 🚀</p>
+      <div class="flex gap-3">
+        <button class="px-6 py-3 bg-white text-purple-700 rounded-xl font-semibold shadow-lg hover:scale-105 transition">📥 Exporter le rapport</button>
+        <button class="px-6 py-3 bg-white/20 rounded-xl font-semibold hover:bg-white/30 transition">Voir les insights IA ✨</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <h2 class="text-2xl font-bold gradient-text mb-4">Overview</h2>
+    <div id="kpis" class="grid grid-cols-4 gap-6 mb-8"></div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-3 gap-6 mb-8">
+      <div class="col-span-2 fade-in glass rounded-3xl p-6 shadow-xl card-hover" style="animation-delay:.6s">
+        <div class="flex justify-between mb-4">
+          <h3 class="font-bold text-gray-800">Activité 📈</h3>
+          <select class="text-xs text-gray-400 bg-transparent"><option>Aujourd'hui</option><option>7 jours</option></select>
+        </div>
+        <canvas id="activityChart" height="110"></canvas>
+      </div>
+      <div class="fade-in glass rounded-3xl p-6 shadow-xl card-hover" style="animation-delay:.7s">
+        <h3 class="font-bold text-gray-800 mb-4">Causes des retards 🥧</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Table + incidents -->
+    <div class="grid grid-cols-3 gap-6 mb-8">
+      <div class="col-span-2 fade-in glass rounded-3xl p-6 shadow-xl" style="animation-delay:.8s">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-bold text-gray-800">Trains du jour 🚆</h3>
+          <span class="text-xs text-purple-500 cursor-pointer">Voir plus →</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-gray-400 text-left">
+                <th class="py-2 pr-4">ID</th><th class="pr-4">Ligne</th><th class="pr-4">Type</th><th class="pr-4">Loco</th>
+                <th class="pr-4">Wagons</th><th class="pr-4">Tonnage</th><th class="pr-4">Départ prévu</th>
+                <th class="pr-4">Départ réel</th><th class="pr-4">Écart</th><th class="pr-4">Statut</th><th>Conducteur</th>
+              </tr>
+            </thead>
+            <tbody id="trainsTable" class="text-gray-600"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="fade-in glass rounded-3xl p-6 shadow-xl" style="animation-delay:.9s">
+        <h3 class="font-bold text-gray-800 mb-4">Derniers incidents 🔥</h3>
+        <div id="incidents" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-gray-300 py-6">© 2026 RailFlow AI — Lorem ipsum dolor sit amet. Made with 💜</p>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    // Render KPI cards
+    const kpiContainer = document.getElementById('kpis');
+    kpis.forEach((k, i) => {
+      kpiContainer.innerHTML += `
+        <div class="fade-in card-hover glass rounded-3xl p-6 shadow-xl cursor-pointer" style="animation-delay:${i * 0.08}s">
+          <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${k.color} flex items-center justify-center text-2xl shadow-lg">${k.icon}</div>
+            <span class="text-xs font-semibold text-emerald-500 bg-emerald-50 px-2 py-1 rounded-full">↑ ${k.change}</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-1">${k.title}</p>
+          <p class="text-3xl font-extrabold text-gray-800"><span class="counter" data-target="${k.value}">0</span>${k.suffix}</p>
+        </div>`;
+    });
+
+    // Animated counters
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const isFloat = target % 1 !== 0;
+      let current = 0;
+      const step = target / 80;
+      const tick = () => {
+        current += step;
+        if (current >= target) { el.textContent = isFloat ? target.toLocaleString('en-US') : target; return; }
+        el.textContent = isFloat ? current.toFixed(1) : Math.floor(current);
+        requestAnimationFrame(tick);
+      };
+      setTimeout(tick, 400);
+    });
+
+    // Trains table
+    const statusColors = {
+      "En route": "bg-emerald-100 text-emerald-700",
+      "Retard": "bg-orange-100 text-orange-700",
+      "Annulé": "bg-gray-100 text-gray-500",
+      "Bloqué": "bg-purple-100 text-purple-700",
+    };
+    document.getElementById('trainsTable').innerHTML = trains.map(t => `
+      <tr class="border-t border-gray-100 hover:bg-purple-50/50 cursor-pointer">
+        <td class="py-3 pr-4 font-mono text-gray-400">${t.id}</td>
+        <td class="pr-4 whitespace-nowrap">${t.ligne}</td>
+        <td class="pr-4">${t.type}</td>
+        <td class="pr-4">${t.loco}</td>
+        <td class="pr-4">${t.wagons}</td>
+        <td class="pr-4">${t.tonnage.toLocaleString('en-US')}</td>
+        <td class="pr-4 whitespace-nowrap">${t.depPrevu}</td>
+        <td class="pr-4 whitespace-nowrap">${t.depReel}</td>
+        <td class="pr-4">${t.ecart} min</td>
+        <td class="pr-4"><span class="px-2 py-1 rounded-full text-[10px] font-semibold ${statusColors[t.statut]}">${t.statut}</span></td>
+        <td class="whitespace-nowrap">${t.conducteur}</td>
+      </tr>`).join('');
+
+    // Incidents
+    const gravColors = { "Critique": "bg-red-500", "Haute": "bg-orange-400", "Moyenne": "bg-yellow-400", "Basse": "bg-green-400" };
+    document.getElementById('incidents').innerHTML = incidents.map(inc => `
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/60 hover:bg-white transition cursor-pointer">
+        <div class="w-2 h-10 rounded-full ${gravColors[inc.gravite]}"></div>
+        <div class="flex-1">
+          <p class="text-sm font-semibold text-gray-700">${inc.titre}</p>
+          <p class="text-xs text-gray-400">${inc.lieu} · ${inc.heure}</p>
+        </div>
+        <span class="text-[10px] text-gray-400">${inc.statut}</span>
+      </div>`).join('');
+
+    // Charts
+    new Chart(document.getElementById('activityChart'), {
+      type: 'line',
+      data: {
+        labels: activity.labels,
+        datasets: [
+          { data: activity.data, borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.15)', fill: true, tension: 0.4 },
+          { data: activity.data2, borderColor: '#ec4899', backgroundColor: 'rgba(236,72,153,0.1)', fill: true, tension: 0.4 },
+        ]
+      },
+      options: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#f1f1f1' } } } }
+    });
+
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: delayCauses.labels,
+        datasets: [{ data: delayCauses.data, backgroundColor: ['#6366f1','#a855f7','#ec4899','#f59e0b','#10b981','#06b6d4','#94a3b8'], borderWidth: 0 }]
+      },
+      options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
+    });
+  </script>
+</body>
+</html>

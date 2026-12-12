@@ -1,0 +1,44 @@
+# Ce qui n'a pas marché
+
+Le brief le demande : « Partagez aussi ce qui n'a pas marché. » Chaque entrée dit ce qui s'est passé, ce qu'on a fait à la place, et ce qu'on en retient. Rien n'est lissé.
+
+## 2026-12-12 — Préparation
+
+**1. La commande `/brainstorming` n'existait pas.**
+Alexis a ouvert la session avec `/brainstorming`, qui appartient à superpowers, pas encore installé. La commande n'a pas tourné. Le travail a continué sans elle ; elle est disponible depuis l'installation.
+*À retenir :* installer l'outillage avant de s'appuyer dessus.
+
+**2. Le brief Notion était illisible par l'outil.**
+La première lecture de la page n'a renvoyé qu'un mot : « Notion ». La page se construit dans le navigateur. Contournement : interrogation directe de l'interface publique de la page, puis copie du texte dans `case/brief.md`. Le tableau des livrables a demandé un second passage, ses cellules n'étant pas sorties au premier.
+*À retenir :* ne pas travailler sur un résumé du brief ; avoir le texte complet en local.
+
+**3. La première lecture du prototype ne montrait ni le code ni les données.**
+L'outil de lecture de pages a rendu le texte visible, sans les lignes du tableau ni les styles. Contournement : téléchargement direct de `index.html` et `data.js`.
+
+**4. taste-skill, installée puis écartée.**
+Elle faisait partie des cinq skills demandées. À la lecture, elle est écrite pour des sites vitrines : une section par écran, entrée animée, photographies, et un contrôle de fin de tour qui impose ces règles. Elle a été mise de côté pour la page métier.
+
+**5. Une affirmation du Pilote, fausse, corrigée au tour suivant.**
+Le Pilote avait d'abord laissé à taste-skill un rôle de relecture des micro-textes. Après vérification, ses listes de tics d'écriture sont en anglais uniquement : ce rôle ne tenait pas pour une interface en français. Corrigé et dit à Alexis.
+*À retenir :* vérifier avant d'attribuer un rôle à un outil, même mineur.
+
+**6. La règle d'invocation de superpowers ne convenait pas.**
+Superpowers demande d'invoquer toute skill qui pourrait s'appliquer, « même à 1 % ». Avec quatre skills de design installées, cela les aurait toutes déclenchées ensemble. Remplacée par une table « quelle skill pour quelle étape » dans `CLAUDE.md`.
+
+**7. Le dépôt GitHub introuvable par déduction.**
+Le Pilote a tenté de retrouver le dépôt à partir du nom git local : échec. Alexis a donné l'URL.
+
+**8. Une ligne de lancement donnée « par exemple », reprise dans toutes les sessions.**
+Le Pilote a donné une seule ligne de lancement, celle de l'agent 2a, en la présentant comme un exemple. Collée telle quelle, elle désignait toutes les sessions comme l'agent 2a. Alexis l'a signalé. Aucun fichier n'avait encore été écrit. Correction : `agents/LANCEMENT.md`, avec une ligne par session, qui nomme l'agent.
+*À retenir :* une consigne destinée à être copiée se donne complète, pas sous forme d'exemple à adapter.
+
+**9. Des trous dans les fiches, trouvés par les agents eux-mêmes.**
+En demandant un accusé de réception avec « toute incohérence relevée », le Pilote a reçu plusieurs corrections utiles avant le démarrage : une skill demandée dans une fiche mais absente de la table autorisée (`harden`) ; les tokens de marque et les fichiers bruts rangés hors des dossiers mis en ligne, donc introuvables une fois déployés ; personne de désigné pour les captures d'écran des échanges ; un niveau d'effort que les agents ne peuvent pas vérifier eux-mêmes.
+*À retenir :* faire relire une consigne par celui qui va l'exécuter, avant de lancer le travail.
+
+**10. Un défaut d'architecture passé inaperçu jusqu'à la dernière relecture.**
+impeccable range son contexte dans deux fichiers à la racine du projet, un seul jeu pour tout le dossier. Or le projet porte deux marques : SNCF pour la page, Artefact 3000 pour les rendus. Le Pilote avait attribué impeccable à quatre agents sans voir que le dernier aurait travaillé avec le contexte de la mauvaise marque. Trouvé en relisant le fonctionnement de la skill, avant tout démarrage. Corrigé par une règle de propriété de ces fichiers et en retirant impeccable à l'agent des rendus.
+*À retenir :* avant de confier un outil à plusieurs agents, regarder ce qu'il écrit et où.
+
+**11. Des heures notées de tête.**
+Pendant la préparation, le Pilote a daté plusieurs entrées de la mémoire sans lire l'horloge. Certaines étaient fausses de vingt à trente minutes. Sans conséquence (le chrono n'était pas lancé), mais un relevé de temps doit être exact. Corrigé au départ : toutes les heures viennent désormais de l'horloge du poste.

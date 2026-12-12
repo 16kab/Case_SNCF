@@ -1,0 +1,63 @@
+# Journal
+
+Ce qui a été fait, dans l'ordre. Une entrée par étape, datée. Les échecs vont aussi dans `ce-qui-na-pas-marche.md`.
+
+## 2026-12-12 — Préparation (hors chrono)
+
+**Lecture du case**
+- Brief Notion récupéré et copié mot pour mot dans `case/brief.md`.
+- Code source du prototype (`index.html`, `data.js`) téléchargé dans `case/prototype/`.
+
+**Skills**
+- Lecture des cinq dépôts avant installation : instructions principales, scripts lancés automatiquement, méthode d'installation recommandée.
+- Installation par copie dans `.claude/skills/`, sans modification, avec le numéro de version de chaque dépôt dans `.claude/skills-provenance.md`. Superpowers copié en entier (15 skills) parce qu'elles se renvoient les unes aux autres.
+- Choix de la copie plutôt que des plugins : aucun script automatique n'est branché, et la configuration tient entièrement dans le dossier du projet, donc dans le rendu.
+- Constat : les skills se recouvrent et se contredisent sur plusieurs points. Proposition d'une organisation en couches avec un ordre de priorité, écrite dans `CLAUDE.md`.
+
+**Équipe**
+- Proposition de cinq agents, portée à sept après la demande de rendus à la DA d'Artefact 3000 (ajout du référent 2b et de l'intégrateur 6).
+- Modèle et niveau d'effort fixés par agent, validés par Alexis.
+- `CLAUDE.md` et six fiches de mission écrits. En attente de relecture.
+
+**Outillage**
+- Vercel : CLI présente et connectée. GitHub CLI absente. Dépôt `16kab/Case_SNCF` joignable et vide.
+- Télémétrie de modern-web-guidance coupée.
+
+**Recherche d'autres skills de design** (demande d'Alexis après l'écartement de taste-skill)
+- Recherche sur GitHub par nombre d'étoiles. Relevé au 12/12 : ui-ux-pro-max (≈163 000), Hallmark (≈70 000), ux-ui-agent-skills (≈3 300), design-dna (≈2 200), color-expert (≈700).
+- Recommandation du Pilote : n'en ajouter aucune par défaut. Les deux plus étoilées doublonnent unslop ou proposent leurs propres palettes, ce qui va contre la règle des valeurs sourcées. Tranché ensuite par Alexis : `color-expert` ajoutée (D-011).
+
+**Mémoire**
+- Création de ce dossier à la demande d'Alexis.
+
+**Suite de la préparation (après le prompt 4)**
+- `color-expert` lue puis installée (textes de référence uniquement, aucun programme). Rôle borné dans `CLAUDE.md` : mesurer et vérifier, jamais choisir une couleur de marque. Fiches 4 et 5 mises à jour.
+- Collections d'Anthropic (20 skills) et de Vercel (9 skills) examinées. Anthropic : surtout des skills de documents ; `frontend-design` pousse vers une identité propre et un hero, à l'inverse d'une marque imposée ; rien à ajouter. Vercel : surtout React ; deux candidates, `web-design-guidelines` (liste de contrôle d'interface, 191 lignes) et `deploy-to-vercel`. Recommandation du Pilote : ne pas les ajouter ; soumis à Alexis.
+- `agents/LANCEMENT.md` écrit : une ligne de lancement distincte par session (voir `ce-qui-na-pas-marche.md`, point 8).
+- `memoire/SYNTHESE-BRIEF.md` écrit à la demande d'Alexis : résumé du brief, cible, objectif, décisions qui en découlent.
+- Vérifié à 13 h 26 : aucune session d'agent n'a encore écrit dans le projet.
+
+**Communication entre sessions (question d'Alexis)**
+- Vérifié à 13 h 30 : les sessions peuvent s'envoyer des messages (huit sessions ouvertes en plus du Pilote, aucune n'a encore écrit de fichier). Le Pilote n'avait prévu que l'échange par fichiers ; proposition d'un modèle mixte soumise à Alexis (voir `ETAT.md`, O-7).
+- Décision d'Alexis (D-018) : messages directs entre agents autorisés, rapport au Pilote, décisions par Alexis. Règle ajoutée à `CLAUDE.md`, section « Communication entre sessions », avec deux précautions de méthode proposées par le Pilote (isolement du Contrôleur avant son test ; pas d'idée de design envoyée au référent SNCF).
+- Vers 14 h 00 : Alexis a renommé les sessions. Le Pilote a envoyé à chacune des six son rôle, sa fiche à lire, la consigne de ne pas démarrer, et une demande d'accusé de réception. Deux sessions sans rôle restent ouvertes (`case-sncf-02`, `case-sncf-87`).
+- 14 h 05 à 14 h 15 : les six agents ont accusé réception de leur rôle. Aucun n'a rien écrit ni recherché sous l'ancienne consigne 2a. Modèles confirmés par les sessions (2a, 2b, 5, 6 sur Opus 5.5 ; 3 et 4 sur Fable 5.2) ; aucun agent ne peut voir son niveau d'effort, à vérifier par Alexis.
+- Questions simples réglées par le Pilote (D-018) : bandeau « témoin, ne pas utiliser » sur `00-reflexes.md` ; lecture du brief au signal seulement ; l'Auditeur propose les dimensions de capture, le device reste à Alexis ; un seul `RAPPORT.md` pour l'agent 4 ; `color-expert` dès la phase A, en mesure ; ordre de travail de l'agent 6.
+- Corrections issues des accusés : `harden` manquait dans la table des skills de `CLAUDE.md` (relevé par l'agent 4) ; fiches 4 et 6 précisées.
+- Remontés à Alexis : valeurs de marque « observation seule » dans les tokens (2a) ; fichiers hors des dossiers déployés (4 et 6) ; qui fait les captures des échanges (6).
+
+**Dernière passe sur l'architecture (demande d'Alexis, vers 14 h 30)**
+- Relecture croisée de `CLAUDE.md`, des fiches et de la mémoire : chemins cités, skills citées contre skills installées, cohérence des points d'arrêt.
+- Défaut trouvé et corrigé : impeccable écrit `PRODUCT.md` et `DESIGN.md` à la racine du projet. Sans règle, le premier agent à l'invoquer les aurait créés à sa façon, et le site de rendus (DA Artefact 3000) aurait hérité du contexte de la page SNCF. Règle ajoutée à `CLAUDE.md` : `PRODUCT.md` par l'Auditeur, une fois, validé par Alexis ; `DESIGN.md` par l'agent 4 seulement ; l'agent 6 n'invoque pas impeccable.
+- Autres corrections : fiche du Pilote écrite (`agents/1-pilote.md`), avec la préparation de la restitution, que personne ne portait ; `agents/LANCEMENT.md` réécrit (il décrivait encore les lignes à coller) ; exception du Contrôleur dans le format de remise ; `systematic-debugging` ajoutée à la table des skills ; dimensions de capture partagées entre les agents 3, 4 et 5 ; convention de noms commune pour les deux fichiers de tokens.
+- Alexis a fermé les deux sessions sans rôle.
+- Décisions d'Alexis D-019 (ordre de recherche des sources SNCF, valeurs observées admises sur validation) et D-020 (un design system par référent). Fiches 2a et 2b réécrites avec une étape 6 et un troisième point d'arrêt ; fiches 4 et 6, fiche du Pilote, `LANCEMENT.md` et `CLAUDE.md` alignés. Séparation posée par le Pilote : ce que la marque fournit vit dans `brand/`, ce qu'on ajoute pour l'outil métier vit dans `design/`.
+- Décisions D-021 à D-026. Au titre de la latitude donnée par Alexis (D-025), le Pilote a simplifié la mise en ligne : un seul projet Vercel depuis la racine, plus de script de copie (`vercel.json`, `.vercelignore`, `.gitignore` préparés ; rien n'est déployé ni poussé). Convention de noms des variables écrite dans `CLAUDE.md` pour que les référents n'aient pas à l'attendre. Fiches 2a, 2b, 4, 6 et fiche du Pilote alignées.
+- Signalé à Alexis : un dépôt public rend visibles par tous le brief d'Artefact recopié, le prototype et la solution.
+
+## 2026-12-12 — Exercice (chrono lancé à 14 h 34)
+
+**Étape 1 — Marques et audit**
+- 14 h 34 : départ donné par Alexis. Message de départ envoyé aux agents 2a, 2b et 3, avec la consigne de relire `CLAUDE.md` et leur fiche (modifiés depuis leur accusé de réception) et un repère de temps pour leur premier point d'arrêt.
+- Dépôt git initialisé et relié à `16kab/Case_SNCF` ; licences des skills copiées dans `.claude/skills-licences/`.
+- Correction : plusieurs heures notées plus haut dans ce journal et dans `ETAT.md` pendant la préparation étaient estimées par le Pilote, pas lues à l'horloge, et certaines étaient fausses de vingt à trente minutes. À partir du départ, toutes les heures viennent de l'horloge du poste.

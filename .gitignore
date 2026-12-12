@@ -1,0 +1,11 @@
+# Skill écartée (38 Mo, non utilisée) : citée dans .claude/skills-provenance.md
+.claude/skills/design-taste-frontend/
+
+# Réglages locaux et liaisons d'outils
+.claude/settings.local.json
+.vercel/
+.impeccable/config.local.json
+
+# Divers
+node_modules/
+*.log

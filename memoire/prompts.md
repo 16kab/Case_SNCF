@@ -1,0 +1,141 @@
+# Prompts clés
+
+Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frappe comprises), avec ce qu'elles ont changé. Le brief demande les « prompts clés » ; les captures d'écran des échanges sont à faire par Alexis depuis ses sessions.
+
+## Session Pilote — 2026-12-12
+
+### Prompt 1 — cadrage
+
+> /brainstorming on va débuter un case suite à un entretien avec Artefact 3000.
+>
+> Phase 1 :
+> Préliminaires : avoir d'installer les skills taste-skill, superpower, impeccable, modern-web-guidance, unslop.
+> Voici les liens de chacun :
+> https://github.com/heydamir/unslop.git
+> https://github.com/GoogleChrome/modern-web-guidance.git
+> https://github.com/Leonxlnx/taste-skill.git
+> https://github.com/obra/superpowers.git
+> https://github.com/pbakaus/impeccable.git
+>
+> Le but ici est d'avoir une organisation de skills qui s'auto complète, comme un puzzle, qui fonctionne les uns avec les autres et non séparement. Unslop prendra le dessus sur la partie ai slop que couvre aussi impeccable.
+>
+> Propose moi un plan détaillé de comment tu comptes organiser les skills et les utiliser.
+>
+> Phase 2 :
+> Créer une équipe d'agents spécialisés uniquement pour ce projet. Voici le case ainsi que la maquette : https://studio3000.notion.site/Case-design-41b386dbfd7a8021a576dfe15e6bb7b5
+> https://cmaillotartefact.github.io/tableau-de-marche/
+>
+> Tu vas me citer tous les agents nécessaires et je t'ouvrirai des sessions pour chacun.
+>
+> Ensuite on parlera du case
+
+*Ce que ça a changé :* l'exigence « comme un puzzle » et la priorité donnée à unslop ont conduit à l'organisation en couches et à l'ordre de priorité de `CLAUDE.md`.
+
+### Prompt 2 — remise en question et exigences
+
+> pq taste skill est en banc de touche ? c'est quoi l'utilité réelle de ce skill ?
+>
+> [citation des deux points techniques sur impeccable et modern-web-guidance] . Ca veut dire quoi ?
+>
+> C'est aussi à toi de définir le modele de chaque agent et son niveau de réflexion.
+>
+> Aussi, chaque résultat, décision, je veux la voir et trancher.
+>
+> Qaund je commencerai à vraiment travailler dessus, il faudra s'occuper de soit lancer un timer soit comme t'as dit le git init.
+> J'aimerai donner le prototype sur vercel, y'a déjà un git case_sncf qui existe dans mon profil. Et le reste des rendus je veux qu'il soit à la DA de artefact, donc il faudrait aussi aller chercher tous les référencements de leur marque, du site internet, voir si y'a pas une DA ou charte graphique qui existe, et je veux leur livrer aussi dans un vercel
+
+*Ce que ça a changé :* la question sur taste-skill a fait apparaître une erreur du Pilote (voir `ce-qui-na-pas-marche.md`, point 5). « Je veux la voir et trancher » est devenu la règle 1 de `CLAUDE.md`. La demande de rendus à la DA d'Artefact a ajouté deux agents.
+
+### Prompt 3 — décisions
+
+> url git : https://github.com/16kab/Case_SNCF
+> dans le cas de taste-skill, on peut ne pas l'utiliser alors, vois tu d'autres skills de design qui ont bcp d'étoiles sur github pouvant nous etre utiles ?
+>
+> On garde la da de artefact3000 et non de studio
+>
+> 1. banc de touche
+> 2. coupe stp
+> 3. on accepte
+> 4. c'est validés je t'ai créé les sessions
+> 5. non
+> 6. l'url je te l'ai donné plus haut et c'est privé la
+>
+> Aussi, créé toi un dossier mémoire qui te permettra de tout suivre sans te perdre. Je te laisse le construire pour que tu sois autonome, qu'il soit à jour le plus rapidement possible, pour que tu n'oublies rien de ce que tu fais
+
+*Ce que ça a changé :* décisions D-002 à D-008 du registre ; création du dossier `memoire/`.
+
+### Prompt 4 — décisions et synthèse
+
+> 1. examine celle d'anthropic et vercel aussi, et ajoute color-exeprt, ca pourra servir.
+> 2. j'ai pas compris
+> 3. oui ok
+> 4. oui tu peux
+> 5. oui
+> 6. je leur enverrai le plus rapidement possible
+>
+> Aussi, faudrait aussi faire un résumé du brief qu'ils ont donné, la cible, l'objectif, nos décisions suite à ca
+
+*Ce que ça a changé :* décisions D-011 à D-015 ; création de `SYNTHESE-BRIEF.md`. Le « j'ai pas compris » a obligé le Pilote à reformuler la question sur l'ordre de priorité entre skills.
+
+### Prompt 5 — correction en cours de route
+
+> t'as désigné toutes les sessions comme l'agent 2a par contre, ca va pas
+
+*Ce que ça a changé :* une ligne de lancement par session (`agents/LANCEMENT.md`).
+
+### Prompt 6 — remise en question de l'organisation
+
+> et pq aucune session ne se parle entre elle ? c'est quoi le but derrière ? ca serait pas mieux de communiquer au contraire?
+>
+> Oui ca me convient.
+> On s'en passe
+
+*Ce que ça a changé :* décisions D-016 et D-017. La question a conduit le Pilote à vérifier que les sessions peuvent se parler, et à proposer des messages directs en plus des fichiers.
+
+### Prompt 7 — règle de communication
+
+> ce qui est possible : chaque agent peut discuter entre eux et faire son rapport au pilote, mais chaque étape clé et décision sur le projet doit passer par moi. mais les questions banales je m'en fiche.
+>
+> je t'ai renommé chaque agent, à toi de leur donner leur bon role, demande un msg en retour
+
+*Ce que ça a changé :* décision D-018 ; section « Communication entre sessions » de `CLAUDE.md` ; attribution des rôles par message du Pilote, avec accusé de réception.
+
+### Prompt 8 — dernière vérification
+
+> qui fera les captures d'écrans ?
+> j'ai fermé les sessions.
+>
+> Fait une dernière passe pour check l'architecture du groupe de travail, des md
+
+*Ce que ça a changé :* la relecture a trouvé le défaut décrit au point 10 de `ce-qui-na-pas-marche.md`, et a fait écrire la fiche du Pilote.
+
+### Prompt 9 — design system et sources
+
+> les captures d'écrans de mes échanges sont demandées dans le notion ??
+> Aussi, le référrent artefact et sncf doivent créer un design system avec ce qu'ils ont pu récupérer évidemment
+>
+> 1. oui, mais on ira d'abortd regarder si y'a pas la charte graphique de la sncf quelque part, sinon construction via un scan du code des différent site de la sncf (mieux, s'ils ont des outils internes a dispo)
+> 2. c'est quoi ces fichiers la
+> 3. c'est quoi ta recommandation
+> 4.
+> 5.
+
+*Ce que ça a changé :* décisions D-019 et D-020. Les référents ne s'arrêtent plus au référentiel : ils livrent un design system. L'ordre de recherche des sources est fixé par Alexis.
+
+### Prompt 10 — latitude donnée au Pilote
+
+> si tu préconises des meilleures instructions, une meilleure facon de faire, tu peux
+>
+> j'ai passé le git en public
+> Gardons les précautions alors
+> je vais les prendre alors; et ok pour la répartition du temps, c'est qu'une estimation dans tous les cas
+
+*Ce que ça a changé :* décisions D-021 à D-026. Le Pilote a remplacé les deux déploiements et le script de copie par un seul déploiement depuis la racine.
+
+### Prompt 11 — départ
+
+> c'est pas grave si c'est public
+>
+> C'est parti, on commence l'exercice
+
+*Ce que ça a changé :* décisions D-027 et D-028. Chrono lancé à 14 h 34.
