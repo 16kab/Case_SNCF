@@ -329,4 +329,4 @@ Ce que ça a changé : Alexis prend l'option du Contrôleur contre celle du Pilo
 > 4. B
 > 5. on ne l'enregistre pas
 
-Ce que ça a changé : le bouton rouge demandé à 16 h 52 est retiré une fois vu à l'écran (D-074) ; l'audit reçoit un verdict d'ensemble écrit par Alexis (D-075).
+Ce que ça a changé : le bouton rouge demandé à 16 h 51 est retiré une fois vu à l'écran (D-074) ; l'audit reçoit un verdict d'ensemble écrit par Alexis (D-075).

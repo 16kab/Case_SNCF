@@ -136,6 +136,15 @@ Il n'y a ni P0 ni nouveau P1. Les P1 déjà connus restent M1 (en correction) et
 6. m1 (texte du train qui ne descend plus) et m4 (« SNCF Groupe »).
 7. Trois trains arrêtés dans le premier écran de la tablette. **Aucune heure du scénario ne les montre** : `data.js:97-105` ne superpose jamais plus de deux arrêts (09 h 12 à 12 h 30 avec 11 h 20 à 13 h 10, puis 20 h 00 à 22 h 20 avec 21 h 30 à 22 h 30). Pour le vérifier, il faut ajouter un arrêt dans la copie de la page chargée en mémoire, sans toucher aux fichiers, et le dire comme tel. Sinon, le point reste « non vérifié ».
 
+## Décisions d'Alexis (transmises par le Pilote, 12/12/2026)
+
+- Constats envoyés à l'agent 4 : N1, N2, N3, N4, avec M1, m1 et m4. N5 n'est pas retenu, il est noté pour la restitution ; N6 non plus, c'est la forme de `wcs-badge`.
+- **Délai dépassé** : « ok remet le bouton en bleu mais laisse le texte en rouge en dessous ». À vérifier : bouton bleu ordinaire, mention rouge dessous, plus aucun rôle `--metier-bouton-critique-*`.
+- **Bouton de contact** : il vaut aussi pour le train annulé. N1 doit disparaître de lui-même ; à vérifier sur l'alignement des colonnes.
+- **M2** : option (a), le 7:1 vise le train, l'échéance et le bouton ; c'est à écrire dans `conception.md` et `DESIGN.md`. À constater, pas à remesurer.
+- **Pied de page** : il reste clair. Il ne passe plus par les rôles `--couleur-pied-*`, que 2a aligne sur `wcs-footer` (foncé). À vérifier : le pied n'a pas viré au foncé.
+- **Rapport chez Impeccable** : « on ne l'enregistre pas ».
+
 ## Ce qui n'a pas marché
 
 - **Premier lancement du détecteur sur les seules sources** : il ne fait alors que de la recherche de motifs et ne trouve presque rien. Relancé sur la page rendue (URL `file://`), où il trouve les vrais constats.
