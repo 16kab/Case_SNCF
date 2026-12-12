@@ -182,10 +182,13 @@ const e = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&am
 const icone = (nom) => `<span class="icone" aria-hidden="true">${nom}</span>`;
 // Étiquette de statut : une forme (design/extensions.css), une icône et un mot. Jamais la couleur seule.
 const etiquette = (forme, nomIcone, texte) => `<span class="etiquette etiquette-${forme}">${icone(nomIcone)}${texte}</span>`;
+// Sens d'une comparaison à hier : une information, pas une alerte (Alexis, 12/12 à 16 h 24).
+// Une petite icône et un mot dans la ligne, sans fond ni contour.
+const sens = (forme, nomIcone, texte) => `<span class="sens sens-${forme}">${icone(nomIcone)}${texte}</span>`;
 const SENS = {
-  degradation: ['critique-clair', 'error_outline', 'Dégradation'],
-  amelioration: ['succes', 'check_circle', 'Amélioration'],
-  stable: ['neutre', 'drag_handle', 'Stable'],
+  degradation: ['degradation', 'error_outline', 'Dégradation'],
+  amelioration: ['amelioration', 'check_circle', 'Amélioration'],
+  stable: ['stable', 'drag_handle', 'Stable'],
 };
 const GRAVITE = {
   Critique: ['critique-plein', 'error'],
@@ -198,7 +201,7 @@ function gabaritCompteur(c) {
   return `<li class="compteur">
     <p class="compteur-nom">${e(c.nom)}</p>
     <p class="compteur-valeur">${e(c.valeur)}${c.rapport ? ` <span class="compteur-rapport">${e(c.rapport)}</span>` : ''}</p>
-    <p class="compteur-hier">${c.sens ? `${etiquette(...SENS[c.sens])} ` : ''}${e(c.texte)}</p>
+    <p class="compteur-hier">${c.sens ? sens(...SENS[c.sens]) : ''}<span>${e(c.texte)}</span></p>
   </li>`;
 }
 
@@ -225,13 +228,13 @@ function gabaritAction(s) {
   const bouton = (action, texte, classe, extra = '') =>
     `<button type="button" class="bouton ${classe}" data-action="${action}" data-train="${id}" data-cle="${action}-${id}"${extra}>${texte}</button>`;
   const echeance = info.etat === 'depasse'
-    ? `<p class="echeance">${etiquette('critique-plein', 'error', 'Délai dépassé')} depuis ${duree(-info.reste)}<br><span class="echeance-detail">Limite : ${heure(info.limite)}</span></p>`
-    : `<p class="echeance">Reste ${duree(info.reste)}<br><span class="echeance-detail">pour prévenir le client, avant ${heure(info.limite)}</span></p>`;
+    ? `<p class="echeance">${etiquette('critique-plein', 'error', 'Délai dépassé')} <span class="echeance-detail">depuis ${duree(-info.reste)}, limite ${heure(info.limite)}</span></p>`
+    : `<p class="echeance"><span class="echeance-reste">Reste ${duree(info.reste)}</span> <span class="echeance-detail">avant ${heure(info.limite)}</span></p>`;
 
   if (info.etat === 'prevenu') {
-    return `<p class="prevenu">${etiquette('succes', 'check_circle', 'Client prévenu')}<br>
-      <span class="echeance-detail">par ${e(info.par)} à ${heure(info.a)}, ${duree(info.apres)} après l'arrêt</span></p>
-      ${bouton('annuler', 'Pas prévenu, corriger', 'bouton-discret', ` aria-label="Corriger : le client de ${id} n\'a pas été prévenu"`)}`;
+    return `<p class="prevenu">${etiquette('succes', 'check_circle', `Client prévenu à ${heure(info.a)}`)}<br>
+      <span class="echeance-detail">par ${e(info.par)}, ${duree(info.apres)} après l'arrêt</span></p>
+      ${bouton('annuler', 'Pas prévenu', 'bouton-discret', ` aria-label="Pas prévenu : le client de ${id} n\'a pas été prévenu"`)}`;
   }
   if (info.etat === 'en-cours') {
     return `${echeance}
@@ -253,9 +256,9 @@ function gabaritArrete(s) {
   return `<li class="arret">
     <div class="arret-texte">
       <p class="arret-train">${e(train.id)} · ${e(train.de)} → ${e(train.vers)}</p>
-      <p>${e(train.marchandise)} · client : ${e(client.nom)}</p>
-      <p>${etiquette('critique-plein', 'error', `Arrêté depuis ${duree(info.depuis)}`)} ${e(arret.lieu)}, arrêt à ${heure(minutes(arret.debut))}</p>
-      <p>${e(incident.titre)}, à ${e(incident.lieu)}</p>
+      <p class="arret-etat">${etiquette('critique-plein', 'error', `Arrêté depuis ${heure(minutes(arret.debut))}`)} <span>${e(arret.lieu)}</span></p>
+      <p class="arret-detail">Client : <b>${e(client.nom)}</b> · ${e(train.marchandise)}</p>
+      <p class="arret-detail">${e(incident.titre)}, à ${e(incident.lieu)}</p>
     </div>
     <div class="arret-action">${gabaritAction(s)}</div>
   </li>`;

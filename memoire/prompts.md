@@ -269,3 +269,9 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > pour la rubrique train arrétés, je veux un bandeau plus foncé, pour vrm différencié
 
 *Ce que ça a changé :* décision D-064. Les seuils pensés pour les gants et le soleil avaient grossi tout le bloc de la même façon ; Alexis demande de hiérarchiser, et ramène la comparaison à hier au rang d'information.
+
+### Prompt 27 — un process lisible, et des fichiers qui ne se contredisent pas
+
+> en parralèle, retravaille tout l'onglet process pour qu'il soit plus digeste à lire, et meme les .md à l'intérieur des fois disent des choses qui se contredisent dans un autre .md. Donc fait une passe sur l'ensemble
+
+*Ce que ça a changé :* décision D-065. Avec six sessions qui écrivent chacune dans leur dossier et plusieurs décisions renversées, des fichiers décrivaient encore un état dépassé. Une passe de cohérence est ajoutée avant la remise.

@@ -333,7 +333,7 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 - Le fil de fer est écrit à la main, sans recherche modern-web-guidance : il sera jeté.
 - Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures s'écrit en phase B.
 
-## 8. Ce que la construction a changé (12/12/2026, 16 h 12)
+## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprise de 16 h 24 comprise)
 
 Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page construite s'en écarte sur les points suivants ; aucun ne touche à une décision d'Alexis.
 
@@ -347,13 +347,16 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 | Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |
 | Boutons | 64 px et 56 px | Au doigt : 80 px pour le parcours « Prévenir le client », 56 px pour le reste ; à la souris : 48 px | Z-4, option C |
 | Scénario | Parcours de 50 à 150 min, 38 trains ajoutés hors du créneau du prototype | Parcours de 70 à 210 min ; 4 des 38 trains ajoutés partent entre 9 h 40 et 11 h 15 ; relevé de la veille réécrit | À 11 h 48 la page ne montrait que 4 trains en circulation et aucun en retard |
-| Retour en arrière après « Client prévenu » | Bouton « Annuler » | « Pas prévenu, corriger », en bouton discret | Remarque du Pilote, 16 h 14 : « Annuler » ne disait pas ce qu'il annulait et pesait autant que l'action principale |
-| Lieu d'un train arrêté | « Arrêté depuis 28 min à Messac-Guipry, depuis 11 h 20 » | « Arrêté depuis 28 min », puis « Messac-Guipry, arrêt à 11 h 20 » | Même remarque : deux « depuis » dans la même ligne |
+| Retour en arrière après « Client prévenu » | Bouton « Annuler » | « Pas prévenu », en bouton discret | Remarque du Pilote, 16 h 14, puis Alexis, 16 h 24 : « Enleve le ",corriger" » |
+| Ligne d'un train arrêté | Tout le texte à la même taille | Trois niveaux : train, « Reste 32 min » et bouton ; étiquette « Arrêté depuis 11 h 20 » et lieu ; client, marchandise et cause en texte secondaire | Alexis, 16 h 24 : « La hiérarchisation de l'info est pas bonne du tout » |
+| Durée de l'arrêt | « Arrêté depuis 28 min » | Retirée : l'étiquette donne l'heure d'arrêt, la colonne de droite le temps qui reste et l'heure limite | La même information était écrite quatre fois |
+| Comparaison à hier | Étiquette de sens en pastille | Un mot et une petite icône, sans fond ni contour | Alexis, 16 h 24 : « ca reste de l'information donc ca doit etre plus petit » |
+| Titre du bloc des trains arrêtés | Titre sur fond clair, contour gris | En-tête en aplat foncé, texte clair, contour de la même couleur | Alexis, 16 h 24 : « je veux un bandeau plus foncé » |
 
 Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 
 | Format | Entièrement visible à l'ouverture, à 11 h 48 |
 |---|---|
-| Tablette paysage 1194 × 834 | Bandeau, compteurs (236 px), trains arrêtés (665 px), incidents ouverts (607 px). Avec trois trains arrêtés : 834 px, au pixel près |
-| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (391 px), trains arrêtés (1041 px) |
-| Écran 24″ 1920 × 1080 | Toute la page (998 px) |
+| Tablette paysage 1194 × 834 | Bandeau, compteurs (219 px), trains arrêtés (571 px), incidents ouverts (590 px). Avec trois trains arrêtés : 713 px (834 avant la reprise de 16 h 24) |
+| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (950 px) |
+| Écran 24″ 1920 × 1080 | Toute la page (971 px) |

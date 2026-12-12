@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 16:18:57",
+  "date": "12/12/2026 16:32:12",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -43,7 +43,7 @@
     {
       "essai": "« Téléphone » : la page reste ouverte et note l'appel",
       "resultat": "réussi",
-      "constat": "Reste 32 minpour prévenir le client, avant 12 h 20 Appel lancé à 11 h 48 Client prévenu Pas joint, réessayer"
+      "constat": "Reste 32 min avant 12 h 20 Appel lancé à 11 h 48 Client prévenu Pas joint, réessayer"
     },
     {
       "essai": "le décompte continue pendant l'appel",
@@ -63,12 +63,12 @@
     {
       "essai": "« Mail » : la page note le mail ouvert",
       "resultat": "réussi",
-      "constat": "Reste 32 minpour prévenir le client, avant 12 h 20 Mail ouvert à 11 h 48 Client prévenu Pas joint, réessayer"
+      "constat": "Reste 32 min avant 12 h 20 Mail ouvert à 11 h 48 Client prévenu Pas joint, réessayer"
     },
     {
       "essai": "« Client prévenu » : la ligne le dit, avec le moyen et l'heure",
       "resultat": "réussi",
-      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Pas prévenu, corriger"
+      "constat": "check_circleClient prévenu à 11 h 48 par mail, 28 min après l'arrêt Pas prévenu"
     },
     {
       "essai": "le titre passe à « clients prévenus »",
@@ -83,17 +83,17 @@
     {
       "essai": "après rechargement, le client reste prévenu",
       "resultat": "réussi",
-      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Pas prévenu, corriger"
+      "constat": "check_circleClient prévenu à 11 h 48 par mail, 28 min après l'arrêt Pas prévenu"
     },
     {
       "essai": "si le jour a changé, la mémoire est effacée",
       "resultat": "réussi",
-      "constat": "Reste 32 minpour prévenir le client, avant 12 h 20Prévenir le client"
+      "constat": "Reste 32 min avant 12 h 20Prévenir le client"
     },
     {
-      "essai": "« Annuler » sur un client prévenu par le scénario : délai dépassé affiché",
+      "essai": "« Pas prévenu » sur un client prévenu par le scénario : délai dépassé affiché",
       "resultat": "réussi",
-      "constat": "errorDélai dépassé depuis 1 h 36Limite : 10 h 12Prévenir le client"
+      "constat": "errorDélai dépassé depuis 1 h 36, limite 10 h 12Prévenir le client"
     },
     {
       "essai": "le titre compte deux clients à prévenir",
@@ -138,7 +138,7 @@
     {
       "essai": "12:32 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40346 · Rennes → Saint-Nazaire Granulats · client : Carrières du Couesnon errorArrêté depuis 1 h 12 Messac-Guipry, arrêt à 11 h 20 Signalisation HS - PN 214,"
+      "constat": "LO-40346 · Rennes → Saint-Nazaire errorArrêté depuis 11 h 20 Messac-Guipry Client : Carrières du Couesnon · Granulats Signalisation HS - PN 214, à Savenay error"
     },
     {
       "essai": "12:32 : pas de débordement horizontal",
@@ -148,7 +148,7 @@
     {
       "essai": "21:48 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40456 · Tours → Le Mans Automobiles · client : Logistique Auto Maine errorArrêté depuis 1 h 48 Château-du-Loir, arrêt à 20 h 00 Rail cassé, à Château-du-Loir"
+      "constat": "LO-40456 · Tours → Le Mans errorArrêté depuis 20 h 00 Château-du-Loir Client : Logistique Auto Maine · Automobiles Rail cassé, à Château-du-Loir errorDélai dépa"
     },
     {
       "essai": "21:48 : pas de débordement horizontal",
@@ -174,7 +174,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "16 h 18"
+      "constat": "16 h 32"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -214,7 +214,7 @@
           "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "survol": {
           "texte": "rgb(255, 255, 255)",
@@ -222,7 +222,7 @@
           "contraste": 14.05,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "appui": {
           "texte": "rgb(255, 255, 255)",
@@ -230,7 +230,7 @@
           "contraste": 17.16,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "focus": {
           "texte": "rgb(255, 255, 255)",
@@ -238,7 +238,7 @@
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         }
       }
     },
@@ -257,7 +257,7 @@
           "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "survol": {
           "texte": "rgb(0, 45, 81)",
@@ -265,7 +265,7 @@
           "contraste": 13.28,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "appui": {
           "texte": "rgb(0, 29, 51)",
@@ -273,7 +273,7 @@
           "contraste": 15.17,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "focus": {
           "texte": "rgb(0, 56, 101)",
@@ -281,7 +281,7 @@
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         }
       }
     },
@@ -463,7 +463,7 @@
       "constat": "2px dashed rgb(0, 45, 81)"
     },
     {
-      "essai": "états : Bouton discret « Pas prévenu, corriger » — texte lisible dans tous les états (4,5:1 au moins)",
+      "essai": "états : Bouton discret « Pas prévenu » — texte lisible dans tous les états (4,5:1 au moins)",
       "resultat": "réussi",
       "constat": {
         "repos": {
@@ -472,7 +472,7 @@
           "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         },
         "survol": {
           "texte": "rgb(0, 45, 81)",
@@ -480,7 +480,7 @@
           "contraste": 13.28,
           "contour": null,
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         },
         "appui": {
           "texte": "rgb(0, 29, 51)",
@@ -488,7 +488,7 @@
           "contraste": 15.17,
           "contour": null,
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         },
         "focus": {
           "texte": "rgb(0, 56, 101)",
@@ -496,12 +496,12 @@
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         }
       }
     },
     {
-      "essai": "états : Bouton discret « Pas prévenu, corriger » — contour de focus visible",
+      "essai": "états : Bouton discret « Pas prévenu » — contour de focus visible",
       "resultat": "réussi",
       "constat": "2px dashed rgb(0, 45, 81)"
     },
@@ -566,13 +566,13 @@
           "texte": "callTéléphone02 61 91 00 25",
           "parcours": true,
           "h": 80,
-          "l": 288
+          "l": 272
         },
         {
           "texte": "mailMailmessage déjà rédigé",
           "parcours": true,
           "h": 80,
-          "l": 288
+          "l": 272
         }
       ]
     },
@@ -587,7 +587,7 @@
       "constat": [
         16,
         16,
-        130
+        88
       ]
     },
     {
@@ -595,11 +595,11 @@
       "resultat": "réussi",
       "constat": {
         "trains": 3,
-        "bas_du_bloc": 834,
+        "bas_du_bloc": 713,
         "bas_de_chaque_train": [
-          471,
-          640,
-          832
+          425,
+          567,
+          711
         ],
         "fenetre": 834
       }
@@ -620,7 +620,7 @@
           "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "survol": {
           "texte": "rgb(255, 255, 255)",
@@ -628,7 +628,7 @@
           "contraste": 14.05,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "appui": {
           "texte": "rgb(255, 255, 255)",
@@ -636,7 +636,7 @@
           "contraste": 17.16,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "focus": {
           "texte": "rgb(255, 255, 255)",
@@ -644,7 +644,7 @@
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         }
       }
     },
@@ -657,7 +657,7 @@
           "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "survol": {
           "texte": "rgb(0, 45, 81)",
@@ -665,7 +665,7 @@
           "contraste": 13.28,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "appui": {
           "texte": "rgb(0, 29, 51)",
@@ -673,7 +673,7 @@
           "contraste": 15.17,
           "contour": null,
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         },
         "focus": {
           "texte": "rgb(0, 56, 101)",
@@ -681,7 +681,7 @@
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 288
+          "largeur": 272
         }
       }
     },
@@ -834,7 +834,7 @@
       }
     },
     {
-      "element": "Bouton discret « Pas prévenu, corriger »",
+      "element": "Bouton discret « Pas prévenu »",
       "etats": {
         "repos": {
           "texte": "rgb(0, 56, 101)",
@@ -842,7 +842,7 @@
           "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         },
         "survol": {
           "texte": "rgb(0, 45, 81)",
@@ -850,7 +850,7 @@
           "contraste": 13.28,
           "contour": null,
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         },
         "appui": {
           "texte": "rgb(0, 29, 51)",
@@ -858,7 +858,7 @@
           "contraste": 15.17,
           "contour": null,
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         },
         "focus": {
           "texte": "rgb(0, 56, 101)",
@@ -866,7 +866,7 @@
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 205
+          "largeur": 138
         }
       }
     },
@@ -949,13 +949,13 @@
       "texte": "Prévenir le client",
       "parcours": true,
       "h": 48,
-      "l": 288
+      "l": 272
     },
     {
-      "texte": "Pas prévenu, corriger",
+      "texte": "Pas prévenu",
       "parcours": false,
       "h": 48,
-      "l": 205
+      "l": 138
     },
     {
       "texte": "LO-40330\n      Angers → Saum",
@@ -1053,25 +1053,25 @@
       "texte": "callTéléphone02 61 91 00 25",
       "parcours": true,
       "h": 80,
-      "l": 288
+      "l": 272
     },
     {
       "texte": "mailMailmessage déjà rédigé",
       "parcours": true,
       "h": 80,
-      "l": 288
+      "l": 272
     },
     {
       "texte": "Retour",
       "parcours": false,
       "h": 56,
-      "l": 288
+      "l": 272
     },
     {
-      "texte": "Pas prévenu, corriger",
+      "texte": "Pas prévenu",
       "parcours": false,
       "h": 56,
-      "l": 224
+      "l": 149
     },
     {
       "texte": "LO-40330\n      Angers → Saum",
@@ -1130,11 +1130,11 @@
   ],
   "troisTrainsArretes": {
     "trains": 3,
-    "bas_du_bloc": 834,
+    "bas_du_bloc": 713,
     "bas_de_chaque_train": [
-      471,
-      640,
-      832
+      425,
+      567,
+      711
     ],
     "fenetre": 834
   }

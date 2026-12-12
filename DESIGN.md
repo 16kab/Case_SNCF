@@ -24,7 +24,7 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 ### Règles
 
 - **Un statut n'est jamais une couleur seule.** Il porte toujours un mot et une icône.
-- **Le rouge plein est rare** : train arrêté, délai dépassé, incident critique. La version claire sert aux incidents de gravité haute et à la comparaison « Dégradation ».
+- **Le rouge plein est rare** : train arrêté, délai dépassé, incident critique. La version claire sert aux incidents de gravité haute. La comparaison à hier (« Dégradation », « Amélioration », « Stable ») est une information, pas une alerte : un mot et une petite icône dans la ligne, sans fond ni contour (`--metier-sens-*`).
 - **Pas d'aplat ambre.** C'est le couple qui s'efface le premier au reflet. Le retard est en étiquette claire, texte foncé.
 - **Pas de vert pour « à l'heure ».** Le vert n'apparaît que comme icône : client prévenu, incident résolu, amélioration.
 - **Deux valeurs de la marque ne sont jamais employées en texte ni en icône** : le vert `--couleur-succes` et l'ambre `--couleur-avertissement`, qui échouent au contraste sur blanc.
@@ -49,7 +49,7 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 
 ## Profondeur
 
-Aucune ombre : la marque n'en a plus. Les blocs se distinguent par un filet (`--bordure-fine`, `--couleur-bordure`), un titre sur `--couleur-surface-secondaire` et l'espace entre eux. Le bloc des trains arrêtés a un contour plus marqué (`--bordure-moyenne`, `--metier-contour-action`).
+Aucune ombre : la marque n'en a plus. Les blocs se distinguent par un filet (`--bordure-fine`, `--couleur-bordure`), un titre sur `--couleur-surface-secondaire` et l'espace entre eux. Le bloc des trains arrêtés est le seul à porter un en-tête en aplat foncé, texte clair, et un contour de la même couleur (`--metier-entete-action-fond`, `--metier-entete-action-texte`, `--bordure-moyenne`).
 
 Aucun bandeau, carte ou alerte ne porte de filet d'accent épais sur un côté (décision D-045).
 
@@ -67,7 +67,7 @@ Chaque composant reprend un composant WCS, lu dans son code. L'étiquette de sta
 | Bandeau | `wcs-header` | Fond blanc, filet bas, logo, nom de l'outil, menu, date et heure |
 | Menu | `wcs-tabs` | Trait sous la page courante ; une entrée sans page répond par un message |
 | Compteur | `wcs-card`, mode plat | Nom, chiffre, sens de la comparaison, écart avec hier en mots |
-| Bouton principal, secondaire, discret | `wcs-button`, modes plein, contour, sans fond | Le bouton discret sert au seul retour en arrière, « Pas prévenu, corriger » |
+| Bouton principal, secondaire, discret | `wcs-button`, modes plein, contour, sans fond | Le bouton discret sert au seul retour en arrière, « Pas prévenu » |
 | Ligne de train, ligne d'incident | `wcs-list-item` | La ligne de train se déplie |
 | Étiquette de statut | aucun (ajout) | Recette de couleur de `wcs-alert`, forme de `wcs-badge` ; cinq formes : critique pleine, critique claire, avertissement, neutre, succès |
 | Focus | `focus-outline.scss` | Contour en tirets, décalé |
@@ -78,7 +78,8 @@ Chaque composant reprend un composant WCS, lu dans son code. L'étiquette de sta
 
 À faire :
 
-- Écrire le temps qui reste avant l'heure limite : « Reste 32 min ».
+- Écrire le temps qui reste avant l'heure limite : « Reste 32 min ». C'est le plus gros texte d'une ligne de train arrêté (`--metier-texte-echeance`).
+- Dans une ligne de train arrêté, garder trois niveaux : ce qui sert à agir (train, temps qui reste, bouton), l'état (étiquette et lieu), le contexte (client, marchandise, cause) en texte secondaire.
 - Dire à quoi un écart se compare : « 2 de plus qu'hier ».
 - Nommer l'action par ce qu'elle fait : « Prévenir le client », « Pas joint, réessayer ».
 - Garder la mention « Exercice fictif, non affilié à SNCF » en pied de page.

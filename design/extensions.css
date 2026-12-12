@@ -7,9 +7,13 @@
    de brand/sncf/tokens.css : aucune couleur, aucune taille n'est inventée ici.
    Rien dans ce fichier ne modifie la marque.
 
-   Décision qui fonde tout le fichier : D-058, Alexis, 12/12/2026 à 16 h 04,
+   Décision qui fonde le fichier : D-058, Alexis, 12/12/2026 à 16 h 04,
    « ok pour tous les Z » (points Z-1 à Z-8 de design/RAPPORT.md, mesures dans
    design/mesures-contraste.md). Le point Z concerné est rappelé sur chaque ligne.
+
+   Reprise du 12/12/2026 à 16 h 24, après le regard d'Alexis sur la page (ses mots
+   sont cités sur les lignes concernées, notées « reprise 16 h 24 ») : en-tête
+   foncé du bloc des trains arrêtés, comparaisons à hier allégées, taille de l'échéance.
    ========================================================================== */
 
 :root {
@@ -20,7 +24,8 @@
   --metier-critique-plein-fond: var(--couleur-critique);              /* D-058, Z-1 */
   --metier-critique-plein-texte: var(--couleur-texte-inverse);        /* D-058, Z-1 */
 
-  /* Incident « Haute », comparaison « Dégradation » : étiquette claire. Rouge sur fond clair, 5,46:1. */
+  /* Incident « Haute » : étiquette claire. Rouge sur fond clair, 5,46:1.
+     (La comparaison « Dégradation » n'utilise plus cette étiquette depuis la reprise de 16 h 24.) */
   --metier-critique-clair-fond: var(--couleur-critique-fond-alerte);  /* D-058, Z-1 */
   --metier-critique-clair-texte: var(--couleur-critique);             /* D-058, Z-1 */
   --metier-critique-clair-contour: var(--couleur-critique);           /* D-058, Z-1 */
@@ -32,12 +37,12 @@
   --metier-avertissement-texte: var(--couleur-avertissement-texte);       /* D-058, Z-2 */
   --metier-avertissement-contour: var(--couleur-avertissement);           /* D-058, Z-2 */
 
-  /* Train annulé, incident « Basse », comparaison « Stable » : étiquette neutre. 12,63:1, contour 4,56:1. */
+  /* Train annulé, incident « Basse » : étiquette neutre. 12,63:1, contour 4,56:1. */
   --metier-neutre-fond: var(--couleur-surface);                       /* D-058, Z-1 */
   --metier-neutre-texte: var(--couleur-texte);                        /* D-058, Z-1 */
   --metier-neutre-contour: var(--couleur-bordure-forte);              /* D-058, Z-1 */
 
-  /* Client prévenu, incident résolu, comparaison « Amélioration » : icône verte et texte, sans aplat.
+  /* Client prévenu, incident résolu : icône verte et texte, sans aplat.
      Le vert est celui que WCS nomme surface.success.default (4,62:1) ; le vert à 2,69:1 n'est jamais utilisé (Z-2). */
   --metier-succes-icone: var(--couleur-succes-icone);                 /* D-058, Z-1 et Z-2 */
   --metier-succes-texte: var(--couleur-texte);                        /* D-058, Z-1 */
@@ -48,8 +53,21 @@
   /* ----- Lisibilité (Z-3) : ce qui se lit pour agir est en texte primaire (12,63:1) et en graisse forte. ----- */
   --metier-essentiel-texte: var(--couleur-texte);                     /* D-058, Z-3 */
   --metier-essentiel-graisse: var(--graisse-forte);                   /* D-058, Z-3 */
-  /* Contour d'un élément actionnable : jamais la bordure courante seule (1,44:1). */
-  --metier-contour-action: var(--couleur-bordure-forte);              /* D-058, Z-3 */
+
+  /* ----- Comparaison à hier (reprise 16 h 24). Alexis : « les alertes dégradation et améliorations
+     sont trop violentes, trop visibles, ça reste de l'information donc ça doit être plus petit ».
+     Un mot et une petite icône dans la ligne, sans fond ni contour ; remplace le choix c de Z-1. ----- */
+  --metier-sens-texte: var(--couleur-texte);                          /* reprise 16 h 24 : le mot, 12,63:1 */
+  --metier-sens-degradation-icone: var(--couleur-critique-icone);     /* reprise 16 h 24 : rouge sur blanc, 5,96:1 */
+  --metier-sens-amelioration-icone: var(--couleur-succes-icone);      /* reprise 16 h 24 : vert sur blanc, 4,62:1 */
+
+  /* ----- En-tête du bloc des trains arrêtés (reprise 16 h 24). Alexis : « pour la rubrique trains arrêtés,
+     je veux un bandeau plus foncé, pour vraiment différencier ». Aplat à la couleur que WCS nomme
+     surface.brand, texte blanc : 11,98:1. Le contour du bloc prend la même couleur ; il remplace
+     --metier-contour-action (D-058, Z-3), qui n'est plus utilisé. L'en-tête ne porte aucun élément
+     focalisable : le contour de focus de la marque (1,17:1 sur ce bleu) ne s'y pose jamais. ----- */
+  --metier-entete-action-fond: var(--couleur-surface-marque);         /* reprise 16 h 24 */
+  --metier-entete-action-texte: var(--couleur-texte-inverse);         /* reprise 16 h 24 */
 
   /* ----- Cibles et densité à la souris (Z-4, Z-5) : les tailles de wcs-button et du texte courant. ----- */
   --metier-cible-parcours: var(--hauteur-composant-l);                /* D-058, Z-4 : 48 px, plus grand bouton WCS */
@@ -59,6 +77,8 @@
   --metier-texte: var(--taille-texte);                                /* D-058, Z-5 : 16 px */
   --metier-texte-secondaire: var(--taille-etiquette-petite);          /* D-058, Z-5 : 14 px ; le 12 px n'est jamais utilisé */
   --metier-texte-essentiel: var(--taille-texte-moyen);                /* D-058, Z-3 : 18 px */
+  /* Le temps qui reste pour prévenir : le plus gros texte d'une ligne de train arrêté. */
+  --metier-texte-echeance: var(--taille-titre-5);                     /* reprise 16 h 24 : 20 px */
 }
 
 /* ----- Au doigt, avec ou sans gants (Z-4, option C ; Z-5). Détecté par le type de pointeur,
@@ -74,5 +94,6 @@
     --metier-texte: var(--taille-texte-moyen);                        /* D-058, Z-5 : 18 px */
     --metier-texte-secondaire: var(--taille-texte);                   /* D-058, Z-5 : 16 px */
     --metier-texte-essentiel: var(--taille-texte-grand);              /* D-058, Z-3 : 20 px */
+    --metier-texte-echeance: var(--taille-titre-4);                   /* reprise 16 h 24 : 24 px */
   }
 }

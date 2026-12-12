@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 26, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 33, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -32,7 +32,8 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | Rendus : audit (avec avant / après), page d'entrée, page de lecture et Process montés. Restent : retirer la mention « version en cours » quand la page est validée, les rapports du Contrôleur, les captures des échanges, le recomptage des chiffres du Process quand la mémoire est figée, la relecture par Alexis des textes reformulés (liste dans `rendus/RAPPORT.md`, rubrique 3). Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
+| O-28 | Rendus : audit, entrée, lecture et Process montés. **En reprise (D-065)** : la page Process et la page de lecture, à rendre plus digestes (agent 6). Restent ensuite : mention « version en cours » à retirer, rapports du Contrôleur, captures des échanges, recomptage des chiffres, relecture par Alexis des textes reformulés. Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
+| O-30 | **Passe de cohérence sur les `.md`** (D-065), confiée à l'Auditeur : relevé dans `audit/coherence-dossier.md`, puis corrections par chaque propriétaire ; `memoire/`, `agents/` et `CLAUDE.md` sont au Pilote. | Corriger les fichiers d'état ; ne pas réécrire le journal ni les prompts |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
 | O-26 | **En reprise chez l'agent 4** (D-064) : hiérarchie et taille du bloc « Trains arrêtés » sur tablette, étiquettes de comparaison plus discrètes, « Pas prévenu », bandeau foncé. Remise attendue : premier écran tablette avant / après. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur en attente. | Relancer le Contrôleur quand Alexis a vu la reprise |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
@@ -45,7 +46,7 @@ En cours :
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
 | 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Terminé à 16 h 06 : design system validé (D-060), bandeau aligné sur `wcs-header` (D-059). Disponible pour les questions de fait |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
-| 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
+| 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Audit validé à 15 h 10 (D-036). Depuis 16 h 33 : passe de cohérence sur les `.md` (D-065) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Construit la page ; point 5 (zones grises) ouvert à 15 h 52 |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Lancé à 16 h 21 (D-063), mis en attente à 16 h 26 : la page est en reprise (D-064) |
 | 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Reprend l'audit (visuel), puis page de lecture des `.md`, depuis 15 h 54 |

@@ -134,14 +134,14 @@ try {
   await pause(300);
   verifier('« Mail » : la page note le mail ouvert', /Mail ouvert à 11 h 48/.test(await action('LO-40346')), await action('LO-40346'));
   await cliquer(cle('confirmer-LO-40346'));
-  verifier('« Client prévenu » : la ligne le dit, avec le moyen et l\'heure', /Client prévenu par mail à 11 h 48/.test(await action('LO-40346')), await action('LO-40346'));
+  verifier('« Client prévenu » : la ligne le dit, avec le moyen et l\'heure', /Client prévenu à 11\sh\s48\s+par mail/.test(await action('LO-40346')), await action('LO-40346'));
   verifier('le titre passe à « clients prévenus »', (await texte('#titre-arretes')) === 'Trains arrêtés · clients prévenus', await texte('#titre-arretes'));
   verifier('l\'annonce pour lecteur d\'écran est écrite', /LO-40346/.test(await texte('#annonce')), await texte('#annonce'));
   await photo('essai-3-client-prevenu');
 
   // ------------------------------------------------------------------ 2. Mémoire du navigateur
   await aller(url('11:48'));
-  verifier('après rechargement, le client reste prévenu', /Client prévenu par mail/.test(await action('LO-40346')), await action('LO-40346'));
+  verifier('après rechargement, le client reste prévenu', /Client prévenu à 11\sh\s48\s+par mail/.test(await action('LO-40346')), await action('LO-40346'));
   await js(`(() => { const m = JSON.parse(localStorage.getItem('tableau-de-marche')); m.jour = '2000-01-01'; localStorage.setItem('tableau-de-marche', JSON.stringify(m)); })()`);
   await aller(url('11:48'));
   verifier('si le jour a changé, la mémoire est effacée', (await js(`!!document.querySelector('${cle('prevenir-LO-40346')}')`)) === true, await action('LO-40346'));
@@ -149,7 +149,7 @@ try {
   // ------------------------------------------------------------------ 3. Annuler, délai dépassé
   await cliquer(cle('annuler-LO-40339'));
   const depasse = await js(`document.querySelector('${cle('prevenir-LO-40339')}')?.closest('.arret-action').textContent.replace(/\\s+/g, ' ').trim()`);
-  verifier('« Annuler » sur un client prévenu par le scénario : délai dépassé affiché', /Délai dépassé depuis 1 h 36/.test(depasse || ''), depasse);
+  verifier('« Pas prévenu » sur un client prévenu par le scénario : délai dépassé affiché', /Délai dépassé depuis 1 h 36/.test(depasse || ''), depasse);
   verifier('le titre compte deux clients à prévenir', (await texte('#titre-arretes')) === 'Trains arrêtés · 2 clients à prévenir', await texte('#titre-arretes'));
   await photo('essai-4-delai-depasse');
 
@@ -229,7 +229,7 @@ try {
     ['Menu : entrée sans page', cle('menu-trains'), null],
     ['Ligne de train dépliable', cle('deplier-LO-40334'), null],
     ['Liste repliée', cle('repli-arrives'), null],
-    ['Bouton discret « Pas prévenu, corriger »', cle('annuler-LO-40339'), null],
+    ['Bouton discret « Pas prévenu »', cle('annuler-LO-40339'), null],
     ['« Réinitialiser la démonstration »', cle('reinitialiser'), null],
   ];
   // Le bouton principal au repos n'existe que quand les choix sont fermés : on le prend sur l'autre état de la page.

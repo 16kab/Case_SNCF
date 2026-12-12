@@ -295,14 +295,24 @@ button { font: inherit; color: inherit; }
 }
 .compteur-rapport { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
 
+/* Comparaison à hier : une information, pas une alerte (Alexis, 12/12 à 16 h 24).
+   Une seule ligne, à la taille du texte secondaire ; le sens est dit par un mot et une petite icône. */
 .compteur-hier {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espace-xs) var(--espace-s);
+  /* Le sens et l'écart tiennent côte à côte quand la carte est large ; sinon l'écart passe dessous, entier. */
+  gap: 0 var(--espace-s);
   margin-block-start: var(--espace-xs);
   font-size: var(--metier-texte-secondaire);
+  line-height: var(--interligne-moyen);
+  color: var(--couleur-texte-secondaire);
 }
+.compteur-hier > span { white-space: nowrap; }
+.sens { display: inline-flex; align-items: center; font-weight: var(--graisse-moyenne); color: var(--metier-sens-texte); white-space: nowrap; }
+.sens .icone { font-size: 1.25em; margin-inline-end: var(--espace-xs); }
+.sens-degradation .icone { color: var(--metier-sens-degradation-icone); }
+.sens-amelioration .icone { color: var(--metier-sens-amelioration-icone); }
 
 .legende { font-size: var(--metier-texte-secondaire); color: var(--couleur-texte-secondaire); }
 
@@ -331,9 +341,15 @@ button { font: inherit; color: inherit; }
   color: var(--couleur-titre);
 }
 
-/* Le bloc des trains arrêtés est le premier de la page : contour plus marqué, titre plus grand. */
-.bloc-arretes { border: var(--bordure-moyenne) solid var(--metier-contour-action); }
-.bloc-arretes > h2 { font-size: var(--taille-titre-5); border-block-end-color: var(--metier-contour-action); }
+/* Le bloc des trains arrêtés est le premier de la page : en-tête en aplat foncé, texte clair,
+   contour de la même couleur (Alexis, 12/12 à 16 h 24 : « un bandeau plus foncé, pour vraiment différencier »). */
+.bloc-arretes { border: var(--bordure-moyenne) solid var(--metier-entete-action-fond); }
+.bloc-arretes > h2 {
+  border-block-end: 0;
+  background: var(--metier-entete-action-fond);
+  color: var(--metier-entete-action-texte);
+  font-size: var(--taille-titre-5);
+}
 
 .vide, .repli-vide { padding: var(--espace-m) var(--espace-l); color: var(--metier-calme-texte); }
 
@@ -341,33 +357,43 @@ button { font: inherit; color: inherit; }
    Trains arrêtés et « Prévenir le client »
    -------------------------------------------------------------------------- */
 
+/* Trois niveaux de lecture (reprise demandée par Alexis, 12/12 à 16 h 24) :
+   1. ce qui sert à agir : le train, le temps qui reste, le bouton (taille et graisse de D-058, Z-3) ;
+   2. l'état : l'étiquette « Arrêté depuis… » et le lieu ;
+   3. le contexte : le client, la marchandise, la cause, en texte secondaire. */
 .arret {
   display: grid;
-  gap: var(--espace-m) var(--espace-l);
+  gap: var(--espace-s) var(--espace-l);
   align-items: center;
   padding: var(--espace-m) var(--espace-l);
 }
 .arret + .arret { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
 
-.arret-texte { display: grid; gap: var(--espace-xs); }
+.arret-texte { display: grid; gap: var(--espace-xs); line-height: var(--interligne-moyen); }
 .arret-train {
   font-size: var(--metier-texte-essentiel);
   font-weight: var(--metier-essentiel-graisse);
-  line-height: var(--interligne-moyen);
   color: var(--metier-essentiel-texte);
 }
+.arret-etat { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2xs) var(--espace-s); font-size: var(--metier-texte-secondaire); }
+.arret-detail { font-size: var(--metier-texte-secondaire); color: var(--couleur-texte-secondaire); }
+.arret-detail b { font-weight: var(--graisse-moyenne); color: var(--couleur-texte); }
 
 .arret-action { display: grid; gap: var(--metier-ecart-cibles); text-align: center; }
+/* L'échéance n'est pas une cible : elle se colle au bouton qu'elle explique. */
+.arret-action > p { margin-block-end: calc(var(--espace-s) - var(--metier-ecart-cibles)); line-height: var(--interligne-moyen); }
 
-.echeance, .prevenu {
-  font-size: var(--metier-texte-essentiel);
+/* Le temps qui reste : le plus gros texte de la ligne. */
+.echeance-reste {
+  font-size: var(--metier-texte-echeance);
   font-weight: var(--metier-essentiel-graisse);
-  line-height: var(--interligne-moyen);
   color: var(--metier-essentiel-texte);
+  font-variant-numeric: tabular-nums;
 }
-/* « Client prévenu » et « Délai dépassé » se lisent à la taille de l'échéance. */
-.echeance .etiquette, .prevenu .etiquette { font-size: inherit; font-weight: inherit; }
-.echeance-detail { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+.echeance .etiquette { font-size: var(--metier-texte-essentiel); }
+/* « Client prévenu » : c'est fait, la ligne se calme (texte courant, graisse moyenne). */
+.prevenu .etiquette { font-size: var(--metier-texte); }
+.echeance-detail { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); white-space: nowrap; }
 
 /* Boutons : wcs-button (rayon de base, marge de 3 × 8 px en grande taille, contour de 1 px).
    Hauteur : 48 px à la souris, 80 px au doigt pour ce parcours (D-058, Z-4 option C). */
@@ -409,7 +435,7 @@ button { font: inherit; color: inherit; }
   border-color: var(--couleur-bouton-secondaire-bordure-appui);
 }
 
-/* Bouton discret : mode « clear » de wcs-button (ni fond ni contour). Pour « Pas prévenu, corriger » :
+/* Bouton discret : mode « clear » de wcs-button (ni fond ni contour). Pour « Pas prévenu » :
    un retour en arrière rare, qui ne doit ni peser comme une action ni offrir une grande cible aux gants. */
 .bouton-discret {
   justify-self: center;
@@ -570,5 +596,5 @@ button { font: inherit; color: inherit; }
   .bloc-reste { grid-area: reste; }
 
   /* Le texte à gauche, l'échéance et l'action à droite, sous le pouce. */
-  .arret { grid-template-columns: 1fr calc(4.5 * var(--espace-5xl)); }
+  .arret { grid-template-columns: 1fr calc(4.25 * var(--espace-5xl)); }
 }
