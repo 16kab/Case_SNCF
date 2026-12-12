@@ -301,5 +301,6 @@ Reçues par le Pilote avant ce point d'arrêt :
 - Agent 6 → Pilote, 12/12 : mention visible « document non officiel », demandée avant de monter un en-tête avec le logo. Retenue par Alexis.
 - Agent 4 → agent 6, 12/12 : bilan de conception validé (D-049). Feu vert demandé au Pilote (R-11).
 - Pilote → agent 6, 12/12 : Alexis a corrigé l'entrée 1 de `ce-qui-na-pas-marche.md` (l'ancien titre sur la police était faux : c'est l'outil qui a bloqué). Titre repris sur le Process ; les huit titres relus contre le fichier, identiques.
+- Agent 4 → agent 6, 12/12 : captures de la page refondue refaites à 16 h 18, structure inchangée. L'avant / après les affiche sans intervention ; texte alternatif relu sur la nouvelle capture, toujours exact.
 - Pilote → agent 6, 12/12, 16 h 09 : `ce-qui-na-pas-marche.md` réécrit (huit changements de direction). La liste du Process est refaite sur ces titres.
 - Pilote → agent 6, 12/12 : feu vert pour la page 2. Logo absent de sa capture, contraire à D-043. Logo inséré dans la page, page 2 montée.

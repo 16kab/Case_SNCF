@@ -22,7 +22,7 @@ Non fait : aucun essai sur une vraie tablette ; pas de passage complet d'impecca
 - **Chaque bloc de la page** renvoie à un verbatim ou à un problème numéroté de l'audit (`conception.md`, § 2 et 4).
 - **Aucune valeur en dur** : `refonte/styles.css` n'emploie que des rôles de `brand/sncf/tokens.css` et des rôles `--metier-`. Contrôlé par 2a (script, 16 h 05) pour les rôles de la marque. Seules longueurs écrites : les deux seuils de requête de conteneur (900 px, point de rupture de WCS), où CSS n'accepte pas de variable.
 - **Essais dans Chromium 1248** (`design/outils/essais-parcours.mjs`, 58 réussis sur 58) :
-  - le parcours « Prévenir le client » → « Téléphone » ou « Mail » → « Client prévenu » ou « Pas joint, réessayer », « Retour », « Annuler », avec le décompte qui continue jusqu'à la confirmation ;
+  - le parcours « Prévenir le client » → « Téléphone » ou « Mail » → « Client prévenu » ou « Pas joint, réessayer », « Retour », « Pas prévenu, corriger », avec le décompte qui continue jusqu'à la confirmation ;
   - le délai dépassé ; la mémoire du navigateur gardée au rechargement et effacée quand le jour change ; « Réinitialiser » ;
   - le menu (une entrée sans page répond), les déplis, l'ordre de tabulation, l'activation au clavier ;
   - quatre heures de la journée (0 h 05, 11 h 48, 12 h 32, 21 h 48), une heure invalide, pas d'heure forcée ;
@@ -58,6 +58,11 @@ Choix que j'ai faits en construisant, sur lesquels Alexis peut revenir :
 - **Pas d'étiquette de statut dans WCS.** Celle de la page est composée avec la recette de `wcs-alert` et la forme de `wcs-badge` ; elle est déclarée comme un ajout dans `design/extensions.css`.
 - **« Annuler » devient « Pas prévenu, corriger »**, en bouton discret (mode sans fond de `wcs-button`). Remarque du Pilote : le mot seul ne disait pas ce qu'il annulait et pesait comme une action principale ; un appui par erreur avec des gants relançait le décompte.
 - **Menu** : un appui sur une entrée sans page affiche « La page … n'est pas réalisée dans cet exercice ».
+
+Deux points que je n'ai pas touchés, envoyés au Pilote à 16 h 21 avec ma recommandation (laisser) :
+
+- **Largeur de la page sur le 24″.** La page s'étire sur toute la largeur ; la marque ne fournit pas de rôle de largeur maximale. Options : laisser ; plafonner avec une nouvelle extension `--metier-`.
+- **Trois trains arrêtés sur la tablette en paysage.** Ils tiennent au pixel près (834 px sur 834) ; un quatrième fait défiler. Options : laisser ; resserrer la ligne d'un train arrêté.
 
 Mesures du point 5 : `design/mesures-contraste.md`, produit par `design/outils/mesures-contraste.mjs`. Toutes les couleurs citées sont des valeurs du référentiel.
 
@@ -217,3 +222,4 @@ Ses cinq retours sur le fil de fer v1, puis ses quatre réponses sur le client e
 - Pour coder, les guides de Modern Web Guidance (navigation, adaptation au tactile, mise en page par conteneur, accessibilité) ont fixé les motifs HTML et CSS de la page.
 - Pilote → agent 4, 16 h 14 : deux remarques sur les textes (« Annuler », deux « depuis »). A changé : le libellé et le poids du bouton de retour en arrière, la ligne de lieu d'un train arrêté.
 - unslop est de Damir Sokolovsky (@heydamir), licence CC BY 4.0 ; sa liste de signes et ses neuf passes ont servi au contrôle de surface.
+- Agent 6 → agent 4, 16 h 23 : ses pages lisent mes captures sans les copier. A changé : je ne le préviens plus que si le premier écran de la tablette en paysage change de structure (blocs, ordre, bouton principal), pas pour un libellé.

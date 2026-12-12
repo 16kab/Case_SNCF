@@ -347,6 +347,8 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 | Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |
 | Boutons | 64 px et 56 px | Au doigt : 80 px pour le parcours « Prévenir le client », 56 px pour le reste ; à la souris : 48 px | Z-4, option C |
 | Scénario | Parcours de 50 à 150 min, 38 trains ajoutés hors du créneau du prototype | Parcours de 70 à 210 min ; 4 des 38 trains ajoutés partent entre 9 h 40 et 11 h 15 ; relevé de la veille réécrit | À 11 h 48 la page ne montrait que 4 trains en circulation et aucun en retard |
+| Retour en arrière après « Client prévenu » | Bouton « Annuler » | « Pas prévenu, corriger », en bouton discret | Remarque du Pilote, 16 h 14 : « Annuler » ne disait pas ce qu'il annulait et pesait autant que l'action principale |
+| Lieu d'un train arrêté | « Arrêté depuis 28 min à Messac-Guipry, depuis 11 h 20 » | « Arrêté depuis 28 min », puis « Messac-Guipry, arrêt à 11 h 20 » | Même remarque : deux « depuis » dans la même ligne |
 
 Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 
