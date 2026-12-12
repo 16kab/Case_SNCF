@@ -128,6 +128,34 @@ for (const f of FORMATS) {
     writeFileSync(join(sortie, `${f.nom}-apres-prevenir.png`), Buffer.from(cap2.data, 'base64'));
   }
 }
+// Passage 2 : parcours du bouton de contact de la liste « Autres trains à surveiller » (D-071), aux deux formats tablette.
+for (const f of FORMATS.filter((x) => x.tactile)) {
+  await page.envoyer('Emulation.setDeviceMetricsOverride', { width: f.largeur, height: f.hauteur, deviceScaleFactor: 1, mobile: false });
+  await page.envoyer('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await page.envoyer('Emulation.setEmulatedMedia', { features: [{ name: 'pointer', value: 'coarse' }, { name: 'hover', value: 'none' }] });
+  await page.envoyer('Page.navigate', { url }); await pause(2000);
+  const etapes = [];
+  // Appuis successifs sur le premier bouton « Contacter… », puis sur ce qui apparaît (au plus trois appuis).
+  for (let i = 0; i < 3; i++) {
+    const r = await page.envoyer('Runtime.evaluate', { returnByValue: true, expression: `(() => {
+      const liste = document.querySelector('.bloc-trains');
+      const boutons = [...liste.querySelectorAll('button, a[href]')].filter((b) => !b.classList.contains('ligne-bouton'));
+      const noms = boutons.map((b) => (b.getAttribute('aria-label') || b.textContent).replace(/\\s+/g, ' ').trim());
+      return { noms, texte: liste.innerText.slice(0, 900) };
+    })()` });
+    etapes.push(r.result.value);
+    const cap = await page.envoyer('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: f.largeur, height: 1400, scale: 1 } });
+    writeFileSync(join(sortie, `${f.nom}-contact-etape-${i}.png`), Buffer.from(cap.data, 'base64'));
+    const clic = await page.envoyer('Runtime.evaluate', { returnByValue: true, expression: `(() => {
+      const liste = document.querySelector('.bloc-trains');
+      const b = [...liste.querySelectorAll('button, a[href]')].find((x) => !x.classList.contains('ligne-bouton') && !/^tel:|^mailto:/.test(x.getAttribute('href') || ''));
+      if (!b) return null; const n = (b.getAttribute('aria-label') || b.textContent).trim(); b.click(); return n; })()` });
+    etapes[etapes.length - 1].appui = clic.result.value;
+    if (!clic.result.value) break;
+    await pause(400);
+  }
+  resultats[`${f.nom}-parcours-contact`] = etapes;
+}
 writeFileSync(join(sortie, 'mesures.json'), JSON.stringify(resultats, null, 1));
 page.fermer(); navigateur.kill();
 console.log('ok');

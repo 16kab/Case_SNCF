@@ -6,8 +6,17 @@ Opus 5.5 · 12/12/2026
 - Point d'arrêt 3 : tête de l'audit lisible d'un coup d'œil.
 - Point d'arrêt 4 : page de lecture des fichiers `.md`.
 - Point d'arrêt 5 : page d'entrée ; tête de l'audit reprise selon les décisions de 16 h.
+- Points d'arrêt 6 et 7 : passe de cohérence ; Process repris.
+- Point d'arrêt 8 : l'audit en langage clair ; PDF à 4 pages, en attente (R-20).
 
 ## 1. Résultat
+
+**Point d'arrêt 8 : l'audit en langage clair** (12/12, 17 h 10 – 17 h 30 ; demande d'Alexis : « faut parler dans un langage qui peut etre comprehensible »)
+
+- `rendus/audit.html`, en tête : le verdict d'Alexis, mot pour mot et à son nom, avant le chapeau (qui reste).
+- Page 1 : les douze constats et les six premières pistes de l'Auditeur (message de 17 h 15), collés tels quels. Cartes 7 à 12 : constat seul, sans piste (Alexis, via le Pilote). Titres, gravités, rangs et verbatims inchangés.
+- Page 2 : le bilan est **réécrit par moi** en langage clair. Ce n'est plus le texte de l'agent 4 (le commentaire HTML le dit). Chaque ligne « Ajouté » a été vérifiée dans `refonte/` avant d'être écrite.
+- **Le PDF fait 4 pages A4 au lieu de 2** : page 1 trop longue de 247 px (24 %), page 2 de 85 px (8 %, pied compris). Aucun texte coupé, comme demandé : voir R-20.
 
 **Point d'arrêt 7 : Process repris pour être lu d'un coup** (D-065 ; demande d'Alexis transmise à 16 h 27, consignée au journal à 16 h 33)
 
@@ -86,7 +95,7 @@ Opus 5.5 · 12/12/2026
 
 - `rendus/audit.html`, page 2 : le bilan de `design/conception.md`, version 3 (D-049), § 1, § 4 et § 5.
   - Device de référence.
-  - Supprimé, ajouté, conservé : dans les mots de l'agent 4, sans les marques [v2] [v3].
+  - Supprimé, ajouté, conservé : dans les mots de l'agent 4, sans les marques [v2] [v3]. *[Plus vrai depuis le point d'arrêt 8 : bilan réécrit par moi en langage clair.]*
   - Données modifiées, condensées (voir R-13).
   - T-8a : affiché « à trancher », puis remplacé par la décision d'Alexis (option B).
   - Chaque raison renvoie au problème de la page 1 (`#p1` à `#p12`). Les verbatims de la page 1 portent leur repère, V1 à V4.
@@ -104,6 +113,14 @@ Opus 5.5 · 12/12/2026
 - Pas encore faits, comme convenu : page d'entrée, page Process, partie « arbitrages ».
 
 ## 2. Preuves
+
+**Point d'arrêt 8**
+
+- Lignes « Ajouté » vérifiées dans `refonte/app.js`, `styles.css` et `design/extensions.css` : écart avec hier et signes ; bloc « Trains arrêtés » ; « Prévenir le client » puis confirmation ; « Délai dépassé depuis … » en rouge sous un bouton bleu ; contact d'un train en retard ou annulé ; incidents triés par gravité, en toutes lettres, avec « touche LO-… » ; grandes cibles et texte plus grand sur tablette (`pointer: coarse`) ; parcours au clavier ; « Aucun train arrêté » calculé ; réponse d'une entrée de menu sans page ; mention « exercice fictif ». Je n'ai pas écrit « lecteurs d'écran » : non essayé.
+- `rendus/verification/rendus-audit.pdf` : **4 pages**. `rendus/outils/mesure-impression.mjs` (nouveau) mesure chaque section en impression émulée, sur la hauteur utile d'une page A4 (1 032 px) : page 1 = 1 279 px, page 2 = 1 083 px + pied de 34 px. Capture : `rendus/verification/audit-impression-emulee.png`.
+- Resserrage à l'impression, sans toucher aux textes : verdict en une ligne de corps avec son auteur à la suite, étiquettes à la hauteur d'une ligne, cartes moins espacées, légende des gravités sur une ligne. Gain : 110 px sur la page 1, avant l'ajout des constats 7 à 12.
+- `rendus/verification/audit-1440-plein.png` : page entière à 1440 px, pas de débordement. Liens des quatre pages : tous résolus.
+- Texte alternatif de l'image « après » relu sur la capture refaite par l'agent 4 (lignes plus hautes, bouton sur le train annulé) : toujours exact.
 
 **Point d'arrêt 7**
 
@@ -159,6 +176,13 @@ Opus 5.5 · 12/12/2026
 
 ## 3. À trancher
 
+**R-20. L'audit fait 4 pages A4 ; le brief dit « 2 pages max ».** Page 1 : 247 px de trop, environ 14 lignes de 9 pt. Page 2 : 85 px, environ 10 lignes réparties sur deux colonnes. Le resserrage de la mise en page est déjà fait ; la taille du texte est au plancher (9 pt).
+- (A) **Raccourcir les textes.** Page 1 : l'Auditeur raccourcit ses constats d'une ligne chacun environ. Page 2 : je fusionne des lignes du bilan (camembert et graphique ; « Prévenir le client » et contact d'un train en retard ou annulé ; délai dépassé avec le bloc « Trains arrêtés »), et je raccourcis les plus longues.
+- (B) Garder les textes et passer à 3 ou 4 pages : contraire au brief.
+- (C) Garder les textes à l'écran et, à l'impression seulement, retirer les verbatims des cartes 1 à 4 et les pistes. Gain non mesuré ; à l'œil, la page 1 tiendrait de justesse et la page 2 resterait trop longue. Le PDF dirait moins que la page web.
+
+Recommandation : (A). Le brief fixe la limite, et chaque phrase raccourcie l'est aussi à l'écran.
+
 
 **R-18. Salted sur le bouton de la page courante.** **Tranché : (A)** (D-062). Dans l'en-tête, le bouton de la page où l'on est (« Audit » sur l'audit, « Process » sur le Process) est en Salted, sans survol. C'est voulu : `construction-du-site.md` § 4.5 relève la « rubrique active du menu » en Salted sur le site d'Artefact, et `design-system.md` liste « l'état actif » parmi les quatre usages de Salted. Ce n'est pas un survol resté dans la capture, qui est prise sans pointeur. La page d'entrée n'a pas de bouton courant, d'où la différence. Le Pilote fait remarquer que D-046 ne parle que du survol.
 - (A) Garder : c'est l'usage du site, et la page courante se lit sans dépendre de la couleur.
@@ -179,7 +203,8 @@ Recommandation : (A) pour l'instant ; la place sous les chiffres est réservée 
 Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : les voir reliés aux problèmes dit en une ligne ce que l'audit a vu. La capture reste visible dès le premier écran sur ordinateur. Passer à (B) prend deux minutes.
 
 **Textes reformulés par l'agent 6, à relire par Alexis sur la page (R-9, R-13)** :
-- page 1 : titre, chapeau, titres raccourcis des douze problèmes, constats et pistes des problèmes 1 à 6 ;
+- page 1 : titre, chapeau, titres raccourcis des douze problèmes. *[Constats et pistes : remplacés à 17 h 20 par le texte de l'Auditeur en langage clair ; ce ne sont plus mes reformulations.]*
+- **page 2, bilan réécrit en langage clair (17 h 20)** : phrase sur l'appareil de référence ; les douze lignes « Supprimé » ; les quatorze lignes « Ajouté », d'après la liste proposée par le Pilote ; les raisons de « Conservé » ; les lignes « Données modifiées » ;
 - tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture, textes des quatre chiffres, total de la bande ;
 - page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
 - avant / après : titre, légendes et textes alternatifs des deux captures ;
@@ -191,7 +216,7 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
 | Page | Contenu | Source |
 |---|---|---|
 | `rendus/index.html` (la racine du site y redirige) | Titre, mention, trois liens : page refondue (`../refonte/`), Audit & recos, Process | — |
-| `rendus/audit.html`, page 1 | Douze problèmes classés : 1 à 6 développés (verbatim, constat, piste), 7 à 12 sur une ligne | `audit/audit.md` (validé) |
+| `rendus/audit.html`, page 1 | Douze problèmes classés : 1 à 6 développés (verbatim, constat, piste), 7 à 12 sur une ligne *[7 à 12 : constat seul depuis 17 h 25]* | `audit/audit.md` (validé) |
 | `rendus/audit.html`, page 2 | Arbitrages : supprimé, ajouté, conservé, pourquoi ; modifications de données signalées | `design/conception.md` § 4 et § 5 |
 | `rendus/process.html` | *[Remplacé par la page de lecture (D-054), puis par le Process repris (D-065).]* Liens directs vers les fichiers bruts : `CLAUDE.md`, `agents/`, `memoire/` (décisions, journal, prompts, ce qui n'a pas marché, temps), le `RAPPORT.md` de chaque agent, les référentiels de `brand/`, les captures. En tête : ce qui n'a pas marché | fichiers bruts, liens relatifs |
 
@@ -309,6 +334,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - **Process sur une colonne à 1440 px.** Deux colonnes de largeur courte (514 px) plus l'écart ne tiennent pas dans le bloc (1 042 px) : l'index des fichiers tombait sur une seule colonne, très longue. Vu sur la capture ; passé à deux colonnes fixes dès 870 px.
 - **Titres repris d'un fichier qui a changé.** J'ai monté la liste des échecs sur l'ancienne version de `ce-qui-na-pas-marche.md` (15 entrées) ; le Pilote l'avait réécrite à 16 h 08 à la demande d'Alexis. Refait avec les huit nouveaux titres. Les chiffres et les titres sont recopiés, pas lus en direct : ils sont à recompter avant la mise en ligne.
 - **Un chiffre affirmé sans vérifier.** J'ai écrit « 62 décisions, toutes tranchées par Alexis » en lisant le chapeau du registre tel qu'il était alors (« Rien n'y entre sans l'accord d'Alexis » ; il a été corrigé depuis), sans lire la colonne « Tranché par ». Six sont du Pilote, par délégation. Relevé par le Pilote, corrigé.
+- **L'audit ne tient plus sur deux pages.** Les textes en langage clair sont plus longs, et les cartes 7 à 12 ont reçu un constat : 4 pages A4. Le resserrage de la mise en page n'a gagné que 110 px. Rien n'est coupé ; la question est posée au Pilote (R-20).
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
@@ -319,7 +345,14 @@ Reçues par le Pilote avant ce point d'arrêt :
 - Alexis, via le Pilote, 12/12, 16 h 27 : « en parralèle, retravaille tout l'onglet process pour qu'il soit plus digeste à lire, et meme les .md à l'intérieur des fois disent des choses qui se contredisent dans un autre .md. Donc fait une passe sur l'ensemble ».
 - Alexis, via le Pilote, 12/12, 16 h : « tries les plaintes par ordre (1 2 3 4 ) » ; « sur la capture, mets plutot 1 2 3 4 plutot que abcd et retire les notation abcd e ndessous. » ; « ajoute aussi plus d'espaces en dessous de gravité bloquant mmajeur mineur. Et classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup ».
 
+- Alexis, via le Pilote, 12/12, vers 17 h : « dans l'audit, y'a des lignes un peu inutiles et je pense qu'il en manque, ca par exemple inutile : Date et heure réelles, mises à jour chaque minute, ca veut pas dire grand chose ca : tout message d'état est calculé à partir des données. faut parler dans un langage qui peut etre comprehensible ».
+- Alexis, via le Pilote, 12/12 : « cartes 7 à 12 : constat seul ».
+
 **Échanges qui ont changé le travail**
+
+- Auditeur → agent 6, 12/12, 17 h 15 : verdict d'Alexis, douze constats et douze pistes en langage clair. Remplace son « rien d'autre ne change » de 17 h 08. Collés tels quels ; pistes 7 à 12 non montées (décision d'Alexis).
+- Pilote → agent 6, 12/12, vers 17 h 10 : le bilan de la page 2 est à réécrire par moi, avec une liste de lignes proposée ; règle : le lecteur n'est pas développeur. Toutes les lignes vérifiées dans `refonte/` avant d'être écrites.
+- Agent 4 → agent 6, 12/12, 17 h 08 : `refonte/` figé ; contact aussi sur le train annulé (déjà dans ma ligne), capture « après » refaite (texte alternatif toujours exact).
 
 - Pilote → agent 6, 12/12 : un seul projet Vercel, liens relatifs. Le problème des fichiers bruts et des polices disparaît.
 - Agent 6 → Pilote, 12/12 : mention visible « document non officiel », demandée avant de monter un en-tête avec le logo. Retenue par Alexis.
