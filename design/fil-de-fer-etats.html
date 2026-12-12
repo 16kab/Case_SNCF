@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Fil de fer — les états de « Prévenir le client »</title>
+  <!--
+    PLANCHE D'ÉTATS, BASSE FIDÉLITÉ — agent 4, phase A, 12/12/2026.
+    Montre la même ligne de train arrêté à chaque étape du déroulé « Prévenir le client ».
+    Décision d'Alexis : après l'appui sur « Prévenir le client », deux choix, mail ou téléphone.
+    Tout se passe sur la ligne : aucune fenêtre par-dessus la page.
+    Aucune valeur de marque. Numéro et adresse fictifs : tranche réservée aux œuvres de fiction
+    (02 61 91) et domaine réservé aux exemples (.example), voir design/conception.md § 5.
+  -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px 24px 32px; font-family: sans-serif; font-size: 18px; line-height: 1.35; color: #000; background: #fff; max-width: 760px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 20px 0 6px; }
+    p { margin: 0; }
+    .intro, .apres { font-size: 16px; color: #444; }
+    .apres { margin-top: 4px; }
+    .arret { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 12px 14px; border: 3px solid #000; align-items: center; }
+    .arret .train { font-weight: bold; font-size: 20px; }
+    .arret .echeance { font-weight: bold; font-size: 22px; }
+    .arret .action { display: grid; gap: 6px; justify-items: stretch; width: 290px; text-align: center; }
+    .bouton { font: inherit; font-weight: bold; min-height: 64px; padding: 0 16px; border: 3px solid #000; background: #fff; }
+    .bouton.principal { background: #000; color: #fff; }
+    .bouton.discret { min-height: 56px; border-width: 1px; font-weight: normal; }
+    .bouton small { display: block; font-weight: normal; font-size: 16px; }
+    .option { border: 1px dashed #000; padding: 12px; margin-top: 12px; }
+    .option > p:first-child { font-weight: bold; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>« Prévenir le client » : la même ligne, étape par étape</h1>
+  <p class="intro">Train LO-40346, arrêté à 11 h 20. Il est 11 h 48, puis 11 h 50.</p>
+
+  <h2>1. À prévenir</h2>
+  <div class="arret">
+    <div><p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p><p>Client : Carrières du Couesnon</p><p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 28 min</p></div>
+    <div class="action"><p class="echeance">À prévenir avant 12 h 20<br>Reste 32 min</p><button class="bouton principal" type="button">Prévenir le client</button></div>
+  </div>
+  <p class="apres">Un appui sur « Prévenir le client » : les deux choix remplacent le bouton, sur la ligne.</p>
+
+  <h2>2. Téléphone ou mail</h2>
+  <div class="arret">
+    <div><p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p><p>Client : Carrières du Couesnon</p><p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 28 min</p></div>
+    <div class="action"><p class="echeance">Reste 32 min</p>
+      <button class="bouton principal" type="button">Téléphone<small>02 61 91 00 46</small></button>
+      <button class="bouton principal" type="button">Mail<small>message déjà rédigé</small></button>
+      <button class="bouton discret" type="button">Retour</button></div>
+  </div>
+  <p class="apres">Téléphone : lance l'appel ; le numéro est écrit sur le bouton pour pouvoir le composer d'un autre appareil. Mail : ouvre un message déjà rédigé (train, parcours, lieu et heure d'arrêt, cause). Le décompte reste visible.</p>
+
+  <div class="option">
+    <p>Option A — le plus court : choisir, c'est avoir prévenu (2 appuis)</p>
+    <div class="arret">
+      <div><p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p><p>Client : Carrières du Couesnon</p><p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 30 min</p></div>
+      <div class="action"><p>Client prévenu par téléphone à 11 h 50<br>30 min après l'arrêt</p><button class="bouton discret" type="button">Annuler</button></div>
+    </div>
+    <p class="apres">Le décompte s'arrête dès l'appui sur « Téléphone » ou « Mail ». Si l'appel n'aboutit pas, il faut penser à annuler.</p>
+  </div>
+
+  <div class="option">
+    <p>Option B — le plus sûr : la page demande confirmation (3 appuis)</p>
+    <div class="arret">
+      <div><p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p><p>Client : Carrières du Couesnon</p><p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 30 min</p></div>
+      <div class="action"><p class="echeance">Appel lancé à 11 h 50<br>Reste 30 min</p>
+        <button class="bouton principal" type="button">Client prévenu</button>
+        <button class="bouton discret" type="button">Pas joint, réessayer</button></div>
+    </div>
+    <p class="apres">Le décompte continue tant que « Client prévenu » n'est pas appuyé. « Pas joint, réessayer » ramène à l'étape 2. Puis :</p>
+    <div class="arret" style="margin-top:8px">
+      <div><p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p><p>Client : Carrières du Couesnon</p><p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 31 min</p></div>
+      <div class="action"><p>Client prévenu par téléphone à 11 h 51<br>31 min après l'arrêt</p><button class="bouton discret" type="button">Annuler</button></div>
+    </div>
+  </div>
+
+  <h2>Délai dépassé (il est 12 h 32, personne n'a prévenu)</h2>
+  <div class="arret">
+    <div><p class="train">LO-40346 · Rennes → Saint-Nazaire · Granulats</p><p>Client : Carrières du Couesnon</p><p>Arrêté depuis 11 h 20 à Messac-Guipry, soit 1 h 12</p></div>
+    <div class="action"><p class="echeance">Délai dépassé depuis 12 min<br>Limite : 12 h 20</p><button class="bouton principal" type="button">Prévenir le client</button></div>
+  </div>
+</body>
+</html>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-accent="rle">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Page de test de la charte SNCF Groupe (WCS) — exercice fictif</title>
+<title>Page de test — proposition RLE (vert) sur base WCS — exercice fictif</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
   /* Icônes des alertes : wcs-alert utilise Material Icons. Copie locale, licence Apache 2.0. */
@@ -39,7 +39,8 @@
   .entete nav a:hover { color: var(--couleur-accent); text-decoration: underline; }
 
   /* Bandeau d'ouverture */
-  .ouverture { background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); padding-block: var(--espace-5xl); }
+  .ouverture { background: var(--couleur-bandeau-fond); color: var(--couleur-bandeau-texte); padding-block: var(--espace-5xl); }
+  .ouverture h1 { color: var(--couleur-bandeau-titre); }
   .ouverture h1 { font-family: var(--police-titre); font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-l); max-width: 30ch; }
   .ouverture p { font-size: var(--taille-texte-grand); font-weight: var(--graisse-legere); margin: 0; max-width: 60ch; }
   /* Pas de bouton dans le bandeau : WCS ne prévoit aucune variante de bouton sur surface de marque
@@ -47,8 +48,8 @@
 
   section { padding-block: var(--espace-4xl); }
   section + section { border-top: var(--bordure-fine) solid var(--couleur-bordure); }
-  h2 { font-family: var(--police-titre); font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
-  h3 { font-family: var(--police-titre); font-size: var(--taille-titre-5); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
+  h2 { color: var(--couleur-titre); font-family: var(--police-titre); font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
+  h3 { color: var(--couleur-titre); font-family: var(--police-titre); font-size: var(--taille-titre-5); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
   .chapeau { color: var(--couleur-texte-secondaire); margin: 0 0 var(--espace-xl); max-width: 70ch; }
   .note { color: var(--couleur-texte-tertiaire); font-size: var(--taille-etiquette-petite); }
 
@@ -63,12 +64,12 @@
     font-family: var(--police-texte); font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne);
     text-decoration: none; cursor: pointer;
   }
-  .bouton-primaire { background: var(--couleur-accent); color: var(--couleur-texte-inverse); }
-  .bouton-primaire:hover, .bouton-primaire.force-survol { background: var(--couleur-accent-survol); }
-  .bouton-primaire:active, .bouton-primaire.force-appui { background: var(--couleur-accent-appui); }
-  .bouton-secondaire { background: transparent; border-color: var(--couleur-accent); color: var(--couleur-accent); }
-  .bouton-secondaire:hover, .bouton-secondaire.force-survol { background: var(--couleur-accent-fond-survol); border-color: var(--couleur-accent-survol); color: var(--couleur-accent-survol); }
-  .bouton-secondaire:active, .bouton-secondaire.force-appui { background: var(--couleur-accent-fond-appui); border-color: var(--couleur-accent-appui); color: var(--couleur-accent-appui); }
+  .bouton-primaire { background: var(--couleur-bouton-principal-fond); color: var(--couleur-bouton-principal-texte); }
+  .bouton-primaire:hover, .bouton-primaire.force-survol { background: var(--couleur-bouton-principal-fond-survol); color: var(--couleur-bouton-principal-texte); }
+  .bouton-primaire:active, .bouton-primaire.force-appui { background: var(--couleur-bouton-principal-fond-appui); color: var(--couleur-bouton-principal-texte); }
+  .bouton-secondaire { background: transparent; border-color: var(--couleur-bouton-secondaire-bordure); color: var(--couleur-bouton-secondaire-texte); }
+  .bouton-secondaire:hover, .bouton-secondaire.force-survol { background: var(--couleur-bouton-secondaire-fond-survol); border-color: var(--couleur-bouton-secondaire-bordure-survol); color: var(--couleur-bouton-secondaire-texte-survol); }
+  .bouton-secondaire:active, .bouton-secondaire.force-appui { background: var(--couleur-bouton-secondaire-fond-appui); border-color: var(--couleur-bouton-secondaire-bordure-appui); color: var(--couleur-bouton-secondaire-texte-appui); }
   .bouton-sans-fond { background: transparent; color: var(--couleur-accent); }
   .bouton-sans-fond:hover, .bouton-sans-fond.force-survol { background: var(--couleur-accent-fond-survol); color: var(--couleur-accent-survol); }
   .bouton-sans-fond:active, .bouton-sans-fond.force-appui { background: var(--couleur-accent-fond-appui); color: var(--couleur-accent-appui); }
@@ -128,15 +129,30 @@
   .nuance span { display: block; padding: var(--espace-s); }
 
   /* Pied de page */
-  .pied { background: var(--couleur-surface-secondaire); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); color: var(--couleur-texte-secondaire); }
-  .pied strong { color: var(--couleur-texte); }
+  .pied { background: var(--couleur-pied-fond); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); color: var(--couleur-pied-texte); }
+  .pied strong { color: var(--couleur-pied-titre); }
+  .pied .logos { display: none; gap: var(--espace-2xl); align-items: center; margin-bottom: var(--espace-l); }
+
+  /* Logos : SNCF Groupe (WCS) par défaut ; version RLE : logos du site rle-group.com
+     (sprite /sites/all/assets/prothis/images/css_sprites.6544b5be.png, positions relevées dans son CSS). */
+  .logo-rle, .logo-rle-blanc, .logo-sncf-blanc { display: block; background-image: url("logo/rle-sprites.png"); background-repeat: no-repeat; }
+  .logo-rle { display: none; background-position: -135px -137px; width: 10.125rem; height: 3.75rem; }   /* .bg-logo_header */
+  .logo-rle-blanc { background-position: -141px -10px; width: 10.75rem; height: 4.125rem; }            /* .bg-logo_rle (pied) */
+  .logo-sncf-blanc { background-position: -333px -10px; width: 7.0625rem; height: 5.125rem; }          /* .bg-logo_sncf_groupe (pied) */
+  :root[data-accent="rle"] .logo-sncf { display: none; }
+  :root[data-accent="rle"] .logo-rle { display: block; }
+  :root[data-accent="rle"] .pied .logos { display: flex; }
+  /* RLE ne fournit pas de bouton sans fond sur fond clair : rangée masquée dans la version RLE. */
+  :root[data-accent="rle"] .seulement-wcs { display: none; }
+  .version { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); margin-left: var(--espace-l); }
 </style>
 </head>
 <body>
 
 <header class="entete">
   <div class="conteneur">
-    <img src="logo/sncf-groupe.svg" alt="SNCF Groupe">
+    <img class="logo-sncf" src="logo/sncf-groupe.svg" alt="SNCF Groupe">
+    <span class="logo-rle" role="img" aria-label="Rail Logistics Europe"></span>
     <nav aria-label="Navigation de démonstration">
       <a href="#boutons">Boutons</a>
       <a href="#cartes">Cartes</a>
@@ -150,8 +166,8 @@
 <main>
   <div class="ouverture">
     <div class="conteneur">
-      <h1>Une page d'accueil générique à la charte SNCF Groupe</h1>
-      <p>Cette page sert à juger la charte à l'œil : couleurs, police Avenir, tailles, rayons et statuts, tels que les donne le design system WCS. Elle ne préfigure aucune mise en page. Pas de bouton sur ce bandeau : WCS ne prévoit pas de bouton sur fond de marque.</p>
+      <h1>Une page d'accueil générique, couleurs de Rail Logistics Europe</h1>
+      <p>Proposition non validée. Couleur principale, bandeau, titres, boutons et pied de page : valeurs observées sur rle-group.com le 12/12/2026. Gris, statuts, typographie, tailles, espacements et composants : WCS « SNCF Groupe ». Bandeau à l'image de .banner sur rle-group.com.</p>
     </div>
   </div>
 
@@ -173,7 +189,7 @@
         <div class="etat"><button class="bouton bouton-secondaire force-focus">Annuler</button><span>focus clavier</span></div>
         <div class="etat"><button class="bouton bouton-secondaire" disabled>Annuler</button><span>désactivé</span></div>
       </div>
-      <div class="rangee" style="margin-top: var(--espace-xl)">
+      <div class="rangee seulement-wcs" style="margin-top: var(--espace-xl)">
         <div class="etat"><button class="bouton bouton-sans-fond">Plus tard</button><span>repos</span></div>
         <div class="etat"><button class="bouton bouton-sans-fond force-survol">Plus tard</button><span>survol</span></div>
         <div class="etat"><button class="bouton bouton-sans-fond force-appui">Plus tard</button><span>appui</span></div>
@@ -268,10 +284,10 @@
       <h2>Palette des rôles</h2>
       <p class="chapeau">Chaque pastille est un rôle de tokens.css.</p>
       <div class="palette">
-        <div class="nuance"><i style="background: var(--couleur-accent)"></i><span>accent<br>#003865</span></div>
-        <div class="nuance"><i style="background: var(--couleur-accent-survol)"></i><span>accent survol<br>#002d51</span></div>
-        <div class="nuance"><i style="background: var(--couleur-accent-appui)"></i><span>accent appui<br>#001d33</span></div>
-        <div class="nuance"><i style="background: var(--couleur-surface-accent-legere)"></i><span>surface accent<br>#eaf2f9</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent)"></i><span>accent (RLE)<br>#00894f</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-survol)"></i><span>accent survol (RLE)<br>#005b35</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-appui)"></i><span>accent appui (RLE)<br>#005b35</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-accent-legere)"></i><span>surface accent (RLE)<br>#e0f1ed</span></div>
         <div class="nuance"><i style="background: var(--couleur-texte)"></i><span>texte<br>#333333</span></div>
         <div class="nuance"><i style="background: var(--couleur-texte-secondaire)"></i><span>texte secondaire<br>#4d4f53</span></div>
         <div class="nuance"><i style="background: var(--couleur-texte-tertiaire)"></i><span>texte tertiaire<br>#747678</span></div>
@@ -289,7 +305,8 @@
 
 <footer class="pied">
   <div class="conteneur">
-    <p><strong>Exercice fictif, non affilié à SNCF.</strong> Page de test réalisée pour un case de design. Valeurs tirées du design system public WCS (github.com/SNCFdevelopers/wcs, licence MIT), déclinaison « SNCF Groupe ». Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis.</p>
+    <div class="logos"><span class="logo-rle-blanc" role="img" aria-label="Rail Logistics Europe"></span><span class="logo-sncf-blanc" role="img" aria-label="SNCF Groupe"></span></div>
+    <p><strong>Exercice fictif, non affilié à SNCF.</strong> Page de test réalisée pour un case de design. Couleur principale et logos : observés sur rle-group.com le 12/12/2026, non validés. Le reste : design system public WCS (licence MIT), déclinaison « SNCF Groupe ». Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis.</p>
   </div>
 </footer>
 

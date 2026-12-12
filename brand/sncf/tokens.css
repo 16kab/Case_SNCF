@@ -204,6 +204,29 @@
   --couleur-succes-icone: var(--ref-couleur-vert-600);                  /* surface.success.default */
   --couleur-information-icone: var(--ref-couleur-bleu-700);             /* surface.information.default */
 
+  /* Titres, bandeau, pied de page, boutons : rôles groupés pour que la couleur
+     principale se change en un seul bloc (voir plus bas, [data-accent="rle"]). */
+  --couleur-titre: var(--ref-couleur-neutral-800);               /* text.primary « heading » */
+  --couleur-bandeau-fond: var(--ref-couleur-bleu-700);           /* surface.brand */
+  --couleur-bandeau-titre: var(--ref-couleur-neutral-0);         /* text.inverse */
+  --couleur-bandeau-texte: var(--ref-couleur-neutral-0);         /* text.inverse */
+  --couleur-pied-fond: var(--ref-couleur-neutral-100);           /* surface.secondary */
+  --couleur-pied-texte: var(--ref-couleur-neutral-700);          /* text.secondary */
+  --couleur-pied-titre: var(--ref-couleur-neutral-800);          /* text.primary */
+  /* wcs-button (src/components/button/button.scss) */
+  --couleur-bouton-principal-fond: var(--ref-couleur-bleu-700);        /* action.primary.default */
+  --couleur-bouton-principal-fond-survol: var(--ref-couleur-bleu-800); /* action.primary.hover */
+  --couleur-bouton-principal-fond-appui: var(--ref-couleur-bleu-900);  /* action.primary.press */
+  --couleur-bouton-principal-texte: var(--ref-couleur-neutral-0);      /* foreground.action.primary */
+  --couleur-bouton-secondaire-texte: var(--ref-couleur-bleu-700);      /* foreground.action.secondary.default */
+  --couleur-bouton-secondaire-bordure: var(--ref-couleur-bleu-700);    /* border.action.secondary.default */
+  --couleur-bouton-secondaire-fond-survol: var(--ref-couleur-bleu-100);/* background.action.secondary.hover */
+  --couleur-bouton-secondaire-texte-survol: var(--ref-couleur-bleu-800);
+  --couleur-bouton-secondaire-bordure-survol: var(--ref-couleur-bleu-800);
+  --couleur-bouton-secondaire-fond-appui: var(--ref-couleur-bleu-200); /* background.action.secondary.press */
+  --couleur-bouton-secondaire-texte-appui: var(--ref-couleur-bleu-900);
+  --couleur-bouton-secondaire-bordure-appui: var(--ref-couleur-bleu-900);
+
   /* Police */
   --police-texte: var(--ref-police-avenir);
   --police-titre: var(--ref-police-avenir);
@@ -266,4 +289,53 @@
   /* Ombres : aucune. « Elevation is deprecated in the new design system »
      (src/style/elevation.scss). */
   --ombre-aucune: none;
+}
+
+/* ==========================================================================
+   PROPOSITION NON VALIDÉE — couleur principale de Rail Logistics Europe
+   Demande d'Alexis du 12/12/2026 : « pour la DA de la sncf y'a ce site qui
+   correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr »
+
+   Niveau 3 : OBSERVATION. Valeurs relevées le 12/12/2026 dans la feuille CSS
+   servie par https://rle-group.com/fr (fichier agrégé Drupal, thème « prothis »).
+   Aucune n'est validée : chacune attend la validation d'Alexis, une par une
+   (liste numérotée dans RAPPORT.md).
+
+   Réversible : ce bloc ne s'applique que si <html data-accent="rle">.
+   Retirer l'attribut rend la page à WCS « SNCF Groupe ».
+   Tout le reste (gris, statuts, typographie, espacements, rayons) reste WCS.
+   ========================================================================== */
+:root {
+  --ref-couleur-rle-vert: #00894f;        /* .btn-primary (fond), .home-text-background, champs : bordure et focus — 30 décl. */
+  --ref-couleur-rle-vert-fonce: #005b35;  /* .btn-primary:hover/:active, .footer (fond), titres .banner__title, .actus__title — 44 décl. */
+  --ref-couleur-rle-vert-clair: #e0f1ed;  /* .banner, .bloc-cards, .home-cards (fond) — 3 décl. */
+  --ref-couleur-rle-noir: #000000;        /* .btn-secondary (texte, bordure), .wysiwyg a, liens d'en-tête — 43 occ. */
+}
+:root[data-accent="rle"] {
+  --couleur-accent: var(--ref-couleur-rle-vert);
+  --couleur-accent-survol: var(--ref-couleur-rle-vert-fonce);
+  --couleur-accent-appui: var(--ref-couleur-rle-vert-fonce);         /* RLE : même couleur au survol et à l'appui */
+  --couleur-focus: var(--ref-couleur-rle-vert);                      /* RLE : focus des champs, 2px #00894f */
+  --couleur-surface-marque: var(--ref-couleur-rle-vert-fonce);
+  --couleur-surface-accent-legere: var(--ref-couleur-rle-vert-clair);
+  --couleur-lien: var(--ref-couleur-rle-noir);                       /* .wysiwyg a { color:#000 } */
+  --couleur-lien-survol: var(--ref-couleur-rle-vert-fonce);
+  --couleur-titre: var(--ref-couleur-rle-vert-fonce);
+  --couleur-bandeau-fond: var(--ref-couleur-rle-vert-clair);         /* .banner */
+  --couleur-bandeau-titre: var(--ref-couleur-rle-vert-fonce);        /* .banner__title */
+  --couleur-bandeau-texte: var(--ref-couleur-rle-noir);
+  --couleur-pied-fond: var(--ref-couleur-rle-vert-fonce);            /* .footer */
+  --couleur-pied-texte: var(--ref-couleur-neutral-0);                /* .footer { color:#fff } */
+  --couleur-pied-titre: var(--ref-couleur-neutral-0);
+  --couleur-bouton-principal-fond: var(--ref-couleur-rle-vert);      /* .btn-primary — blanc dessus : 4,48:1 */
+  --couleur-bouton-principal-fond-survol: var(--ref-couleur-rle-vert-fonce);
+  --couleur-bouton-principal-fond-appui: var(--ref-couleur-rle-vert-fonce);
+  --couleur-bouton-secondaire-texte: var(--ref-couleur-rle-noir);    /* .btn-secondary */
+  --couleur-bouton-secondaire-bordure: var(--ref-couleur-rle-noir);
+  --couleur-bouton-secondaire-fond-survol: var(--ref-couleur-rle-vert-fonce);  /* RLE remplit au survol */
+  --couleur-bouton-secondaire-texte-survol: var(--ref-couleur-neutral-0);
+  --couleur-bouton-secondaire-bordure-survol: var(--ref-couleur-rle-vert-fonce);
+  --couleur-bouton-secondaire-fond-appui: var(--ref-couleur-rle-vert-fonce);
+  --couleur-bouton-secondaire-texte-appui: var(--ref-couleur-neutral-0);
+  --couleur-bouton-secondaire-bordure-appui: var(--ref-couleur-rle-vert-fonce);
 }

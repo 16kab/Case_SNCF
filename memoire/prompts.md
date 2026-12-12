@@ -204,3 +204,10 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr
 
 *Ce que ça a changé :* décisions D-046 à D-048. La référence de marque quitte la déclinaison « groupe » de WCS, officielle mais vue sur aucun site, pour le site de l'entité fret, que 2a avait lu dès le premier relevé sans que personne n'en tire la conclusion. L'agent 6 démarre.
+
+### Prompt 19 — la structure est validée
+
+> un onglet planning et carte réseau serait intéressant a avoir je pense dans le menu.
+> Je suis tes recommandations sur tous les T.
+
+*Ce que ça a changé :* décision D-049. La conception est arrêtée après deux versions du fil de fer ; la construction commence.

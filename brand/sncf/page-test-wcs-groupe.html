@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Page de test — WCS « SNCF Groupe » (bleu) — exercice fictif</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Icônes des alertes : wcs-alert utilise Material Icons. Copie locale, licence Apache 2.0. */
+  @font-face { font-family: "Material Icons"; src: url("polices/material-icons/MaterialIcons-Regular.ttf") format("truetype"); font-display: block; }
+
+  /* Page de test de la charte. N'utilise que les rôles de tokens.css.
+     Seules valeurs propres à la page : largeurs de mise en page (ch, %),
+     qui ne sont ni des couleurs, ni des polices, ni des rayons, ni des espacements. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: var(--police-texte);
+    font-size: var(--taille-texte);
+    font-weight: var(--graisse-normale);
+    line-height: var(--interligne-large);
+  }
+  .conteneur { max-width: 120ch; margin-inline: auto; padding-inline: var(--espace-xl); }
+
+  /* En-tête */
+  .entete { border-bottom: var(--bordure-fine) solid var(--couleur-bordure); background: var(--couleur-surface); }
+  .entete .conteneur { display: flex; align-items: center; gap: var(--espace-xl); min-height: var(--hauteur-composant-xl); padding-block: var(--espace-m); }
+  .entete img { height: var(--hauteur-composant-s); width: auto; display: block; }
+  .entete nav { display: flex; gap: var(--espace-xl); margin-left: auto; font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne); }
+
+  /* Liens */
+  a { color: var(--couleur-lien); text-underline-offset: var(--espace-2xs); }
+  a:hover { color: var(--couleur-lien-survol); }
+  a:focus-visible, .bouton:focus-visible { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
+  .entete nav a { color: var(--couleur-texte); text-decoration: none; }
+  .entete nav a:hover { color: var(--couleur-accent); text-decoration: underline; }
+
+  /* Bandeau d'ouverture */
+  .ouverture { background: var(--couleur-bandeau-fond); color: var(--couleur-bandeau-texte); padding-block: var(--espace-5xl); }
+  .ouverture h1 { color: var(--couleur-bandeau-titre); }
+  .ouverture h1 { font-family: var(--police-titre); font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-l); max-width: 30ch; }
+  .ouverture p { font-size: var(--taille-texte-grand); font-weight: var(--graisse-legere); margin: 0; max-width: 60ch; }
+  /* Pas de bouton dans le bandeau : WCS ne prévoit aucune variante de bouton sur surface de marque
+     (modes plain, stroked, clear seulement : src/components/button/button-interface.ts). */
+
+  section { padding-block: var(--espace-4xl); }
+  section + section { border-top: var(--bordure-fine) solid var(--couleur-bordure); }
+  h2 { color: var(--couleur-titre); font-family: var(--police-titre); font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
+  h3 { color: var(--couleur-titre); font-family: var(--police-titre); font-size: var(--taille-titre-5); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
+  .chapeau { color: var(--couleur-texte-secondaire); margin: 0 0 var(--espace-xl); max-width: 70ch; }
+  .note { color: var(--couleur-texte-tertiaire); font-size: var(--taille-etiquette-petite); }
+
+  /* Boutons */
+  .rangee { display: flex; flex-wrap: wrap; gap: var(--espace-l); align-items: center; }
+  /* Boutons d'après wcs-button (src/components/button/button.scss) : taille m = hauteur size.m 40px,
+     marge intérieure 2 × spacing.base, police label-1, graisse medium, rayon base ; mode stroked = contour 1px. */
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--hauteur-composant-m); padding-inline: var(--espace-l);
+    border-radius: var(--rayon-base); border: var(--bordure-fine) solid transparent;
+    font-family: var(--police-texte); font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne);
+    text-decoration: none; cursor: pointer;
+  }
+  .bouton-primaire { background: var(--couleur-bouton-principal-fond); color: var(--couleur-bouton-principal-texte); }
+  .bouton-primaire:hover, .bouton-primaire.force-survol { background: var(--couleur-bouton-principal-fond-survol); color: var(--couleur-bouton-principal-texte); }
+  .bouton-primaire:active, .bouton-primaire.force-appui { background: var(--couleur-bouton-principal-fond-appui); color: var(--couleur-bouton-principal-texte); }
+  .bouton-secondaire { background: transparent; border-color: var(--couleur-bouton-secondaire-bordure); color: var(--couleur-bouton-secondaire-texte); }
+  .bouton-secondaire:hover, .bouton-secondaire.force-survol { background: var(--couleur-bouton-secondaire-fond-survol); border-color: var(--couleur-bouton-secondaire-bordure-survol); color: var(--couleur-bouton-secondaire-texte-survol); }
+  .bouton-secondaire:active, .bouton-secondaire.force-appui { background: var(--couleur-bouton-secondaire-fond-appui); border-color: var(--couleur-bouton-secondaire-bordure-appui); color: var(--couleur-bouton-secondaire-texte-appui); }
+  .bouton-sans-fond { background: transparent; color: var(--couleur-accent); }
+  .bouton-sans-fond:hover, .bouton-sans-fond.force-survol { background: var(--couleur-accent-fond-survol); color: var(--couleur-accent-survol); }
+  .bouton-sans-fond:active, .bouton-sans-fond.force-appui { background: var(--couleur-accent-fond-appui); color: var(--couleur-accent-appui); }
+  .bouton:disabled { background: var(--couleur-action-desactivee); border-color: var(--couleur-action-desactivee); color: var(--couleur-texte-desactive); cursor: not-allowed; }
+  .bouton-secondaire:disabled, .bouton-sans-fond:disabled { background: transparent; border-color: var(--couleur-bordure); } /* border.action.secondary.disabled = #d7d7d7 */
+  .bouton-sans-fond:disabled { border-color: transparent; }
+  .bouton.force-focus { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
+  .etat { display: grid; gap: var(--espace-xs); justify-items: start; }
+  .etat span { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+  .bouton.grand { min-height: var(--hauteur-composant-l); padding-inline: var(--espace-xl); } /* taille l : size.l 48px, 3 × spacing.base */
+
+  /* Cartes */
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr)); gap: var(--espace-xl); }
+  .carte { background: var(--couleur-surface); border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); padding: var(--espace-xl); display: grid; gap: var(--espace-s); align-content: start; }
+  .carte p { margin: 0; color: var(--couleur-texte-secondaire); }
+  .carte.secondaire { background: var(--couleur-surface-secondaire); border-color: transparent; }
+  .carte.accent { background: var(--couleur-surface-accent-legere); border-color: transparent; }
+  .pastille { display: inline-block; justify-self: start; padding: var(--espace-2xs) var(--espace-s); border-radius: var(--rayon-plein); background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); font-size: var(--taille-etiquette-mini); font-weight: var(--graisse-moyenne); }
+
+  /* Statuts */
+  .statuts { display: grid; gap: var(--espace-l); }
+  /* Alertes d'après wcs-alert (src/components/alert/alert.scss) : fond du statut, contour 1px
+     sur tout le pourtour, rayon base, marge intérieure et écart spacing.base-150 (12px),
+     icône Material (check_circle, info, error, warning) colorée par statut,
+     titre text.primary en graisse heavy, taille base ; sous-titre text.secondary, roman, caption-2 (14px). */
+  .alerte { display: grid; grid-template-columns: auto 1fr; gap: var(--espace-m); align-items: start; padding: var(--espace-m); border-radius: var(--rayon-base); border: var(--bordure-fine) solid; }
+  .alerte strong { display: block; color: var(--couleur-texte); font-size: var(--taille-texte); font-weight: var(--graisse-forte); }
+  .alerte p { margin: 0; color: var(--couleur-texte-secondaire); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-normale); }
+  .alerte .icone { font-family: "Material Icons"; font-size: var(--hauteur-composant-xs); line-height: 1; font-feature-settings: "liga"; font-style: normal; }
+  .alerte.critique { background: var(--couleur-critique-fond-alerte); border-color: var(--couleur-critique); }
+  .alerte.critique .icone { color: var(--couleur-critique-icone); }
+  .alerte.avertissement { background: var(--couleur-avertissement-fond-alerte); border-color: var(--couleur-avertissement); }
+  .alerte.avertissement .icone { color: var(--couleur-avertissement-icone); }
+  .alerte.succes { background: var(--couleur-succes-fond-alerte); border-color: var(--couleur-succes); }
+  .alerte.succes .icone { color: var(--couleur-succes-icone); }
+  .alerte.information { background: var(--couleur-information-fond-alerte); border-color: var(--couleur-information); }
+  .alerte.information .icone { color: var(--couleur-information-icone); }
+  /* Badges d'après wcs-badge (src/components/badge/badge.scss) : taille m = 3 × size.base (24px),
+     label-2 (14px), graisse medium, marge 1 × spacing.base, rayon base (ou plein si « rounded »).
+     Deux couleurs seulement : surface.brand + foreground.primary (blanc), ou « lighter » :
+     surface.accent.lighter + foreground.inverse (#333333). Aucun badge de statut dans WCS. */
+  .etiquettes { display: flex; flex-wrap: wrap; gap: var(--espace-s); margin-top: var(--espace-xl); align-items: center; }
+  .badge { display: inline-flex; align-items: center; min-height: var(--hauteur-composant-xs); padding-inline: var(--espace-s); border-radius: var(--rayon-base); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); }
+  .badge.arrondi { border-radius: var(--rayon-plein); }
+  .badge.clair { background: var(--couleur-surface-accent-legere); color: var(--couleur-texte); }
+
+  /* Échelle typographique */
+  .echelle { display: grid; gap: var(--espace-m); }
+  .echelle div { display: grid; grid-template-columns: 22ch 1fr; gap: var(--espace-l); align-items: baseline; border-bottom: var(--bordure-fine) solid var(--couleur-bordure); padding-bottom: var(--espace-m); }
+  .echelle code { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+  .graisses { display: flex; flex-wrap: wrap; gap: var(--espace-xl); font-size: var(--taille-titre-5); margin-top: var(--espace-xl); }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(16ch, 1fr)); gap: var(--espace-m); }
+  .nuance { border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); overflow: hidden; font-size: var(--taille-etiquette-mini); }
+  .nuance i { display: block; block-size: var(--hauteur-composant-xl); }
+  .nuance span { display: block; padding: var(--espace-s); }
+
+  /* Pied de page */
+  .pied { background: var(--couleur-pied-fond); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); color: var(--couleur-pied-texte); }
+  .pied strong { color: var(--couleur-pied-titre); }
+  .pied .logos { display: none; gap: var(--espace-2xl); align-items: center; margin-bottom: var(--espace-l); }
+
+  /* Logos : SNCF Groupe (WCS) par défaut ; version RLE : logos du site rle-group.com
+     (sprite /sites/all/assets/prothis/images/css_sprites.6544b5be.png, positions relevées dans son CSS). */
+  .logo-rle, .logo-rle-blanc, .logo-sncf-blanc { display: block; background-image: url("logo/rle-sprites.png"); background-repeat: no-repeat; }
+  .logo-rle { display: none; background-position: -135px -137px; width: 10.125rem; height: 3.75rem; }   /* .bg-logo_header */
+  .logo-rle-blanc { background-position: -141px -10px; width: 10.75rem; height: 4.125rem; }            /* .bg-logo_rle (pied) */
+  .logo-sncf-blanc { background-position: -333px -10px; width: 7.0625rem; height: 5.125rem; }          /* .bg-logo_sncf_groupe (pied) */
+  :root[data-accent="rle"] .logo-sncf { display: none; }
+  :root[data-accent="rle"] .logo-rle { display: block; }
+  :root[data-accent="rle"] .pied .logos { display: flex; }
+  /* RLE ne fournit pas de bouton sans fond sur fond clair : rangée masquée dans la version RLE. */
+  :root[data-accent="rle"] .seulement-wcs { display: none; }
+  .version { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); margin-left: var(--espace-l); }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <img class="logo-sncf" src="logo/sncf-groupe.svg" alt="SNCF Groupe">
+    <span class="logo-rle" role="img" aria-label="Rail Logistics Europe"></span>
+    <nav aria-label="Navigation de démonstration">
+      <a href="#boutons">Boutons</a>
+      <a href="#cartes">Cartes</a>
+      <a href="#statuts">Statuts</a>
+      <a href="#typographie">Typographie</a>
+      <a href="#palette">Palette</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="ouverture">
+    <div class="conteneur">
+      <h1>Une page d'accueil générique à la charte SNCF Groupe</h1>
+      <p>Cette page sert à juger la charte à l'œil : couleurs, police Avenir, tailles, rayons et statuts, tels que les donne le design system WCS. Elle ne préfigure aucune mise en page. Pas de bouton sur ce bandeau : WCS ne prévoit pas de bouton sur fond de marque.</p>
+    </div>
+  </div>
+
+  <section id="boutons">
+    <div class="conteneur">
+      <h2>Boutons et liens</h2>
+      <p class="chapeau">Les trois modes de WCS : plein, contour (1 px) et sans fond. Rayon de base de 10 px, taille m (40 px) par défaut. Les états sont forcés pour être vus d'un coup d'œil ; survolez aussi les vrais boutons.</p>
+      <div class="rangee">
+        <div class="etat"><button class="bouton bouton-primaire">Valider</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-survol">Valider</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-appui">Valider</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-focus">Valider</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-primaire" disabled>Valider</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee" style="margin-top: var(--espace-xl)">
+        <div class="etat"><button class="bouton bouton-secondaire">Annuler</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-survol">Annuler</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-appui">Annuler</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-focus">Annuler</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire" disabled>Annuler</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee seulement-wcs" style="margin-top: var(--espace-xl)">
+        <div class="etat"><button class="bouton bouton-sans-fond">Plus tard</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-survol">Plus tard</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-appui">Plus tard</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-focus">Plus tard</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond" disabled>Plus tard</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee" style="margin-top: var(--espace-xl)">
+        <div class="etat"><button class="bouton bouton-primaire grand">Valider</button><span>taille l (48 px)</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire grand">Annuler</button><span>taille l (48 px)</span></div>
+      </div>
+      <p style="margin-top: var(--espace-2xl)">Un paragraphe avec <a href="#cartes">un lien dans le texte</a>, puis <a href="#statuts">un second lien</a> pour juger le soulignement et la couleur de lien.</p>
+    </div>
+  </section>
+
+  <section id="cartes">
+    <div class="conteneur">
+      <h2>Cartes</h2>
+      <p class="chapeau">Sans ombre : WCS déclare l'élévation abandonnée. Séparation par la bordure ou par la surface.</p>
+      <div class="cartes">
+        <article class="carte">
+          <span class="pastille">Bordure</span>
+          <h3>Carte sur fond blanc</h3>
+          <p>Surface blanche, bordure fine grise, rayon de base. Texte secondaire pour le paragraphe.</p>
+          <a href="#cartes">En savoir plus</a>
+        </article>
+        <article class="carte secondaire">
+          <span class="pastille">Surface secondaire</span>
+          <h3>Carte sur surface grise</h3>
+          <p>Surface secondaire de la marque, sans bordure.</p>
+          <a href="#cartes">En savoir plus</a>
+        </article>
+        <article class="carte accent">
+          <span class="pastille">Surface d'accent</span>
+          <h3>Carte sur surface bleutée</h3>
+          <p>Surface d'accent claire de la gamme de bleus.</p>
+          <a href="#cartes">En savoir plus</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="statuts">
+    <div class="conteneur">
+      <h2>Les quatre statuts de la marque</h2>
+      <p class="chapeau">Les alertes telles que le composant WCS les compose : fond du statut, contour fin sur tout le pourtour, icône Material colorée, titre et texte en gris de la marque. L'icône d'avertissement ambre ne mesure que 1,98:1 sur son fond.</p>
+      <div class="statuts">
+        <div class="alerte critique" role="note"><i class="icone" aria-hidden="true">error</i><div><strong>Critique</strong><p>Message de démonstration pour un statut critique.</p></div></div>
+        <div class="alerte avertissement" role="note"><i class="icone" aria-hidden="true">warning</i><div><strong>Avertissement</strong><p>Message de démonstration pour un avertissement.</p></div></div>
+        <div class="alerte succes" role="note"><i class="icone" aria-hidden="true">check_circle</i><div><strong>Succès</strong><p>Message de démonstration pour un succès.</p></div></div>
+        <div class="alerte information" role="note"><i class="icone" aria-hidden="true">info</i><div><strong>Information</strong><p>Message de démonstration pour une information.</p></div></div>
+      </div>
+      <div class="etiquettes">
+        <span class="badge">Badge</span>
+        <span class="badge arrondi">Badge arrondi</span>
+        <span class="badge clair">Badge clair</span>
+        <span class="badge clair arrondi">Badge clair arrondi</span>
+        <span class="note">Les badges WCS n'ont pas de couleur de statut.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="typographie">
+    <div class="conteneur">
+      <h2>Échelle typographique</h2>
+      <p class="chapeau">Avenir, tailles et graisses des tokens WCS.</p>
+      <div class="echelle">
+        <div><code>titre 1 · 42 px · 900</code><span style="font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen)">Titre de niveau 1</span></div>
+        <div><code>titre 2 · 36 px · 800</code><span style="font-size: var(--taille-titre-2); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen)">Titre de niveau 2</span></div>
+        <div><code>titre 3 · 30 px · 800</code><span style="font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen)">Titre de niveau 3</span></div>
+        <div><code>titre 4 · 24 px · 800</code><span style="font-size: var(--taille-titre-4); font-weight: var(--graisse-forte)">Titre de niveau 4</span></div>
+        <div><code>titre 5 · 20 px · 800</code><span style="font-size: var(--taille-titre-5); font-weight: var(--graisse-forte)">Titre de niveau 5</span></div>
+        <div><code>titre 6 · 18 px · 800</code><span style="font-size: var(--taille-titre-6); font-weight: var(--graisse-forte)">Titre de niveau 6</span></div>
+        <div><code>texte grand · 20 px</code><span style="font-size: var(--taille-texte-grand)">Le texte courant, en grand corps.</span></div>
+        <div><code>texte moyen · 18 px</code><span style="font-size: var(--taille-texte-moyen)">Le texte courant, en corps moyen.</span></div>
+        <div><code>texte · 16 px</code><span style="font-size: var(--taille-texte)">Le texte courant, en corps de base.</span></div>
+        <div><code>étiquette · 14 px</code><span style="font-size: var(--taille-etiquette-petite)">Une étiquette ou une légende.</span></div>
+        <div><code>étiquette mini · 12 px</code><span style="font-size: var(--taille-etiquette-mini)">La plus petite taille de la marque.</span></div>
+      </div>
+      <div class="graisses">
+        <span style="font-weight: var(--graisse-legere)">Book 300</span>
+        <span style="font-weight: var(--graisse-normale)">Roman 400</span>
+        <span style="font-weight: var(--graisse-moyenne)">Medium 500</span>
+        <span style="font-weight: var(--graisse-forte)">Heavy 800</span>
+        <span style="font-weight: var(--graisse-tres-forte)">Black 900</span>
+      </div>
+      <p class="note">Texte tertiaire : #747678, 4,56:1 sur blanc.</p>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="conteneur">
+      <h2>Palette des rôles</h2>
+      <p class="chapeau">Chaque pastille est un rôle de tokens.css.</p>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-accent)"></i><span>accent<br>#003865</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-survol)"></i><span>accent survol<br>#002d51</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-appui)"></i><span>accent appui<br>#001d33</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-accent-legere)"></i><span>surface accent<br>#eaf2f9</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte)"></i><span>texte<br>#333333</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-secondaire)"></i><span>texte secondaire<br>#4d4f53</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-tertiaire)"></i><span>texte tertiaire<br>#747678</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-secondaire)"></i><span>surface secondaire<br>#f4f5f6</span></div>
+        <div class="nuance"><i style="background: var(--couleur-bordure)"></i><span>bordure<br>#d7d7d7</span></div>
+        <div class="nuance"><i style="background: var(--couleur-critique)"></i><span>critique<br>#c80e0e</span></div>
+        <div class="nuance"><i style="background: var(--couleur-avertissement)"></i><span>avertissement<br>#daaa00</span></div>
+        <div class="nuance"><i style="background: var(--couleur-succes)"></i><span>succès<br>#00b388</span></div>
+        <div class="nuance"><i style="background: var(--couleur-succes-surface)"></i><span>succès surface<br>#008566</span></div>
+        <div class="nuance"><i style="background: var(--couleur-information)"></i><span>information<br>#002d51</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="logos"><span class="logo-rle-blanc" role="img" aria-label="Rail Logistics Europe"></span><span class="logo-sncf-blanc" role="img" aria-label="SNCF Groupe"></span></div>
+    <p><strong>Exercice fictif, non affilié à SNCF.</strong> Page de test réalisée pour un case de design. Valeurs tirées du design system public WCS (github.com/SNCFdevelopers/wcs, licence MIT), déclinaison « SNCF Groupe ». Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis.</p>
+  </div>
+</footer>
+
+</body>
+</html>

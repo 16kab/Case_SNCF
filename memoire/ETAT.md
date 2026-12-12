@@ -1,19 +1,19 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 42, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 44, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice en cours, fin de l'étape 1 (marques) et début de l'étape 2 (conception).** Chrono lancé à 14 h 34 le 12/12 (`temps.md`). Audit validé à 15 h 10.
+**Phase : exercice en cours. Structure validée à 15 h 44 ; construction commencée pour ce qui ne dépend pas de la marque ; marque SNCF encore à arrêter ; rendus commencés.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
 
 En cours :
 - 2a relève le site de Rail Logistics Europe, désigné par Alexis comme référence (D-048), et prépare la liste des valeurs à valider une par une, depuis 15 h 42.
-- 2b : design system Artefact 3000 validé (D-046) ; il reporte les décisions et clôt.
+- 2b a terminé (design system Artefact 3000 validé, D-046).
 - 6 a reçu le départ à 15 h 42 : plan du site, propositions sur les manques, gabarits.
 - 3 a terminé : audit validé par Alexis (D-036).
-- 4 met à jour T-8 (mail ou téléphone) et T-4f (seconde série pour la veille) ; ses autres points attendent Alexis (O-26).
+- 4 écrit `conception.md` version 3, puis construit données, logique, HTML et mise en page (depuis 15 h 44, D-050). Alexis doit passer l'effort à high dans sa session.
 
 ## Prochaine action
 
@@ -32,7 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-26 | **Structure, version 2.** Tranchés : T-8 (prévenir le client, mail ou téléphone) et T-4f (seconde série pour la veille), D-047. Restent : T-7 formulation ; T-9 quatre ou cinq compteurs ; T-6 menu ; T-4a taille du scénario ; T-10 forcer l'heure ; T-1, T-2, T-2a, T-3, T-4, T-4b, T-4d, T-4e, T-5. | T-7 A ; T-9 A ; T-6 bandeau du haut, aspect des entrées à revoir ; T-4a A ; T-10 A ; valider les neuf autres. Réserve : alléger les compteurs. |
+| O-26 | Structure validée (D-049). Reste un détail de T-8 : à quel moment le client est considéré comme prévenu (deux options attendues de l'agent 4). | À voir à la remise |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 
@@ -42,9 +42,9 @@ En cours :
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
 | 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Relevé du site de RLE et page d'essai en vert, depuis 15 h 42 |
-| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Design system validé à 15 h 42 ; clôture en cours |
+| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
-| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Met à jour T-8 et T-4f ; attend Alexis sur le reste et la marque |
+| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | **Structure validée ; construction hors marque depuis 15 h 44** (effort high à régler par Alexis) |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
 | 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | **Départ donné à 15 h 42** : plan du site, manques, gabarits |
 
@@ -52,7 +52,7 @@ En cours :
 
 1. Référentiels de marque, puis design systems (2a, 2b) — Artefact 3000 : design system remis à 15 h 10, à valider ; SNCF : référentiel à valider, design system à faire
 2. Classement de l'audit (3) — validé à 15 h 10
-3. Conception : device, hiérarchie, supprimé / ajouté (4, phase A) — structure remise à 15 h 19, à trancher ; zones grises de la marque à venir
+3. Conception : device, hiérarchie, supprimé / ajouté (4, phase A) — structure validée à 15 h 44 (D-049) ; zones grises de la marque à venir
 4. Page construite, après contrôle (4 et 5) — non atteint
 5. Rendus finaux et déploiements (6, Pilote) — non atteint
 

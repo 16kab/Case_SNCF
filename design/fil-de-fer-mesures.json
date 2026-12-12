@@ -69,7 +69,7 @@
     ],
     "boutons": [
       {
-        "texte": "J'ai prévenu le client",
+        "texte": "Prévenir le client",
         "haut": 396,
         "bas": 460,
         "largeur": 260,
@@ -79,7 +79,7 @@
         "texte": "Annuler",
         "haut": 540,
         "bas": 596,
-        "largeur": 260,
+        "largeur": 301,
         "hauteur": 56
       }
     ],
@@ -92,7 +92,7 @@
     },
     "page": {
       "largeur": 1194,
-      "hauteur": 1195
+      "hauteur": 1244
     },
     "debordement_horizontal": false,
     "blocs": [
@@ -115,9 +115,9 @@
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
         "haut": 318,
-        "bas": 723,
+        "bas": 772,
         "largeur": 678,
-        "hauteur": 405,
+        "hauteur": 454,
         "entier_au_premier_ecran": true
       },
       {
@@ -130,24 +130,24 @@
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 739,
-        "bas": 1125,
+        "haut": 788,
+        "bas": 1173,
         "largeur": 678,
         "hauteur": 385,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 739,
-        "bas": 909,
+        "haut": 788,
+        "bas": 958,
         "largeur": 452,
         "hauteur": 170,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1149,
-        "bas": 1195,
+        "haut": 1197,
+        "bas": 1244,
         "largeur": 1194,
         "hauteur": 47,
         "entier_au_premier_ecran": false
@@ -155,7 +155,7 @@
     ],
     "boutons": [
       {
-        "texte": "J'ai prévenu le client",
+        "texte": "Prévenir le client",
         "haut": 469,
         "bas": 533,
         "largeur": 260,
@@ -163,9 +163,9 @@
       },
       {
         "texte": "Annuler",
-        "haut": 644,
-        "bas": 700,
-        "largeur": 260,
+        "haut": 668,
+        "bas": 724,
+        "largeur": 301,
         "hauteur": 56
       }
     ],
@@ -241,7 +241,7 @@
     ],
     "boutons": [
       {
-        "texte": "J'ai prévenu le client",
+        "texte": "Prévenir le client",
         "haut": 715,
         "bas": 779,
         "largeur": 752,

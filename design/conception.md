@@ -2,11 +2,11 @@
 
 Agent 4 (Concepteur-intégrateur) · 12/12/2026 · phase A, points 1 à 4 et 6 · **proposition, rien n'est validé sauf ce qui est marqué « tranché »**
 
-Version 2 : elle reprend les cinq retours d'Alexis sur la version 1 (conservée dans `design/v1/`). Ce qui a changé est signalé par **[v2]**.
+Version 2 : elle reprend les cinq retours d'Alexis sur la version 1 (conservée dans `design/v1/`), signalés par **[v2]**. Mise à jour de 15 h 45, signalée par **[v3]** : « Prévenir le client » par mail ou téléphone, série de la veille, « Satisfaction client ».
 
 Ce document ne contient aucune couleur, aucune police, aucune valeur de marque : le design system SNCF n'est pas encore validé. Le point 5 de la phase A (zones grises) viendra après ; les questions à y poser sont au § 7.
 
-Fil de fer : `design/fil-de-fer.html` (noir, blanc, gris, police par défaut du navigateur). Captures aux trois formats validés : `design/captures/fil-de-fer-*.png`. Mesures : `design/fil-de-fer-mesures.json`.
+Fil de fer : `design/fil-de-fer.html` (noir, blanc, gris, police par défaut du navigateur) ; états de « Prévenir le client » : `design/fil-de-fer-etats.html`. Captures aux trois formats validés : `design/captures/fil-de-fer-*.png`. Mesures : `design/fil-de-fer-mesures.json`.
 
 Chaque choix ouvert porte un numéro **T-n**, repris dans « À trancher » de `design/RAPPORT.md`.
 
@@ -32,7 +32,7 @@ Chaque bloc renvoie à un verbatim (V) ou à un problème de l'audit (P).
 |---|---|---|---|
 | 0 | **Bandeau** **[v2]** | Nom de l'outil, menu de quatre entrées, date du jour et heure réelle. | P6 (rien n'est daté) ; menu : décision d'Alexis |
 | 1 | **Quatre compteurs comparés à hier** **[v2]** | Trains arrêtés, trains en retard, ponctualité au départ, trains en circulation. Sous chaque nombre : sa définition, puis l'écart avec hier à la même heure et son sens. | V1, V2, P4, P6 |
-| 2 | **Trains arrêtés · clients à prévenir** | Un train par ligne : numéro, parcours, marchandise, client, heure et lieu d'arrêt, cause. À droite : « À prévenir avant 12 h 20 · reste 32 min » et l'action. | V4, V1, P3 |
+| 2 | **Trains arrêtés · clients à prévenir** | Un train par ligne : numéro, parcours, marchandise, client, heure et lieu d'arrêt, cause. À droite : « À prévenir avant 12 h 20 · reste 32 min » et le bouton « Prévenir le client » (§ 3). | V4, V1, P3 |
 | 3 | **Incidents ouverts** | Du plus grave au moins grave, gravité en toutes lettres, lieu, heure, trains touchés. | V1, P5 |
 | 4 | **Autres trains à surveiller** | Trains annulés, puis trains en retard du plus fort au plus faible retard. | V1, P5 |
 
@@ -113,45 +113,54 @@ Tailles de travail (texte de 18 px, 16 px au plus petit hors mention « à venir
 
 | Format | Entièrement visibles sans défiler | Sous le premier écran |
 |---|---|---|
-| Tablette paysage 1194 × 834 | Bandeau et menu, compteurs (jusqu'à 302 px), trains arrêtés (723 px), incidents ouverts (644 px) | Autres trains à surveiller, replis |
+| Tablette paysage 1194 × 834 | Bandeau et menu, compteurs (jusqu'à 302 px), trains arrêtés (772 px), incidents ouverts (644 px) | Autres trains à surveiller, replis |
 | Écran 24″ 1920 × 1080 | Toute la page (1065 px) | Rien |
 | Tablette portrait 834 × 1194 | Bandeau et menu, compteurs (463 px), trains arrêtés (1037 px) | Incidents ouverts (à partir de 1053 px, coupés), autres trains |
 
-Aucun débordement horizontal. Par rapport à la v1, le menu et les définitions des compteurs coûtent 125 px en paysage : les trains arrêtés et les incidents tiennent encore au premier écran, les autres trains n'y commencent plus qu'à peine. En portrait, les incidents ouverts ne tiennent plus entièrement. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur.
+Aucun débordement horizontal. Par rapport à la v1, le menu et les définitions des compteurs coûtent 174 px en paysage : les trains arrêtés et les incidents tiennent encore au premier écran, les autres trains n'y commencent plus qu'à peine. En portrait, les incidents ouverts ne tiennent plus entièrement. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur.
 
-## 3. « Client prévenu » : ce que dit le brief, ce que je suppose — T-8 [v2]
+## 3. « Prévenir le client » — T-8 tranché, T-8a ouvert [v3]
 
-Question d'Alexis : d'où vient ce fonctionnement, et qui est le client ?
+### D'où vient chaque élément
 
-**Ce que dit le brief, et rien d'autre** (verbatim 4, une régulatrice) : « Quand un train est arrêté, il faut que je prévienne le client dans l'heure. Aujourd'hui je le fais de tête. » Trois faits : il existe un délai d'une heure après l'arrêt d'un train ; c'est la régulatrice qui prévient ; aujourd'hui rien ne l'aide.
+| Élément | Source |
+|---|---|
+| Un train arrêté oblige à prévenir le client dans l'heure ; c'est la régulatrice qui le fait ; aujourd'hui « de tête » | Brief, verbatim 4 |
+| Le client est le client dont le train transporte la marchandise | **Alexis, 12/12** : « le client est le client de marchandises du train, donc c'est important ». Le brief ne le disait pas ; c'était mon hypothèse dans la version 2. |
+| Après l'appui sur « Prévenir le client », deux choix : mail ou téléphone | **Alexis, 12/12** : « apres avoir appuyé sur prévenir client, y'a deux choix : mail ou téléphone ». Le brief ne dit pas comment on prévient. |
+| L'heure se compte à partir de l'heure d'arrêt | Ma lecture du verbatim 4 |
+| « De tête » veut dire : retenir quels trains sont arrêtés, depuis quand, et si le client a été prévenu | Mon interprétation |
+| Le moment où la page considère le client comme prévenu | Personne ne l'a dit : voir T-8a |
+| Noms, numéros et adresses des clients | Inventés (§ 5) |
 
-**Ce que le brief ne dit pas** : qui est « le client », comment on le prévient, où se note que c'est fait, ce qui se passe si le délai est dépassé. Le prototype n'aide pas : son menu a une entrée « Clients », ses données n'en contiennent aucun.
+### Le déroulé proposé
 
-**Mes hypothèses**, à lire comme telles :
+Planche : `design/fil-de-fer-etats.html`, capture `design/captures/fil-de-fer-etats-*.png`.
 
-| Hypothèse | Sur quoi elle repose | Solidité |
-|---|---|---|
-| Le client est l'entreprise dont le train transporte la marchandise, une par train | Le brief parle d'une entité fret et de marchandises (céréales, conteneurs, granulats, acier) | Lecture la plus directe, non confirmée |
-| « De tête » veut dire : retenir quels trains sont arrêtés, depuis quand, et si le client a été prévenu | Le mot « dans l'heure » | Interprétation |
-| L'heure se compte à partir de l'heure d'arrêt | « Quand un train est arrêté… dans l'heure » | Lecture directe |
-| On prévient hors de l'outil (téléphone, courriel, autre) et l'outil sert seulement à le noter | Rien : je n'ai aucune information sur le moyen | Supposition pure |
-| Les noms de clients | Inventés | Fiction, signalée |
+Tout se passe sur la ligne du train, sans fenêtre par-dessus la page et sans rien à saisir.
 
-Le bouton proposé n'envoie rien à personne : c'est une **déclaration** de la régulatrice (« c'est fait, à telle heure »), qui arrête le décompte pour ce train.
+1. **À prévenir.** La ligne affiche « À prévenir avant 12 h 20 · reste 32 min » et le bouton « Prévenir le client ».
+2. **Téléphone ou mail.** Un appui : deux boutons remplacent le premier, au même endroit, plus un bouton « Retour ». Le décompte reste visible.
+   - **Téléphone** lance l'appel. Le numéro est écrit sur le bouton, pour pouvoir le composer d'un autre appareil si la tablette ne téléphone pas.
+   - **Mail** ouvre un message déjà rédigé dans la messagerie de l'appareil : destinataire, objet (« Train LO-40346 arrêté à Messac-Guipry depuis 11 h 20 »), corps avec le train, le parcours, la marchandise, le lieu et l'heure d'arrêt, la cause. Avec des gants, il ne reste qu'à envoyer.
+3. **Client prévenu.** La ligne affiche « Client prévenu par téléphone à 11 h 50, 30 min après l'arrêt » et un bouton « Annuler ». Le décompte est arrêté ; le train passe sous ceux qui restent à prévenir.
 
-**Options :**
+Si l'heure est passée sans que personne ait prévenu : « Délai dépassé depuis 12 min · limite 12 h 20 », et le même bouton « Prévenir le client ». La ligne reste en tête de liste.
 
-| Option | Ce que fait la page | Ce qu'elle suppose | Limite |
+Coût en place : pendant l'étape 2, la ligne grandit d'une centaine de pixels (trois boutons au lieu d'un) et pousse le reste vers le bas, le temps du choix.
+
+### T-8a — À quel moment le client est-il considéré comme prévenu ?
+
+| Option | Déroulé | Avantage | Limite |
 |---|---|---|---|
-| A. Le décompte seul | Pour chaque train arrêté : heure d'arrêt, heure limite, temps restant | Rien de plus que le brief (et l'existence d'un client par train) | La page ne sait jamais que c'est fait : le décompte continue jusqu'à « délai dépassé » même si le client est prévenu, et la régulatrice doit encore s'en souvenir |
-| **B. Le décompte et la déclaration** — recommandée | A, plus un bouton pour noter que le client est prévenu, avec l'heure, et un bouton « Annuler » | Que cela se note dans cet outil | C'est une hypothèse de conception, à présenter comme telle au jury et à vérifier avec les régulateurs |
-| C. Le décompte et le moyen de prévenir | B, plus un lien d'appel ou un message prérempli | Le moyen de prévenir et des coordonnées | Deux inventions de plus ; reprend l'ancien point T-5a |
+| A. Dès le choix du moyen | « Prévenir le client », puis « Téléphone » ou « Mail » : le décompte s'arrête. Deux appuis. | Le plus court avec des gants | Si le client ne décroche pas ou si le mail n'est pas envoyé, la page affiche « prévenu » à tort ; il faut penser à annuler |
+| **B. Après confirmation** — recommandée | Après le choix, la ligne affiche « Appel lancé à 11 h 50 » et deux boutons : « Client prévenu » et « Pas joint, réessayer ». Le décompte continue jusqu'à la confirmation. Trois appuis. | La page ne dit « prévenu » que si la régulatrice le confirme | Un appui de plus, au retour de l'appel ou de la messagerie |
 
-Recommandation : **B**. Le décompte seul répond à « dans l'heure » mais laisse « de tête » en place pour la moitié du problème. Je déconseille C.
+Recommandation : **B**. Un décompte arrêté à tort est plus grave qu'un appui de plus : c'est précisément l'oubli que le verbatim 4 veut éviter. Les deux options gardent « Annuler ».
 
-Libellé du bouton **[v2]** : « J'ai prévenu le client » à la place de « Client prévenu », qui se lisait comme un état et non comme un geste. Pas de fenêtre de confirmation : « Annuler » reste sur la ligne, un appui avec des gants pouvant être une erreur.
+Ce que la page ne peut pas savoir, dans les deux cas : si l'appel a abouti et si le mail est parti. Sans back-end, « prévenu » reste une déclaration de la régulatrice.
 
-Trois états du délai : à prévenir (heure limite, temps restant), délai dépassé (depuis combien de temps), client prévenu (à quelle heure, combien de temps après l'arrêt).
+Non vérifié : le comportement d'un lien d'appel sur une tablette sans téléphonie, et l'ouverture de la messagerie, dépendent de l'appareil ; rien n'est essayé sur une vraie tablette.
 
 Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle que des trains arrêtés ; la page s'en tient là.
 
@@ -163,7 +172,8 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 |---|---|
 | Bandeau « Welcome back, Admin! », « Tout roule ! », boutons « Exporter le rapport » et « insights IA » | Message faux écrit en dur, 228 px au premier écran (P2, P8) |
 | Dix entrées de menu sur quatorze, recherche, cloche « 99+ », bascule de thème, portrait, encart « Upgrade to Pro » **[v2]** | Sans lien avec les quatre verbatims, ou fonctions inexistantes (P8) |
-| Indicateurs « Retard cumulé », « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité », « Satisfaction client » **[v2]** | Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (P5, P6) |
+| Indicateurs « Retard cumulé », « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité » **[v2]** | Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (P5, P6) |
+| Indicateur « Satisfaction client » **[v3]** | Alexis, 12/12 : « la satisfaction client n'est pas nécessaire dans un train de marchandises » |
 | Variations en pourcentage, toutes en vert avec une flèche vers le haut | Sans référence et de sens faux (P4) |
 | Camembert « Causes des retards » | V2 : « les camemberts, je ne les lis jamais » |
 | Courbe « Activité » et sélecteur « Aujourd'hui / 7 jours » | Deux séries sans nom ni unité (P4) |
@@ -179,7 +189,7 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Date et heure réelles, mises à jour chaque minute **[v2]** | P6 ; décision d'Alexis |
 | Écart avec hier à la même heure, en mots, avec une étiquette de sens **[v2]** | V2, P4 |
 | Bloc « Trains arrêtés » : client, heure d'arrêt, heure limite, temps restant | V4, P3 |
-| Déclaration « J'ai prévenu le client », avec annulation (si l'option B du § 3 est retenue) | V4, V3 |
+| Action « Prévenir le client », puis téléphone ou mail, avec annulation **[v3]** | V4, V3 ; décision d'Alexis |
 | Tri par urgence, gravité en mots | P5, P10 |
 | Lien entre un incident et les trains qu'il touche | P3 |
 | Définition écrite sous chaque compteur, seuil du retard affiché | P6 |
@@ -207,10 +217,11 @@ Conséquence : `data.js` ne décrit plus un instant mais **une journée type**, 
 
 | Dans le scénario | Champs | Ce que la page en tire |
 |---|---|---|
+| Clients **[v3]** | nom, numéro de téléphone, adresse de courriel | qui prévenir, lien d'appel, message déjà rédigé |
 | Trains | numéro, parcours, marchandise, client, locomotive, wagons, tonnage, conducteur ; départ prévu, départ réel (vide si annulé), arrivée | pas encore parti, en circulation, arrivé, annulé ; à l'heure ou en retard ; compteurs |
 | Arrêts | train, heure de début, heure de reprise, lieu, incident en cause ; heure où le client a été prévenu, si le scénario le prévoit | trains arrêtés, heure limite, temps restant, délai dépassé |
 | Incidents | titre, lieu, gravité, heure d'ouverture, de prise en charge, de résolution ; trains touchés | incidents ouverts, en cours, résolus |
-| Hier | voir T-4f | écarts des compteurs |
+| Hier **[v3]** | une seconde série, distincte de celle du jour (T-4f) | écarts des compteurs |
 | Réglages | seuil du retard (5 min), délai pour prévenir (60 min) | lisibles et modifiables en direct |
 
 **Ce que cela change par rapport au prototype, à signaler dans le rendu :**
@@ -219,14 +230,14 @@ Conséquence : `data.js` ne décrit plus un instant mais **une journée type**, 
 |---|---|---|---|
 | 1 | La date du 11/08/2026 disparaît des données ; il ne reste que des heures | Heure dynamique | Format |
 | 2 | Ajout d'une heure d'arrivée à chaque train | Sans elle, pas de « trains en circulation » | Inventé |
-| 3 | Ajout d'un client à chaque train | V4 | Inventé (noms fictifs) |
+| 3 | Ajout d'un client à chaque train, avec un numéro de téléphone et une adresse de courriel **[v3]** | V4 ; décision d'Alexis (mail ou téléphone) | Inventé : noms fictifs, numéros dans la tranche réservée à la fiction, adresses sur un domaine réservé aux exemples |
 | 4 | Ajout de trains sur le reste de la journée (voir T-4a) | Le prototype n'a que dix départs, entre 5 h 40 et 11 h 04 : avant et après, la page serait vide | Inventé |
 | 5 | Arrêts décrits à part, avec heure, lieu, reprise ; « Bloqué » devient « Arrêté » | V4, P3, P6 | Renommé et complété |
 | 6 | Incidents : ajout d'un identifiant, d'une heure de résolution, des trains touchés ; ajout d'incidents sur le reste de la journée | P3 ; scénario sur 24 heures | Complété et inventé |
 | 7 | Incident « Lorem ipsum dolor sit amet » supprimé | P9 | Supprimé |
 | 8 | Train annulé : écart « 0 min » devient vide | P6 | Corrigé |
 | 9 | Statut « à l'heure » ou « en retard » calculé à partir de l'écart et du seuil | P6 | Règle ajoutée |
-| 10 | Ajout des valeurs d'hier (voir T-4f) | V2 | Inventé |
+| 10 | Ajout d'une série de la veille, avec des chiffres différents de ceux du jour **[v3]** | V2 ; décision d'Alexis | Inventé |
 | 11 | Suppression de `kpis`, `activity`, `delayCauses` | Remplacés par des compteurs calculés | Supprimé |
 
 Les dix trains du prototype restent tels quels, à leurs heures, avec leurs écarts.
@@ -238,10 +249,7 @@ Les dix trains du prototype restent tels quels, à leurs heures, avec leurs éca
   - B. Vingt à vingt-cinq trains. Moitié moins de données inventées ; la page écrit le nombre réel.
   - C. Les dix trains seulement. Rien d'inventé de plus, mais la page est vide avant 5 h 40 et après le début d'après-midi : si la restitution a lieu à 17 h, il n'y a rien à montrer.
   - Dans les trois cas, je propose **un arrêt toutes les trois heures environ**, pour qu'un décompte soit visible à toute heure, y compris tôt le matin et le soir. C'est un scénario de démonstration, pas une journée réaliste : à dire.
-- **T-4f — La référence « hier ».** Si chaque jour rejoue le même scénario, hier à la même heure vaut exactement aujourd'hui. Il faut donc une seconde série.
-  - A. Un relevé d'hier heure par heure : 24 lignes, quatre valeurs chacune (recommandé). Seuls les totaux d'hier sont affichés ; inutile de décrire ses trains un par un. La page prend la ligne de l'heure en cours.
-  - B. Un second scénario complet pour hier, calculé comme celui du jour. Exact à la minute, mais double les données inventées pour un écart affiché en une ligne.
-  - C. Une autre référence (la semaine dernière, une moyenne). Je ne la recommande pas : le verbatim dit « hier ».
+- **T-4f — La référence « hier » : tranché par Alexis [v3].** « Alors invente une seconde série pour avoir des chiffres différent pour les stats de la veille ». Si chaque jour rejouait le seul scénario du jour, hier à la même heure vaudrait exactement aujourd'hui. Il y a donc une seconde série, inventée et signalée comme telle. Forme proposée, que le Pilote fait confirmer : un relevé de la veille heure par heure (24 lignes, une valeur par compteur), puisque seuls les totaux d'hier sont affichés ; la page prend la ligne de l'heure en cours. L'autre forme possible est un second scénario complet, exact à la minute mais qui double les données inventées.
 - **T-4b — Noms des clients** (ouvert, inchangé). A. Noms fictifs plausibles, signalés comme inventés (recommandé ; je ne peux pas garantir qu'aucun ne ressemble à une entreprise réelle). B. « Client A », « Client B ».
 - **T-4d — Seuil du retard : 5 min** (ouvert, inchangé). Il reproduit les statuts du prototype (4 min : à l'heure ; 11 min : en retard). Valeur de travail, pas une règle SNCF : à faire confirmer par les régulateurs.
 - **T-4e — « Arrêté » à la place de « Bloqué »** (ouvert, inchangé). Mot du verbatim 4 ; à faire confirmer.
@@ -249,6 +257,15 @@ Les dix trains du prototype restent tels quels, à leurs heures, avec leurs éca
 L'ancien T-4a (un ou deux trains arrêtés à 11 h 48) n'a plus d'objet : le scénario en contient plusieurs dans la journée. L'ancien T-4c (heure figée ou non) est tranché.
 
 Hypothèses de vraisemblance, sans source : les lieux et heures d'arrêt, les heures d'arrivée. Elles viennent de ma connaissance générale des lignes de l'ouest.
+
+**Coordonnées fictives des clients [v3].** Elles sont prises dans des plages qui ne peuvent appartenir à personne, vérifiées le 12/12/2026 :
+
+| Donnée | Plage retenue | Source |
+|---|---|---|
+| Numéros de téléphone | `02 61 91 xx xx`, l'une des six racines que l'Arcep réserve aux œuvres audiovisuelles et n'attribue à aucun opérateur (les autres : 01 99 00, 03 53 01, 04 65 71, 05 36 49, 06 39 98) | Décision n° 2018-0881 de l'Arcep, plan national de numérotation, section 2.5.12 : https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000037263033 |
+| Adresses de courriel | domaine en `.example`, nom de premier niveau réservé à la documentation et aux exemples | RFC 2606 : https://www.rfc-editor.org/rfc/rfc2606 |
+
+Limite : j'ai lu la liste des racines dans le résumé de la recherche et sur la fiche Légifrance de 2018 ; la décision a été modifiée depuis et je n'ai pas relu la version consolidée.
 
 Dans le fil de fer, les quatre compteurs portent des **chiffres d'illustration** : le scénario n'est pas écrit tant que sa taille n'est pas tranchée. Les listes reprennent les dix trains du prototype à 11 h 48.
 
@@ -260,7 +277,8 @@ Dans le fil de fer, les quatre compteurs portent des **chiffres d'illustration**
 | Fichiers | `refonte/index.html`, `refonte/styles.css`, `refonte/data.js` (le scénario), `refonte/app.js` (calculs et affichage) | Un fichier par rôle |
 | Calcul **[v2]** | Une fonction unique, « état à telle heure », qui lit le scénario et rend tout ce que la page affiche | Une seule règle à expliquer et à modifier ; la même fonction sert l'horloge réelle et l'heure forcée |
 | Horloge **[v2]** | Heure du poste ; la page se recalcule à chaque minute, sans animation ; au passage de minuit, tout repart de zéro | Décision d'Alexis |
-| « Client prévenu » **[v2]** | Mémorisé dans le navigateur avec la date du jour ; effacé à 00 h 00 ; lien « Réinitialiser la démonstration » en pied de page | Pas de back-end ; l'état doit survivre à une réouverture dans la journée |
+| « Client prévenu » **[v2]** | Mémorisé dans le navigateur avec la date du jour, le moyen (téléphone ou mail) et l'heure ; effacé à 00 h 00 ; lien « Réinitialiser la démonstration » en pied de page | Pas de back-end ; l'état doit survivre à une réouverture dans la journée |
+| Téléphone et mail **[v3]** | Deux liens natifs : un lien d'appel et un lien de courriel dont l'objet et le corps sont remplis à partir du scénario | Aucun service extérieur ; c'est l'appareil qui appelle ou qui envoie |
 | Heure forcée **[v2]** | Voir T-10 | Captures du Contrôleur, modification en direct |
 | Valeurs de marque | `../brand/sncf/tokens.css` puis `../design/extensions.css` | Déjà décidé (`CLAUDE.md`) |
 | Graphiques | Aucun | V2 ; pas de bibliothèque |

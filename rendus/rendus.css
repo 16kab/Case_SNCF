@@ -1,0 +1,250 @@
+/*
+ * Site de rendus : gabarits communs (en-tête, pied de page, colonne de lecture, impression).
+ * Agent 6, 12/12/2026.
+ *
+ * À charger après ../brand/artefact3000/tokens.css. Les pages n'utilisent que les rôles de tokens.css
+ * et les extensions --rendu- ci-dessous. Aucune couleur, police, rayon ni espacement en dur.
+ *
+ * Extensions --rendu- : ce que le design system Artefact 3000 ne fournit pas (design-system.md, « Manques »).
+ * Elles sont dérivées des rôles par calc() quand c'est possible. ÉTAT : PROPOSÉES, NON VALIDÉES.
+ * Chaque ligne renvoie au point de rendus/RAPPORT.md, rubrique « À trancher », qui la fonde.
+ */
+
+:root {
+  /* R-4 Rythme : le site sépare ses sections de 100 à 213 px (construction-du-site.md § 2) ; aucun rôle ne le couvre. */
+  --rendu-espace-section: calc(var(--espace-8) * 2);           /* 100 px, le bas de la fourchette relevée */
+
+  /* R-5 Traits : contour de 1 px relevé sur le bouton pilule (design-system.md § 3). Focus : épaisseur non relevée. */
+  --rendu-trait: 1px;
+  --rendu-trait-focus: var(--espace-1);                        /* 2 px, proposé */
+
+  /* R-3 Colonne : numéro en marge, texte dans --largeur-lecture. */
+  --rendu-marge-numero: var(--espace-8);                       /* 50 px */
+
+  /* Logo : proportions du fichier logo.svg (viewBox 181 × 12,19), à la taille relevée dans l'en-tête du site. */
+  --rendu-logo-largeur: 181px;
+  --rendu-logo-ratio: 181 / 12.19;
+}
+
+/* ------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-weight: var(--graisse-normale);
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-texte);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { margin: 0; }
+
+h1, h2, h3, p, ol, ul, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-weight: var(--graisse-normale); text-wrap: balance; } /* hiérarchie par la taille (design-system.md § 2) */
+
+a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underline-offset: 0.2em; }
+
+:focus-visible {
+  outline: var(--rendu-trait-focus) solid var(--couleur-accent);  /* focus-visible:outline-artefactBlack relevé ; épaisseur proposée (R-5) */
+  outline-offset: var(--rendu-trait-focus);
+}
+
+.visuellement-masque {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+ * En-tête : 80 px, logo à gauche, marges de 20 px (construction-du-site.md § 2).
+ * Non fixe : un document de deux pages se lit d'une traite (R-8).
+ * ------------------------------------------------------------------ */
+.entete {
+  min-height: var(--hauteur-entete);
+  padding-inline: var(--espace-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-5);
+}
+
+.logo {
+  display: block;
+  width: var(--rendu-logo-largeur);
+  max-width: 100%;
+  aspect-ratio: var(--rendu-logo-ratio);
+  background-color: var(--couleur-texte);
+  -webkit-mask: url("../brand/artefact3000/logo.svg") no-repeat center / contain;
+  mask: url("../brand/artefact3000/logo.svg") no-repeat center / contain;
+}
+
+.entete-droite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2) var(--espace-3);
+}
+
+/* Mention imposée par Alexis le 12/12 : visible sur chaque page, à l'écran et à l'impression. */
+.mention {
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+
+.navigation { display: flex; gap: var(--espace-2); list-style: none; padding: 0; }
+
+/* ------------------------------------------------------------------
+ * Bouton pilule (design-system.md § 3) : contour 1 px, inversé au survol, libellé en Salted au survol.
+ * État actif (page courante) : libellé en Salted, comme la rubrique active du menu du site.
+ * ------------------------------------------------------------------ */
+.pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--espace-7) + var(--espace-1) * 2); /* 44 px, cible tactile (bouton de menu du site : 44 × 44) */
+  padding: var(--espace-2) var(--espace-4);
+  border: var(--rendu-trait) solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-pilule);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  text-decoration: none;
+  color: var(--couleur-texte);
+  background: transparent;
+}
+
+.pilule[aria-current="page"] { font-family: var(--police-accent); font-size: var(--taille-texte); }
+
+@media (hover: hover) {
+  .pilule:hover {
+    background: var(--couleur-surface);
+    color: var(--couleur-texte-inverse);
+    font-family: var(--police-accent);
+    font-size: var(--taille-texte);
+  }
+}
+.pilule:focus-visible {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+}
+
+/* Survol seulement, et seulement si le poste n'a pas demandé de réduire les animations (décision d'Alexis). */
+@media (prefers-reduced-motion: no-preference) {
+  .pilule {
+    transition: background-color var(--duree-bouton) var(--courbe-standard),
+                color var(--duree-bouton) var(--courbe-standard);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Colonne de lecture (R-3) : bloc large, texte limité à --largeur-lecture.
+ * ------------------------------------------------------------------ */
+.contenu {
+  max-width: var(--largeur-bloc);
+  margin-inline: auto;
+  padding-inline: var(--espace-4);
+  padding-block: var(--espace-8) var(--rendu-espace-section);
+}
+
+.lecture { max-width: var(--largeur-lecture); }
+
+.section + .section { margin-top: var(--rendu-espace-section); }
+
+/* Titres : échelle du site, ramenée à l'échelon inférieur sur petit écran (points de rupture relevés : 640, 1024). */
+.titre-page {
+  font-size: var(--taille-titre-3);
+  line-height: var(--interligne-titre-3);
+}
+@media (min-width: 1024px) {
+  .titre-page { font-size: var(--taille-titre-1); line-height: var(--interligne-titre-1); }
+}
+
+.titre-section {
+  font-size: var(--taille-citation);
+  line-height: var(--interligne-titre-3);
+  margin-bottom: var(--espace-6);
+}
+
+.chapeau { margin-top: var(--espace-5); color: var(--couleur-texte-secondaire); }
+
+/* ------------------------------------------------------------------
+ * Étiquette (design-system.md § 3) et niveaux de gravité (R-2).
+ * Le mot porte toujours la gravité ; le traitement ne fait que la renforcer.
+ * ------------------------------------------------------------------ */
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--espace-7) - var(--espace-2));   /* 30 px relevés */
+  padding-inline: var(--espace-2);
+  border: var(--rendu-trait) solid var(--couleur-bordure);
+  border-radius: var(--rayon-petit);
+  font-size: var(--taille-etiquette);
+  line-height: var(--interligne-etiquette);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.etiquette[data-gravite="bloquant"] {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+  border-color: var(--couleur-surface);
+}
+.etiquette[data-gravite="majeur"] { border-color: var(--couleur-bordure-forte); }
+.etiquette[data-gravite="mineur"],
+.etiquette[data-gravite="constat"] { color: var(--couleur-texte-secondaire); }
+
+/* ------------------------------------------------------------------
+ * Pied de page : aplat noir, texte inversé (construction-du-site.md § 2).
+ * ------------------------------------------------------------------ */
+.pied {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+  padding: var(--espace-7) var(--espace-4);
+}
+.pied-interieur {
+  max-width: var(--largeur-bloc);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-5);
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+}
+.pied .pilule { border-color: var(--couleur-texte-inverse); color: var(--couleur-texte-inverse); }
+@media (hover: hover) {
+  .pied .pilule:hover { background: var(--couleur-fond); color: var(--couleur-texte); }
+}
+
+/* ------------------------------------------------------------------
+ * Impression (R-6) : A4, fond papier blanc, pas de navigation, pied de page en texte noir.
+ * Les marges de @page ne peuvent pas lire une variable de :root : valeur en dur, proposée.
+ * ------------------------------------------------------------------ */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html { background: none; font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .navigation, .pied .pilule { display: none; }
+  .entete { min-height: 0; padding: 0 0 var(--espace-3); }
+  .contenu { max-width: none; padding: 0; }
+  .lecture { max-width: none; }
+  .section + .section { margin-top: 0; break-before: page; }
+  .titre-page { font-size: var(--taille-action); line-height: var(--interligne-action); }
+  .titre-section { font-size: var(--taille-carte); line-height: var(--interligne-action); margin-bottom: var(--espace-3); }
+  .chapeau { margin-top: var(--espace-2); }
+  .etiquette { min-height: 0; padding-block: 0; }
+  .etiquette[data-gravite="bloquant"],
+  .logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .pied { background: none; color: var(--couleur-texte); padding: var(--espace-3) 0 0; border-top: var(--rendu-trait) solid var(--couleur-bordure); }
+  .pied-interieur { max-width: none; }
+  a { text-decoration: none; }
+}
