@@ -70,7 +70,20 @@
     font-size: var(--taille-etiquette); line-height: var(--interligne-etiquette);
     text-transform: uppercase; white-space: nowrap; color: var(--couleur-texte); text-decoration: none;
   }
+  .etiquette { transition: border-color var(--duree-survol) var(--courbe-standard); }
   .etiquette:hover { border-color: var(--couleur-bordure-forte); }
+  /* Survol des boutons : le libellé passe en Salted, un cran plus grand (construction-du-site.md § 3) */
+  .bouton-principal { transition: background-color var(--duree-survol) var(--courbe-standard); }
+  .bouton-principal:hover { font-family: var(--police-accent); font-size: var(--taille-texte); font-weight: var(--graisse-normale); text-transform: none; }
+  .bouton-pilule { transition: background-color var(--duree-bouton) var(--courbe-standard), color var(--duree-bouton) var(--courbe-standard); }
+  .bouton-pilule:hover { font-family: var(--police-accent); }
+  /* Libellé doublé : le libellé remonte, sa copie en Salted prend sa place */
+  .double { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; color: var(--couleur-texte); text-decoration: none; font-size: var(--taille-etiquette); line-height: var(--interligne-etiquette); text-transform: uppercase; }
+  .double > span { display: block; transition: transform var(--duree-libelle) var(--courbe-franche); }
+  .double > span + span { position: absolute; left: 0; top: 100%; font-family: var(--police-accent); text-transform: none; }
+  .double:hover > span { transform: translateY(-100%); }
+  .signature { background: var(--couleur-surface); color: var(--couleur-texte-inverse); font-family: var(--police-accent); font-size: var(--taille-titre-2); line-height: var(--interligne-titre-2); text-align: center; padding-block: var(--espace-8); border-radius: var(--rayon-petit); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   .sombre { background: var(--couleur-surface); color: var(--couleur-texte-inverse); padding: var(--espace-6) var(--espace-4); border-radius: var(--rayon-petit); }
   .bouton-pilule {
     display: inline-flex; align-items: center; justify-content: center;
@@ -130,6 +143,7 @@
       <div><code>--taille-texte-petit · 14/24</code><span class="t-texte-petit">Texte d'accompagnement, avant le pied de page.</span></div>
       <div><code>--taille-legende · 12/17</code><span class="t-legende">19 Rue Pierre Sémard, 75009 Paris</span></div>
     </div>
+    <p class="t-carte" style="margin-top: var(--espace-6); font-family: var(--police-accent)">Salted (--police-accent) : signature, survol, état actif uniquement. Àéèêçœ</p>
     <div class="graisses" style="margin-top: var(--espace-6)">
       <span style="font-weight: var(--graisse-legere)">Aa 300</span>
       <span style="font-weight: var(--graisse-normale)">Aa 400</span>
@@ -174,6 +188,13 @@
     <div class="sombre" style="margin-top: var(--espace-5)">
       <a class="bouton-pilule" href="#">Nous contacter</a>
     </div>
+    <div class="composants" style="margin-top: var(--espace-5)">
+      <span class="legende">Libellé doublé, à survoler :</span>
+      <a class="double" href="#"><span>Tout</span><span aria-hidden="true">Tout</span></a>
+      <a class="double" href="#"><span>Digital</span><span aria-hidden="true">Digital</span></a>
+      <a class="double" href="#"><span>Gen AI</span><span aria-hidden="true">Gen AI</span></a>
+    </div>
+    <p class="signature" style="margin-top: var(--espace-6)">Prompted by reality</p>
     <div class="grille" style="margin-top: var(--espace-6)">
       <div class="carte"><div class="visuel" role="img" aria-label="Emplacement d'image"></div><h3>Le streaming qui fait du bien</h3><span class="legende">TF1+</span></div>
       <div class="carte"><div class="mosaique" role="img" aria-label="Mosaïque, écart de 2 px"><div></div><div></div><div></div><div></div><div></div><div></div></div><h3>Mosaïque · --espace-1</h3><span class="legende">Écart de 2 px entre vignettes</span></div>
@@ -188,7 +209,8 @@
 
 <footer>
   <img class="logo" src="logo.svg" alt="Artefact 3000" style="filter: invert(1)">
-  <p>Case réalisé par Alexis pour Artefact 3000. Document non officiel, ne constitue pas une publication du studio.</p>
+  <p>Alexis, UX/AI Designer — Artefact 3000</p>
+  <p>Case de recrutement, document non officiel.</p>
 </footer>
 </body>
 </html>

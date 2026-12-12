@@ -29,7 +29,14 @@ Contrastes calculés avec la formule de luminance relative de WCAG 2.
 
 ### Typographie
 
-- **Une seule police** : PP Neue Montreal (décision d'Alexis). Repli : Arial, avec les corrections de métrique que le site déclare lui-même.
+- **Police de texte et de titre** : PP Neue Montreal. Repli : Arial, avec les corrections de métrique que le site déclare lui-même.
+- **Accent manuscrit** : Salted (`--police-accent`), réintroduite par Alexis le 12/12 (« dans les boutons c'est la police en hover »). Fichier fourni par Alexis, origine non vérifiée ; écart de licence consigné dans `zones-grises.md`. **Ses seuls usages sont ceux du site** (`construction-du-site.md` § 4) :
+  - la signature ;
+  - le survol des boutons ;
+  - le libellé doublé au survol ;
+  - l'état actif.
+  
+  Jamais pour du texte courant ni pour un titre.
 - **Graisse** : le texte est à 400 partout sur le site. Le gras n'est pas un moyen de hiérarchie : la hiérarchie se fait **par la taille**.
 - Le site sert aussi les graisses 300 et 800, dont l'usage n'a pas été localisé.
 
@@ -81,12 +88,40 @@ Contrastes calculés avec la formule de luminance relative de WCAG 2.
 | **Carte de campagne** | Image, titre en `--taille-carte`, client sur sa propre ligne | accueil |
 | **Fiche de campagne** | Client, titre, récit en 3 ou 4 paragraphes, puis étiquettes et année | page de campagne |
 | **Pied de page** | Fond `--couleur-surface`, contact, adresse en `--taille-legende`, liens | toutes les pages |
+| **Survol des boutons** | Le libellé passe en `--police-accent`, un cran plus grand ; bouton pilule inversé ; `--duree-survol` ou `--duree-bouton`, `--courbe-standard` | toutes les pages |
+| **Libellé doublé** | Le libellé remonte et sa copie en `--police-accent` (`aria-hidden`) prend sa place ; `--duree-libelle`, `--courbe-franche` | filtres de `/campagnes`, `/presse` |
 
-Écarts assumés avec le site :
-- **Survol des boutons** : sur le site, le texte passe en Salted, une police manuscrite. Salted est écartée ; le survol se limite donc à l'inversion des couleurs.
-- **Graisse du bouton principal** : le site utilise 500, absente des fichiers d'essai. On prend 600.
+Écart assumé avec le site : le bouton principal est en graisse 500 sur le site, une graisse absente des fichiers d'essai. On prend 600.
+
+## 3 bis. Construction des pages et mouvement
+
+Détail et sources dans `construction-du-site.md`. Ce qui fait qu'une page « se lit comme les leurs » :
+
+- **En-tête fixe** de 80 px (`--hauteur-entete`) : logo à gauche, menu à droite, marges de 20 px.
+- **Sections très espacées** : 100 à 213 px entre les sections, 10 à 24 px à l'intérieur d'un bloc.
+- **Pas de grille fixe** :
+  - 1, puis 2, puis 3 colonnes ;
+  - mosaïque en largeurs alternées de 40 % et 60 % ;
+  - images en 16:9 ou 16:10, écart de 2 px dans la mosaïque.
+- **Largeurs de texte** : `--largeur-bloc` (1 042 px), `--largeur-lecture` (781 px), `--largeur-courte` (514 px).
+- **Fin de page** : un bandeau noir avec la signature en Salted, puis le pied de page noir.
+- **Mouvement** :
+  - défilement amorti (Lenis) ;
+  - rideau noir à l'arrivée (0,45 s) ;
+  - transition entre pages en 1 s (`--duree-page`, `--courbe-franche`) ;
+  - menu en plein écran qui glisse depuis la droite (`--duree-menu`) ;
+  - aperçu d'image qui suit le curseur dans la liste des campagnes.
+  
+  Il n'y a ni curseur personnalisé, ni apparition au défilement propre au site.
 
 ## 4. Ajouts au jeu de rôles de `CLAUDE.md`
+
+**Validés par Alexis le 12/12** (« ok ») pour les cinq premiers ci-dessous. **Nouveaux ajouts, à valider** depuis l'analyse de la construction du site :
+- `--police-accent` ;
+- `--largeur-*` ;
+- `--hauteur-entete` ;
+- `--duree-*` ;
+- `--courbe-*`.
 
 La convention prévoit `--couleur-fond`, `--couleur-surface`, `--couleur-texte`, `--couleur-texte-secondaire`, `--couleur-accent`, `--couleur-bordure`, `--police-*`, `--taille-*`, `--espace-*`, `--rayon-*` et `--ombre-*`. Le site oblige à en ajouter cinq familles, à valider :
 
@@ -111,4 +146,6 @@ Ce dont un document d'audit a besoin et que le site ne montre pas. Chaque manque
 | **Grille et colonne de lecture** | Pas de grille déclarée ; largeurs maximales de 320 à 1 084 px |
 | **Lien dans le texte** | Seul un filet de soulignement est relevé (`--ombre-filet`) ; style de lien du texte courant non vérifié |
 | **États de focus** | `focus-visible:outline-artefactBlack` relevé ; épaisseur et décalage non relevés |
-| **Mention d'auteur** | Formule « Case réalisé par Alexis pour Artefact 3000 » proposée ; à trancher |
+| **Mention d'auteur** | Tranché le 12/12 : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne visible « Case de recrutement, document non officiel » |
+| **Réduction des animations** | Le site ne respecte la préférence « réduire les animations » que sur la liste des campagnes ; rien pour le rideau, le menu ni les transitions entre pages |
+| **Animations sur un document de deux pages A4** | Le rideau, les transitions entre pages et le défilement amorti sont pensés pour un site vitrine ; leur usage dans le site de rendus est à trancher |

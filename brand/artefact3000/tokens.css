@@ -70,6 +70,29 @@
   font-style: normal;
   font-display: swap;
 }
+/* SALTED (manuscrite, PintassilgoPrints) : réintroduite par Alexis le 12/12/2026, ce qui remplace « Salted écartée » de D-031.
+ * Fichier polices/salted.ttf : fourni par Alexis, origine non vérifiée. Métadonnées : « By PintassilgoPrints, 2018.
+ * All rights reserved. », version 1.000, graisse 400, fsType 4 (aperçu et impression seulement), accents français complets.
+ * Ce n'est pas le même fichier que celui du site (empreintes différentes).
+ * Écart de licence : Salted est payante, sans version d'essai (pintassilgoprints.com/fonts/salted/).
+ * Usage limité à ce que fait le site : voir --police-accent et construction-du-site.md § 4. */
+@font-face {
+  font-family: "Artefact Salted";
+  src: local("Salted Regular"), local("Salted-Regular"),
+       url("polices/salted.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Repli de Salted déclaré par le site [B] (__salted_Fallback) */
+@font-face {
+  font-family: "Artefact Salted Repli";
+  src: local("Arial");
+  ascent-override: 87.38%;
+  descent-override: 6.22%;
+  line-gap-override: 73.58%;
+  size-adjust: 106.84%;
+}
 /* Repli : Arial avec les corrections de métrique déclarées par le site [B] (__neueMontreal_Fallback) */
 @font-face {
   font-family: "Artefact Neue Montreal Repli";
@@ -108,9 +131,14 @@
   --couleur-bordure: var(--ref-couleur-gris-bordure);             /* 1,87:1 : contour décoratif seulement, jamais porteur de sens */
   --couleur-bordure-forte: var(--ref-couleur-artefact-black);     /* contour des étiquettes au survol [H] ; ajout, voir design-system.md */
 
-  /* Polices : une seule (décision d'Alexis) */
+  --ref-police-salted: "Artefact Salted", "Artefact Salted Repli", Arial, sans-serif; /* [B] ; voir l'en-tête */
+
+  /* Polices */
   --police-texte: var(--ref-police-neue-montreal);
   --police-titre: var(--ref-police-neue-montreal);
+  /* Accent manuscrit. Usages relevés seulement : signature, survol des boutons, libellé doublé au survol,
+   * état actif. Jamais pour du texte courant ni pour un titre (construction-du-site.md § 4). Rôle ajouté. */
+  --police-accent: var(--ref-police-salted);
 
   /* Graisses [B] ; 450 remplacée par 400 (voir l'en-tête). Famille ajoutée, voir design-system.md */
   --graisse-legere: 300;
@@ -149,4 +177,23 @@
   /* Ombres : le site n'a pas d'ombre portée, seulement un filet de soulignement [A] */
   --ombre-filet: 0 1px 0 0 var(--ref-couleur-noir-filet);
   --ombre-filet-fort: 0 2px 0 0 var(--ref-couleur-noir-filet);
+
+  /* Largeurs (famille ajoutée) : construction-du-site.md § 2 */
+  --largeur-bloc: 1042px;     /* max-w-[1042px] ; max-w-[1024px] voisin [H] */
+  --largeur-lecture: 781px;   /* max-w-[781px] : bloc de lecture [H] */
+  --largeur-courte: 514px;    /* max-w-[514px] : textes courts [H] */
+  --hauteur-entete: 80px;     /* h-20 : en-tête fixe [H] */
+
+  /* Mouvement (familles ajoutées) : construction-du-site.md § 3. Fichiers : J1 = 6102-…js, J2 = layout-…js, A = d61339…css */
+  --duree-survol: 0.15s;      /* [A] .transition-colors : durée Tailwind par défaut */
+  --duree-bouton: 0.3s;       /* [A] .duration-300 : bouton pilule */
+  --duree-libelle: 0.5s;      /* [J1] libellé doublé en Salted, duration-500 */
+  --duree-menu: 0.9s;         /* [J1 @18274] ouverture du menu */
+  --duree-page: 1s;           /* [J2 @3264] transition entre pages */
+  --courbe-standard: cubic-bezier(0.4, 0, 0.2, 1);   /* [A] courbe Tailwind par défaut, survols */
+  --courbe-franche: cubic-bezier(0.76, 0, 0.2, 1);   /* [J1 @18274], [J2 @3264] : menu, pages, libellé doublé */
+  --courbe-douce: cubic-bezier(0.16, 1, 0.3, 1);     /* [J1 @18274] : entrées du menu */
 }
+
+/* Préférence « réduire les animations » : respectée seulement sur la liste des campagnes et ses filtres
+ * (reducedMotion:"user", page-e324784888c1a918.js @14042 et @15310). Rien dans le CSS [A]. Voir design-system.md, « Manques ». */

@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Tokens de la marque SNCF, déclinaison « SNCF Groupe »
+   Agent 2a, 12/12/2026.
+
+   ÉTAT : provisoire. Le référentiel n'est pas encore validé par Alexis ;
+   ce fichier sert à la page de test (page-test.html) qui doit permettre
+   de juger la charte à l'œil.
+
+   Source unique des valeurs : design system WCS (Web Components SNCF),
+   https://github.com/SNCFdevelopers/wcs, branche develop, v7.8.0, licence MIT,
+   « Copyright (c) 2023 SNCF ». Fichiers :
+     design-tokens/tokens/sncf-groupe-primitive.json
+     design-tokens/tokens/sncf-groupe-semantic.json
+   téléchargés le 12/12/2026 (dernière modification : 16/05/2025).
+   Chaque valeur --ref- cite le nom du token dans la source.
+
+   Deux niveaux (CLAUDE.md, « Convention des variables ») :
+     --ref-…  : valeurs de la marque, telles que relevées. Jamais dans une page.
+     rôles    : ce que les pages utilisent.
+   Rien ici n'est propre à l'outil métier : les extensions vivent dans
+   design/extensions.css (préfixe --metier-).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Police : Avenir. Fichiers du dépôt WCS (example/angular/public/fonts),
+   graisses telles que déclarées dans « Getting Started / Angular » de WCS.
+   Décision d'Alexis du 12/12/2026 : option (a), fichiers du dépôt WCS.
+   Droits non établis : voir zones-grises.md. Fichiers hors git (polices/).
+   -------------------------------------------------------------------------- */
+@font-face { font-family: "Avenir"; src: url("polices/avenir-lighter.woff") format("woff"); font-weight: 100; font-display: swap; }
+@font-face { font-family: "Avenir"; src: url("polices/avenir-book.woff") format("woff"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Avenir"; src: url("polices/avenir-roman.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Avenir"; src: url("polices/avenir-medium.woff") format("woff"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Avenir"; src: url("polices/avenir-heavy.woff") format("woff"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Avenir"; src: url("polices/avenir-black.woff") format("woff"); font-weight: 900; font-display: swap; }
+
+:root {
+  /* ======================================================================
+     1. VALEURS DE LA MARQUE (--ref-)
+     ====================================================================== */
+
+  /* Bleus — primitive.color.bleu.* (sncf-groupe-primitive.json) */
+  --ref-couleur-bleu-100: #f5f9fc;
+  --ref-couleur-bleu-200: #eaf2f9;
+  --ref-couleur-bleu-300: #c4dcec;
+  --ref-couleur-bleu-400: #a4c8e1;
+  --ref-couleur-bleu-500: #0084d4;
+  --ref-couleur-bleu-600: #006aaa;
+  --ref-couleur-bleu-700: #003865; /* primitive.color.primary → bleu.700 */
+  --ref-couleur-bleu-800: #002d51;
+  --ref-couleur-bleu-900: #001d33;
+
+  /* Gris — primitive.color.neutral.* */
+  --ref-couleur-neutral-0: #ffffff;
+  --ref-couleur-neutral-100: #f4f5f6;
+  --ref-couleur-neutral-200: #f2f2f2;
+  --ref-couleur-neutral-300: #d7d7d7;
+  --ref-couleur-neutral-400: #b9b9b9;
+  --ref-couleur-neutral-500: #a0a0a0;
+  --ref-couleur-neutral-600: #747678;
+  --ref-couleur-neutral-700: #4d4f53;
+  --ref-couleur-neutral-800: #333333;
+  --ref-couleur-neutral-900: #121212;
+
+  /* Critique « Rouge Feu » — primitive.color.critical.* */
+  --ref-couleur-critical-100: #fcf3f3;
+  --ref-couleur-critical-200: #f9e7e7;
+  --ref-couleur-critical-300: #f4cfcf;
+  --ref-couleur-critical-500: #c80e0e;
+  --ref-couleur-critical-600: #960b0b;
+
+  /* Ambre — primitive.color.ambre.* */
+  --ref-couleur-ambre-100: #fdfaf0;
+  --ref-couleur-ambre-200: #fcf5e1;
+  --ref-couleur-ambre-300: #f7e7b6;
+  --ref-couleur-ambre-500: #daaa00;
+  --ref-couleur-ambre-700: #4a412a;
+
+  /* Vert — primitive.color.vert.* */
+  --ref-couleur-vert-100: #f7fbfa;
+  --ref-couleur-vert-200: #e8f6f2;
+  --ref-couleur-vert-300: #c7e8e1;
+  --ref-couleur-vert-500: #00b388;
+  --ref-couleur-vert-600: #008566;
+
+  /* Rouge de palette — primitive.color.rouge.400 (aucun rôle sémantique en « groupe ») */
+  --ref-couleur-rouge-400: #d52b1e;
+
+  /* Police — src/style/global.scss, ligne 9 (--wcs-font-sans-serif) */
+  --ref-police-avenir: "Avenir", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Graisses — semantic.font.weight.* */
+  --ref-graisse-light: 100;
+  --ref-graisse-book: 300;
+  --ref-graisse-roman: 400;
+  --ref-graisse-medium: 500;
+  --ref-graisse-heavy: 800;
+  --ref-graisse-black: 900;
+
+  /* Tailles — semantic.font.size.* */
+  --ref-taille-heading-1: 42px;
+  --ref-taille-heading-2: 36px;
+  --ref-taille-heading-3: 30px;
+  --ref-taille-heading-4: 24px;
+  --ref-taille-heading-5: 20px;
+  --ref-taille-heading-6: 18px;
+  --ref-taille-body-1: 20px;
+  --ref-taille-body-2: 18px;
+  --ref-taille-body-3: 16px;
+  --ref-taille-label-1: 16px;
+  --ref-taille-label-2: 14px;
+  --ref-taille-label-3: 12px;
+
+  /* Interlignages — semantic.font.line-height.* */
+  --ref-interligne-base: 1;
+  --ref-interligne-medium: 1.2;
+  --ref-interligne-large: 1.4;
+
+  /* Espacements — semantic.spacing.* */
+  --ref-espace-base-025: 2px;
+  --ref-espace-base-05: 4px;
+  --ref-espace-base: 8px;
+  --ref-espace-base-150: 12px;
+  --ref-espace-base-200: 16px;
+  --ref-espace-base-300: 24px;
+  --ref-espace-base-400: 32px;
+  --ref-espace-base-500: 40px;
+  --ref-espace-base-600: 48px;
+  --ref-espace-base-800: 64px;
+
+  /* Tailles de composant — semantic.size.* */
+  --ref-taille-composant-xs: 24px;
+  --ref-taille-composant-s: 32px;
+  --ref-taille-composant-m: 40px;
+  --ref-taille-composant-l: 48px;
+  --ref-taille-composant-xl: 56px;
+
+  /* Rayons — semantic.border.radius.* */
+  --ref-rayon-none: 0;
+  --ref-rayon-base: 10px;
+  --ref-rayon-full: 99999px;
+
+  /* Bordures — semantic.border.width.* */
+  --ref-bordure-default: 1px;
+  --ref-bordure-large: 2px;
+  --ref-bordure-larger: 4px;
+
+  /* ======================================================================
+     2. RÔLES (les seuls que les pages utilisent)
+     Entre parenthèses : le rôle sémantique WCS dont ils viennent.
+     ====================================================================== */
+
+  /* Fonds et surfaces */
+  --couleur-fond: var(--ref-couleur-neutral-0);                  /* background.surface.body */
+  --couleur-surface: var(--ref-couleur-neutral-0);               /* background.surface.primary */
+  --couleur-surface-secondaire: var(--ref-couleur-neutral-100);  /* background.surface.secondary */
+  --couleur-surface-tertiaire: var(--ref-couleur-neutral-300);   /* background.surface.tertiary */
+  --couleur-surface-marque: var(--ref-couleur-bleu-700);         /* background.surface.brand */
+  --couleur-surface-accent-legere: var(--ref-couleur-bleu-200);  /* background.surface.accent.lighter */
+
+  /* Textes */
+  --couleur-texte: var(--ref-couleur-neutral-800);               /* text.primary « heading, label » */
+  --couleur-texte-secondaire: var(--ref-couleur-neutral-700);    /* text.secondary « paragraph » */
+  --couleur-texte-tertiaire: var(--ref-couleur-neutral-600);     /* text.tertiary */
+  --couleur-texte-desactive: var(--ref-couleur-neutral-400);     /* text.disabled */
+  --couleur-texte-inverse: var(--ref-couleur-neutral-0);         /* text.inverse (« white ») */
+
+  /* Accent = couleur de marque */
+  --couleur-accent: var(--ref-couleur-bleu-700);                 /* foreground.brand, action.primary.default */
+  --couleur-accent-survol: var(--ref-couleur-bleu-800);          /* action.primary.hover */
+  --couleur-accent-appui: var(--ref-couleur-bleu-900);           /* action.primary.press */
+  --couleur-accent-fond-survol: var(--ref-couleur-bleu-100);     /* action.secondary.hover (fond) */
+  --couleur-accent-fond-appui: var(--ref-couleur-bleu-200);      /* action.secondary.press (fond) */
+  --couleur-action-desactivee: var(--ref-couleur-neutral-200);   /* action.primary.disabled (fond) */
+  --couleur-lien: var(--ref-couleur-bleu-700);                   /* text.link.default */
+  --couleur-lien-survol: var(--ref-couleur-bleu-800);            /* text.link.hover */
+  --couleur-focus: var(--ref-couleur-bleu-800);                  /* border.focus.base */
+
+  /* Bordures */
+  --couleur-bordure: var(--ref-couleur-neutral-300);             /* border.secondary */
+  --couleur-bordure-forte: var(--ref-couleur-neutral-600);       /* border.primary */
+
+  /* Statuts de la marque (rôles sémantiques WCS, pas les états métier) */
+  --couleur-critique: var(--ref-couleur-critical-500);           /* foreground / border / surface.critical.default */
+  --couleur-critique-fond: var(--ref-couleur-critical-100);      /* surface.critical.lightest */
+  --couleur-avertissement: var(--ref-couleur-ambre-500);         /* border / surface.warning.default — 2,16:1 sur blanc */
+  --couleur-avertissement-texte: var(--ref-couleur-ambre-700);   /* foreground.warning */
+  --couleur-avertissement-fond: var(--ref-couleur-ambre-100);    /* surface.warning.lightest */
+  --couleur-succes: var(--ref-couleur-vert-500);                 /* foreground / border.success — 2,69:1 sur blanc */
+  --couleur-succes-surface: var(--ref-couleur-vert-600);         /* surface.success.default */
+  --couleur-succes-fond: var(--ref-couleur-vert-100);            /* surface.success.lightest */
+  --couleur-information: var(--ref-couleur-bleu-800);            /* foreground / border.information */
+  --couleur-information-fond: var(--ref-couleur-bleu-100);       /* surface.information.lightest */
+
+  /* Police */
+  --police-texte: var(--ref-police-avenir);
+  --police-titre: var(--ref-police-avenir);
+
+  /* Graisses */
+  --graisse-legere: var(--ref-graisse-book);
+  --graisse-normale: var(--ref-graisse-roman);
+  --graisse-moyenne: var(--ref-graisse-medium);
+  --graisse-forte: var(--ref-graisse-heavy);
+  --graisse-tres-forte: var(--ref-graisse-black);
+
+  /* Tailles nommées par usage (la marque les fournit) */
+  --taille-titre-1: var(--ref-taille-heading-1);
+  --taille-titre-2: var(--ref-taille-heading-2);
+  --taille-titre-3: var(--ref-taille-heading-3);
+  --taille-titre-4: var(--ref-taille-heading-4);
+  --taille-titre-5: var(--ref-taille-heading-5);
+  --taille-titre-6: var(--ref-taille-heading-6);
+  --taille-texte-grand: var(--ref-taille-body-1);
+  --taille-texte-moyen: var(--ref-taille-body-2);
+  --taille-texte: var(--ref-taille-body-3);
+  --taille-etiquette: var(--ref-taille-label-1);
+  --taille-etiquette-petite: var(--ref-taille-label-2);
+  --taille-etiquette-mini: var(--ref-taille-label-3);
+
+  /* Interlignages */
+  --interligne-serre: var(--ref-interligne-base);
+  --interligne-moyen: var(--ref-interligne-medium);
+  --interligne-large: var(--ref-interligne-large);
+
+  /* Espacements */
+  --espace-2xs: var(--ref-espace-base-025);   /* 2px */
+  --espace-xs: var(--ref-espace-base-05);     /* 4px */
+  --espace-s: var(--ref-espace-base);         /* 8px */
+  --espace-m: var(--ref-espace-base-150);     /* 12px */
+  --espace-l: var(--ref-espace-base-200);     /* 16px */
+  --espace-xl: var(--ref-espace-base-300);    /* 24px */
+  --espace-2xl: var(--ref-espace-base-400);   /* 32px */
+  --espace-3xl: var(--ref-espace-base-500);   /* 40px */
+  --espace-4xl: var(--ref-espace-base-600);   /* 48px */
+  --espace-5xl: var(--ref-espace-base-800);   /* 64px */
+
+  /* Hauteurs de composant */
+  --hauteur-composant-xs: var(--ref-taille-composant-xs);
+  --hauteur-composant-s: var(--ref-taille-composant-s);
+  --hauteur-composant-m: var(--ref-taille-composant-m);
+  --hauteur-composant-l: var(--ref-taille-composant-l);
+  --hauteur-composant-xl: var(--ref-taille-composant-xl);
+
+  /* Rayons */
+  --rayon-aucun: var(--ref-rayon-none);
+  --rayon-base: var(--ref-rayon-base);
+  --rayon-plein: var(--ref-rayon-full);
+
+  /* Épaisseurs de bordure */
+  --bordure-fine: var(--ref-bordure-default);
+  --bordure-moyenne: var(--ref-bordure-large);
+  --bordure-epaisse: var(--ref-bordure-larger);
+
+  /* Ombres : aucune. « Elevation is deprecated in the new design system »
+     (src/style/elevation.scss). */
+  --ombre-aucune: none;
+}

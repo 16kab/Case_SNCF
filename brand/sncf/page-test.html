@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Page de test de la charte SNCF Groupe (WCS) — exercice fictif</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Page de test de la charte. N'utilise que les rôles de tokens.css.
+     Seules valeurs propres à la page : largeurs de mise en page (ch, %),
+     qui ne sont ni des couleurs, ni des polices, ni des rayons, ni des espacements. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: var(--police-texte);
+    font-size: var(--taille-texte);
+    font-weight: var(--graisse-normale);
+    line-height: var(--interligne-large);
+  }
+  .conteneur { max-width: 120ch; margin-inline: auto; padding-inline: var(--espace-xl); }
+
+  /* En-tête */
+  .entete { border-bottom: var(--bordure-fine) solid var(--couleur-bordure); background: var(--couleur-surface); }
+  .entete .conteneur { display: flex; align-items: center; gap: var(--espace-xl); min-height: var(--hauteur-composant-xl); padding-block: var(--espace-m); }
+  .entete img { height: var(--hauteur-composant-s); width: auto; display: block; }
+  .entete nav { display: flex; gap: var(--espace-xl); margin-left: auto; font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne); }
+
+  /* Liens */
+  a { color: var(--couleur-lien); text-underline-offset: var(--espace-2xs); }
+  a:hover { color: var(--couleur-lien-survol); }
+  a:focus-visible, .bouton:focus-visible { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
+  .entete nav a { color: var(--couleur-texte); text-decoration: none; }
+  .entete nav a:hover { color: var(--couleur-accent); text-decoration: underline; }
+
+  /* Bandeau d'ouverture */
+  .ouverture { background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); padding-block: var(--espace-5xl); }
+  .ouverture h1 { font-family: var(--police-titre); font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-l); max-width: 30ch; }
+  .ouverture p { font-size: var(--taille-texte-grand); font-weight: var(--graisse-legere); margin: 0 0 var(--espace-2xl); max-width: 60ch; }
+  .ouverture .bouton-primaire { background: var(--couleur-surface); color: var(--couleur-accent); }
+  .ouverture .bouton-secondaire { border-color: var(--couleur-texte-inverse); color: var(--couleur-texte-inverse); }
+
+  section { padding-block: var(--espace-4xl); }
+  section + section { border-top: var(--bordure-fine) solid var(--couleur-bordure); }
+  h2 { font-family: var(--police-titre); font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
+  h3 { font-family: var(--police-titre); font-size: var(--taille-titre-5); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); }
+  .chapeau { color: var(--couleur-texte-secondaire); margin: 0 0 var(--espace-xl); max-width: 70ch; }
+  .note { color: var(--couleur-texte-tertiaire); font-size: var(--taille-etiquette-petite); }
+
+  /* Boutons */
+  .rangee { display: flex; flex-wrap: wrap; gap: var(--espace-l); align-items: center; }
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--hauteur-composant-m); padding-inline: var(--espace-xl);
+    border-radius: var(--rayon-base); border: var(--bordure-moyenne) solid transparent;
+    font-family: var(--police-texte); font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne);
+    text-decoration: none; cursor: pointer;
+  }
+  .bouton-primaire { background: var(--couleur-accent); color: var(--couleur-texte-inverse); }
+  .bouton-primaire:hover, .bouton-primaire.force-survol { background: var(--couleur-accent-survol); }
+  .bouton-primaire:active, .bouton-primaire.force-appui { background: var(--couleur-accent-appui); }
+  .bouton-secondaire { background: transparent; border-color: var(--couleur-accent); color: var(--couleur-accent); }
+  .bouton-secondaire:hover, .bouton-secondaire.force-survol { background: var(--couleur-accent-fond-survol); border-color: var(--couleur-accent-survol); color: var(--couleur-accent-survol); }
+  .bouton-secondaire:active, .bouton-secondaire.force-appui { background: var(--couleur-accent-fond-appui); border-color: var(--couleur-accent-appui); color: var(--couleur-accent-appui); }
+  .bouton:disabled { background: var(--couleur-action-desactivee); border-color: var(--couleur-action-desactivee); color: var(--couleur-texte-desactive); cursor: not-allowed; }
+  .bouton.force-focus { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
+  .etat { display: grid; gap: var(--espace-xs); justify-items: start; }
+  .etat span { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+  .bouton.grand { min-height: var(--hauteur-composant-xl); font-size: var(--taille-etiquette); }
+
+  /* Cartes */
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr)); gap: var(--espace-xl); }
+  .carte { background: var(--couleur-surface); border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); padding: var(--espace-xl); display: grid; gap: var(--espace-s); align-content: start; }
+  .carte p { margin: 0; color: var(--couleur-texte-secondaire); }
+  .carte.secondaire { background: var(--couleur-surface-secondaire); border-color: transparent; }
+  .carte.accent { background: var(--couleur-surface-accent-legere); border-color: transparent; }
+  .pastille { display: inline-block; justify-self: start; padding: var(--espace-2xs) var(--espace-s); border-radius: var(--rayon-plein); background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); font-size: var(--taille-etiquette-mini); font-weight: var(--graisse-moyenne); }
+
+  /* Statuts */
+  .statuts { display: grid; gap: var(--espace-l); }
+  .alerte { display: grid; grid-template-columns: auto 1fr; gap: var(--espace-l); align-items: start; padding: var(--espace-l) var(--espace-xl); border-radius: var(--rayon-base); border-left: var(--bordure-epaisse) solid; }
+  .alerte strong { display: block; font-weight: var(--graisse-forte); }
+  .alerte p { margin: 0; }
+  .alerte .signe { inline-size: var(--hauteur-composant-xs); block-size: var(--hauteur-composant-xs); border-radius: var(--rayon-plein); display: grid; place-items: center; font-weight: var(--graisse-tres-forte); color: var(--couleur-texte-inverse); }
+  .alerte.critique { background: var(--couleur-critique-fond); border-color: var(--couleur-critique); }
+  .alerte.critique .signe { background: var(--couleur-critique); }
+  .alerte.critique strong { color: var(--couleur-critique); }
+  .alerte.avertissement { background: var(--couleur-avertissement-fond); border-color: var(--couleur-avertissement); }
+  .alerte.avertissement .signe { background: var(--couleur-avertissement); color: var(--couleur-texte); }
+  .alerte.avertissement strong { color: var(--couleur-avertissement-texte); }
+  .alerte.succes { background: var(--couleur-succes-fond); border-color: var(--couleur-succes); }
+  .alerte.succes .signe { background: var(--couleur-succes-surface); }
+  .alerte.succes strong { color: var(--couleur-succes); }
+  .alerte.information { background: var(--couleur-information-fond); border-color: var(--couleur-information); }
+  .alerte.information .signe { background: var(--couleur-information); }
+  .alerte.information strong { color: var(--couleur-information); }
+  .etiquettes { display: flex; flex-wrap: wrap; gap: var(--espace-s); margin-top: var(--espace-xl); }
+  .etiquette { padding: var(--espace-xs) var(--espace-m); border-radius: var(--rayon-plein); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); }
+  .etiquette.critique { background: var(--couleur-critique); color: var(--couleur-texte-inverse); }
+  .etiquette.avertissement { background: var(--couleur-avertissement); color: var(--couleur-texte); }
+  .etiquette.succes { background: var(--couleur-succes-surface); color: var(--couleur-texte-inverse); }
+  .etiquette.information { background: var(--couleur-information); color: var(--couleur-texte-inverse); }
+
+  /* Échelle typographique */
+  .echelle { display: grid; gap: var(--espace-m); }
+  .echelle div { display: grid; grid-template-columns: 22ch 1fr; gap: var(--espace-l); align-items: baseline; border-bottom: var(--bordure-fine) solid var(--couleur-bordure); padding-bottom: var(--espace-m); }
+  .echelle code { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+  .graisses { display: flex; flex-wrap: wrap; gap: var(--espace-xl); font-size: var(--taille-titre-5); margin-top: var(--espace-xl); }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(16ch, 1fr)); gap: var(--espace-m); }
+  .nuance { border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); overflow: hidden; font-size: var(--taille-etiquette-mini); }
+  .nuance i { display: block; block-size: var(--hauteur-composant-xl); }
+  .nuance span { display: block; padding: var(--espace-s); }
+
+  /* Pied de page */
+  .pied { background: var(--couleur-surface-secondaire); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); color: var(--couleur-texte-secondaire); }
+  .pied strong { color: var(--couleur-texte); }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <img src="logo/sncf-groupe.svg" alt="SNCF Groupe">
+    <nav aria-label="Navigation de démonstration">
+      <a href="#boutons">Boutons</a>
+      <a href="#cartes">Cartes</a>
+      <a href="#statuts">Statuts</a>
+      <a href="#typographie">Typographie</a>
+      <a href="#palette">Palette</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="ouverture">
+    <div class="conteneur">
+      <h1>Une page d'accueil générique à la charte SNCF Groupe</h1>
+      <p>Cette page sert à juger la charte à l'œil : couleurs, police Avenir, tailles, rayons et statuts, tels que les donne le design system WCS. Elle ne préfigure aucune mise en page.</p>
+      <div class="rangee">
+        <a class="bouton bouton-primaire grand" href="#boutons">Action principale</a>
+        <a class="bouton bouton-secondaire grand" href="#cartes">Action secondaire</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="boutons">
+    <div class="conteneur">
+      <h2>Boutons et liens</h2>
+      <p class="chapeau">Bouton principal plein, bouton secondaire au contour, rayon de base de 10 px. Les états sont forcés pour être vus d'un coup d'œil ; survolez aussi les vrais boutons.</p>
+      <div class="rangee">
+        <div class="etat"><button class="bouton bouton-primaire">Valider</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-survol">Valider</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-appui">Valider</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-focus">Valider</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-primaire" disabled>Valider</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee" style="margin-top: var(--espace-xl)">
+        <div class="etat"><button class="bouton bouton-secondaire">Annuler</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-survol">Annuler</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-appui">Annuler</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-focus">Annuler</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire" disabled>Annuler</button><span>désactivé</span></div>
+      </div>
+      <p style="margin-top: var(--espace-2xl)">Un paragraphe avec <a href="#cartes">un lien dans le texte</a>, puis <a href="#statuts">un second lien</a> pour juger le soulignement et la couleur de lien.</p>
+    </div>
+  </section>
+
+  <section id="cartes">
+    <div class="conteneur">
+      <h2>Cartes</h2>
+      <p class="chapeau">Sans ombre : WCS déclare l'élévation abandonnée. Séparation par la bordure ou par la surface.</p>
+      <div class="cartes">
+        <article class="carte">
+          <span class="pastille">Bordure</span>
+          <h3>Carte sur fond blanc</h3>
+          <p>Surface blanche, bordure fine grise, rayon de base. Texte secondaire pour le paragraphe.</p>
+          <a href="#cartes">En savoir plus</a>
+        </article>
+        <article class="carte secondaire">
+          <span class="pastille">Surface secondaire</span>
+          <h3>Carte sur surface grise</h3>
+          <p>Surface secondaire de la marque, sans bordure.</p>
+          <a href="#cartes">En savoir plus</a>
+        </article>
+        <article class="carte accent">
+          <span class="pastille">Surface d'accent</span>
+          <h3>Carte sur surface bleutée</h3>
+          <p>Surface d'accent claire de la gamme de bleus.</p>
+          <a href="#cartes">En savoir plus</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="statuts">
+    <div class="conteneur">
+      <h2>Les quatre statuts de la marque</h2>
+      <p class="chapeau">Couleurs sémantiques de WCS, telles quelles. Le titre de l'alerte succès est en vert <code>#00b388</code> sur fond clair : c'est l'une des deux valeurs qui échouent au contraste.</p>
+      <div class="statuts">
+        <div class="alerte critique" role="note"><span class="signe" aria-hidden="true">!</span><div><strong>Critique</strong><p>Message de démonstration pour un statut critique.</p></div></div>
+        <div class="alerte avertissement" role="note"><span class="signe" aria-hidden="true">!</span><div><strong>Avertissement</strong><p>Message de démonstration pour un avertissement.</p></div></div>
+        <div class="alerte succes" role="note"><span class="signe" aria-hidden="true">✓</span><div><strong>Succès</strong><p>Message de démonstration pour un succès.</p></div></div>
+        <div class="alerte information" role="note"><span class="signe" aria-hidden="true">i</span><div><strong>Information</strong><p>Message de démonstration pour une information.</p></div></div>
+      </div>
+      <div class="etiquettes">
+        <span class="etiquette critique">Critique</span>
+        <span class="etiquette avertissement">Avertissement</span>
+        <span class="etiquette succes">Succès</span>
+        <span class="etiquette information">Information</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="typographie">
+    <div class="conteneur">
+      <h2>Échelle typographique</h2>
+      <p class="chapeau">Avenir, tailles et graisses des tokens WCS.</p>
+      <div class="echelle">
+        <div><code>titre 1 · 42 px · 900</code><span style="font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen)">Titre de niveau 1</span></div>
+        <div><code>titre 2 · 36 px · 800</code><span style="font-size: var(--taille-titre-2); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen)">Titre de niveau 2</span></div>
+        <div><code>titre 3 · 30 px · 800</code><span style="font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen)">Titre de niveau 3</span></div>
+        <div><code>titre 4 · 24 px · 800</code><span style="font-size: var(--taille-titre-4); font-weight: var(--graisse-forte)">Titre de niveau 4</span></div>
+        <div><code>titre 5 · 20 px · 800</code><span style="font-size: var(--taille-titre-5); font-weight: var(--graisse-forte)">Titre de niveau 5</span></div>
+        <div><code>titre 6 · 18 px · 800</code><span style="font-size: var(--taille-titre-6); font-weight: var(--graisse-forte)">Titre de niveau 6</span></div>
+        <div><code>texte grand · 20 px</code><span style="font-size: var(--taille-texte-grand)">Le texte courant, en grand corps.</span></div>
+        <div><code>texte moyen · 18 px</code><span style="font-size: var(--taille-texte-moyen)">Le texte courant, en corps moyen.</span></div>
+        <div><code>texte · 16 px</code><span style="font-size: var(--taille-texte)">Le texte courant, en corps de base.</span></div>
+        <div><code>étiquette · 14 px</code><span style="font-size: var(--taille-etiquette-petite)">Une étiquette ou une légende.</span></div>
+        <div><code>étiquette mini · 12 px</code><span style="font-size: var(--taille-etiquette-mini)">La plus petite taille de la marque.</span></div>
+      </div>
+      <div class="graisses">
+        <span style="font-weight: var(--graisse-legere)">Book 300</span>
+        <span style="font-weight: var(--graisse-normale)">Roman 400</span>
+        <span style="font-weight: var(--graisse-moyenne)">Medium 500</span>
+        <span style="font-weight: var(--graisse-forte)">Heavy 800</span>
+        <span style="font-weight: var(--graisse-tres-forte)">Black 900</span>
+      </div>
+      <p class="note">Texte tertiaire : #747678, 4,56:1 sur blanc.</p>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="conteneur">
+      <h2>Palette des rôles</h2>
+      <p class="chapeau">Chaque pastille est un rôle de tokens.css.</p>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-accent)"></i><span>accent<br>#003865</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-survol)"></i><span>accent survol<br>#002d51</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-appui)"></i><span>accent appui<br>#001d33</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-accent-legere)"></i><span>surface accent<br>#eaf2f9</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte)"></i><span>texte<br>#333333</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-secondaire)"></i><span>texte secondaire<br>#4d4f53</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-tertiaire)"></i><span>texte tertiaire<br>#747678</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-secondaire)"></i><span>surface secondaire<br>#f4f5f6</span></div>
+        <div class="nuance"><i style="background: var(--couleur-bordure)"></i><span>bordure<br>#d7d7d7</span></div>
+        <div class="nuance"><i style="background: var(--couleur-critique)"></i><span>critique<br>#c80e0e</span></div>
+        <div class="nuance"><i style="background: var(--couleur-avertissement)"></i><span>avertissement<br>#daaa00</span></div>
+        <div class="nuance"><i style="background: var(--couleur-succes)"></i><span>succès<br>#00b388</span></div>
+        <div class="nuance"><i style="background: var(--couleur-succes-surface)"></i><span>succès surface<br>#008566</span></div>
+        <div class="nuance"><i style="background: var(--couleur-information)"></i><span>information<br>#002d51</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <p><strong>Exercice fictif, non affilié à SNCF.</strong> Page de test réalisée pour un case de design. Valeurs tirées du design system public WCS (github.com/SNCFdevelopers/wcs, licence MIT), déclinaison « SNCF Groupe ». Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis.</p>
+  </div>
+</footer>
+
+</body>
+</html>
