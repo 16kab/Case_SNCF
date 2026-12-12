@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 18, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 29, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -35,7 +35,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | O-23 | Tranché : données ajoutées et client du train (D-047, D-049) ; seuils pour le soleil et les gants (D-058). | — |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | **Rendus : mise à jour finale en cours chez l'agent 6** (signal envoyé à 17 h 17). Audit en langage clair, verdict d'Alexis en tête, cartes 7 à 12 avec constat seul (D-075 à D-078). À vérifier à sa remise : PDF d'audit à 2 pages, captures « après », chiffres du Process (79 décisions dont 9 du Pilote, 35 prompts, 13 entrées de « ce qui n'a pas marché »). Puis relecture des textes par Alexis. |
+| O-28 | **Rendus : mise à jour finale en cours chez l'agent 6** (signal envoyé à 17 h 17). Audit en langage clair, verdict d'Alexis en tête, cartes 7 à 12 avec constat seul (D-075 à D-078). À vérifier à sa remise : PDF d'audit à 2 pages, captures « après », chiffres du Process (80 décisions dont 9 du Pilote, 36 prompts, 11 entrées de « ce qui n'a pas marché »). Puis relecture des textes par Alexis. |
 | O-31 | **Contrôle : clos.** Rapport 1 tranché (D-073 : M1 option B, m1, m4 ; D-074 : M2 option A ; D-072 : m5). Rapport 2 : unslop et impeccable faits, corrections N1 à N4 appliquées, mesures sur la page stable conformes. Non fait : trois trains arrêtés au premier écran, parcours de contact en portrait, lecteur d'écran réel. |
 | O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur. Corrigés par le Pilote, l'Auditeur, 2a, 2b et l'agent 6 ; en cours chez l'agent 4. « UX/AI Designer » partout (D-070) ; les effets de survol non montés restent non montés. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |

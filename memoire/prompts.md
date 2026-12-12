@@ -356,3 +356,11 @@ Ce que ça a changé : une consigne du Pilote (réserver une place vide sur la l
 > ok page validée, mets à jour les rendus
 
 Ce que ça a changé : fin des retouches de la page (D-077, D-079) ; le travail passe aux rendus et à la mise en ligne.
+
+### 36. 17 h 29 — la tablette en portrait, vue après la validation
+
+> ca a pris 93 minutes maiis pas a plein temps, tu max trop toi
+
+> j'avais pas vu qu'en format tablette vertical le texte était l'un en dessosu l'autre. met l'alerte "arrete depuis x mn" sur la droite a la meme ligne que le train , avec la station en dessous
+
+Ce que ça a changé : la page validée est rouverte sur le portrait (D-080) ; le tableau des temps ne présente plus une durée étalée comme un temps de travail.

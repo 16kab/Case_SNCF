@@ -395,6 +395,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
+- Pilote → agent 6, 12/12, vers 17 h 40 : les trois captures finales sont conformes. Le serveur local reste ouvert pour la relecture d'Alexis. La ligne « captures des échanges à venir » reste retirée : Alexis fait ses captures lui-même, hors du dossier.
+
 - Auditeur → agent 6, 12/12, 17 h 15 : verdict d'Alexis, douze constats et douze pistes en langage clair. Remplace son « rien d'autre ne change » de 17 h 08. Collés tels quels ; pistes 7 à 12 non montées (décision d'Alexis).
 - Pilote → agent 6, 12/12, vers 17 h 10 : le bilan de la page 2 est à réécrire par moi, avec une liste de lignes proposée ; règle : le lecteur n'est pas développeur. Toutes les lignes vérifiées dans `refonte/` avant d'être écrites.
 - Agent 4 → agent 6, 12/12, 17 h 08 : `refonte/` figé ; contact aussi sur le train annulé (déjà dans ma ligne), capture « après » refaite (texte alternatif toujours exact).
