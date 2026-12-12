@@ -1,6 +1,6 @@
 # Conception de la page refondue — structure, version 3
 
-Agent 4 (Concepteur-intégrateur) · 12/12/2026, 15 h 46 · phase A, points 1 à 4 et 6 · **validée par Alexis le 12/12/2026 (D-049), sauf T-8a**
+Agent 4 (Concepteur-intégrateur) · 12/12/2026, 15 h 46 · phase A, points 1 à 4 et 6 · **validée par Alexis le 12/12/2026 (D-049) ; T-8a tranché ensuite (D-052) ; la page construite et ses reprises sont au § 8**
 
 Trois versions : la 1 et la 2 sont conservées dans `design/v1/`. Les changements sont signalés par **[v2]** (cinq retours d'Alexis sur le fil de fer), **[v3]** (mail ou téléphone, série de la veille, puis validation : six entrées de menu, définitions sorties des compteurs).
 
@@ -19,14 +19,14 @@ Trois versions : la 1 et la 2 sont conservées dans `design/v1/`. Les changement
 | T-4f | Relevé de la veille, distinct du scénario du jour | Alexis |
 | T-5 | HTML, CSS et JavaScript sans bibliothèque | Alexis, sur recommandation |
 | T-6 | Menu dans le bandeau du haut ; six entrées, dont Planning et Carte réseau ajoutées par lui | Alexis |
-| T-7 | « Dégradation · 2 de plus qu'hier » : étiquette de sens, puis écart en mots | Alexis, sur recommandation |
+| T-7 | « Dégradation · 2 de plus qu'hier » : étiquette de sens, puis écart en mots. Remplacé sur la page par un glyphe nu et l'écart (D-064, D-069, § 8) | Alexis, sur recommandation |
 | T-8 | « Prévenir le client », puis mail ou téléphone | Alexis, contre mes trois options |
-| T-9 | Quatre compteurs, sans le retard cumulé | Alexis, sur recommandation |
+| T-9 | Quatre compteurs, sans le retard cumulé. Depuis D-066, le retard cumulé remplace la ponctualité au départ (§ 8) | Alexis, sur recommandation, puis D-066 |
 | T-10 | Heure forcée par un paramètre dans l'adresse, signalée en pied de page | Alexis, sur recommandation |
-| **T-8a** | **Ouvert** : à quel moment le client est considéré comme prévenu (§ 3) | — |
-| Point 5 | Zones grises de la marque : en attente du design system SNCF | — |
+| T-8a | Tranché : option B, le client est noté prévenu après confirmation (§ 3) | Alexis (D-052) |
+| Point 5 | Zones grises de la marque : points Z-1 à Z-8 validés (`RAPPORT.md`, § 3) | Alexis (D-058) |
 
-Ce document ne contient aucune couleur, aucune police, aucune valeur de marque : le design system SNCF n'est pas encore validé. Le point 5 de la phase A (zones grises) viendra après ; les questions à y poser sont au § 7.
+Ce document ne contient aucune couleur, aucune police, aucune valeur de marque : il a été écrit avant la validation du design system SNCF (D-060). Le point 5 de la phase A (zones grises) est venu après, à partir des questions du § 7 ; il est validé (D-058).
 
 Fil de fer : `design/fil-de-fer.html` (noir, blanc, gris, police par défaut du navigateur) ; états de « Prévenir le client » : `design/fil-de-fer-etats.html`. Captures aux trois formats validés : `design/captures/fil-de-fer-*.png`. Mesures : `design/fil-de-fer-mesures.json`.
 
@@ -53,12 +53,12 @@ Chaque bloc renvoie à un verbatim (V) ou à un problème de l'audit (P).
 | Ordre | Bloc | Ce qu'il dit | Fondé sur |
 |---|---|---|---|
 | 0 | **Bandeau** **[v2]** | Nom de l'outil, menu de six entrées, date du jour et heure réelle. | P6 (rien n'est daté) ; menu : décision d'Alexis |
-| 1 | **Quatre compteurs comparés à hier** **[v2]** | Trains arrêtés, trains en retard, ponctualité au départ, trains en circulation. Sous chaque nombre : l'écart avec hier à la même heure et son sens. Les définitions sont dans une ligne de légende sous les compteurs. | V1, V2, P4, P6 |
+| 1 | **Quatre compteurs comparés à hier** **[v2]** | Trains arrêtés, trains en retard, retard cumulé (ponctualité au départ jusqu'à D-066), trains en circulation. Sous chaque nombre : l'écart avec hier à la même heure et son sens. Les définitions sont dans une ligne de légende sous les compteurs. | V1, V2, P4, P6 |
 | 2 | **Trains arrêtés · clients à prévenir** | Un train par ligne : numéro, parcours, marchandise, client, heure et lieu d'arrêt, cause. À droite : « À prévenir avant 12 h 20 · reste 32 min » et le bouton « Prévenir le client » (§ 3). | V4, V1, P3 |
 | 3 | **Incidents ouverts** | Du plus grave au moins grave, gravité en toutes lettres, lieu, heure, trains touchés. | V1, P5 |
 | 4 | **Autres trains à surveiller** | Trains annulés, puis trains en retard du plus fort au plus faible retard. | V1, P5 |
 
-Le reste, replié : trains à l'heure en circulation, trains arrivés aujourd'hui, incidents résolus. Chaque ligne de train se déplie (locomotive, wagons, tonnage, conducteur). Pied de page : « Exercice fictif, non affilié à SNCF ».
+Le reste, replié : trains à l'heure en circulation, trains arrivés aujourd'hui, incidents résolus. Chaque ligne de train se déplie (locomotive, wagons, tonnage, conducteur), sauf celles des trains arrêtés, qui portent l'action. Pied de page : « Exercice fictif, non affilié à SNCF ».
 
 ### Règles de fonctionnement
 
@@ -77,8 +77,8 @@ Retours d'Alexis : ajouter le taux de ponctualité et le nombre de trains en cir
 | Compteur | Définition, en légende sous les compteurs | Plus, c'est… |
 |---|---|---|
 | Trains arrêtés | en ligne, à l'arrêt | une dégradation |
-| Trains en retard | en circulation, partis avec 5 min de retard ou plus | une dégradation |
-| Ponctualité au départ | « 20 départs à l'heure sur 28 prévus depuis minuit » : part des départs prévus jusqu'à maintenant qui ont eu lieu avec moins de 5 min de retard ; un train annulé compte comme non ponctuel | une amélioration |
+| Trains en retard | 5 min de retard ou plus au départ, train ni arrivé ni arrêté ; un train attendu, pas encore parti, compte aussi | une dégradation |
+| Retard cumulé (depuis D-066 ; « Ponctualité au départ » sur le fil de fer) | « 4 h 03 sur 24 départs » : minutes de retard au départ, additionnées pour tous les trains partis depuis minuit ; un départ en avance compte zéro | une dégradation |
 | Trains en circulation | partis, pas encore arrivés, trains arrêtés compris ; suivi du nombre prévu dans la journée | ni l'un ni l'autre |
 
 **[v3] Les définitions sortent des cartes.** Dans la version 2, chaque compteur tenait sur quatre lignes ; le Pilote l'a signalé à Alexis, qui n'a pas contredit. Chaque carte tient maintenant sur trois : le libellé, le nombre (suivi, pour la ponctualité et la circulation, de « 20 sur 28 » et « sur 48 prévus »), l'écart avec hier. Les définitions sont réunies dans une ligne de légende sous les compteurs. Gain mesuré : 22 px en paysage. Alexis peut revenir dessus.
@@ -101,7 +101,7 @@ Principe proposé : **l'écart est dit avec les mots du régulateur, et le sens 
 | B. Valeur d'hier + étiquette de sens | « Hier : 0 · Dégradation » | « Hier : 79 % · Dégradation » | Plus factuel, mais le lecteur fait la soustraction. |
 | C. Écart chiffré court + étiquette | « +2 · Dégradation » | « −8 pts · Dégradation » | Le plus compact ; le signe et le sens peuvent se contredire à l'œil (« −8 » en dégradation). |
 
-Trois états : **Dégradation** (étiquette pleine), **Amélioration** (étiquette à contour), **Stable** (étiquette en pointillé, « comme hier »). Pour « Trains en circulation », l'écart est dit sans étiquette de sens. Les mots eux-mêmes sont à votre main : « En hausse / En baisse » ne conviennent pas (ils disent la direction, pas le sens) ; « Moins bien / Mieux » sont une variante possible de « Dégradation / Amélioration ».
+**Remplacé sur la page (D-064, D-069) : un point d'exclamation ou une coche, sans fond, à côté de l'écart ; voir § 8.** Proposition d'origine, sur le fil de fer : trois états, **Dégradation** (étiquette pleine), **Amélioration** (étiquette à contour), **Stable** (étiquette en pointillé, « comme hier »). Pour « Trains en circulation », l'écart est dit sans étiquette de sens. Les mots eux-mêmes sont à votre main : « En hausse / En baisse » ne conviennent pas (ils disent la direction, pas le sens) ; « Moins bien / Mieux » sont une variante possible de « Dégradation / Amélioration ».
 
 **T-2a (validé : A) — place de la comparaison** : A. dans les compteurs du haut (recommandé) ; B. dans un bloc à part ; C. une phrase de synthèse, déconseillée (la règle d'addition serait inventée).
 
@@ -124,7 +124,7 @@ Ordre proposé, du plus consulté en cours de service au plus ponctuel :
 
 **Les entrées sans page [v3].** Dans la version 2, elles étaient encadrées en pointillé avec la mention « à venir » : elles se lisaient comme des emplacements vides, pas comme un menu. Dans la version 3 :
 
-- elles ont l'aspect d'entrées de menu ordinaires, un cran moins appuyées que la page courante, qui est marquée par un fond plein ;
+- elles ont l'aspect d'entrées de menu ordinaires, un cran moins appuyées que la page courante, qui est marquée par un trait dessous (un fond plein sur le fil de fer) ;
 - un appui ne reste pas sans réponse : une ligne s'affiche sous le menu, « La page « Trains » n'est pas réalisée dans cet exercice », et elle est annoncée aux lecteurs d'écran ;
 - elles ne mènent nulle part et ne changent pas d'adresse.
 
@@ -144,7 +144,7 @@ Tailles de travail (texte de 18 px, 16 px au plus petit, bouton de 64 px, lignes
 
 Aucun débordement horizontal. En portrait, les incidents ouverts ne tiennent pas entièrement au premier écran. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur ; les chiffres des compteurs sont des illustrations.
 
-## 3. « Prévenir le client » — T-8 tranché, T-8a ouvert [v3]
+## 3. « Prévenir le client » — T-8 et T-8a tranchés [v3]
 
 ### D'où vient chaque élément
 
@@ -155,7 +155,7 @@ Aucun débordement horizontal. En portrait, les incidents ouverts ne tiennent pa
 | Après l'appui sur « Prévenir le client », deux choix : mail ou téléphone | **Alexis, 12/12** : « apres avoir appuyé sur prévenir client, y'a deux choix : mail ou téléphone ». Le brief ne dit pas comment on prévient. |
 | L'heure se compte à partir de l'heure d'arrêt | Ma lecture du verbatim 4 |
 | « De tête » veut dire : retenir quels trains sont arrêtés, depuis quand, et si le client a été prévenu | Mon interprétation |
-| Le moment où la page considère le client comme prévenu | Personne ne l'a dit : voir T-8a |
+| Le moment où la page considère le client comme prévenu | Alexis, 12/12 (D-052) : après confirmation, option B de T-8a |
 | Noms, numéros et adresses des clients | Inventés (§ 5) |
 
 ### Le déroulé proposé
@@ -197,7 +197,8 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 |---|---|
 | Bandeau « Welcome back, Admin! », « Tout roule ! », boutons « Exporter le rapport » et « insights IA » | Message faux écrit en dur, 228 px au premier écran (P2, P8) |
 | Huit entrées de menu sur quatorze, recherche, cloche « 99+ », bascule de thème, portrait, encart « Upgrade to Pro » **[v2]** | Sans lien avec les quatre verbatims, ou fonctions inexistantes (P8) |
-| Indicateurs « Retard cumulé », « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité » **[v2]** | Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (P5, P6) |
+| Indicateur « Taux de ponctualité » **[D-066]** | Alexis, 12/12 à 16 h 41 : remplacé par le retard cumulé, « vu que ca parle de la meme chose globalement » |
+| Indicateurs « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité » **[v2]** | Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (P5, P6) |
 | Indicateur « Satisfaction client » **[v3]** | Alexis, 12/12 : « la satisfaction client n'est pas nécessaire dans un train de marchandises » |
 | Variations en pourcentage, toutes en vert avec une flèche vers le haut | Sans référence et de sens faux (P4) |
 | Camembert « Causes des retards » | V2 : « les camemberts, je ne les lis jamais » |
@@ -212,7 +213,7 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Élément | Raison |
 |---|---|
 | Date et heure réelles, mises à jour chaque minute **[v2]** | P6 ; décision d'Alexis |
-| Écart avec hier à la même heure, en mots, avec une étiquette de sens **[v2]** | V2, P4 |
+| Écart avec hier à la même heure, en mots, avec un glyphe de sens : coche ou point d'exclamation (une étiquette sur le fil de fer) **[v2, D-069]** | V2, P4 |
 | Bloc « Trains arrêtés » : client, heure d'arrêt, heure limite, temps restant | V4, P3 |
 | Action « Prévenir le client », puis téléphone ou mail, avec annulation **[v3]** | V4, V3 ; décision d'Alexis |
 | Tri par urgence, gravité en mots | P5, P9 |
@@ -226,10 +227,11 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 
 | Élément | Ce qu'il devient |
 |---|---|
-| « Taux de ponctualité » et « Trains en circulation » **[v2]** | Gardés à la demande d'Alexis, recalculés à partir des données, définition visible |
+| « Trains en circulation » **[v2]** | Gardé à la demande d'Alexis, recalculé à partir des données, définition visible |
+| « Retard cumulé » **[D-066]** | Repris à la demande d'Alexis, à la place de la ponctualité ; recalculé (minutes de retard au départ des trains partis depuis minuit), comparé à la veille, définition visible |
 | Un menu **[v2]** | Réduit à six entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau |
 | Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart | Gardés tels quels dans le scénario ; les écarts sont exacts |
-| Locomotive, wagons, tonnage, conducteur | Dans le détail dépliable de chaque train |
+| Locomotive, wagons, tonnage, conducteur | Dans le détail dépliable de chaque train, hors trains arrêtés |
 | Les incidents : titre, lieu, heure, gravité, statut | Affichés, triés ; les résolus sont repliés |
 | Statuts en toutes lettres | Gardés et agrandis |
 | Types « Automobiles » et « Chimie », absents de la liste du brief | Gardés : je lis la liste du brief comme des exemples |
@@ -331,32 +333,35 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 
 - Skill : impeccable `shape`, mode Operate. Sa phase d'entretien est remplacée par les points « À trancher » transmis au Pilote ; sa phase de direction visuelle attend le design system SNCF.
 - Le fil de fer est écrit à la main, sans recherche modern-web-guidance : il sera jeté.
-- Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures s'écrit en phase B.
+- Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures n'était pas écrit à cette date (il l'est depuis : `refonte/data.js`).
 
-## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprise de 16 h 24 comprise)
+## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprises de 16 h 24 et 16 h 41 comprises)
 
-Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page construite s'en écarte sur les points suivants ; aucun ne touche à une décision d'Alexis.
+Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page construite s'en écarte sur les points suivants. Les premiers sont mes choix de construction ; les suivants répondent aux reprises demandées par Alexis (D-064, D-066, D-068, D-069).
 
 | Sujet | Sur le fil de fer | Sur la page | Raison |
 |---|---|---|---|
 | Questions du § 7 | Cinq questions préparées | Tranchées : points Z-1 à Z-8, validés par Alexis (D-058) | Détail et options écartées dans `RAPPORT.md`, § 3 ; rôles dans `design/extensions.css` |
 | Bandeau | Bandeau avec menu, 77 px en paysage | Bandeau blanc de `wcs-header`, 65 px, logo SNCF Groupe, menu sur le modèle de `wcs-tabs` | Z-8 |
 | Légende des compteurs | Sous les compteurs | En bas de page | Elle se lit une fois ; en haut elle prenait 50 px du premier écran de la tablette |
-| Échéance | « À prévenir avant 12 h 20 · Reste 32 min » | « Reste 32 min », puis « pour prévenir le client, avant 12 h 20 » | Le temps qui reste se lit d'abord |
-| Texte d'un train arrêté | Train, marchandise, client, arrêt, cause sur cinq à six lignes | Quatre lignes : train et parcours ; marchandise et client ; étiquette « Arrêté depuis… » et lieu ; cause | Faire tenir trois trains arrêtés dans le premier écran de la tablette |
+| Échéance | « À prévenir avant 12 h 20 · Reste 32 min » | « Reste 32 min », puis « avant 12 h 20 » sur la même ligne | Le temps qui reste se lit d'abord |
+| Texte d'un train arrêté | Train, marchandise, client, arrêt, cause sur cinq à six lignes | Quatre lignes : train et parcours ; étiquette « Arrêté depuis… » et lieu ; client et marchandise ; cause | Faire tenir trois trains arrêtés dans le premier écran de la tablette |
 | Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |
 | Boutons | 64 px et 56 px | Au doigt : 80 px pour le parcours « Prévenir le client », 56 px pour le reste ; à la souris : 48 px | Z-4, option C |
 | Scénario | Parcours de 50 à 150 min, 38 trains ajoutés hors du créneau du prototype | Parcours de 70 à 210 min ; 4 des 38 trains ajoutés partent entre 9 h 40 et 11 h 15 ; relevé de la veille réécrit | À 11 h 48 la page ne montrait que 4 trains en circulation et aucun en retard |
 | Retour en arrière après « Client prévenu » | Bouton « Annuler » | « Pas prévenu », en bouton discret | Remarque du Pilote, 16 h 14, puis Alexis, 16 h 24 : « Enleve le ",corriger" » |
 | Ligne d'un train arrêté | Tout le texte à la même taille | Trois niveaux : train, « Reste 32 min » et bouton ; étiquette « Arrêté depuis 11 h 20 » et lieu ; client, marchandise et cause en texte secondaire | Alexis, 16 h 24 : « La hiérarchisation de l'info est pas bonne du tout » |
 | Durée de l'arrêt | « Arrêté depuis 28 min » | Retirée : l'étiquette donne l'heure d'arrêt, la colonne de droite le temps qui reste et l'heure limite | La même information était écrite quatre fois |
-| Comparaison à hier | Étiquette de sens en pastille | Un mot et une petite icône, sans fond ni contour | Alexis, 16 h 24 : « ca reste de l'information donc ca doit etre plus petit » |
-| Titre du bloc des trains arrêtés | Titre sur fond clair, contour gris | En-tête en aplat foncé, texte clair, contour de la même couleur | Alexis, 16 h 24 : « je veux un bandeau plus foncé » |
+| Comparaison à hier | Étiquette de sens en pastille | Un point d'exclamation (dégradation) ou une coche (amélioration), sans fond ni cercle, à côté de l'écart ; le mot reste pour les lecteurs d'écran | Alexis, D-064 : « ca reste de l'information donc ca doit etre plus petit » ; D-069 : « juste un check et juste un point d'exclamation » |
+| Titre du bloc des trains arrêtés | Titre sur fond clair, contour gris | En-tête en aplat gris foncé, texte clair, contour de la même couleur (bleu de marque de 16 h 34 à 16 h 48) | Alexis, D-064 : « je veux un bandeau plus foncé » ; D-066 : « en noir ou gris foncé » |
+| Troisième compteur | Ponctualité au départ | Retard cumulé : « 4 h 03 sur 24 départs », « 28 min de plus qu'hier » | Alexis, D-066 : « La kpi de retard cumulés est intéressante a avoir à mettre a la place de ponctualité au départ » |
+| « Reste 32 min » | Même taille que le reste | À la taille et à la graisse du numéro de train (24 px au doigt entre 16 h 34 et 16 h 48) | Alexis, D-066 : « le "reste 32mn" est tjrs très gros » |
+| Menu | Bandeau blanc | Inchangé : un menu en bleu a été demandé (D-066) puis annulé (D-068), le logo y tombant à 1,35:1 | Alexis, D-068 : « ok annule le choix du menu en bleu alors » |
 
 Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 
 | Format | Entièrement visible à l'ouverture, à 11 h 48 |
 |---|---|
-| Tablette paysage 1194 × 834 | Bandeau, compteurs (219 px), trains arrêtés (571 px), incidents ouverts (590 px). Avec trois trains arrêtés : 713 px (834 avant la reprise de 16 h 24) |
-| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (950 px) |
+| Tablette paysage 1194 × 834 | Bandeau, compteurs (199 px), trains arrêtés (548 px), incidents ouverts (571 px). Avec trois trains arrêtés : 685 px (834 avant les reprises) |
+| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (946 px) |
 | Écran 24″ 1920 × 1080 | Toute la page (971 px) |

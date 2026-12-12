@@ -287,3 +287,13 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > filtre on sen passe
 
 *Ce que ça a changé :* décisions D-066 et D-067. Alexis revient sur trois de ses propres choix après les avoir vus à l'écran : la ponctualité qu'il avait ajoutée, les mots de la comparaison, le bandeau blanc.
+
+### Prompt 29 — dernières retouches avant le contrôle
+
+> on met tout sur UX/AI Designer
+> quand le délai est dépassé, le bouton devient rouge avec une mention délai dépassé en dessosu en petit
+> retire Hier : vendredi 11 décembre, à la même heure. En retard : 5 min de retard ou plus au départ, train ni arrivé ni arrêté. Retard cumulé : minutes de retard au départ, additionnées pour tous les trains partis depuis minuit. En circulation : parti, pas encore arrivé.
+>
+> le reste est ok
+
+*Ce que ça a changé :* décision D-070. La légende des compteurs, ajoutée pour répondre au problème 6 de l'audit, sort de l'écran ; l'état « délai dépassé » gagne un bouton rouge.

@@ -1,6 +1,6 @@
 # Rapport de l'agent 4 — Concepteur-intégrateur
 
-12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · page stylée remise à 16 h 12 · passes de surface et `DESIGN.md` faits à 16 h 20 · **reprise demandée par Alexis à 16 h 24, faite à 16 h 34 (premier tour de corrections)**.
+12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · page stylée remise à 16 h 12 · passes de surface et `DESIGN.md` faits à 16 h 20 · reprise demandée par Alexis à 16 h 24, faite à 16 h 34 · **second tour demandé à 16 h 41, fait à 16 h 49 ; `refonte/` ne bouge plus**.
 
 ## 1. Résultat
 
@@ -20,20 +20,20 @@ Non fait : aucun essai sur une vraie tablette ; pas de passage complet d'impecca
 
 - **Lu** : `CLAUDE.md`, la fiche 4, `case/brief.md`, `PRODUCT.md`, `audit/audit.md`, `audit/annexes.md`, `audit/RAPPORT.md`, le prototype, `brand/sncf/referentiel.md`, `zones-grises.md`, `tokens.css`, `design-system.md`, et le code des composants WCS dans la copie du dépôt faite par 2a (`button`, `alert`, `badge`, `card`, `list-item`, `header`, `tabs`, `com-nav`, `style/focus-outline.scss`).
 - **Chaque bloc de la page** renvoie à un verbatim ou à un problème numéroté de l'audit (`conception.md`, § 2 et 4).
-- **Aucune valeur en dur** : `refonte/styles.css` n'emploie que des rôles de `brand/sncf/tokens.css` et des rôles `--metier-`. Contrôlé par 2a (script, 16 h 05) pour les rôles de la marque. Seules longueurs écrites : les deux seuils de requête de conteneur (900 px, point de rupture de WCS), où CSS n'accepte pas de variable.
+- **Aucune valeur en dur** : `refonte/styles.css` n'emploie que des rôles de `brand/sncf/tokens.css` et des rôles `--metier-`. Contrôlé par 2a (script, 16 h 05) pour les rôles de la marque. Seules longueurs écrites : les trois seuils de requête de conteneur (575 et 900 px, points de rupture de WCS), où CSS n'accepte pas de variable.
 - **Essais dans Chromium 1248** (`design/outils/essais-parcours.mjs`, 58 réussis sur 58) :
-  - le parcours « Prévenir le client » → « Téléphone » ou « Mail » → « Client prévenu » ou « Pas joint, réessayer », « Retour », « Pas prévenu, corriger », avec le décompte qui continue jusqu'à la confirmation ;
+  - le parcours « Prévenir le client » → « Téléphone » ou « Mail » → « Client prévenu » ou « Pas joint, réessayer », « Retour », « Pas prévenu », avec le décompte qui continue jusqu'à la confirmation ;
   - le délai dépassé ; la mémoire du navigateur gardée au rechargement et effacée quand le jour change ; « Réinitialiser » ;
   - le menu (une entrée sans page répond), les déplis, l'ordre de tabulation, l'activation au clavier ;
   - quatre heures de la journée (0 h 05, 11 h 48, 12 h 32, 21 h 48), une heure invalide, pas d'heure forcée ;
   - aucun débordement horizontal, aucune erreur dans la console ;
   - hors des trois formats du brief : un écran de téléphone (390 px) et une tablette zoomée à 200 % ne débordent pas.
 - **États de chaque élément interactif** (repos, survol, appui, focus), forcés par le navigateur, mesurés et regardés sur `refonte-etats-interactifs.png` : contraste du texte de 10,97:1 à 17,16:1 dans tous les états, contour de focus WCS présent partout.
-- **Cibles** : à la souris, 48 px au moins ; au doigt (tactile simulé, la page voit bien un pointeur grossier), 80 px pour le parcours « Prévenir le client », 56 px au moins pour le reste, 16 px entre deux boutons du parcours.
-- **Premier écran, tablette en paysage (1194 × 834, tactile)** : bandeau, compteurs, trains arrêtés (bas à 571 px ; 665 avant la reprise de 16 h 24) et incidents ouverts (590 px) tiennent. Avec **trois trains arrêtés** (un troisième ajouté dans l'essai seulement), le bloc finit à 713 px sur 834 depuis la reprise de 16 h 24 (834 sur 834 avant). **Portrait** : compteurs et trains arrêtés tiennent (950 px sur 1194), les incidents commencent. **24″** : toute la page tient (971 px sur 1080).
+- **Cibles** : à la souris, 48 px au moins ; au doigt (tactile simulé, la page voit bien un pointeur grossier), 80 px pour le parcours « Prévenir le client », 56 px au moins pour le reste, 16 px entre deux boutons du parcours. Exception : le lien d'évitement « Aller au contenu », qui ne paraît qu'au focus du clavier, fait 38 px de haut (41 px au doigt).
+- **Premier écran, tablette en paysage (1194 × 834, tactile)** : bandeau, compteurs, trains arrêtés (bas à 548 px ; 665 avant les deux reprises) et incidents ouverts (571 px) tiennent. Avec **trois trains arrêtés** (un troisième ajouté dans l'essai seulement), le bloc finit à 685 px sur 834 depuis les deux reprises (834 sur 834 avant). **Portrait** : compteurs et trains arrêtés tiennent (946 px sur 1194), les incidents commencent. **24″** : toute la page tient (971 px sur 1080).
 - **Passes d'unslop sur la page construite** (mode « retouche » : la structure, la marque et les cibles ne bougent pas). Inventaire fait avec `references/signs.md` : aucun dégradé, aucune lueur, aucun émoji, aucune capitale, aucun point d'exclamation, aucun graphique. Corrigé : cinq textes courts qui finissaient par un point ; les chevrons qui prenaient la couleur d'accent ; les rayons du titre de bloc, emboîtés par le bloc lui-même. Non appliqué, par arbitrage déjà posé : lignes de 32 à 36 px et icônes de 16 px (cibles au doigt), graisses limitées à 400 et 500 (la marque titre en heavy, et Z-3 demande une graisse forte au soleil). Suggestion non faite : plafonner la largeur de la page sur le 24″, faute de rôle de largeur dans la marque.
 - **Cas limites** : liste vide (aucun train arrêté, aucun incident), mémoire du navigateur indisponible (la page repart de zéro), JavaScript coupé (message), police d'icônes absente (le nom de l'icône reste dans sa case), page restée ouverte à minuit (remise à zéro), heure forcée invalide (ignorée).
-- **Valeurs en dur** : contrôle par script des deux feuilles de style. 89 rôles utilisés, tous définis dans `tokens.css` ou `extensions.css`, aucun `--ref-`. Longueurs écrites : les trois seuils de requête de conteneur (575 et 900 px, points de rupture de WCS), et des unités relatives au texte (`1em`, `1.25em`, `1.5em`, `9ch`).
+- **Valeurs en dur** : contrôle par script des deux feuilles de style. 87 rôles utilisés, tous définis dans `tokens.css` ou `extensions.css`, aucun `--ref-`. Longueurs écrites : les trois seuils de requête de conteneur (575 et 900 px, points de rupture de WCS), et des unités relatives au texte (`1em`, `1.25em`, `1.5em`, `9ch`).
 - **Calculs** : l'état de la page vérifié sans navigateur à vingt-quatre heures de la journée (compteurs, arrêts, incidents) ; `data.js` vérifié par script (48 trains, identifiants uniques, chaque arrêt après le départ et avant l'arrivée, dernière arrivée à 23 h 30).
 - **Coordonnées fictives vérifiées** le 12/12/2026 : racine `02 61 91` réservée par l'Arcep aux œuvres audiovisuelles (décision n° 2018-0881) ; domaine `.example` réservé par la RFC 2606. Limite : la version consolidée de la décision Arcep n'a pas été relue.
 - **Non vérifié** :
@@ -46,33 +46,33 @@ Non fait : aucun essai sur une vraie tablette ; pas de passage complet d'impecca
 
 ## 3. À trancher
 
-Plus rien n'attend de décision. Les huit points du point 5 (Z-1 à Z-8) ont été validés tels que proposés (D-058, « ok pour tous les Z ») ; ils restent ci-dessous parce qu'ils portent les options écartées et ce que chaque choix coûte.
+Un point attend confirmation : le gris foncé de l'en-tête des trains arrêtés (D-066) pointe vers le rôle de texte primaire, faute de surface foncée neutre dans la marque ; le retour au bleu de D-064 tient en une ligne de `design/extensions.css`. Les huit points du point 5 (Z-1 à Z-8) ont été validés tels que proposés (D-058, « ok pour tous les Z ») ; D-064 puis D-069 ont ensuite modifié le choix c de Z-1 (la comparaison à hier n'est plus une étiquette). Ils restent ci-dessous parce qu'ils portent les options écartées et ce que chaque choix coûte.
 
 Choix que j'ai faits en construisant, sur lesquels Alexis peut revenir :
 
 - **Scénario densifié à 16 h 10.** Le Pilote a vu qu'à 11 h 48 la page montrait 0 train en retard et 4 en circulation. Cause : mes durées de parcours trop courtes. J'ai allongé les durées (70 à 210 min), déplacé quatre départs du soir vers la fin de matinée (LO-40343, 40348, 40350, 40355) et réécrit le relevé de la veille pour que les trois sens de la comparaison se voient. Toujours 48 trains. À 11 h 48 : 2 arrêtés, 4 en retard, 60 %, 10 en circulation.
 - **Légende des compteurs en bas de page.** Elle se lit une fois ; en haut, elle prenait 50 px du premier écran de la tablette.
 - **« Reste 32 min » avant « avant 12 h 20 ».** Le temps qui reste est ce qui se lit d'abord ; l'heure limite passe en détail.
-- **Le bloc des trains arrêtés n'a pas de titre en aplat.** Contour de 2 px et titre plus grand : la couleur reste aux statuts.
+- **En-tête du bloc des trains arrêtés.** J'avais choisi de ne pas y mettre d'aplat (« la couleur reste aux statuts »). Alexis a demandé un en-tête foncé (D-064), puis gris foncé (D-066) : c'est l'état de la page.
 - **Texte courant en graisse 400.** WCS donne 300 au texte courant (relevé par 2a) ; je garde 400, plus lisible au soleil (Z-3).
 - **Pas d'étiquette de statut dans WCS.** Celle de la page est composée avec la recette de `wcs-alert` et la forme de `wcs-badge` ; elle est déclarée comme un ajout dans `design/extensions.css`.
-- **« Annuler » devient « Pas prévenu, corriger »**, en bouton discret (mode sans fond de `wcs-button`). Remarque du Pilote : le mot seul ne disait pas ce qu'il annulait et pesait comme une action principale ; un appui par erreur avec des gants relançait le décompte.
+- **« Annuler » devient « Pas prévenu »** (d'abord « Pas prévenu, corriger », raccourci par Alexis, D-064), en bouton discret (mode sans fond de `wcs-button`). Remarque du Pilote : le mot seul ne disait pas ce qu'il annulait et pesait comme une action principale ; un appui par erreur avec des gants relançait le décompte.
 - **Menu** : un appui sur une entrée sans page affiche « La page … n'est pas réalisée dans cet exercice ».
 
 **Reprise de 16 h 24 — ce que j'ai décidé seul pour répondre au point 1 d'Alexis** (« la hiérarchisation de l'info est pas bonne du tout ») ; chaque choix est réversible :
 
-- **Trois niveaux dans une ligne de train arrêté.** Ce qui sert à agir garde les seuils de D-058 (train en 20 px et graisse forte au doigt, bouton de 80 px) ; « Reste 32 min » passe à 24 px au doigt (20 px à la souris) et devient le plus gros texte de la ligne ; le client, la marchandise et la cause descendent en texte secondaire (16 px au doigt, 14 px à la souris), le nom du client en graisse moyenne. Aucun seuil de D-058 n'est franchi.
+- **Trois niveaux dans une ligne de train arrêté.** Ce qui sert à agir garde les seuils de D-058 (train en 20 px et graisse forte au doigt, bouton de 80 px) ; « Reste 32 min » passe à 24 px au doigt (20 px à la souris), puis revient à la taille du train (20 et 18 px) à la demande d'Alexis (D-066) ; le client, la marchandise et la cause descendent en texte secondaire (16 px au doigt, 14 px à la souris), le nom du client en graisse moyenne. Aucun seuil de D-058 n'est franchi.
 - **L'étiquette dit « Arrêté depuis 11 h 20 », plus « depuis 28 min ».** La même information était écrite quatre fois (heure d'arrêt, durée, heure limite, temps restant). Je garde les trois que T-3 demande (heure d'arrêt, heure limite, temps restant) et j'enlève la durée, qui se déduit du temps restant. Coût : pour un train arrêté depuis longtemps, la durée ne se lit plus d'un coup d'œil.
 - **« avant 12 h 20 » à côté de « Reste 32 min »**, sur la même ligne ; « pour prévenir le client » disparaît (le bouton et le titre du bloc le disent).
 - **« Client prévenu à 9 h 40 »** en texte courant, graisse moyenne : c'est fait, la ligne pèse moins que celle d'un client à prévenir.
 - **Colonne de l'action à 272 px** (288 avant), pour que la ligne du client tienne sans retour.
-- **Comparaison à hier** : le mot et l'écart sur la même ligne quand la carte est large (24″, portrait), l'écart dessous sinon (paysage) ; les icônes validées en Z-1 sont gardées (pas de flèche : « 1 de moins » avec une flèche vers le haut se contredirait).
+- **Comparaison à hier** : trois formes en vingt-cinq minutes. Un mot et une icône (D-064) ; une flèche (D-066, construite puis retirée) ; un point d'exclamation ou une coche sans fond, à côté de l'écart (D-069), qui est l'état de la page. Le mot reste pour les lecteurs d'écran.
 - **Contour du bloc des trains arrêtés à la couleur de l'en-tête.** `--metier-contour-action` (D-058, Z-3) n'est plus utilisé et sort de `extensions.css`.
 
 Deux points que je n'ai pas touchés, envoyés au Pilote à 16 h 21 avec ma recommandation (laisser) ; le second est réglé par la reprise (713 px sur 834) :
 
 - **Largeur de la page sur le 24″.** La page s'étire sur toute la largeur ; la marque ne fournit pas de rôle de largeur maximale. Options : laisser ; plafonner avec une nouvelle extension `--metier-`.
-- **Trois trains arrêtés sur la tablette en paysage.** Ils tiennent au pixel près (834 px sur 834) ; un quatrième fait défiler. Options : laisser ; resserrer la ligne d'un train arrêté.
+- **Trois trains arrêtés sur la tablette en paysage.** Réglé par les deux reprises : 685 px sur 834 (834 sur 834 avant).
 
 Mesures du point 5 : `design/mesures-contraste.md`, produit par `design/outils/mesures-contraste.mjs`. Toutes les couleurs citées sont des valeurs du référentiel.
 
@@ -83,10 +83,10 @@ WCS n'a pas d'étiquette de statut : `wcs-badge` n'a que deux couleurs, aucune d
 | État du métier | Statut WCS | Forme | Couleurs (valeurs de la marque) | Contraste mesuré |
 |---|---|---|---|---|
 | Train arrêté ; délai d'une heure dépassé ; incident de gravité « Critique » | critique | étiquette pleine, icône `error` | blanc sur `#c80e0e` | 5,96:1 (AA) |
-| Incident de gravité « Haute » ; comparaison « Dégradation » | critique | étiquette claire, contour 1 px | `#c80e0e` sur `#fcf3f3` | 5,46:1 (AA) |
+| Incident de gravité « Haute » (la comparaison « Dégradation » en est sortie : D-064, D-069) | critique | étiquette claire, contour 1 px | `#c80e0e` sur `#fcf3f3` | 5,46:1 (AA) |
 | Train en retard ; incident de gravité « Moyenne » | avertissement | étiquette claire, contour 1 px, icône `warning` | `#4a412a` sur `#fcf5e1` | 9,27:1 (AAA) |
 | Train annulé ; incident de gravité « Basse » ; comparaison « Stable » | aucun | étiquette neutre, contour 1 px en bordure forte | `#333333` sur blanc, contour `#747678` | 12,63:1 ; contour 4,56:1 |
-| Client prévenu ; incident résolu ; comparaison « Amélioration » | succès | icône `check_circle` et texte, sans aplat | icône `#008566`, texte `#333333` | icône 4,62:1 ; texte 12,63:1 |
+| Client prévenu (sur la page, un incident résolu se dit en texte, sans icône ; la comparaison « Amélioration » est une coche nue depuis D-069) | succès | icône `check_circle` et texte, sans aplat | icône `#008566`, texte `#333333` | icône 4,62:1 ; texte 12,63:1 |
 | À l'heure, arrivé, prévu | aucun | texte seul | `#4d4f53` sur blanc | 8,21:1 (AAA) |
 
 Trois choix à valider dans ce tableau :
@@ -112,7 +112,7 @@ Ce que montre le calcul de sensibilité (hypothèse de travail, pas une mesure d
 
 Proposition :
 
-- Sur la tablette, tout ce qui se lit pour agir (numéro du train, état, échéance, libellé des boutons) est à **7:1 au moins**, en 18 px au moins, graisse heavy pour l'essentiel. En pratique : `#333333` sur blanc (12,63:1) ou blanc sur la couleur de marque (11,98:1).
+- Sur la tablette, tout ce qui se lit pour agir (numéro du train, échéance, libellé des boutons ; l'étiquette d'état « Arrêté depuis… » en est sortie avec les trois niveaux de D-064 : 16 px au doigt, blanc sur rouge à 5,96:1) est à **7:1 au moins**, en 18 px au moins, graisse heavy pour l'essentiel. En pratique : `#333333` sur blanc (12,63:1) ou blanc sur la couleur de marque (11,98:1).
 - L'étiquette rouge reste à 5,96:1 : le mot « Arrêté » est doublé par le titre de la ligne en `#333333`. Le rouge foncé de la palette (`#960b0b`, 8,94:1) existe, mais WCS ne lui donne aucun rôle, et il ne gagne presque rien au reflet (2,64:1 contre 2,40:1) : je ne le retiens pas.
 - Le texte tertiaire (`#747678`, 4,56:1) ne porte aucune information sur la tablette. La bordure courante (`#d7d7d7`, 1,44:1) ne porte jamais seule la structure : les blocs se séparent par l'espace et les titres ; le contour d'un élément actionnable est en bordure forte ou à la couleur de marque.
 - **Pas de mode « extérieur » à activer** : la même personne passe de la salle au quai, et un réglage de plus est un geste de plus avec des gants. Une seule page, contrastée pour tous. Ce que ça coûte : sur le 24″, une page plus appuyée que nécessaire.
@@ -156,7 +156,7 @@ WCS : contour **en tirets** de 2 px, `#002d51`, décalé de 4 px (`src/style/foc
 
 ### Z-8 — Bandeau : blanc comme dans WCS, ou à la couleur de marque ?
 
-Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec un filet bas de 1 px, 64 px de haut, un logo de 32 px et un titre de 16 px en medium. `tokens.css` donne pourtant un rôle `--couleur-bandeau-fond` à la couleur de marque.
+Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec un filet bas de 1 px, 64 px de haut, un logo de 32 px et un titre de 16 px en medium. `tokens.css` donnait alors un rôle `--couleur-bandeau-fond` à la couleur de marque (vrai à 15 h 58 ; depuis D-059, ce rôle pointe vers le blanc).
 
 | Option | Ce qu'elle donne | Ce que ça coûte |
 |---|---|---|
@@ -180,8 +180,11 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 | 12/12/2026 | D-052 : T-8a, option B. Après « Téléphone » ou « Mail », la ligne affiche l'appel ou le message lancé, avec « Client prévenu » et « Pas joint, réessayer » ; le décompte continue jusqu'à la confirmation. | « Le déroulé proposé : je propsoe l'option B » |
 | 12/12/2026 | D-053 : la marque est WCS, déclinaison « SNCF Groupe », bleu  ; Rail Logistics Europe n'est pas retenu. | « Gardons les valeurs WCS alors, cloturons le point. » |
 | 12/12/2026 | D-058 : Z-1 à Z-8 validés tels que proposés (statuts, vert et ambre, soleil, gants en option C, deux densités, pas de tableau, focus WCS, bandeau blanc). | « ok pour tous les Z » |
-| 12/12/2026 | D-061 : design system SNCF et troisième série de rôles validés. | « M1 vlidé / M2 validé » |
+| 12/12/2026 | D-060 : design system SNCF validé ; D-061 : troisième série de rôles validée. | « M1 vlidé / M2 validé » |
 | 12/12/2026, 16 h 24 | D-064 : reprise de la page, premier tour. 1 : hiérarchie de la ligne d'un train arrêté refaite (trois niveaux, bloc de 412 à 336 px de haut sur la tablette en paysage). 2 : comparaisons à hier sans pastille, un mot et une petite icône ; modifie le choix c de Z-1. 3 : bouton « Pas prévenu ». 4 : en-tête du bloc des trains arrêtés en aplat de `--couleur-surface-marque`, texte blanc, 11,98:1 ; renverse mon choix « pas de titre en aplat ». | « en format tablette, la rubriques trains arrêtés est vrm grosse à l'intérieur. La hiérarchisation de l'info est pas bonne du tout. » / « de manière globale, les alertes dégradation et améliorations sont trop violentes, trop visibles, ca reste de l'information donc ca doit etre plus petit » / « Enleve le ",corriger" » / « pour la rubrique train arrétés, je veux un bandeau plus foncé, pour vrm différencié » / « rprend » |
+| 12/12/2026, 16 h 41 | D-066 : second tour. La reprise de 16 h 34 est validée pour le reste. 1 : « Reste 32 min » réduit à la taille du train. 2 : « Retard cumulé » remplace « Ponctualité au départ ». 3 : une flèche à la place du mot dans les comparaisons (remplacé par D-069). 4 : menu en bleu (annulé par D-068) et en-tête des trains arrêtés en noir ou gris foncé. | « le "reste 32mn" est tjrs très gros. le reste est ok. » / « La kpi de retard cumulés est intéressante a avoir à mettre a la place de ponctualité au départ vu que ca parle de la meme chose globalement » / « sur les kpi, a la place d'avoir du texte dégradation et amélioration, + l'icone, on va gagner en place et mettre une fleche qui monte ou qui descende direct a coté du texte x de plus/moins qu'hier » / « Met plutot le menu en bleu, et trains arrêtés tu peux le mettre en noir ou gris foncé ? » |
+| 12/12/2026, 16 h 46 | D-068 : le menu en bleu est annulé, après que le Pilote a redit mes deux mesures (logo à 1,35:1, focus à 1,17:1). Le bandeau reste blanc. | « ok annule le choix du menu en bleu alors » |
+| 12/12/2026, 16 h 47 | D-069 : dans les compteurs, un point d'exclamation seul pour une dégradation, une coche seule pour une amélioration, sans fond ni cercle. Remplace la flèche de D-066. | « à la place des flèches, on va mettre les icones alrtes et check, mais sans fond, juste un check et juste un point d'exclamation » |
 | 12/12/2026 | Renumérotation de l'audit : « Clavier et lecteurs d'écran » devient le problème 9, « Langues et formats mélangés » le 10. Renvois échangés dans `conception.md` (cinq lignes). | « classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup » |
 | 12/12/2026 | D-045 : aucun bandeau, carte ou alerte avec un filet d'accent épais sur le côté. | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » (dit sur la page d'essai de la marque) |
 
@@ -208,6 +211,10 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 - **Deux essais mal écrits** : ils lisaient la ligne du mauvais train une fois l'ordre changé, et un élément gardait le focus au moment de mesurer son état de repos. Corrigés dans le script, pas dans la page.
 - **Première mise en page trop étroite sur tablette** : le texte d'un train arrêté tenait sur six lignes. Resserré à quatre (marchandise et client sur une ligne, « Cause : » retiré), ce qui fait tenir trois trains arrêtés dans le premier écran.
 - **Bandeau à la couleur de marque repris sans vérifier le composant.** Ma première feuille de style suivait le rôle de `tokens.css`, bleu à ce moment-là. En lisant `wcs-header`, il est blanc, et le logo SNCF Groupe est illisible sur le bleu (1,35 à 2,35:1). Devenu le point Z-8.
+- **Second tour (16 h 41 à 16 h 49) : deux choses construites puis retirées.** Le menu en bande bleue sous un bandeau blanc, sur le modèle de `wcs-nav`, annulé par Alexis cinq minutes après (D-068) ; les flèches de comparaison, remplacées par deux glyphes (D-069). Rien n'en reste dans `refonte/` ni dans `extensions.css`. Un fait trouvé au passage : WCS prévoit un focus blanc sur fond de marque (`border.focus.base.on-secondary`), que `tokens.css` ne porte pas.
+- **« Reste 32 min » en 24 px : trop gros.** Mon choix du premier tour, corrigé par Alexis au second.
+- **Trois écarts entre mes textes et la page, relevés par l'Auditeur (D-065) et non par moi** : un incident résolu n'a pas l'icône verte que Z-1 lui donnait (la page le dit en texte ; je n'ai pas touché la page, c'est à trancher si on y tient) ; l'étiquette « Arrêté depuis… » est en 16 px au doigt, sous les 18 px que Z-3 demandait pour « l'état » ; le lien d'évitement fait 38 px. Les textes sont alignés sur la page et les trois écarts sont écrits ici.
+- **Des phrases d'état jamais reprises après une décision** (T-8a « ouvert », point 5 « en attente », « pas de titre en aplat ») : corrigées à 16 h 55 d'après `audit/coherence-dossier.md`.
 - **La hiérarchie de la ligne d'un train arrêté était mauvaise, et c'est Alexis qui l'a vu (16 h 24).** J'avais mis tout le texte de la ligne à la taille « qui se lit pour agir » (Z-3) : train, client, lieu, cause, échéance pesaient pareil, et le bloc prenait la moitié de l'écran de la tablette. Z-3 ne demandait cette taille que pour ce qui sert à agir. Même défaut sur les compteurs : l'étiquette « Dégradation » en pastille rouge pesait autant qu'une alerte, pour une information.
 - **J'avais choisi de ne pas mettre le titre du bloc en aplat** (« la couleur reste aux statuts ») : Alexis demande l'inverse, un en-tête foncé. Fait.
 - **Deux essais ratés après la reprise** : ils attendaient l'ancien texte « Client prévenu par mail à 11 h 48 ». Essais alignés sur le nouveau libellé ; 58 sur 58.
@@ -238,3 +245,6 @@ Ses cinq retours sur le fil de fer v1, puis ses quatre réponses sur le client e
 - unslop est de Damir Sokolovsky (@heydamir), licence CC BY 4.0 ; sa liste de signes et ses neuf passes ont servi au contrôle de surface.
 - Agent 6 → agent 4, 16 h 23 : ses pages lisent mes captures sans les copier. A changé : je ne le préviens plus que si le premier écran de la tablette en paysage change de structure (blocs, ordre, bouton principal), pas pour un libellé.
 - Pilote → agent 4, 16 h 24, les mots d'Alexis après avoir vu la page : « en format tablette, la rubriques trains arrêtés est vrm grosse à l'intérieur. La hiérarchisation de l'info est pas bonne du tout. » ; « de manière globale, les alertes dégradation et améliorations sont trop violentes, trop visibles, ca reste de l'information donc ca doit etre plus petit » ; « Enleve le ",corriger" » ; « pour la rubrique train arrétés, je veux un bandeau plus foncé, pour vrm différencié » ; « rprend ». A changé : la ligne d'un train arrêté, les comparaisons des compteurs, l'en-tête du bloc, un libellé.
+- Pilote → agent 4, 16 h 41, les mots d'Alexis au second tour : « le "reste 32mn" est tjrs très gros. le reste est ok. » ; « La kpi de retard cumulés est intéressante a avoir à mettre a la place de ponctualité au départ vu que ca parle de la meme chose globalement » ; « sur les kpi, a la place d'avoir du texte dégradation et amélioration, + l'icone, on va gagner en place et mettre une fleche qui monte ou qui descende direct a coté du texte x de plus/moins qu'hier » ; « Met plutot le menu en bleu, et trains arrêtés tu peux le mettre en noir ou gris foncé ? ».
+- Pilote → agent 4, 16 h 46 et 16 h 47 : « ok annule le choix du menu en bleu alors » ; « à la place des flèches, on va mettre les icones alrtes et check, mais sans fond, juste un check et juste un point d'exclamation ». A changé : le bandeau revient au blanc, les flèches deviennent deux glyphes.
+- Pilote → agent 4, 16 h 48 : traiter les lignes de `audit/coherence-dossier.md` qui me nomment (D-065). A changé : les phrases d'état de `conception.md`, de ce rapport et de `DESIGN.md`, et deux commentaires de `refonte/`.
