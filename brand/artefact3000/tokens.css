@@ -8,8 +8,9 @@
  *   [B] /_next/static/css/1833d3c33c9d4867.css (polices)
  *   [H] HTML des pages /, /campagnes, /campagnes/tf1-le-streaming-qui-fait-du-bien, /contact, /presse, /expertises
  *
- * Décisions d'Alexis appliquées (12/12/2026) : DA de l'agence seule ; une seule police, PP Neue Montreal ;
- * Salted écartée ; rouge --artefact-red non utilisé ; logo réutilisable (logo.svg).
+ * Décisions d'Alexis appliquées (12/12/2026) : DA de l'agence seule (D-029) ; PP Neue Montreal pour tout le texte ;
+ * Salted réintroduite (D-043, qui remplace « Salted écartée » de D-031), en accent seulement : survol des boutons
+ * et page courante du menu (D-046, D-062) ; rouge --artefact-red non utilisé ; logo réutilisable (logo.svg).
  *
  * Convention (CLAUDE.md, « Convention des variables ») : les pages n'utilisent que les rôles,
  * jamais une variable --ref- ni une valeur en dur.
@@ -17,7 +18,7 @@
 
 /* ------------------------------------------------------------------
  * POLICE : PP Neue Montreal, fichiers d'essai officiels Pangram Pangram (version 2.700),
- * servis depuis polices/ (5 graisses utilisées).
+ * servis depuis polices/ (5 fichiers : graisses 300, 400, 600, 800 et l'italique 400).
  *
  * Licence : décision d'Alexis du 12/12/2026 de les servir sur le site de rendus (non indexé,
  * transmis au seul jury). Appui : FAQ Pangram Pangram (https://pangrampangram.com/faq), qui admet

@@ -13,7 +13,7 @@ Décisions d'Alexis du 12/12/2026 :
 
 ## Où viennent les valeurs
 
-- **Dépôt WCS** : https://github.com/SNCFdevelopers/wcs, branche develop, version 7.8.0, dernier commit du 17/09/2026. Licence MIT, « Copyright (c) 2023 SNCF ».
+- **Dépôt WCS** : https://github.com/SNCFdevelopers/wcs, branche develop, version 7.8.0, dernier commit du 17/09/2026. La dernière version publiée sur npm est la 7.8.1, du 22/09/2026 ; ses tokens sont identiques (`releve-sites.md`, « Double vérification »). Licence MIT, « Copyright (c) 2023 SNCF ».
   - Tokens : `design-tokens/tokens/sncf-groupe-primitive.json` et `sncf-groupe-semantic.json`, téléchargés le 12/12/2026, dernière modification le 16/05/2025.
   - Les valeurs ont été **lues sur ces fichiers bruts** ; les références (`{primitive.color.bleu.700}`) ont été résolues par script.
 - **Fichiers du code WCS cités plus bas** : `src/style/global.scss`, `src/style/elevation.scss`, `src/style/breakpoints.scss`, `stories/documentation/theming.mdx`, `stories/documentation/Getting Started/angular.mdx`, `stories/assets/images/sncf-groupe.svg`, `CHANGELOG.md`. Tous lus dans une copie du dépôt faite le 12/12/2026.
@@ -211,7 +211,7 @@ Composants WCS de la version 7.8.0 (`src/components/`), utiles pour un outil mé
 
 Confirmé (S4).
 
-Six composants ont été relus dans leur code (`.scss`) : bouton, champ de saisie, tableau (`grid`), alerte, badge, carte. Leurs valeurs et leurs états sont dans `design-system.md` et `specimen.html`. Les autres n'ont pas été lus. Bootstrap Métier (S5) liste aussi des tableaux, badges et graphiques, mais il est abandonné depuis 2019 et ne donne aucune valeur.
+Sept composants ont été relus dans leur code (`.scss`) : bouton, champ de saisie, tableau (`grid`), alerte, badge, carte, puis en-tête (`header`, à la demande du Pilote, après le point Z-8). Leurs valeurs et leurs états sont dans `design-system.md` et `specimen.html`. Les autres n'ont pas été lus. Bootstrap Métier (S5) liste aussi des tableaux, badges et graphiques, mais il est abandonné depuis 2019 et ne donne aucune valeur.
 
 Fait relevé à cette lecture : le focus des actions (bouton, lien, cellule de tableau) est un contour de 2 px **en tirets** (`semantic.border.style.focus.base` = `dashed`, mixin `src/style/focus-outline.scss`, décalé de `spacing.small`, 4 px) ; celui des champs est **plein** (`focus.control` = `solid`). Confirmé (S4).
 
@@ -242,4 +242,4 @@ Fret SNCF a été remplacé le 01/01/2025 par Hexafret et Technis, dans Rail Log
 
 ## À trancher
 
-Rien. Les zones où la marque ne dit rien pour un outil métier sont dans `zones-grises.md` ; elles se tranchent avec les propositions de l'agent 4.
+Rien. Les zones où la marque ne dit rien pour un outil métier sont dans `zones-grises.md` ; Alexis les a tranchées à 16 h 04 sur les propositions de l'agent 4 (D-058).

@@ -35,4 +35,4 @@ Identique dans les quatre déclinaisons :
 - **voyageurs** : primaire vert, coins plus ronds (12 px), succès très clair.
 - Aucune déclinaison fret, RLE ou Hexafret.
 
-Pas encore mesuré : le contraste des couleurs de statut. Ce sera fait avec `color-expert` au moment du référentiel, sur la déclinaison retenue.
+Au moment de cette comparaison, le contraste des couleurs de statut n'était pas encore mesuré. **Mesuré depuis (12/12/2026)**, par script (formule WCAG 2.x), sur la déclinaison retenue : `referentiel.md`, sections « Contrastes mesurés » et « Contrastes des composants ».

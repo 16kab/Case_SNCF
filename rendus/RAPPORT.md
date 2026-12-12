@@ -9,7 +9,7 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
-**Point d'arrêt 7 : Process repris pour être lu d'un coup** (D-065, demande d'Alexis de 16 h 27)
+**Point d'arrêt 7 : Process repris pour être lu d'un coup** (D-065 ; demande d'Alexis transmise à 16 h 27, consignée au journal à 16 h 33)
 
 - `rendus/process.html` + `process.css`, version 3, de haut en bas :
   1. quatre chiffres recomptés à 16 h 35 : 7 sessions ; 65 décisions, dont 7 du Pilote par délégation ; 27 prompts ; 8 changements de direction ;
@@ -67,7 +67,7 @@ Opus 5.5 · 12/12/2026
   - les liens d'un fichier ne sont actifs que s'ils sont relatifs ou en http(s) ; un lien vers un autre `.md` passe par la page de lecture.
 - **Tableaux** : seul le tableau défile, la page jamais (zone défilante atteignable au clavier, avec un nom pour les lecteurs d'écran, d'après le guide « responsive-table » de Modern Web Guidance). Un tableau peut sortir de la colonne de lecture jusqu'à la largeur du bloc.
 - **Code** : en police de marque. Le référentiel n'a pas de police à chasse fixe, donc celle du navigateur n'est pas reprise.
-- Les liens vers des `.md` de `process.html` (29) et de `audit.html` (1) passent par la page de lecture (`rendus/outils/liens-lecture.mjs`). `tokens.css` reste en lien brut.
+- Les liens vers des `.md` de `process.html` (29 à ce point d'arrêt, 49 dans la version 3) et de `audit.html` (1) passent par la page de lecture (`rendus/outils/liens-lecture.mjs`). `tokens.css` reste en lien brut.
 - **En local**, la page ne fonctionne qu'à travers le serveur : `node rendus/outils/serveur.mjs`, puis http://127.0.0.1:8086/rendus/. En ouvrant le fichier directement, elle l'explique au lieu de rester vide.
 
 **Point d'arrêt 3 : un audit lisible d'un coup d'œil** (demande d'Alexis, 12/12)
@@ -97,7 +97,7 @@ Opus 5.5 · 12/12/2026
 
 **Point d'arrêt 1**
 
-- `rendus/rendus.css` : gabarits communs (en-tête, pied de page, colonne de lecture, bouton pilule, étiquettes de gravité, impression A4). Rôles de `brand/artefact3000/tokens.css` uniquement, plus quelques extensions `--rendu-` **proposées, non validées** (voir « À trancher »).
+- `rendus/rendus.css` : gabarits communs (en-tête, pied de page, colonne de lecture, bouton pilule, étiquettes de gravité, impression A4). Rôles de `brand/artefact3000/tokens.css` uniquement, plus quelques extensions `--rendu-` **proposées, non validées** à ce point d'arrêt (validées depuis, D-055).
 - `rendus/audit.html` + `rendus/audit.css` : page Audit & recos. Page 1 montée : les douze problèmes classés, condensés de `audit/audit.md`. Page 2 (arbitrages) : emplacement vide, en attente.
 - `rendus/outils/` : `verifier.mjs` (export PDF A4 et comptage des pages), `capture-mobile.mjs` (capture à 390 px par émulation), `serveur.mjs` (serveur local, même origine qu'en ligne).
 - `rendus/verification/` : PDF et captures ci-dessous.
@@ -160,13 +160,13 @@ Opus 5.5 · 12/12/2026
 ## 3. À trancher
 
 
-**R-18. Salted sur le bouton de la page courante.** Dans l'en-tête, le bouton de la page où l'on est (« Audit » sur l'audit, « Process » sur le Process) est en Salted, sans survol. C'est voulu : `construction-du-site.md` § 4.5 relève la « rubrique active du menu » en Salted sur le site d'Artefact, et `design-system.md` liste « l'état actif » parmi les quatre usages de Salted. Ce n'est pas un survol resté dans la capture, qui est prise sans pointeur. La page d'entrée n'a pas de bouton courant, d'où la différence. Le Pilote fait remarquer que D-046 ne parle que du survol.
+**R-18. Salted sur le bouton de la page courante.** **Tranché : (A)** (D-062). Dans l'en-tête, le bouton de la page où l'on est (« Audit » sur l'audit, « Process » sur le Process) est en Salted, sans survol. C'est voulu : `construction-du-site.md` § 4.5 relève la « rubrique active du menu » en Salted sur le site d'Artefact, et `design-system.md` liste « l'état actif » parmi les quatre usages de Salted. Ce n'est pas un survol resté dans la capture, qui est prise sans pointeur. La page d'entrée n'a pas de bouton courant, d'où la différence. Le Pilote fait remarquer que D-046 ne parle que du survol.
 - (A) Garder : c'est l'usage du site, et la page courante se lit sans dépendre de la couleur.
 - (B) Retirer : la page courante n'est plus marquée que pour les lecteurs d'écran (`aria-current`).
 
 Recommandation : (A).
 
-**R-17. Repère du problème 1.** Il n'apparaît pas sur la capture 24″.
+**R-17. Repère du problème 1.** **Tranché : (A)** (D-062). Il n'apparaît pas sur la capture 24″.
 - (A) Rien de plus : le problème 1 reste en tête de la liste des plaintes.
 - (B) Ajouter la capture tablette de l'Auditeur, petite, avec le repère 1.
 
@@ -193,7 +193,7 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
 | `rendus/index.html` (la racine du site y redirige) | Titre, mention, trois liens : page refondue (`../refonte/`), Audit & recos, Process | — |
 | `rendus/audit.html`, page 1 | Douze problèmes classés : 1 à 6 développés (verbatim, constat, piste), 7 à 12 sur une ligne | `audit/audit.md` (validé) |
 | `rendus/audit.html`, page 2 | Arbitrages : supprimé, ajouté, conservé, pourquoi ; modifications de données signalées | `design/conception.md` § 4 et § 5 |
-| `rendus/process.html` | Liens directs vers les fichiers bruts : `CLAUDE.md`, `agents/`, `memoire/` (décisions, journal, prompts, ce qui n'a pas marché, temps), le `RAPPORT.md` de chaque agent, les référentiels de `brand/`, les captures. En tête : ce qui n'a pas marché | fichiers bruts, liens relatifs |
+| `rendus/process.html` | *[Remplacé par la page de lecture (D-054), puis par le Process repris (D-065).]* Liens directs vers les fichiers bruts : `CLAUDE.md`, `agents/`, `memoire/` (décisions, journal, prompts, ce qui n'a pas marché, temps), le `RAPPORT.md` de chaque agent, les référentiels de `brand/`, les captures. En tête : ce qui n'a pas marché | fichiers bruts, liens relatifs |
 
 Recommandation : ce plan.
 
@@ -238,7 +238,7 @@ Recommandation : (a).
 - (a) « Alexis, UX/AI Designer — Artefact 3000 » en Neue Montreal, dans le pied de page. **Montée.**
 - (b) En Salted, comme la signature du studio sur son site.
 
-Recommandation : (a). Salted signe le studio (« Prompted by reality ») ; la reprendre pour Alexis brouillerait qui parle.
+Recommandation : (a). Salted signe l'agence (« Prompted by reality ») ; la reprendre pour Alexis brouillerait qui parle.
 
 **R-9. Textes condensés, à relire par Alexis** :
 - le titre « Audit du prototype Tableau de marche » ;
@@ -270,7 +270,7 @@ Recommandation : la forme montée, qui garde tout le bilan validé.
 
 La nature de chaque modification est gardée. À relire par Alexis, ou par l'agent 4 pour l'exactitude.
 
-**R-14. Les fichiers `.md` en ligne (pour le Pilote, au déploiement).** La page Process renvoie à des fichiers Markdown bruts. Selon le type que Vercel leur donne, un navigateur peut les afficher ou les télécharger. Je ne l'ai pas vérifié : mon serveur local les sert en texte brut. À contrôler après le premier déploiement ; si besoin, un en-tête `Content-Type: text/plain; charset=utf-8` dans `vercel.json`.
+**R-14. Les fichiers `.md` en ligne (pour le Pilote, au déploiement).** *[Sans objet depuis D-054 : les `.md` s'ouvrent dans la page de lecture ; le lien « Voir le fichier brut » reste concerné.]* La page Process renvoie à des fichiers Markdown bruts. Selon le type que Vercel leur donne, un navigateur peut les afficher ou les télécharger. Je ne l'ai pas vérifié : mon serveur local les sert en texte brut. À contrôler après le premier déploiement ; si besoin, un en-tête `Content-Type: text/plain; charset=utf-8` dans `vercel.json`.
 
 **R-10, précision.** S'il est retenu, « ce que le prototype fait correctement » tient en une ligne au bas de la page 2, pas davantage.
 
@@ -285,7 +285,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, via le Pilote : T-8a, option B. Le client est considéré comme prévenu après confirmation, et le décompte continue d'ici là. En page 2, la mention « à trancher » est remplacée par une ligne de décision. La raison reprise est celle de `conception.md` § 3. Export retesté : 2 pages.
 - 12/12, via le Pilote : marque de la page refondue, WCS déclinaison « SNCF Groupe » (bleu), validée. Une comparaison avec le site de Rail Logistics Europe a été faite puis écartée. À citer en ces termes si la page Process en parle (détail : `brand/sncf/RAPPORT.md`). Rien d'ajouté pour l'instant.
 
-- 12/12, via le Pilote (D-055) : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ». R-0 à R-14 validés selon mes recommandations. R-9 et R-13 : Alexis relira ses textes sur la page avant l'envoi. R-14 : traité par le Pilote (`vercel.json`).
+- 12/12, via le Pilote (D-055) : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ». Points tranchés par Alexis selon mes recommandations : R-0 à R-10, R-12 et R-13 (pour R-9 et R-13, le principe ; Alexis relira les textes sur la page). Pas tranchés par lui à ce moment : R-11 (feu vert déjà donné par le Pilote) et R-14 (question de déploiement, traitée par le Pilote dans `vercel.json`). *[Corrigé après la passe de cohérence : j'avais écrit « R-0 à R-14 validés ».]*
 - 12/12, via le Pilote (D-054) : les fichiers `.md` s'ouvrent dans une page de lecture aux gabarits du site, avec un lien « Voir le fichier brut ».
 
 - 12/12, via le Pilote : R-15, « Très bien (a) ». Les plaintes restent en tête.

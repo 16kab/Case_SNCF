@@ -246,7 +246,7 @@ WCS (dépôt, paquet npm 7.8.1, wcs.dev.sncf) est compté à part : il publie un
 **Ce qui est établi.**
 1. Il n'existe **pas de constante visuelle commune** aux sites SNCF lus, hormis l'usage ponctuel d'Avenir et de gris neutres. Chaque entité a sa couleur principale. C'est ce que dit la page « Identités de marque » du groupe : une identité par société.
 2. **Le fret (RLE et ses sociétés) est vert** sur les 4 sites lus. Les nuances diffèrent d'un site à l'autre ; aucune n'est dans WCS.
-3. **WCS « groupe » (bleu) n'est servi sur aucun site lu.** Il est publié et maintenu par SNCF pour ses produits numériques, mais aucun site à la marque SNCF n'a pu être lu pour le confirmer en usage.
+3. **WCS « groupe » (bleu) n'est servi sur aucun site lu.** Il est publié et maintenu par SNCF pour ses produits numériques, mais il n'est confirmé en usage sur aucun site : le seul site à la marque SNCF hors WCS qui a pu être lu, SNCF Open Data, ne le sert pas (`#0088CE`, rayon de 7 px).
 4. Le vert vu par Alexis sur groupe-sncf.com : **non établi**. La page n'a pas pu être lue, et ce vert n'est pas dans WCS.
 
 **Niveau de preuve, pour une page d'outil interne de fret.**
@@ -256,7 +256,7 @@ WCS (dépôt, paquet npm 7.8.1, wcs.dev.sncf) est compté à part : il publie un
 
 ---
 
-## Relevé complet de rle-group.com/fr (agent 2a, 12/12/2026, vers 16 h)
+## Relevé complet de rle-group.com/fr (agent 2a, 12/12/2026, après D-048 de 15 h 42 ; non retenu à 15 h 52, D-053)
 
 Demande d'Alexis, transmise par le Pilote : « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr ».
 

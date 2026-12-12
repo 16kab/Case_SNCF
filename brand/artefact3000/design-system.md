@@ -30,14 +30,18 @@ Contrastes calculés avec la formule de luminance relative de WCAG 2.
 ### Typographie
 
 - **Police de texte et de titre** : PP Neue Montreal. Repli : Arial, avec les corrections de métrique que le site déclare lui-même.
-- **Accent manuscrit** : Salted (`--police-accent`), réintroduite par Alexis le 12/12 (« dans les boutons c'est la police en hover »). Fichier fourni par Alexis, origine non vérifiée ; écart de licence consigné dans `zones-grises.md`. **Ses seuls usages sont ceux du site** (`construction-du-site.md` § 4) :
+- **Accent manuscrit** : Salted (`--police-accent`), réintroduite par Alexis le 12/12 (« dans les boutons c'est la police en hover »). Fichier fourni par Alexis, origine non vérifiée ; écart de licence consigné dans `zones-grises.md`. **Ses usages sont ceux du site**, qui s'en sert à six endroits (`construction-du-site.md` § 4) :
   - la signature ;
+  - le titre du bandeau cookies ;
   - le survol des boutons ;
   - le libellé doublé au survol ;
-  - l'état actif.
+  - l'état actif (menu, langue) ;
+  - une variante de carte (`saltedFont`), dont l'usage n'a pas été localisé.
+
+  Dans les rendus, Alexis a retenu le survol des boutons et la page courante du menu (D-043, D-046, D-062). Le libellé doublé, cité par D-046, n'est pas monté à ce jour : voir § 3 bis.
   
   Jamais pour du texte courant ni pour un titre.
-- **Graisse** : le texte est à 400 partout sur le site. Le gras n'est pas un moyen de hiérarchie : la hiérarchie se fait **par la taille**.
+- **Graisse** : les classes de texte nommées du site sont toutes en 400 ; seule exception relevée, le bouton principal en graisse moyenne (500, prise à 600 ici : voir § 3). Le gras n'est pas un moyen de hiérarchie : la hiérarchie se fait **par la taille**.
 - Le site sert aussi les graisses 300 et 800, dont l'usage n'a pas été localisé.
 
 | Rôle | Taille / interlignage | Classe d'origine |
@@ -105,7 +109,7 @@ Détail et sources dans `construction-du-site.md`. Ce qui fait qu'une page « se
   - images en 16:9 ou 16:10, écart de 2 px dans la mosaïque.
 - **Largeurs de texte** : `--largeur-bloc` (1 042 px), `--largeur-lecture` (781 px), `--largeur-courte` (514 px).
 - **Fin de page** : un bandeau noir avec la signature en Salted, puis le pied de page noir.
-- **Mouvement sur le site du studio** :
+- **Mouvement sur le site de l'agence** :
   - défilement amorti (Lenis) ;
   - rideau noir à l'arrivée (0,45 s) ;
   - transition entre pages en 1 s ;
@@ -131,14 +135,16 @@ La préférence « réduire les animations » est respectée **partout** : `toke
 
 ## 4. Ajouts au jeu de rôles de `CLAUDE.md`
 
-**Validés par Alexis le 12/12** (« ok ») pour les cinq premiers ci-dessous. **Nouveaux ajouts, à valider** depuis l'analyse de la construction du site :
+Deux séries d'ajouts, toutes deux validées par Alexis le 12/12 et inscrites dans `CLAUDE.md`.
+
+**Seconde série, acceptée (D-046)**, tirée de l'analyse de la construction du site :
 - `--police-accent` ;
 - `--largeur-*` ;
 - `--hauteur-entete` ;
 - `--duree-*` ;
 - `--courbe-*`.
 
-La convention prévoit `--couleur-fond`, `--couleur-surface`, `--couleur-texte`, `--couleur-texte-secondaire`, `--couleur-accent`, `--couleur-bordure`, `--police-*`, `--taille-*`, `--espace-*`, `--rayon-*` et `--ombre-*`. Le site oblige à en ajouter cinq familles, à valider :
+La convention prévoit `--couleur-fond`, `--couleur-surface`, `--couleur-texte`, `--couleur-texte-secondaire`, `--couleur-accent`, `--couleur-bordure`, `--police-*`, `--taille-*`, `--espace-*`, `--rayon-*` et `--ombre-*`. **Première série, validée (« ok », D-039)** : le site oblige à en ajouter cinq familles :
 
 - `--couleur-texte-inverse` : texte sur surface sombre ;
 - `--couleur-bordure-forte` : contour au survol ;
@@ -148,16 +154,16 @@ La convention prévoit `--couleur-fond`, `--couleur-surface`, `--couleur-texte`,
 
 ## 5. Manques
 
-Ce dont un document d'audit a besoin et que le site ne montre pas. Chaque manque est à trancher avec Alexis par l'agent 6.
+Ce dont un document d'audit a besoin et que le site ne montre pas. Ces manques ont été proposés par l'agent 6 (D-046) ; la forme de l'audit a été validée par Alexis (D-055). Ce qui a été retenu est dans `rendus/RAPPORT.md` ; le tableau ci-dessous garde le constat fait sur le site.
 
 | Besoin de l'audit | Ce que montre le site |
 |---|---|
 | **Tableau** (problèmes classés) | Aucun tableau sur les pages relevées |
-| **Niveaux de gravité** (critique, majeur, mineur) | Aucune couleur de statut ; le site est monochrome et le rouge est écarté |
+| **Niveaux de gravité** | Aucune couleur de statut ; le site est monochrome et le rouge est écarté. Retenu : étiquettes sans couleur (D-055), « bloquant, majeur, mineur, constat » |
 | **Titres de section dans un texte long** | Pas d'article long ; les intertitres des pages courtes sont en 40 à 60 px, trop grands pour deux pages A4 |
 | **Listes à puces, numérotées** | Non relevées |
 | **Citations d'utilisateurs** (les verbatims du brief) | Le site a un style de citation (`--taille-citation`, 30 / 50), mais conçu pour une phrase isolée |
-| **Mise en page pour l'impression** | Pas de feuille de style d'impression ; fond `#fbf9f5` à l'impression non tranché |
+| **Mise en page pour l'impression** | Pas de feuille de style d'impression. Retenu : corps à 9 pt (D-055), fond blanc à l'impression (`rendus/rendus.css`) |
 | **Grille et colonne de lecture** | Pas de grille déclarée ; largeurs maximales de 320 à 1 084 px |
 | **Lien dans le texte** | Seul un filet de soulignement est relevé (`--ombre-filet`) ; style de lien du texte courant non vérifié |
 | **États de focus** | `focus-visible:outline-artefactBlack` relevé ; épaisseur et décalage non relevés |

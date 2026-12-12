@@ -2,6 +2,8 @@
 
 Agent 2a, 12/12/2026. Je décris les options sans trancher. Les arbitrages reviennent à Alexis ; une fois tranchés, ils vivent dans `design/extensions.css` (préfixe `--metier-`), jamais dans `brand/`.
 
+**Mise à jour du 12/12/2026** : ces zones ont été tranchées par Alexis à 16 h 04, sur les propositions de l'agent 4 (points Z-1 à Z-8, D-058). Les options ci-dessous restent comme trace ; ce qui a été retenu est dans `memoire/decisions.md` et `design/`.
+
 Base : la déclinaison « SNCF Groupe » de WCS (voir `referentiel.md`).
 
 ## 1. Couleurs de statut du métier

@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 48, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 49, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -11,8 +11,8 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 À 16 h 45 :
 - 2a et 2b ont terminé : design systems SNCF (D-060) et Artefact 3000 (D-046) validés.
 - 3 a terminé l'audit (D-036, rangs 9 et 10 échangés par D-057) et fait la passe de cohérence sur les `.md` (D-065).
-- 4 a livré la page stylée (16 h 12), l'a reprise une première fois (D-064) et fait le second tour (D-066).
-- 5 attend : lancé à 16 h 21 (D-063), mis en attente à 16 h 26, rien commencé.
+- 4 a livré la page stylée (16 h 12) et fait deux tours de retouches (D-064 ; D-066, D-068, D-069) ; il met ses textes à jour.
+- 5 contrôle la page depuis 16 h 49 (passage 1).
 - 6 a monté l'audit, la page d'entrée, la page de lecture et le Process (D-054 à D-057, D-062, D-065, D-067).
 
 ## Prochaine action
@@ -37,7 +37,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | O-28 | Rendus : nouveau Process, page de lecture avec sommaire et fiches. R-19 et filtre tranchés (D-067). À suivre : bilan de l'audit à mettre à jour après D-066 (retard cumulé, ponctualité), texte alternatif de l'image « après », mention « version en cours », rapports du Contrôleur, captures des échanges, recomptage final, relecture par Alexis des textes reformulés. | — |
 | O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur (`audit/coherence-dossier.md`). Fichiers du Pilote corrigés. En cours chez 2a, 2b et l'agent 6 ; chez l'agent 4 après son second tour. Question pour Alexis : « Product Designer » (nom du case) et « UX/AI Designer » (signature), préciser ou non en tête de `CLAUDE.md`. Non traité : l'énumération des points R dans D-055. | Préciser dans `CLAUDE.md` : case Product Designer, poste visé UX/AI Designer |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
-| O-26 | **Second tour en cours chez l'agent 4** (D-066, D-068) : « Reste 32 min » réduit, « Retard cumulé » à la place de la ponctualité, coche ou point d'exclamation sans fond pour la comparaison à hier (D-069), en-tête des trains arrêtés en gris foncé. Le menu en bleu est annulé : bandeau blanc. À confirmer par Alexis : en-tête du bloc en gris foncé ou retour au bleu de D-064. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur relancé à la remise. | Gris foncé, comme demandé |
+| O-26 | **À voir par Alexis : le second tour** (D-066, D-068, D-069), avant / après dans `design/captures/reprise-1641-avant-apres-tablette-paysage.png`. À confirmer : en-tête du bloc « Trains arrêtés » en gris foncé (arbitrage : la marque n'a pas de surface foncée neutre) ; définition du retard cumulé. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur relancé à 16 h 49. | Valider ; pas de troisième tour avant le rapport du Contrôleur |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025). Pas de confirmation explicite d'Alexis ; il a depuis validé le plan du site (D-055) et la page de lecture (D-054), qui en dépendent. La question lui sera reposée avec la demande de mise en ligne. | Oui |
 | O-17 | Clos : la séparation entre la marque (`brand/`) et les extensions de l'outil métier (`design/extensions.css`) est en place ; Alexis a validé le design system SNCF (D-060) et les zones grises (D-058) sur cette base. | — |
 
@@ -49,8 +49,8 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Terminé à 16 h 06 : design system validé (D-060), bandeau aligné sur `wcs-header` (D-059). Disponible pour les questions de fait |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Audit validé à 15 h 10 (D-036). Depuis 16 h 33 : passe de cohérence sur les `.md` (D-065) |
-| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Page livrée à 16 h 12 ; reprise D-064 faite à 16 h 34 ; second tour en cours (D-066) |
-| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Lancé à 16 h 21 (D-063), mis en attente à 16 h 26 : la page est en reprise (D-064) |
+| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Second tour fait à 16 h 49 (D-066, D-068, D-069) ; met à jour ses textes (cohérence, D-065) |
+| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Passage 1 relancé à 16 h 49, page stable ; rapport attendu sous vingt minutes |
 | 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Audit, entrée, lecture et Process montés ; attend le bilan mis à jour (D-066) et les rapports du Contrôleur |
 
 ## Points d'arrêt prévus

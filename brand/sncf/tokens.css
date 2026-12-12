@@ -334,7 +334,8 @@
   --bordure-style-focus: var(--ref-bordure-style-focus-base);
   --bordure-style-focus-champ: var(--ref-bordure-style-focus-control);
 
-  /* Durées (D-046 : survols seulement, et jamais si « réduire les animations »).
+  /* Durées (noms : seconde série de la convention, D-046 ; usage : règle de CLAUDE.md,
+     survols seulement, et jamais si « réduire les animations »).
      Note : wcs-button écrit en dur « 175ms ease-in-out » (button.scss, l. 283), hors tokens. */
   --duree-rapide: var(--ref-duree-feedback-fast);
   --duree-base: var(--ref-duree-feedback-base);

@@ -2,14 +2,16 @@
 
 Agent 2a, 12/12/2026. Recherche faite **après** l'écriture de `00-reflexes.md`.
 
-Les pages ont été lues par des sous-agents de lecture web, qui ont rapporté des citations et des valeurs. Les valeurs de couleur et d'espacement n'ont pas encore été recopiées une à une depuis le fichier brut : c'est à faire avant `referentiel.md`.
+Les pages web ont été lues par des sous-agents de lecture web, qui ont rapporté des citations et des valeurs. À la première recherche (vers 14 h 45), les valeurs de WCS venaient de leur rapport, avec la fin du fichier sémantique résumée par l'outil.
+
+**Mise à jour du 12/12/2026, après la première recherche** : toutes les valeurs de WCS retenues dans `referentiel.md` ont été relues par moi sur les fichiers bruts (les huit fichiers JSON des quatre déclinaisons téléchargés, aplatis et résolus par script, puis une copie du dépôt pour le code des composants). Aucune valeur du référentiel ne repose sur le seul rapport d'un sous-agent. Restent de la parole de sous-agents : les **citations** des pages web (S2, S3, S5, S7) et le relevé de `releve-sites-elargi.md`, non retenu.
 
 Types :
 - *officielle* : publiée par SNCF ;
 - *indirecte* : presse, éditeur tiers ;
 - *observation* : valeur relevée dans le code d'un site SNCF en ligne.
 
-État de validation : aucune source n'est encore retenue. Alexis choisit.
+État de validation : à la première recherche, aucune source n'était retenue. **Depuis le 12/12/2026 (D-053, puis D-060)** : S4, WCS déclinaison « SNCF Groupe », est la source de la marque ; S4 bis prouve qu'elle vient de SNCF ; S3 et S5 recoupent la police et l'engagement d'accessibilité. S7 (RLE) a été relevée puis non retenue.
 
 ---
 
@@ -42,7 +44,7 @@ Alexis l'a ouverte dans son navigateur le 12/12/2026 et en a fourni une capture 
 | Consultée | 12/12/2026 |
 | Éditeur | Rail Logistics Europe (groupe SNCF) |
 | Type | officielle |
-| Ce qu'elle établit | RLE réunit une holding et six sociétés : Hexafret, Captrain, Forwardis, Naviland Cargo, VIIA, Technis. Signature : « Committed together: We care, We connect, We deliver ». **Aucune charte, aucun kit de logo, aucune couleur chiffrée, aucune police** sur les pages lues. Le seul élément graphique trouvé est un fichier image du logo Hexafret dans un communiqué. |
+| Ce qu'elle établit | RLE réunit une holding et six sociétés : Hexafret, Captrain, Forwardis, Naviland Cargo, VIIA, Technis. Signature : « Committed together: We care, We connect, We deliver ». **Aucune charte, aucun kit de logo, aucune couleur chiffrée, aucune police** dans le *texte* des pages lues. Le seul élément graphique trouvé est un fichier image du logo Hexafret dans un communiqué. Le *code* du site, relevé ensuite (niveau 3, `releve-sites.md`), donne en revanche des couleurs (vert `#00894f`, `#005b35`…) et la police Avenir : valeurs observées, non retenues (D-053). |
 
 Sources indirectes non lues en entier :
 - VIIA a changé d'identité « in the RLE group colors » (https://viia.com/en/viias-blog/viia-changed-its-visual-identity-in-the-rle-group-colors) ;
@@ -89,10 +91,10 @@ Elles montrent qu'il existe une palette commune au groupe RLE, sans la chiffrer.
 |---|---|
 | URL | Documentation : https://wcs.dev.sncf (application Storybook, illisible sans navigateur). Code : https://github.com/SNCFdevelopers/wcs (miroir de https://gitlab.com/SNCF/wcs/) |
 | Fichiers lus | `design-tokens/tokens/sncf-groupe-primitive.json`, `design-tokens/tokens/sncf-groupe-semantic.json`, `package.json`, `LICENSE`, `CHANGELOG.md`, `README.md` (branche develop) |
-| Consultée | 12/12/2026 ; version 7.8.0 du 17/09/2026 |
+| Consultée | 12/12/2026 ; branche develop en version 7.8.0, dernier commit du 17/09/2026. Dernière version publiée sur npm : 7.8.1, du 22/09/2026, aux tokens identiques (`releve-sites.md`, « Double vérification ») |
 | Éditeur | SNCF (« Copyright (c) 2023 SNCF », licence MIT) |
 | Type | officielle |
-| Ce qu'elle établit | « This project is the web component implementation of the SNCF design system. » Des tokens chiffrés, en quatre déclinaisons : `sncf-groupe`, `sncf-voyageurs`, `sncf-holding`, `sncf-reseau`. Seule la déclinaison `sncf-groupe` a été lue. |
+| Ce qu'elle établit | « This project is the web component implementation of the SNCF design system. » Des tokens chiffrés, en quatre déclinaisons : `sncf-groupe`, `sncf-voyageurs`, `sncf-holding`, `sncf-reseau`. À la première recherche, seule la déclinaison `sncf-groupe` avait été lue ; les huit fichiers des quatre déclinaisons ont ensuite été téléchargés et comparés (`comparaison-declinaisons-wcs.md`). |
 
 Ce qu'on y trouve (déclinaison `sncf-groupe`) :
 - couleur primaire `bleu.700` = `#003865`, avec une gamme de bleus de 100 à 900 ;
@@ -101,11 +103,11 @@ Ce qu'on y trouve (déclinaison `sncf-groupe`) :
 - des gris de 0 à 1000, et les rôles de texte primaire, secondaire et tertiaire ;
 - espacements sur une base de 8 px, rayon de base 10 px, bordures de 1, 2 et 4 px ; pas d'ombre trouvée ;
 - échelle de tailles de 10 à 72 px, titres de 42 à 18 px, texte de base 16 px ;
-- une seule police nommée, dans le journal des versions 7.0.0 : « add `Avenir Heavy` font (weight 800) ». Aucun repli et aucune licence trouvés ;
+- une seule police nommée, dans le journal des versions 7.0.0 : « add `Avenir Heavy` font (weight 800) ». À la première recherche, aucun repli ni licence trouvés. Depuis : la pile de repli est relevée dans `src/style/global.scss`, ligne 9 (`referentiel.md`, section 2) ; la licence de la police reste introuvable ;
 - accessibilité : aucun niveau RGAA ou WCAG déclaré dans les fichiers lus. Le journal note en 5.0.0 un bleu passé de `#0088ce` à `#0074af` « for accessibility reasons (contrasts) ».
 
 Limites :
-- la fin du fichier sémantique a été résumée par l'outil, pas recopiée : les rôles de texte et les espacements sont à relire sur le fichier brut ;
+- à la première recherche, la fin du fichier sémantique avait été résumée par l'outil, pas recopiée. **Levé le 12/12/2026** : fichier brut retéléchargé et relu par script, rôles de texte et espacements compris ;
 - les pages de documentation (fondations, typographie, accessibilité) n'ont pas pu être lues.
 
 #### S4 bis. Qui publie WCS : preuve par le domaine
@@ -156,12 +158,12 @@ Conséquence : l'« entité fret du groupe SNCF » du brief existe aujourd'hui s
 
 ## Niveau 3 : relevé dans le code de sites SNCF
 
-**Pas commencé.** Les niveaux 1 et 2 ont donné assez pour une première décision. À lancer si Alexis le demande, par exemple pour combler la police ou les règles du logo.
+À la première recherche : pas commencé. **Fait ensuite le 12/12/2026, à la demande d'Alexis** (Bootstrap Métier jugé trop daté) : huit sites lus sur 26 essayés, les autres refusent la lecture automatisée (403, protections anti-robot, non contournées). Détail : `releve-sites.md` et `releve-sites-elargi.md`. Résultat : aucune constante commune ; rle-group.com relevé en entier, non retenu (D-053) ; un seul site à la marque SNCF hors WCS lu, SNCF Open Data. Le bleu `#003865` n'a été vu sur aucun des sites lus.
 
 ---
 
 ## Droits : premiers éléments
 
 - **Logo** : aucune condition d'usage publique trouvée. Les CGU de SNCF Voyageurs (https://www.sncf-voyageurs.com/fr/cgu/) interdisent tout téléchargement « sauf autorisation expresse de l'Éditeur » ; c'est une règle générale du site, pas une règle sur le logo.
-- **Police** : Avenir est une police commerciale de Monotype (S3). Aucune licence d'usage externe ni aucun repli recommandé n'ont été trouvés.
+- **Police** : Avenir est une police commerciale de Monotype (S3). Aucune licence d'usage externe trouvée. Le repli, d'abord introuvable, est relevé depuis dans `global.scss` (ligne 9). Décision d'Alexis : fichiers du dépôt WCS, écart consigné (`zones-grises.md`, section 10).
 - **Code et tokens WCS** : licence MIT (S4), réutilisation permise avec mention du copyright.

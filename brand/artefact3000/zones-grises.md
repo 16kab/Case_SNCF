@@ -1,10 +1,10 @@
 # Zones grises — Artefact 3000
 
-Agent 2b · 12/12/2026. Rien n'est tranché par l'agent : chaque point décrit des options pour Alexis.
+Agent 2b · 12/12/2026. Rien n'est tranché par l'agent. Tous les points sont désormais tranchés par Alexis : ses décisions sont en tête ; les tableaux qui suivent gardent les options telles qu'elles lui ont été présentées, avec la décision prise en regard.
 
 ## Décisions d'Alexis (12/12/2026)
 
-- **Typographie** : une seule police, PP Neue Montreal (« c'est un document d'audit qu'on va rendre donc on n'utilise qu'une typo classique »). Salted est écartée.
+- **Typographie** : PP Neue Montreal pour tout le texte, et Salted en accent seulement (survol des boutons, page courante du menu ; D-043, D-046, D-062). Historique : Alexis avait d'abord retenu une seule police et écarté Salted (D-031, « c'est un document d'audit qu'on va rendre donc on n'utilise qu'une typo classique ») ; il l'a réintroduite ensuite (voir plus bas).
 - **Logo** : réutilisé (« on peut le réutiliser vu que c'est un exercice pour cette entreprise »).
 - **Fichiers de police** : un premier lot venant de cufonfonts.com, un site tiers, a été écarté au profit des fichiers d'essai officiels, fournis par Alexis : `PP_Neue_Montreal_-_Free_for_Personal_Use_v3.0.zip`. Contrôle de l'agent : version 2.700, copyright Pangram Pangram Foundry, graisses 100, 300, 350 (Text Book), 400, 600 et 800, chacune avec son italique. Les graisses 300 et 800 du site sont présentes ; 450 n'y est pas (350 ou 400 au plus près).
 - **Licence de ces fichiers** (`EULA-PangramPangram-FreeForPersonalUse-MAY2021.pdf`, fourni dans le zip) :
@@ -27,7 +27,9 @@ Agent 2b · 12/12/2026. Rien n'est tranché par l'agent : chaque point décrit d
 - **Rouge** : non utilisé (Alexis : « on n'utilise pas le rouge »).
 - **Périmètre** : l'agence seule, pas de relevé du groupe Artefact (Alexis : « on se tient à l'agence »).
 
-## 1. Se référer au studio sans se faire passer pour lui
+## 1. Se référer à l'agence sans se faire passer pour elle
+
+Tranché (D-043) : logo repris en en-tête (option c), signature « Alexis, UX/AI Designer — Artefact 3000 » et ligne visible « Case de recrutement, document non officiel ». La signature « Prompted by reality » n'a pas fait l'objet d'une décision : elle n'est pas reprise.
 
 | Point | Ce que disent les sources | Options |
 |---|---|---|
@@ -37,14 +39,18 @@ Agent 2b · 12/12/2026. Rien n'est tranché par l'agent : chaque point décrit d
 
 ## 2. Polices sous licence payante
 
+Tranché : PP Neue Montreal en version d'essai (D-035) ; Salted à partir d'un fichier fourni par Alexis, en accent seulement (D-043, D-046, D-062). Les options ci-dessous sont celles présentées avant ces décisions.
+
 Les deux polices du site sont payantes (voir `referentiel.md`). Les fichiers servis par le site ne doivent pas être réutilisés : ils sont protégés (« All rights reserved »).
 
 | Police | Options |
 |---|---|
-| PP Neue Montreal | (a) Version d'essai gratuite, téléchargée par Alexis auprès de Pangram Pangram : la FAQ admet les « client pitches » et le portfolio « (PDF, print or web!) », mais exige une licence web pour tout site où la police est intégrée. Un site Vercel de rendus tombe entre les deux : **à trancher**. (b) Le repli du site lui-même, Arial avec les corrections de métrique relevées : c'est le seul repli sourcé. (c) Une grotesque libre proche ; aucune n'est encore sourcée, il faudrait la chercher et justifier ce choix. |
+| PP Neue Montreal | (a) Version d'essai gratuite, téléchargée par Alexis auprès de Pangram Pangram : la FAQ admet les « client pitches » et le portfolio « (PDF, print or web!) », mais exige une licence web pour tout site où la police est intégrée. Un site Vercel de rendus tombe entre les deux. **Tranché** : (a), fichiers servis par le site, hors du dépôt git (D-035), écart de licence assumé. (b) Le repli du site lui-même, Arial avec les corrections de métrique relevées : c'est le seul repli sourcé. (c) Une grotesque libre proche ; aucune n'est encore sourcée, il faudrait la chercher et justifier ce choix. |
 | Salted (manuscrite) | Payante, sans version d'essai. (a) Pas de manuscrite dans les rendus. (b) Repli Arial, comme le site, mais le côté manuscrit disparaît. (c) Une manuscrite libre, à chercher et à justifier. |
 
 ## 3. Ce que la DA ne dit pas pour un site de rendus
+
+Tranché : rouge non utilisé (option a) ; les autres besoins ont été proposés par l'agent 6 (D-046) et sa forme d'audit validée par Alexis (D-055 : étiquettes de gravité sans couleur, corps à 9 pt à l'impression). Gravités retenues dans l'audit : « bloquant, majeur, mineur, constat » ; impression sur fond blanc (`rendus/rendus.css`). Le détail est dans `rendus/RAPPORT.md`.
 
 L'audit doit tenir en deux pages A4 à l'impression.
 
@@ -59,4 +65,4 @@ L'audit doit tenir en deux pages A4 à l'impression.
 
 ## 4. Groupe Artefact
 
-Le site artefact.com n'a pas pu être lu (« 429 Trop de requêtes »). Options : (a) s'en tenir à l'agence, conformément à la décision d'Alexis ; (b) autoriser `curl` vers artefact.com pour un relevé de comparaison.
+Le site artefact.com n'a pas pu être lu (« 429 Trop de requêtes »). Tranché : (a), l'agence seule (D-029). Options présentées : (a) s'en tenir à l'agence, conformément à la décision d'Alexis ; (b) autoriser `curl` vers artefact.com pour un relevé de comparaison.

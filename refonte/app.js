@@ -14,7 +14,7 @@
 // 1. Réglages de comportement
 // ---------------------------------------------------------------------------
 
-// Point T-8a, en attente de la décision d'Alexis.
+// Point T-8a, tranché par Alexis le 12/12 (D-052) : option B, la page demande une confirmation.
 // true  : après « Téléphone » ou « Mail », la page demande « Client prévenu » ou « Pas joint ».
 // false : choisir le moyen suffit, le décompte s'arrête aussitôt.
 const DEMANDER_CONFIRMATION = true;

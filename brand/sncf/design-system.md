@@ -73,7 +73,7 @@ Quatre statuts génériques, ceux de WCS. Ce ne sont pas des états de train.
 - **Bordures** : `--bordure-fine` 1 px, `-moyenne` 2 px, `-epaisse` 4 px.
 - **Style du focus** : `--bordure-style-focus` (tirets, pour les actions) et `--bordure-style-focus-champ` (plein, pour les champs).
 - **Ombres** : aucune. « Elevation is deprecated in the new design system » (`src/style/elevation.scss`). `--ombre-aucune`.
-- **Durées** : `--duree-rapide` 50 ms, `--duree-base` 150 ms, `--duree-lente` 200 ms. Pas de courbe dans les tokens. Selon D-046, réservées aux survols et coupées si le poste demande de réduire les animations.
+- **Durées** : `--duree-rapide` 50 ms, `--duree-base` 150 ms, `--duree-lente` 200 ms. Pas de courbe dans les tokens. La famille de noms `--duree-<nom>` vient de la seconde série de la convention (D-046) ; la règle d'usage est celle de `CLAUDE.md` : survols seulement, et coupées si le poste demande de réduire les animations. (D-046 elle-même porte sur les rendus Artefact 3000.)
 - **Points de rupture WCS** (pas en variables, les media queries ne les acceptent pas) : jusqu'à 575 px ; 576 px ; 900 à 1199 px ; 1200 px ; 1800 px. WCS note lui-même « TODO: Verify this is working with the resolution we have at SNCF ».
 
 ### Icônes
@@ -148,7 +148,7 @@ Material Icons, style plein, police locale (`polices/material-icons/`, Apache 2.
 
 ### Autres composants disponibles, non relus
 
-74 composants dans WCS 7.8.0, dont `tabs`, `select`, `checkbox`, `switch`, `modal`, `tooltip`, `progress-bar`, `skeleton`, `grid-pagination`, `message`, `alert-drawer`, `header`, `footer`. Leur code n'a pas été lu. Avant d'en reproduire un, lire son `.scss` dans le dépôt.
+74 composants dans WCS 7.8.0, dont `tabs`, `select`, `checkbox`, `switch`, `modal`, `tooltip`, `progress-bar`, `skeleton`, `grid-pagination`, `message`, `alert-drawer`, `footer`. Leur code n'a pas été lu (l'en-tête, `header`, l'a été : voir plus haut). Avant d'en reproduire un, lire son `.scss` dans le dépôt.
 
 ---
 

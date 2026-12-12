@@ -14,7 +14,7 @@ Verdicts :
 |---|---|---|
 | Couleur signature « carmillon », `#A1006B` | Aucune source lue ne nomme « carmillon » ni ne donne ce code (absent des tokens des quatre déclinaisons et du code source WCS). La couleur primaire de « SNCF Groupe » dans WCS est un **bleu `#003865`**. | **faux** sur la couleur principale ; « carmillon » est invérifiable |
 | Le logo récent est en dégradé, du violet au carmillon ou au rouge | Le fichier du logo dans WCS est en dégradé : `#822266`, `#AF1173`, `#DC0E0E` | **juste** sur le principe, **faux** sur les codes |
-| Bleu clair numérique `#0088CE` | C'était `--wcs-blue` jusqu'à WCS 5.0.0, remplacé par `#0074af` « for accessibility reasons (contrasts) ». Il n'est plus dans les tokens actuels. | **périmé** : le modèle ressort une valeur abandonnée pour cause d'accessibilité |
+| Bleu clair numérique `#0088CE` | C'était `--wcs-blue` jusqu'à WCS 5.0.0 (02/05/2024, `CHANGELOG.md`), remplacé par `#0074af` « for accessibility reasons (contrasts) ». Il n'est plus dans les tokens actuels. | **périmé** : le modèle ressort une valeur abandonnée pour cause d'accessibilité |
 | Violet / prune `#6E1E78` | Absent. La couleur violette de WCS est `parme.500` `#6558b1`, primaire de la déclinaison « holding », pas de « groupe ». | **faux** |
 | Vert anis `#82BE00` | Absent. Le vert de WCS va de `#f7fbfa` à `#11392a` (succès : `#00b388`, `#008566`). | **faux** |
 | Jaune `#FFB612` | Absent. L'ambre d'avertissement est `#daaa00`. | **faux** |
@@ -73,7 +73,7 @@ Verdicts :
 
 - Le modèle croyait connaître 8 codes couleur :
   - un seul (`#4D4F53`) existe dans les tokens actuels, et dans un autre rôle ;
-  - un autre (`#0088CE`) est une valeur **abandonnée en 2019 pour défaut de contraste** ;
+  - un autre (`#0088CE`) est une valeur **abandonnée pour défaut de contraste**, à WCS 5.0.0, datée du 02/05/2024 dans `CHANGELOG.md` (corrigé le 12/12/2026 : la première version de ce fichier disait « en 2019 », sans source) ;
   - les six autres n'apparaissent ni dans les tokens des quatre déclinaisons ni dans le code source de WCS (recherche du 12/12/2026).
 - Le modèle aurait donc produit une page violet et rouge, avec des codes inventés, et sans doute pas conforme au niveau AA.
 - La couleur primaire réelle de « SNCF Groupe » dans son design system, un bleu marine, n'apparaissait **nulle part** dans les réflexes.
