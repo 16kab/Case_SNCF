@@ -25,7 +25,7 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | Tranché (D-053, D-060, D-061) : marque SNCF, design system et troisième série de rôles validés. Reste chez 2a : aligner les rôles du bandeau sur `wcs-header` (D-059). | — |
+| O-20 | Clos : marque SNCF, design system et troisième série de rôles validés (D-053, D-060, D-061) ; bandeau blanc dans `tokens.css` (D-059). | — |
 | O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. | — |
@@ -43,7 +43,7 @@ En cours :
 | Agent | Modèle · effort | Fiche | Statut |
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
-| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Référentiel validé à 15 h 52 ; termine le design system |
+| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Terminé à 16 h 06 : design system validé (D-060), bandeau aligné sur `wcs-header` (D-059). Disponible pour les questions de fait |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Construit la page ; point 5 (zones grises) ouvert à 15 h 52 |

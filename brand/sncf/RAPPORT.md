@@ -1,6 +1,8 @@
 # Rapport de l'agent 2a, Référent marque SNCF
 
-**État au 12/12/2026, fin de mission : les six étapes sont faites.**
+**État au 12/12/2026, 16 h 10 : mission close.** Design system validé par Alexis (D-060), rôles par composant validés (D-061), en-tête aligné sur `wcs-header`.
+
+**Fin de mission : les six étapes sont faites.**
 - Référentiel validé par Alexis sur WCS « SNCF Groupe » : « Gardons les valeurs WCS alors, cloturons le point. »
 - Le relevé RLE n'est pas retenu ; il est gardé comme preuve, hors de `tokens.css`.
 - Design system livré : `tokens.css`, `design-system.md`, `specimen.html`.
@@ -114,6 +116,8 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 | 12/12/2026 | Pas de bordure latérale épaisse sur les alertes (D-045) | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » |
 | 12/12/2026 | Le site de RLE devient la référence de DA : D-032 (« RLE documentée, pas appliquée ») est renversé ; valeurs observées à valider une par une (D-048) | « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr » |
 | 12/12/2026 | **Référentiel validé sur WCS « SNCF Groupe », bleu `#003865` compris. Les 8 valeurs RLE ne sont pas retenues ; D-048 est renversée (D-053).** Logo WCS avec mention (D-041), Avenir (D-040), Material Icons (D-051), pas de bordure latérale (D-045) | « Gardons les valeurs WCS alors, cloturons le point. » (transmis par le Pilote, après la question sur l'auteur de WCS) |
+| 12/12/2026, 16 h 06 | **D-060** : design system SNCF validé tel que livré (`tokens.css`, `design-system.md`, `specimen.html`) | « M1 vlidé » (transmis par le Pilote) |
+| 12/12/2026, 16 h 06 | **D-061** : troisième série de la convention : rôles tirés d'un composant, `--couleur-<composant>-<nom>`, composant et variable d'origine en commentaire. Couvre `--couleur-champ-*`, `--couleur-tableau-*`, `--bordure-style-*`, `--taille-champ-*`, et aussi les rôles de bandeau et de bouton | « M2 validé » (transmis par le Pilote ; CLAUDE.md mis à jour par le Pilote) |
 | 12/12/2026, 16 h 04 | En-tête blanc, aligné sur `wcs-header` (point Z-8 de l'agent 4, option A) ; noms `--couleur-bandeau-*` gardés | « ok pour tous les Z » (transmis par le Pilote) ; noms gardés : choix du Pilote, réversible |
 | 12/12/2026 | WCS est bien l'œuvre de SNCF : preuve retenue, le domaine `.sncf` enregistré au nom de la Société Nationale SNCF (IANA) | Réponse à « c'est quoi exactement WCS, on est sur que l'auteur de ca c'est bien la sncf ? » |
 
