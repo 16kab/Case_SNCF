@@ -1,46 +1,41 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 38, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 42, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : le site est en ligne sur `https://casesncf.vercel.app` depuis 17 h 35 (D-081), déployé par la CLI depuis le poste. Page validée (D-079, portrait D-080), rendus à jour. Le projet Vercel créé par erreur est supprimé. Reste : un dernier envoi après la retouche des liens (nouvel onglet), la relecture d'Alexis, la restitution.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
+**Phase : exercice terminé le 12/12 à 17 h 42, en 3 h 08 (chrono lancé à 14 h 34, `temps.md`). Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).**
 
-À 17 h 18 :
-- 2a et 2b ont terminé : design systems SNCF (D-060) et Artefact 3000 (D-046) validés. 2a a ajouté le rôle de surface inverse (D-072) et aligné les rôles du pied sur `wcs-footer` (D-074).
-- 3 a terminé l'audit, la passe de cohérence (D-065), puis l'ajout du verdict d'Alexis et du graphique (D-075) et la réécriture en langage clair (D-076).
-- 4 a livré la page : deux tours de retouches, délai dépassé (D-070, D-074), contact des trains en retard ou annulés (D-071, D-074), corrections des deux contrôles (D-073). `refonte/` ne bouge plus depuis 17 h 12.
-- 5 a remis `rapport-1.md` et `rapport-2.md` (unslop, impeccable 15 sur 20, mesures sur la page stable : tout ce qui est mesuré tient).
-- 6 met les rendus à jour : audit en langage clair ramené à 2 pages (D-078), captures « après » refaites, Process recompté.
+- Page refondue validée par Alexis (D-079 ; portrait, D-080), contrôlée deux fois (`controle/rapport-1.md`, `rapport-2.md`).
+- Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (82 décisions dont 9 du Pilote, 38 prompts, 11 changements de direction).
+- Mise en ligne (D-081) : projet Vercel `case_sncf` (avec un tiret bas ; l'adresse, elle, s'écrit `casesncf`). Les déploiements par GitHub sont coupés dans `vercel.json` : le dépôt ne contient pas les polices. Toute mise à jour du site se fait par `vercel deploy --prod` depuis ce poste, dossier lié au projet `case_sncf`.
+- Non vérifié par personne : vraie tablette, soleil, gants, lecteur d'écran, ouverture réelle du téléphone et du mail, trois trains arrêtés au premier écran.
 
 ## Prochaine action
 
-1. À la remise de l'agent 6 : vérifier ses trois captures et le nombre de pages du PDF d'audit.
-2. Relecture par Alexis des textes des rendus (liste dans `rendus/RAPPORT.md`) et des entrées 9 à 13 de `ce-qui-na-pas-marche.md`.
-3. Accord explicite d'Alexis pour la mise en ligne, et nom du projet Vercel. La CLI est installée et connectée sur le poste ; le projet n'est pas encore lié.
-4. Déploiement par la CLI depuis la racine, puis vérifications en ligne : polices, pages de lecture des `.md`, `/.claude/skills-provenance.md`, redirection de la racine, en-tête `noindex`.
-5. Heure de fin dans `temps.md`, signal à l'agent 6 si le Process affiche une durée.
-6. Préparer la restitution : 45 minutes dont 10 de modification en direct. Rappeler « Réinitialiser la démonstration » avant de montrer la page.
+1. Rien ne bouge sans une demande d'Alexis. Après toute modification : commit, puis envoi par la CLI, puis vérifier en ligne qu'une police répond.
+2. Restitution, à préparer par Alexis avant l'entretien : 45 minutes dont 10 de modification en direct. Avant de montrer la page : « Réinitialiser la démonstration » ; `?heure=11:48` ou `?heure=12:32` pour choisir le moment.
+3. À dire en restitution : les limites ci-dessus ; la légende retirée (le problème 6 n'a plus de réponse à l'écran sur les définitions) ; « Délai dépassé » à 5,96:1 ; le bleu de la marque repose sur le design system WCS seul.
 
-## Points ouverts (à trancher par Alexis)
+## Points ouverts (tous clos au 12/12 à 17 h 42)
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
 | O-20 | Clos : marque SNCF, design system et troisième série de rôles validés (D-053, D-060, D-061) ; bandeau blanc dans `tokens.css` (D-059). | — |
-| O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
+| O-21 | Clos : la police est servie par le site (D-035), vérifié en ligne le 12/12 à 17 h 35 ; les fichiers restent hors du dépôt git ; le fichier de licence n'est pas servi. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. Rangs 9 et 10 échangés depuis (D-057). | — |
 | O-23 | Tranché : données ajoutées et client du train (D-047, D-049) ; seuils pour le soleil et les gants (D-058). | — |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | **Rendus : mise à jour finale en cours chez l'agent 6** (signal envoyé à 17 h 17). Audit en langage clair, verdict d'Alexis en tête, cartes 7 à 12 avec constat seul (D-075 à D-078). À vérifier à sa remise : PDF d'audit à 2 pages, captures « après », chiffres du Process (80 décisions dont 9 du Pilote, 36 prompts, 11 entrées de « ce qui n'a pas marché »). Puis relecture des textes par Alexis. |
+| O-28 | **Rendus : clos.** Audit en langage clair sur 2 pages A4 (mesure de l'agent 6), verdict d'Alexis en tête, Process recompté, relus par Alexis, en ligne. Non regardé par le Pilote : les versions à 390 px et l'impression elle-même. | — |
 | O-31 | **Contrôle : clos.** Rapport 1 tranché (D-073 : M1 option B, m1, m4 ; D-074 : M2 option A ; D-072 : m5). Rapport 2 : unslop et impeccable faits, corrections N1 à N4 appliquées, mesures sur la page stable conformes. Non fait : trois trains arrêtés au premier écran, parcours de contact en portrait, lecteur d'écran réel. |
-| O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur. Corrigés par le Pilote, l'Auditeur, 2a, 2b et l'agent 6 ; en cours chez l'agent 4. « UX/AI Designer » partout (D-070) ; les effets de survol non montés restent non montés. | — |
+| O-30 | **Passe de cohérence : close** (D-065). 80 écarts relevés par l'Auditeur, corrigés par chaque propriétaire. Pas de seconde passe après les retouches de 17 h à 17 h 41 : un écart de chiffres reste possible entre fichiers. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
 | O-26 | **Page : validée par Alexis à 17 h 17 (D-079).** Restent non vérifiés : vraie tablette, soleil, gants, lecteur d'écran, ouverture réelle du téléphone et du mail. Écarts assumés : légende retirée (le problème 6 n'a plus de réponse à l'écran sur les définitions), « Délai dépassé » à 5,96:1. |
-| O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025). Pas de confirmation explicite d'Alexis ; il a depuis validé le plan du site (D-055) et la page de lecture (D-054), qui en dépendent. La question lui sera reposée avec la demande de mise en ligne. | Oui |
+| O-15 | Clos (D-081) : un seul projet Vercel, `case_sncf`, créé par Alexis, déployé par la CLI depuis le poste ; déploiements par GitHub coupés dans `vercel.json`. Vérifié en ligne : polices, pages de lecture, `/.claude/skills-provenance.md`, redirection, en-tête `noindex`. | — |
 | O-17 | Clos : la séparation entre la marque (`brand/`) et les extensions de l'outil métier (`design/extensions.css`) est en place ; Alexis a validé le design system SNCF (D-060) et les zones grises (D-058) sur cette base. | — |
 
 ## Équipe
