@@ -30,6 +30,11 @@
     <section class="section" aria-labelledby="titre-problemes">
       <div class="lecture">
         <h1 class="titre-page" id="titre-problemes">Audit du prototype Tableau de marche</h1>
+        <!-- Verdict d'Alexis, mot pour mot, transmis par l'Auditeur le 12/12 à 17 h 15 -->
+        <figure class="verdict">
+          <blockquote><p>« L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. »</p></blockquote>
+          <figcaption>Alexis, 12/12/2026</figcaption>
+        </figure>
         <p class="chapeau">Douze problèmes, classés par impact sur les régulateurs et régulatrices. Les quatre premiers répondent chacun à un verbatim du brief ; les suivants en sont des causes ou des aggravations. Preuves et mesures : <a href="lire.html?f=audit/audit.md">audit complet</a>.</p>
       </div>
       <!-- EN UN COUP D'ŒIL (demande d'Alexis, 12/12) : tout vient de audit/audit.md et de audit/mesures.json, rien d'autre.
@@ -150,8 +155,8 @@
               <span class="etiquette" data-gravite="bloquant">Bloquant</span>
             </div>
             <p class="probleme-verbatim">« Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. » <span class="code">V3</span></p>
-            <p class="probleme-constat">Aucun point de rupture : le menu garde 288 px, les colonnes Écart et Statut sont hors champ, les textes font 10 à 12 px avec 2,54:1 de contraste au mieux. Aucune des 42 commandes apparentes ne fait quoi que ce soit.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Concevoir pour la tablette : moins de choses, plus grandes, plus contrastées.</p>
+            <p class="probleme-constat">La page ne s'adapte pas à la tablette : le menu occupe un quart à un tiers de l'écran, les colonnes Écart et Statut sortent de l'écran, les textes font 10 à 12 px et se détachent mal du fond. Aucun des 42 éléments qui ont l'air cliquables ne fait quoi que ce soit.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Concevoir la page pour la tablette d'abord : moins d'éléments, plus grands, plus contrastés, utilisables avec des gants.</p>
           </div>
         </li>
 
@@ -163,8 +168,8 @@
               <span class="etiquette" data-gravite="bloquant">Bloquant</span>
             </div>
             <p class="probleme-verbatim">« Quand j'ouvre l'outil, je veux savoir en cinq secondes ce qui ne va pas. » <span class="code">V1</span></p>
-            <p class="probleme-constat">Le message est écrit en dur, alors que les données comptent un train bloqué, un annulé, quatre en retard et un incident critique ouvert. Le premier train apparaît à 1 394 px du haut, sur un écran de 1 080.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Ce qui ne va pas occupe le premier écran ; tout message d'état est calculé à partir des données.</p>
+            <p class="probleme-constat">La page affiche « Tout roule ! » quoi qu'il arrive. Ce jour-là, un train est bloqué, un autre annulé, quatre sont en retard et un incident critique est ouvert. Il faut faire défiler plus d'un écran pour voir le premier train.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Ce qui ne va pas occupe le premier écran ; la page ne dit « tout va bien » que si c'est vrai.</p>
           </div>
         </li>
 
@@ -176,8 +181,8 @@
               <span class="etiquette" data-gravite="bloquant">Bloquant</span>
             </div>
             <p class="probleme-verbatim">« Quand un train est arrêté, il faut que je prévienne le client dans l'heure. Aujourd'hui je le fais de tête. » <span class="code">V4</span></p>
-            <p class="probleme-constat">Le train bloqué est neuvième sur dix, signalé par une pastille violette de 10 px. Ni client, ni heure d'arrêt, ni délai restant, ni lien avec l'incident qui le touche.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Chaque train arrêté porte son client, l'heure d'arrêt et le temps restant pour prévenir. Ces champs sont à ajouter aux données, et à signaler.</p>
+            <p class="probleme-constat">Le train bloqué est à l'avant-dernière ligne du tableau, signalé par une petite étiquette violette, la couleur du décor. La page ne dit ni pour quel client il roule, ni depuis quand il est arrêté, ni combien de temps il reste pour prévenir.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Pour chaque train arrêté, afficher le client à prévenir, l'heure de l'arrêt et le temps qui reste. Ces informations manquent dans les données fournies : il faut les ajouter, et le dire.</p>
           </div>
         </li>
 
@@ -189,8 +194,8 @@
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
             <p class="probleme-verbatim">« Les camemberts, je ne les lis jamais. Je veux savoir si c'est pire qu'hier. » <span class="code">V2</span></p>
-            <p class="probleme-constat">Toutes les variations sont vertes et fléchées vers le haut, « Retard cumulé +12 % » compris, sans dire à quoi elles se comparent. Aucune donnée de la veille. Un camembert sans valeurs occupe un tiers de la largeur.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Une comparaison nommée à la veille, dont le sens, mieux ou pire, vient de la donnée.</p>
+            <p class="probleme-constat">Tous les chiffres portent une flèche verte vers le haut, même quand la situation se dégrade : « Retard cumulé +12 % » se lit comme une bonne nouvelle. Rien ne dit à quoi ils se comparent, et la veille n'apparaît nulle part. Le camembert n'affiche aucune valeur. Le graphique « Activité » occupe les deux tiers de la largeur sans dire ce qu'il montre : deux courbes sans nom, sans légende ni unité.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Comparer chaque chiffre à celui d'hier, et dire clairement si c'est mieux ou pire. Un graphique ne reste que s'il dit ce qu'il mesure.</p>
           </div>
         </li>
 
@@ -201,8 +206,8 @@
               <h2 class="probleme-titre">Rien n'est trié : le grave et l'anodin pèsent pareil</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">Trains dans l'ordre des départs, incidents ouverts et résolus mêlés, gravité donnée par une barre de couleur de 8 px sans mot, huit indicateurs de même taille dont plusieurs hors régulation.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Trier par urgence, reléguer le résolu et le hors métier, dire la gravité avec un mot.</p>
+            <p class="probleme-constat">Rien n'est classé par urgence : les trains sont dans l'ordre des départs, les incidents résolus sont mêlés aux incidents ouverts, et la gravité n'est indiquée que par un fin trait de couleur, sans un mot. Huit chiffres de même taille, dont plusieurs ne servent pas à réguler (CO2 évité, satisfaction client).</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Le plus urgent en premier ; ce qui est résolu ou hors du métier passe au second plan ; la gravité s'écrit en toutes lettres.</p>
           </div>
         </li>
 
@@ -213,8 +218,8 @@
               <h2 class="probleme-titre">Des chiffres qui se contredisent, sans date ni heure</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">Ponctualité affichée à 94,2 % quand six trains listés sur dix sont en difficulté ; « Incidents ouverts : 12 » pour sept incidents listés, dont quatre non résolus ; aucune heure de mise à jour ; « En route » et « Retard » se recouvrent.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Des indicateurs calculés sur les mêmes données que les listes, des statuts qui s'excluent.</p>
+            <p class="probleme-constat">Les chiffres du haut ne correspondent pas aux listes : ponctualité à 94,2 % alors que six trains affichés sur dix sont en retard, bloqués ou annulés ; « 12 incidents ouverts » pour sept incidents affichés, dont quatre non résolus. Aucune heure de mise à jour. « En route » et « Retard » ne s'opposent pas : un train en retard roule aussi.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Des chiffres qui correspondent aux listes affichées dessous ; un train n'a qu'un seul statut à la fois.</p>
           </div>
         </li>
 

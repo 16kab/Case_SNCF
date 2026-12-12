@@ -338,3 +338,13 @@ Ce que ça a changé : le bouton rouge demandé à 16 h 51 est retiré une fois 
 > faut parler dans un langage qui peut etre comprehensible
 
 Ce que ça a changé : la page d'audit était écrite par des agents pour des agents ; elle est réécrite pour le jury (D-076).
+
+### 34. 17 h 09 — la mention « Client contacté », et d'où viennent les incidents
+
+> remet les badges sans téléphone la où ils étaient, c'est trop bizarre de les décaler sans raison
+
+> dans "autres trains à surveiller" la phrase "client contacté a xxhxx doit plus respiré que ca, la tout est collé c'est pas bien. Et sur pc elle doit etre a cote du badge retard xx mn
+>
+> les incidents, comment ils sont remontés ? parce qu'ils ont des noms mais j'ai pas moyen de rentrer ca
+
+Ce que ça a changé : une consigne du Pilote (réserver une place vide sur la ligne sans bouton) est jugée bizarre par Alexis et retirée ; la question sur les incidents montre une hypothèse que personne n'avait écrite.

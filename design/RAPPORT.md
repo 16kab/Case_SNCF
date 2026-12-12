@@ -1,6 +1,6 @@
 # Rapport de l'agent 4 — Concepteur-intégrateur
 
-12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · page stylée remise à 16 h 12 · passes de surface et `DESIGN.md` faits à 16 h 20 · reprise demandée par Alexis à 16 h 24, faite à 16 h 34 · second tour demandé à 16 h 41, fait à 16 h 49 · dernières retouches (D-070, D-071) demandées à 16 h 51 et 16 h 53, faites à 17 h 00 · **corrections des rapports 1 et 2 du Contrôleur et cinq décisions d'Alexis (bouton redevenu bleu, bouton de contact sur le train annulé, M2, pied) faites à 17 h 10 ; `refonte/` ne bouge plus**.
+12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · page stylée remise à 16 h 12 · passes de surface et `DESIGN.md` faits à 16 h 20 · reprise demandée par Alexis à 16 h 24, faite à 16 h 34 · second tour demandé à 16 h 41, fait à 16 h 49 · dernières retouches (D-070, D-071) demandées à 16 h 51 et 16 h 53, faites à 17 h 00 · **corrections des rapports 1 et 2 du Contrôleur et cinq décisions d'Alexis (bouton redevenu bleu, bouton de contact sur le train annulé, M2, pied) faites à 17 h 08 ; `refonte/` ne bouge plus**.
 
 ## 1. Résultat
 
@@ -9,7 +9,7 @@
 - `design/conception.md`, version 3 (validée) : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario sur 24 heures.
 - `design/mesures-contraste.md` : les mesures du point 5 (contrastes, écarts entre aplats, sensibilité au reflet, taille physique des cibles).
 - `DESIGN.md` (à la racine) : la page décrite par ses rôles, sans aucune valeur ; renvoie à `tokens.css` et à `extensions.css`.
-- `design/essais-parcours.json` : 87 essais passés dans Chromium, tous réussis (dernier passage vers 17 h 10, après les corrections des rapports 1 et 2 du Contrôleur et les cinq décisions d'Alexis) ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
+- `design/essais-parcours.json` : 87 essais passés dans Chromium, tous réussis (dernier passage vers 17 h 08, après les corrections des rapports 1 et 2 du Contrôleur et les cinq décisions d'Alexis) ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
 - `design/captures/refonte-1148-*.png` : la page à 11 h 48 aux trois formats (premier écran et page entière) ; `essai-*.png` : chaque étape de « Prévenir le client », le délai dépassé, trois trains arrêtés sur tablette, trois autres heures ; `refonte-etats-interactifs.png` : repos, survol, appui et focus de chaque élément.
 - `design/outils/` : `generer-scenario.mjs`, `mesures-contraste.mjs`, `captures.mjs`, `essais-parcours.mjs`.
 - Fil de fer et versions précédentes : `design/fil-de-fer*.html`, `design/v1/`.
@@ -267,5 +267,5 @@ Ses cinq retours sur le fil de fer v1, puis ses quatre réponses sur le client e
 - Pilote → agent 4, 16 h 51 et 16 h 53, les mots d'Alexis : « quand le délai est dépassé, le bouton devient rouge avec une mention délai dépassé en dessosu en petit » ; « retire Hier : vendredi 11 décembre, à la même heure. […] » ; « dans autres trains à surveiller, rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté ». A changé : l'état « délai dépassé », le bas de page, les lignes des trains en retard.
 - Pilote → agent 4, vers 17 h 00 puis 17 h 05 : corrections des rapports 1 et 2 du Contrôleur (M1 option B, m1, m4, N1 à N4), puis cinq décisions d'Alexis (§ 4). A changé : écarts entre lignes au doigt, texte immobile, colonnes alignées, pied en bas de fenêtre, bouton du délai redevenu bleu, contact sur le train annulé.
 - Agent 6 → agent 4, vers 17 h 00 : « définition visible » restait écrit deux fois dans `conception.md` § 4 après D-070. Corrigé.
-- Agent 4 → 2a, 17 h 10 : le pied n'utilise plus `--couleur-pied-*` ; il peut aligner ses rôles sur `wcs-footer`.
+- Agent 4 → 2a, 17 h 08 : le pied n'utilise plus `--couleur-pied-*` ; il peut aligner ses rôles sur `wcs-footer`.
 - Contrôleur → Pilote → agent 4, puis 2a → agent 4, 16 h 57 : `background.surface.inverse` existe dans la marque ; 2a ajoute `--couleur-surface-inverse`. A changé : `--metier-entete-action-fond` pointe vers ce rôle, rien ne change à l'écran.
