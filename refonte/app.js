@@ -336,9 +336,10 @@ function gabaritTrain(s) {
     ? `<button type="button" class="bouton-icone" data-action="contacter" data-train="${id}" data-cle="contacter-${id}" aria-label="Contacter le client de ${id}" aria-expanded="${contactOuvert || contact?.etat === 'en-cours'}" aria-controls="contact-${id}">${icone('call')}</button>
     ${gabaritContact(s, contact, contactOuvert)}` : '';
   return `<li class="ligne">
-    <button type="button" class="ligne-bouton" data-action="deplier" data-train="${id}" data-cle="deplier-${id}" aria-expanded="${ouvert}" aria-controls="detail-${id}">
+    <button type="button" class="ligne-bouton${contacte ? ' ligne-avec-mention' : ''}" data-action="deplier" data-train="${id}" data-cle="deplier-${id}" aria-expanded="${ouvert}" aria-controls="detail-${id}">
       <span class="ligne-repere">${id}</span>
-      <span class="ligne-texte">${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}<span class="ligne-detail">${e(client.nom)} · ${horaire}</span>${contacte}</span>
+      <span class="ligne-texte">${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}<span class="ligne-detail">${e(client.nom)} · ${horaire}</span></span>
+      ${contacte}
       <span class="ligne-statut">${statut === 'annule' ? etiquette('neutre', 'cancel', mot) : s.enRetard ? etiquette('avertissement', 'warning', mot) : mot}</span>
       ${icone(ouvert ? 'expand_less' : 'expand_more')}
     </button>

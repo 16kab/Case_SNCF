@@ -201,6 +201,18 @@
 
 .probleme-constat { margin-top: var(--espace-2); }
 
+/* Verdict d'Alexis en tête de page : la taille de citation de la marque (text-caseQuote), un trait à gauche */
+.verdict {
+  margin-top: var(--espace-5);
+  padding-left: var(--espace-4);
+  border-left: var(--rendu-trait) solid var(--couleur-accent);
+}
+.verdict blockquote { margin: 0; font-size: var(--taille-citation); line-height: var(--interligne-citation); text-wrap: pretty; }
+.verdict figcaption { margin-top: var(--espace-2); color: var(--couleur-texte-secondaire); }
+@media (max-width: 640px) {
+  .verdict blockquote { font-size: var(--taille-action); line-height: var(--interligne-texte); }
+}
+
 .probleme-piste { margin-top: var(--espace-2); }
 .probleme-piste strong,
 .probleme-constat strong { font-weight: var(--graisse-moyenne); }
@@ -291,6 +303,18 @@
 @media print {
   /* Le coup d'œil vit à l'écran ; à l'impression, seule la bande de gravité reste (une ligne). */
   .apercu { display: none; }
+  .verdict { margin-top: var(--espace-2); padding-left: var(--espace-2); }
+  .verdict blockquote { font-size: var(--taille-texte); line-height: var(--interligne-action); }
+  .verdict figcaption { margin-top: 0; font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .verdict blockquote, .verdict blockquote p, .verdict figcaption { display: inline; }
+  .verdict figcaption::before { content: " — "; }
+  /* Deux pages A4 (brief) : étiquettes à la hauteur d'une ligne de légende, cartes resserrées */
+  .legende-gravite { gap: var(--espace-1) var(--espace-2); }
+  .legende-paire { gap: var(--espace-1); }
+  .legende-gravite .etiquette { padding-inline: var(--espace-1); }
+  .legende-gravite .etiquette,
+  .probleme .etiquette { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .chapeau a { text-decoration: none; }
   .bande-gravite { margin-top: var(--espace-2); gap: var(--espace-1) var(--espace-3); }
   .bande .etiquette { min-height: 0; min-width: var(--espace-5); padding-block: 0; font-size: var(--taille-legende); line-height: var(--interligne-legende); }
   .bande-total { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
@@ -299,7 +323,7 @@
   .probleme {
     grid-template-columns: var(--espace-5) minmax(0, 1fr);
     column-gap: var(--espace-2);
-    padding-block: var(--espace-2);
+    padding-block: calc(var(--espace-2) / 2);
     break-inside: avoid;
   }
   .probleme-numero,

@@ -399,6 +399,36 @@ try {
     const pied = await js('({ bas_du_pied: Math.round(document.querySelector(".pied").getBoundingClientRect().bottom + scrollY), fenetre: innerHeight, page: document.documentElement.scrollHeight })');
     verifier(`écran 24 pouces à ${h.replace(':', ' h ')} : pas de bande blanche sous le pied`, pied.bas_du_pied >= pied.fenetre && pied.bas_du_pied === pied.page, pied);
   }
+  // Mention « Client contacté à … » (retour d'Alexis du 12/12) : à côté de l'étiquette en 24 pouces, sous le texte
+  // avec de l'air sur tablette ; l'étiquette, le chevron et le bouton ne bougent pas d'une ligne à l'autre.
+  const mention = () => js(`(() => {
+    const r = (el) => { const b = el.getBoundingClientRect(); return { g: Math.round(b.left), d: Math.round(b.right), h: Math.round(b.top), b: Math.round(b.bottom) }; };
+    const lignes = [...document.querySelectorAll('#trains > .ligne')].map((li) => ({ statut_droite: r(li.querySelector('.ligne-statut')).d, chevron: r(li.querySelector('.ligne-bouton > .icone')).g, bouton: r(li.querySelector('.bouton-icone')).g }));
+    const li = document.querySelector('#trains .ligne-contacte').closest('li');
+    return { lignes, mention: r(li.querySelector('.ligne-contacte')), detail: r(li.querySelector('.ligne-detail')), etiquette: r(li.querySelector('.ligne-statut .etiquette')), texte: li.querySelector('.ligne-contacte').textContent.trim() };
+  })()`);
+  const alignees = (m) => ['statut_droite', 'chevron', 'bouton'].every((c) => new Set(m.lignes.map((l) => l[c])).size === 1);
+  await aller(url('11:48'), 1920, 1080);
+  await cliquer(cle('contacter-LO-40334'));
+  await cliquer(cle('contactTelephone-LO-40334'));
+  await pause(300);
+  await cliquer(cle('contactConfirmer-LO-40334'));
+  await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+  const m24 = await mention();
+  verifier('24 pouces : « Client contacté à … » à côté de l\'étiquette, sur la même rangée', m24.mention.d <= m24.etiquette.g && m24.mention.h >= m24.etiquette.h - 4 && m24.mention.b <= m24.etiquette.b + 4 && m24.mention.g >= m24.detail.d, m24);
+  verifier('24 pouces : étiquette, chevron et bouton au même endroit sur les lignes contactées ou non', m24.lignes.length === 5 && alignees(m24), m24.lignes);
+  await photo('essai-11-ligne-contactee-ecran-24p');
+  await tactile(true);
+  await aller(url('11:48'));
+  const mTab = await mention();
+  verifier('tablette paysage : « Client contacté à … » sous le texte, à 8 px au moins', mTab.mention.h - mTab.detail.b >= 8 && mTab.mention.g === mTab.detail.g, mTab);
+  verifier('tablette paysage : étiquette, chevron et bouton au même endroit sur les lignes contactées ou non', mTab.lignes.length === 5 && alignees(mTab), mTab.lignes);
+  await js(`document.querySelector('#titre-trains').scrollIntoView({ block: 'start' })`);
+  await photo('essai-12-ligne-contactee-tablette-paysage');
+  await tactile(false);
+  await js('localStorage.clear()');
+  await aller(url('11:48'));
+
   verifier('logo : texte de remplacement « SNCF Groupe »', (await js('document.querySelector(".bandeau-logo").alt')) === 'SNCF Groupe', null);
 
   verifier('aucune erreur dans la console pendant les essais', erreursDePage.length === 0, erreursDePage);

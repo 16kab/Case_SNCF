@@ -512,6 +512,12 @@ button { font: inherit; color: inherit; }
   text-align: start;
   cursor: pointer;
 }
+/* Chaque partie de la ligne a sa colonne, écrite : la mention « Client contacté à … » peut ainsi se placer
+   sous le texte ou à côté de l'étiquette sans rien déplacer d'autre. */
+.ligne-bouton > .ligne-repere { grid-column: 1; }
+.ligne-bouton > .ligne-texte { grid-column: 2; }
+.ligne-bouton > .ligne-statut { grid-column: 3; }
+.ligne-bouton > .icone { grid-column: 4; }
 .ligne-bouton > .icone,
 .repli-bouton > .icone { color: var(--couleur-texte-secondaire); }
 
@@ -554,13 +560,14 @@ button { font: inherit; color: inherit; }
 /* Train en retard ou annulé : contacter le client (décisions d'Alexis, D-071, puis « le bouton aussi sur le train annulé »).
    Le bouton à icône est un wcs-button en mode contour, carré, à la taille des cibles (D-058, Z-4).
    Pas de décompte, pas de rouge.
-   La colonne du bouton a une largeur fixe sur toutes les lignes de la liste : chevrons et étiquettes
-   restent alignés d'une ligne à l'autre (rapport 2 du Contrôleur, N1).
+   Toutes les lignes de la liste portent le bouton : chevrons et étiquettes sont alignés d'une ligne à l'autre
+   (rapport 2 du Contrôleur, N1). Aucune place vide n'est réservée (Alexis, 12/12 : « remet les badges sans
+   téléphone là où ils étaient, c'est trop bizarre de les décaler sans raison »).
    Deux cibles sur la même ligne : l'écart entre cibles les sépare, 16 px au doigt (D-058 ;
    rapports 1 et 2 du Contrôleur, M1 et N4). La ligne rend à droite ce que l'écart lui prend. */
 .lignes-contact > .ligne {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(var(--metier-ecart-cibles) + var(--metier-cible) + var(--espace-l));
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
 }
 .lignes-contact > .ligne > .contact,
@@ -604,7 +611,13 @@ button { font: inherit; color: inherit; }
 }
 .contact > p { flex-basis: 100%; font-weight: var(--graisse-moyenne); }
 
-/* La mention du contact, dans la ligne : une coche et des mots. */
+/* La mention du contact, dans la ligne : une coche et des mots. Retour d'Alexis du 12/12 : « la phrase "client
+   contacté à xx h xx" doit plus respirer que ça, là tout est collé […]. Et sur pc elle doit être à côté du badge ».
+   Par défaut (tablette) : sous le texte, à un échelon d'espace de lui ; le numéro, l'étiquette et le chevron
+   se centrent sur les deux rangées. Sur grand écran : voir la fin de la feuille. */
+.ligne-avec-mention { row-gap: var(--espace-s); }
+.ligne-avec-mention > :is(.ligne-repere, .ligne-statut, .icone) { grid-row: 1 / span 2; }
+.ligne-bouton > .ligne-contacte { grid-column: 2; grid-row: 2; }
 .ligne-contacte { display: flex; align-items: center; gap: var(--espace-2xs); font-weight: var(--graisse-moyenne); color: var(--metier-succes-texte); }
 .ligne-contacte .icone { font-size: 1.25em; color: var(--metier-succes-icone); }
 
@@ -683,4 +696,20 @@ button { font: inherit; color: inherit; }
 
   /* Le texte à gauche, l'échéance et l'action à droite, sous le pouce. */
   .arret { grid-template-columns: 1fr calc(4.25 * var(--espace-5xl)); }
+}
+
+/* --------------------------------------------------------------------------
+   Grand écran (le 24 pouces du brief) : la mention « Client contacté à … » se place à côté de l'étiquette,
+   sur la même rangée (retour d'Alexis du 12/12).
+   Seuil : « grand écran dès 1800 px » (WCS, src/style/breakpoints.scss). Au seuil « bureau » de 1200 px,
+   la colonne des trains est trop étroite pour le texte, la mention et l'étiquette côte à côte.
+   L'étiquette et le chevron restent calés à droite : ils ne bougent pas d'une ligne à l'autre.
+   -------------------------------------------------------------------------- */
+
+@container page (min-width: 1800px) {
+  .ligne-bouton { grid-template-columns: 9ch 1fr auto auto auto; }
+  .ligne-bouton > .ligne-statut { grid-column: 4; }
+  .ligne-bouton > .icone { grid-column: 5; }
+  .ligne-avec-mention > :is(.ligne-repere, .ligne-statut, .icone) { grid-row: 1; }
+  .ligne-bouton > .ligne-contacte { grid-column: 3; grid-row: 1; white-space: nowrap; }
 }
