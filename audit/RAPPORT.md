@@ -92,9 +92,10 @@ Lecture de l'auditeur : ma question groupait l'ordre, les dimensions et `PRODUCT
 Précision de l'auditeur sur la première décision, pour que le rendu reste exact : le brief donne 30 à 40 ouvertures par jour pour la page d'accueil, sans dire quelle part se fait sur tablette.
 
 Plus rien d'ouvert dans ma mission. Les deux sujets que l'audit laissait à la conception (3.4 et 3.5) ont été tranchés depuis chez l'agent 4.
-| 12/12/2026, 17 h 00 | Verdict d'ensemble placé en tête de l'audit, dans ses mots et à son nom. | « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. » (transmis par le Pilote) |
+| 12/12/2026, 17 h 00 | Verdict d'ensemble placé en tête de l'audit, dans ses mots et à son nom (première phrase, mot pour mot). | « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. » (transmis par le Pilote) |
 | 12/12/2026, 17 h 00 | Le constat sur le graphique « Activité » est détaillé dans le problème 4, sans nouveau problème ni changement de rang. | « t'as indiqué aussi dans les retours de l'audit que le graph était illisible, on sait pas de quoi cva s'agit, ca manque d'info. » (transmis par le Pilote) |
 | 12/12/2026, 17 h 06 | Constats et pistes réécrits en langage clair, dans `audit/audit.md` et pour la page des rendus. Faits, gravités et classement inchangés. | « dans l'audit, y'a des lignes un peu inutiles et je pense qu'il en manque […] ca veut pas dire grand chose ca : tout message d'état est calculé à partir des données. faut parler dans un langage qui peut etre comprehensible » (transmis par le Pilote) |
+| 12/12/2026, 17 h 39 | Verdict complété : seconde phrase ajoutée en tête de l'audit, « En plus, il y a très peu d'informations à l'écran pour un outil technique et utilitaire, alors que ce devrait être sa fonction première. » Mise en forme par le Pilote à partir de ses mots. | « corrige ca […] en rajoutant qu'en plus y'a très peu d'informations à l'écran pour un outil technique et utilitaire, qui doit etre sa fonction première » (transmis par le Pilote) |
 
 ## 5. Ce qui n'a pas marché
 

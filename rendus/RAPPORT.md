@@ -396,6 +396,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
+- Pilote → agent 6, 12/12, vers 17 h 50 : verdict d'Alexis complété (« corrige ca […] en rajoutant qu'en plus y'a très peu d'informations à l'écran pour un outil technique et utilitaire, qui doit etre sa fonction première » ; seconde phrase mise en forme par le Pilote). Remplacé tel quel. Page 1 passée à 1 073 px : citation imprimée en 14 px, interligne 17, puis 1 px de moins en haut et en bas de chaque carte. PDF à 2 pages, 18 px de marge en page 1. Aucun texte coupé.
+
 - Pilote → agent 6, 12/12, vers 17 h 40, Alexis : « fait ouvrir la page refondue dans un nouvel onglet, mais audit et process reste sur l'onglet ». Tous les liens vers `../refonte/` et vers ses captures (audit) ont `target="_blank" rel="noopener"`, et « (nouvel onglet) » est donné aux lecteurs d'écran par la classe `visuellement-masque` déjà en place. Liens, PDF (2 pages) et débordements revérifiés.
 
 - Pilote → agent 6, 12/12, vers 17 h 33, retouches d'Alexis vues sur le site en ligne (« y'a une grande barre blanche en bas et il me faut une possibilité de switch rapidement entre l'audit et l'app que je propose ») :

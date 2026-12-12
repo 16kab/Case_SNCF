@@ -4,9 +4,9 @@ Agent 3 (Auditeur) · 12/12/2026 · **classement validé par Alexis le 12/12/202
 
 ## Verdict d'Alexis
 
-> « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. »
+> « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. En plus, il y a très peu d'informations à l'écran pour un outil technique et utilitaire, alors que ce devrait être sa fonction première. »
 
-Alexis, 12/12/2026, transmis par le Pilote à 17 h 00. Renvoi de l'auditeur : le détail est aux problèmes 2, 5 et 8.
+Alexis, 12/12/2026, dans ses mots : première phrase transmise par le Pilote à 17 h 00, seconde ajoutée à 17 h 39 et mise en forme par le Pilote à partir de sa demande. Renvoi de l'auditeur : la hiérarchie est aux problèmes 5 et 8 ; le peu d'informations à l'écran, aux problèmes 2 (aucun train ni incident au premier écran) et 3 (rien sur le client ni sur l'arrêt).
 
 Les rubriques « Ce qui se passe » et « Piste » ont été réécrites le 12/12 à 17 h 08, à la demande d'Alexis, pour être lues sans connaître le code (« faut parler dans un langage qui peut etre comprehensible »). Aucun fait, aucune gravité, aucun rang n'a changé ; les preuves gardent leurs renvois au code.
 
