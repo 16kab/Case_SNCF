@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 21, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 26, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -34,7 +34,7 @@ En cours :
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
 | O-28 | Rendus : audit (avec avant / après), page d'entrée, page de lecture et Process montés. Restent : retirer la mention « version en cours » quand la page est validée, les rapports du Contrôleur, les captures des échanges, le recomptage des chiffres du Process quand la mémoire est figée, la relecture par Alexis des textes reformulés (liste dans `rendus/RAPPORT.md`, rubrique 3). Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
-| O-26 | **À voir par Alexis : la page refondue** (`refonte/index.html?heure=11:48`), passes de surface faites, `DESIGN.md` écrit. Deux choix ouverts : plafonner ou non la largeur sur le 24 pouces ; resserrer ou non la ligne d'un train arrêté (trois tiennent au pixel près sur la tablette, un quatrième fait défiler). Contrôleur lancé à 16 h 21 (D-063), rapport attendu. | Laisser les deux en l'état ; attendre le rapport du Contrôleur avant toute retouche |
+| O-26 | **En reprise chez l'agent 4** (D-064) : hiérarchie et taille du bloc « Trains arrêtés » sur tablette, étiquettes de comparaison plus discrètes, « Pas prévenu », bandeau foncé. Remise attendue : premier écran tablette avant / après. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur en attente. | Relancer le Contrôleur quand Alexis a vu la reprise |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 
@@ -47,7 +47,7 @@ En cours :
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Construit la page ; point 5 (zones grises) ouvert à 15 h 52 |
-| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Passage 1 lancé à 16 h 21 (D-063) |
+| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Lancé à 16 h 21 (D-063), mis en attente à 16 h 26 : la page est en reprise (D-064) |
 | 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Reprend l'audit (visuel), puis page de lecture des `.md`, depuis 15 h 54 |
 
 ## Points d'arrêt prévus

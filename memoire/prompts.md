@@ -257,3 +257,15 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > ca a pas pris 55 minutes en tout, on faisait autre chose a coté
 
 *Ce que ça a changé :* trois entrées de « Ce qui n'a pas marché » réécrites. Le premier jet du Pilote racontait la police comme une erreur d'Alexis et grossissait deux autres points ; Alexis a rétabli les faits.
+
+### Prompt 26 — la page ouverte par celui qui décide
+
+> en format tablette, la rubriques trains arrêtés est vrm grosse à l'intérieur. La hiérarchisation de l'info est pas bonne du tout.
+>
+> Ensuite de manière globale, les alertes dégradation et améliorations sont trop violentes, trop visibles, ca reste de l'information donc ca doit etre plus petit
+>
+> Enleve le ",corriger"
+>
+> pour la rubrique train arrétés, je veux un bandeau plus foncé, pour vrm différencié
+
+*Ce que ça a changé :* décision D-064. Les seuils pensés pour les gants et le soleil avaient grossi tout le bloc de la même façon ; Alexis demande de hiérarchiser, et ramène la comparaison à hier au rang d'information.
