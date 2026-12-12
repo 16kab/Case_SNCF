@@ -240,10 +240,11 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
    - « Données modifiées » : huit lignes ;
    - ligne de décision « Client prévenu » (T-8a) ; ligne « Ce que le prototype fait correctement ».
 4. **Process** (`process.html`) :
-   - chapeau ; textes des quatre chiffres (79, 35, 13 recomptés à 17 h 35) ;
+   - chapeau ; textes des quatre chiffres (79, 35 recomptés à 17 h 35 ; 11 changements de direction depuis vers 17 h 45) ;
+   - consigne 15 : titre « sur quatre points », introduction « Dans les mots d'Alexis », « Ce que ça a changé » raccourci ;
    - introductions des blocs ; boîtes et liaisons du schéma ; quatre règles condensées de `CLAUDE.md` ;
    - seize libellés de la frise ;
-   - titres des treize changements de direction, repris du fichier ; lignes « Décision » des cartes 1 et 8 ;
+   - titres des onze changements de direction, repris du fichier ; lignes « Décision » des cartes 1 et 6 ;
    - note « Reste non vérifié » ;
    - descriptions des six fichiers principaux, noms des groupes repliés.
 5. **Page de lecture** (`lire.html`) : libellé « Dans ce fichier » du sommaire ; intitulés des fiches du registre.
@@ -394,6 +395,10 @@ Reçues par le Pilote avant ce point d'arrêt :
 - Alexis, via le Pilote, 12/12 : « cartes 7 à 12 : constat seul ».
 
 **Échanges qui ont changé le travail**
+
+- Pilote → agent 6, 12/12, vers 17 h 45, retouches d'Alexis sur le Process :
+  - deux cartes retirées (« option A partout » et « audit illisible d'un coup d'œil », « retire de partout ») : 11 changements de direction, numérotés comme le fichier réécrit ;
+  - prompt 15 : la phrase sur le « client prévenu » retirée de l'affichage, sans marque de coupe ; introduction, titre et « Ce que ça a changé » ajustés pour rester vrais. `memoire/prompts.md` n'est pas touché.
 
 - Pilote → agent 6, 12/12, vers 17 h 40 : les trois captures finales sont conformes. Le serveur local reste ouvert pour la relecture d'Alexis. La ligne « captures des échanges à venir » reste retirée : Alexis fait ses captures lui-même, hors du dossier.
 

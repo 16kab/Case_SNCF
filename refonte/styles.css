@@ -713,3 +713,26 @@ button { font: inherit; color: inherit; }
   .ligne-avec-mention > :is(.ligne-repere, .ligne-statut, .icone) { grid-row: 1; }
   .ligne-bouton > .ligne-contacte { grid-column: 3; grid-row: 1; white-space: nowrap; }
 }
+
+/* --------------------------------------------------------------------------
+   Tablette en portrait : dans une ligne de train arrêté, l'étiquette « Arrêté depuis … » passe à droite,
+   sur la rangée du train, le lieu dessous (demande d'Alexis du 12/12 : « met l'alerte "arrêté depuis"
+   sur la droite, à la même ligne que le train, avec la station en dessous »).
+   L'ordre du document ne change pas : train, état, client, cause.
+   Seuils : de « tablette portrait dès 576 px » à « tablette paysage dès 900 px » (WCS, src/style/breakpoints.scss).
+   Sur un téléphone, tout reste empilé.
+   -------------------------------------------------------------------------- */
+
+@container page (min-width: 576px) and (max-width: 899px) {
+  .arret-texte { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--espace-l); }
+  .arret-texte > * { grid-column: 1; }
+  .arret-texte > .arret-etat {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    text-align: end;
+  }
+}

@@ -399,6 +399,35 @@ try {
     const pied = await js('({ bas_du_pied: Math.round(document.querySelector(".pied").getBoundingClientRect().bottom + scrollY), fenetre: innerHeight, page: document.documentElement.scrollHeight })');
     verifier(`écran 24 pouces à ${h.replace(':', ' h ')} : pas de bande blanche sous le pied`, pied.bas_du_pied >= pied.fenetre && pied.bas_du_pied === pied.page, pied);
   }
+  // Tablette en portrait : l'étiquette « Arrêté depuis … » à droite, sur la rangée du train, le lieu dessous
+  // (demande d'Alexis du 12/12). Le paysage et le 24 pouces ne changent pas.
+  const arretPortrait = () => js(`(() => {
+    const r = (el) => { const b = el.getBoundingClientRect(); return { g: Math.round(b.left), d: Math.round(b.right), h: Math.round(b.top), b: Math.round(b.bottom) }; };
+    return [...document.querySelectorAll('#arretes .arret')].map((li) => ({
+      train: r(li.querySelector('.arret-train')), lignes_du_train: li.querySelector('.arret-train').getClientRects().length, hauteur_train: Math.round(li.querySelector('.arret-train').getBoundingClientRect().height),
+      etiquette: r(li.querySelector('.arret-etat .etiquette')), lieu: r(li.querySelector('.arret-etat > span:last-child')),
+      client: r(li.querySelector('.arret-detail')), texte: r(li.querySelector('.arret-texte')), action: r(li.querySelector('.arret-action')),
+      ordre: [...li.querySelector('.arret-texte').children].map((el) => el.className),
+    }));
+  })()`);
+  const disposition = (a) => Math.abs(a.etiquette.h - a.train.h) <= 8 && a.etiquette.g >= a.train.d && a.etiquette.d === a.texte.d && a.lieu.h >= a.etiquette.b && a.lieu.d === a.texte.d && a.client.h >= a.train.b && a.client.g === a.train.g && a.action.h >= a.texte.b;
+  await tactile(true);
+  await aller(url('11:48'), 834, 1194);
+  const portrait = await arretPortrait();
+  verifier('tablette portrait : « Arrêté depuis … » à droite sur la rangée du train, le lieu dessous, l\'action dessous', portrait.length === 2 && portrait.every(disposition), portrait);
+  verifier('tablette portrait : ordre du document inchangé (train, état, client, cause)', portrait.every((a) => a.ordre.join() === 'arret-train,arret-etat,arret-detail,arret-detail'), portrait[0]?.ordre);
+  const unRang = portrait[0].hauteur_train;
+  await js(`(() => { const t = trains.find((x) => x.id === 'LO-40346'); t.de = 'Saint-Nazaire'; t.vers = 'Le Mans'; afficher(); })()`);
+  const long = (await arretPortrait()).find((a) => a.train.g >= 0);
+  verifier('tablette portrait, parcours long « Saint-Nazaire → Le Mans » : le train et l\'étiquette tiennent sur une rangée', long.hauteur_train === unRang && disposition(long), long);
+  await aller(url('11:48'), 390, 844);
+  const telephone = await arretPortrait();
+  verifier('téléphone 390 px : tout reste empilé', telephone.every((a) => a.etiquette.h >= a.train.b), telephone[0]);
+  await aller(url('11:48'));
+  const paysage = await arretPortrait();
+  verifier('tablette paysage : disposition inchangée (étiquette sous le train)', paysage.every((a) => a.etiquette.h >= a.train.b && a.etiquette.g === a.train.g), paysage[0]);
+  await tactile(false);
+
   // Mention « Client contacté à … » (retour d'Alexis du 12/12) : à côté de l'étiquette en 24 pouces, sous le texte
   // avec de l'air sur tablette ; l'étiquette, le chevron et le bouton ne bougent pas d'une ligne à l'autre.
   const mention = () => js(`(() => {
