@@ -1,0 +1,3845 @@
+{
+ "ecran-24p-1920x1080": {
+  "fenetre": {
+   "l": 1920,
+   "h": 1080
+  },
+  "page_h": 1080,
+  "page_l": 1920,
+  "pointeur_grossier": false,
+  "survol": true,
+  "polices_chargees": [
+   "Avenir 400",
+   "Avenir 500",
+   "Avenir 800",
+   "Material Icons normal"
+  ],
+  "cibles": [
+   {
+    "nom": "Aller au contenu",
+    "classe": "evitement",
+    "x": 8,
+    "y": -88,
+    "l": 150,
+    "h": 48
+   },
+   {
+    "nom": "Accueil",
+    "classe": "",
+    "x": 253,
+    "y": 0,
+    "l": 86,
+    "h": 64
+   },
+   {
+    "nom": "Trains",
+    "classe": "",
+    "x": 339,
+    "y": 0,
+    "l": 74,
+    "h": 64
+   },
+   {
+    "nom": "Incidents",
+    "classe": "",
+    "x": 413,
+    "y": 0,
+    "l": 98,
+    "h": 64
+   },
+   {
+    "nom": "Clients",
+    "classe": "",
+    "x": 510,
+    "y": 0,
+    "l": 82,
+    "h": 64
+   },
+   {
+    "nom": "Planning",
+    "classe": "",
+    "x": 592,
+    "y": 0,
+    "l": 94,
+    "h": 64
+   },
+   {
+    "nom": "Carte réseau",
+    "classe": "",
+    "x": 686,
+    "y": 0,
+    "l": 124,
+    "h": 64
+   },
+   {
+    "nom": "Prévenir le client de LO-40346",
+    "classe": "bouton bouton-principal bouton-critique bouton-parcours",
+    "x": 848,
+    "y": 283,
+    "l": 272,
+    "h": 48
+   },
+   {
+    "nom": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 444,
+    "l": 1112,
+    "h": 52
+   },
+   {
+    "nom": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 497,
+    "l": 1048,
+    "h": 52
+   },
+   {
+    "nom": "Contacter le client de LO-40350",
+    "classe": "bouton-icone",
+    "x": 1073,
+    "y": 499,
+    "l": 48,
+    "h": 48
+   },
+   {
+    "nom": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 550,
+    "l": 1048,
+    "h": 52
+   },
+   {
+    "nom": "Contacter le client de LO-40343",
+    "classe": "bouton-icone",
+    "x": 1073,
+    "y": 552,
+    "l": 48,
+    "h": 48
+   },
+   {
+    "nom": "Trains à l'heure en circulation · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 1155,
+    "y": 397,
+    "l": 740,
+    "h": 48
+   },
+   {
+    "nom": "Trains arrivés aujourd'hui · 16expand_more",
+    "classe": "repli-bouton",
+    "x": 1155,
+    "y": 446,
+    "l": 740,
+    "h": 48
+   },
+   {
+    "nom": "Incidents résolus aujourd'hui · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 1155,
+    "y": 495,
+    "l": 740,
+    "h": 48
+   },
+   {
+    "nom": "Réinitialiser la démonstration",
+    "classe": "lien-bouton",
+    "x": 1698,
+    "y": 639,
+    "l": 198,
+    "h": 48
+   }
+  ],
+  "ecarts_inferieurs_24px": [
+   {
+    "a": "Accueil",
+    "b": "Trains",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains",
+    "b": "Incidents",
+    "ecart_px": 0
+   },
+   {
+    "a": "Incidents",
+    "b": "Clients",
+    "ecart_px": 0
+   },
+   {
+    "a": "Clients",
+    "b": "Planning",
+    "ecart_px": 0
+   },
+   {
+    "a": "Planning",
+    "b": "Carte réseau",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 3
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Trains à l'heure en circulation · 6expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 3
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 3
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 5
+   },
+   {
+    "a": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains à l'heure en circulation · 6expand_more",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 1
+   },
+   {
+    "a": "Trains arrivés aujourd'hui · 16expand_more",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 1
+   }
+  ],
+  "textes": [
+   {
+    "texte": "Aller au contenu",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": -88
+   },
+   {
+    "texte": "Tableau de marche",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 22
+   },
+   {
+    "texte": "Accueil",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Trains",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Incidents",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Clients",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Planning",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Carte réseau",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Samedi 12 décembre 2026",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 8
+   },
+   {
+    "texte": "12 h 32",
+    "taille_px": 24,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 26
+   },
+   {
+    "texte": "Trains arrêtés",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "1",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 116
+   },
+   {
+    "texte": "comme hier",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 164
+   },
+   {
+    "texte": "Trains en retard",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "2",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 116
+   },
+   {
+    "texte": "check",
+    "taille_px": 17.5,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 4.62,
+    "y": 164
+   },
+   {
+    "texte": "1 de moins qu'hier",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 164
+   },
+   {
+    "texte": "Retard cumulé",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "4 h 03",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 116
+   },
+   {
+    "texte": "sur 25 départs",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 137
+   },
+   {
+    "texte": "priority_high",
+    "taille_px": 17.5,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 164
+   },
+   {
+    "texte": "3 min de plus qu'hier",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 164
+   },
+   {
+    "texte": "Trains en circulation",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "9",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 116
+   },
+   {
+    "texte": "sur 48 prévus",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 137
+   },
+   {
+    "texte": "1 de plus qu'hier",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 164
+   },
+   {
+    "texte": "Trains arrêtés · 1 client à prévenir",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 212
+   },
+   {
+    "texte": "LO-40346 · Rennes → Saint-Nazaire",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 272
+   },
+   {
+    "texte": "error",
+    "taille_px": 21,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 301
+   },
+   {
+    "texte": "Arrêté depuis 11 h 20",
+    "taille_px": 14,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 298
+   },
+   {
+    "texte": "Messac-Guipry",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 303
+   },
+   {
+    "texte": "Client :",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 329
+   },
+   {
+    "texte": "Carrières du Couesnon",
+    "taille_px": 14,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 328
+   },
+   {
+    "texte": "Signalisation HS - PN 214, à Savenay",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 349
+   },
+   {
+    "texte": "Prévenir le client",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 283
+   },
+   {
+    "texte": "Délai dépassé depuis 12 min",
+    "taille_px": 14,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 339
+   },
+   {
+    "texte": "Incidents ouverts · 2",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 211
+   },
+   {
+    "texte": "error",
+    "taille_px": 21,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 273
+   },
+   {
+    "texte": "Critique",
+    "taille_px": 14,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 270
+   },
+   {
+    "texte": "Signalisation HS - PN 214",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 266
+   },
+   {
+    "texte": "En cours · Savenay · depuis 10 h 47 · to",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 285
+   },
+   {
+    "texte": "error_outline",
+    "taille_px": 21,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.46,
+    "y": 326
+   },
+   {
+    "texte": "Haute",
+    "taille_px": 14,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.46,
+    "y": 323
+   },
+   {
+    "texte": "Défaut radio sol-train",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 319
+   },
+   {
+    "texte": "Ouvert · Saint-Nazaire · depuis 6 h 10 ·",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 338
+   },
+   {
+    "texte": "Autres trains à surveiller · 3",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 397
+   },
+   {
+    "texte": "LO-40330",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 460
+   },
+   {
+    "texte": "Angers → Saumur · Céréales",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 452
+   },
+   {
+    "texte": "Coopérative du Val d'Authion · départ pr",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 471
+   },
+   {
+    "texte": "cancel",
+    "taille_px": 21,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 12.63,
+    "y": 459
+   },
+   {
+    "texte": "Annulé",
+    "taille_px": 14,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 456
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 458
+   },
+   {
+    "texte": "LO-40350",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 513
+   },
+   {
+    "texte": "Angers → Nantes · Chimie",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 505
+   },
+   {
+    "texte": "Chimie du Val de Loire · parti à 10 h 57",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 524
+   },
+   {
+    "texte": "warning",
+    "taille_px": 21,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 512
+   },
+   {
+    "texte": "Retard 17 min",
+    "taille_px": 14,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 509
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 511
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 511
+   },
+   {
+    "texte": "LO-40343",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 566
+   },
+   {
+    "texte": "Nantes → Le Mans · Acier",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 558
+   },
+   {
+    "texte": "Aciéries de l'Estuaire · parti à 9 h 49 ",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 577
+   },
+   {
+    "texte": "warning",
+    "taille_px": 21,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 565
+   },
+   {
+    "texte": "Retard 9 min",
+    "taille_px": 14,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 562
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 564
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 564
+   },
+   {
+    "texte": "Trains à l'heure en circulation · 6",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 410
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 409
+   },
+   {
+    "texte": "Trains arrivés aujourd'hui · 16",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 459
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 458
+   },
+   {
+    "texte": "Incidents résolus aujourd'hui · 6",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 508
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 507
+   },
+   {
+    "texte": "Exercice fictif, non affilié à SNCF. Scé",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 653
+   },
+   {
+    "texte": "Heure forcée pour la démonstration : 12 ",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 654
+   },
+   {
+    "texte": "Réinitialiser la démonstration",
+    "taille_px": 14,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 10.97,
+    "y": 639
+   }
+  ],
+  "icones": [
+   {
+    "glyphe": "check",
+    "taille_px": 17.5,
+    "contraste": 4.62
+   },
+   {
+    "glyphe": "priority_high",
+    "taille_px": 17.5,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 21,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 21,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error_outline",
+    "taille_px": 21,
+    "contraste": 5.46
+   },
+   {
+    "glyphe": "cancel",
+    "taille_px": 21,
+    "contraste": 12.63
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 21,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 21,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   }
+  ],
+  "bloc_arretes": {
+   "x": 24,
+   "y": 210,
+   "l": 1114,
+   "h": 170
+  },
+  "bouton_prevenir": {
+   "x": 848,
+   "y": 283,
+   "l": 272,
+   "h": 48
+  }
+ },
+ "tablette-11p-paysage-1194x834-tactile": {
+  "fenetre": {
+   "l": 1194,
+   "h": 834
+  },
+  "page_h": 834,
+  "page_l": 1194,
+  "pointeur_grossier": true,
+  "survol": false,
+  "polices_chargees": [
+   "Avenir 400",
+   "Avenir 500",
+   "Avenir 800",
+   "Material Icons normal"
+  ],
+  "cibles": [
+   {
+    "nom": "Aller au contenu",
+    "classe": "evitement",
+    "x": 8,
+    "y": -104,
+    "l": 165,
+    "h": 56
+   },
+   {
+    "nom": "Accueil",
+    "classe": "",
+    "x": 253,
+    "y": 0,
+    "l": 92,
+    "h": 64
+   },
+   {
+    "nom": "Trains",
+    "classe": "",
+    "x": 345,
+    "y": 0,
+    "l": 79,
+    "h": 64
+   },
+   {
+    "nom": "Incidents",
+    "classe": "",
+    "x": 424,
+    "y": 0,
+    "l": 106,
+    "h": 64
+   },
+   {
+    "nom": "Clients",
+    "classe": "",
+    "x": 530,
+    "y": 0,
+    "l": 88,
+    "h": 64
+   },
+   {
+    "nom": "Planning",
+    "classe": "",
+    "x": 618,
+    "y": 0,
+    "l": 102,
+    "h": 64
+   },
+   {
+    "nom": "Carte réseau",
+    "classe": "",
+    "x": 720,
+    "y": 0,
+    "l": 136,
+    "h": 64
+   },
+   {
+    "nom": "Prévenir le client de LO-40346",
+    "classe": "bouton bouton-principal bouton-critique bouton-parcours",
+    "x": 412,
+    "y": 277,
+    "l": 272,
+    "h": 80
+   },
+   {
+    "nom": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 481,
+    "l": 676,
+    "h": 57
+   },
+   {
+    "nom": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 538,
+    "l": 604,
+    "h": 76
+   },
+   {
+    "nom": "Contacter le client de LO-40350",
+    "classe": "bouton-icone",
+    "x": 629,
+    "y": 548,
+    "l": 56,
+    "h": 56
+   },
+   {
+    "nom": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 615,
+    "l": 604,
+    "h": 76
+   },
+   {
+    "nom": "Contacter le client de LO-40343",
+    "classe": "bouton-icone",
+    "x": 629,
+    "y": 625,
+    "l": 56,
+    "h": 56
+   },
+   {
+    "nom": "Trains à l'heure en circulation · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 719,
+    "y": 434,
+    "l": 450,
+    "h": 56
+   },
+   {
+    "nom": "Trains arrivés aujourd'hui · 16expand_more",
+    "classe": "repli-bouton",
+    "x": 719,
+    "y": 491,
+    "l": 450,
+    "h": 56
+   },
+   {
+    "nom": "Incidents résolus aujourd'hui · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 719,
+    "y": 548,
+    "l": 450,
+    "h": 56
+   },
+   {
+    "nom": "Réinitialiser la démonstration",
+    "classe": "lien-bouton",
+    "x": 353,
+    "y": 759,
+    "l": 224,
+    "h": 56
+   }
+  ],
+  "ecarts_inferieurs_24px": [
+   {
+    "a": "Accueil",
+    "b": "Trains",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains",
+    "b": "Incidents",
+    "ecart_px": 0
+   },
+   {
+    "a": "Incidents",
+    "b": "Clients",
+    "ecart_px": 0
+   },
+   {
+    "a": "Clients",
+    "b": "Planning",
+    "ecart_px": 0
+   },
+   {
+    "a": "Planning",
+    "b": "Carte réseau",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 10
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Trains à l'heure en circulation · 6expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 21
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 11
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 11
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 21
+   },
+   {
+    "a": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains à l'heure en circulation · 6expand_more",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 1
+   },
+   {
+    "a": "Trains arrivés aujourd'hui · 16expand_more",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 1
+   }
+  ],
+  "textes": [
+   {
+    "texte": "Aller au contenu",
+    "taille_px": 18,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": -104
+   },
+   {
+    "texte": "Tableau de marche",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 22
+   },
+   {
+    "texte": "Accueil",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Trains",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Incidents",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Clients",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Planning",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Carte réseau",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Samedi 12 décembre 2026",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 8
+   },
+   {
+    "texte": "12 h 32",
+    "taille_px": 24,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 27
+   },
+   {
+    "texte": "Trains arrêtés",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "1",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "comme hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Trains en retard",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "2",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "check",
+    "taille_px": 20,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 4.62,
+    "y": 166
+   },
+   {
+    "texte": "1 de moins qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Retard cumulé",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "4 h 03",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "sur 25 départs",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 138
+   },
+   {
+    "texte": "priority_high",
+    "taille_px": 20,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 166
+   },
+   {
+    "texte": "3 min de plus qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Trains en circulation",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "9",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "sur 48 prévus",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 138
+   },
+   {
+    "texte": "1 de plus qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Trains arrêtés · 1 client à prévenir",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 217
+   },
+   {
+    "texte": "LO-40346 · Rennes → Saint-Nazaire",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 278
+   },
+   {
+    "texte": "error",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 309
+   },
+   {
+    "texte": "Arrêté depuis 11 h 20",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 306
+   },
+   {
+    "texte": "Messac-Guipry",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 312
+   },
+   {
+    "texte": "Client :",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 340
+   },
+   {
+    "texte": "Carrières du Couesnon",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 340
+   },
+   {
+    "texte": "Signalisation HS - PN 214, à Savenay",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 364
+   },
+   {
+    "texte": "Prévenir le client",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 277
+   },
+   {
+    "texte": "Délai dépassé depuis 12 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 365
+   },
+   {
+    "texte": "Incidents ouverts · 2",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 216
+   },
+   {
+    "texte": "error",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 289
+   },
+   {
+    "texte": "Critique",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 286
+   },
+   {
+    "texte": "Signalisation HS - PN 214",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 271
+   },
+   {
+    "texte": "En cours · Savenay · depuis 10 h 47 · to",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 293
+   },
+   {
+    "texte": "error_outline",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.46,
+    "y": 366
+   },
+   {
+    "texte": "Haute",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.46,
+    "y": 363
+   },
+   {
+    "texte": "Défaut radio sol-train",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 348
+   },
+   {
+    "texte": "Ouvert · Saint-Nazaire · depuis 6 h 10 ·",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 370
+   },
+   {
+    "texte": "Autres trains à surveiller · 3",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 434
+   },
+   {
+    "texte": "LO-40330",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 498
+   },
+   {
+    "texte": "Angers → Saumur · Céréales",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 489
+   },
+   {
+    "texte": "Coopérative du Val d'Authion · départ pr",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 510
+   },
+   {
+    "texte": "cancel",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 12.63,
+    "y": 497
+   },
+   {
+    "texte": "Annulé",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 494
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 497
+   },
+   {
+    "texte": "LO-40350",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 565
+   },
+   {
+    "texte": "Angers → Nantes · Chimie",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 546
+   },
+   {
+    "texte": "Chimie du Val de Loire · parti à 10 h 57",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 568
+   },
+   {
+    "texte": "warning",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 564
+   },
+   {
+    "texte": "Retard 17 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 561
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 564
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 564
+   },
+   {
+    "texte": "LO-40343",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 642
+   },
+   {
+    "texte": "Nantes → Le Mans · Acier",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 623
+   },
+   {
+    "texte": "Aciéries de l'Estuaire · parti à 9 h 49 ",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 645
+   },
+   {
+    "texte": "warning",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 641
+   },
+   {
+    "texte": "Retard 9 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 638
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 641
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 641
+   },
+   {
+    "texte": "Trains à l'heure en circulation · 6",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 449
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 450
+   },
+   {
+    "texte": "Trains arrivés aujourd'hui · 16",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 506
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 507
+   },
+   {
+    "texte": "Incidents résolus aujourd'hui · 6",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 563
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 564
+   },
+   {
+    "texte": "Exercice fictif, non affilié à SNCF. Scé",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 728
+   },
+   {
+    "texte": "Heure forcée pour la démonstration : 12 ",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 776
+   },
+   {
+    "texte": "Réinitialiser la démonstration",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 10.97,
+    "y": 759
+   }
+  ],
+  "icones": [
+   {
+    "glyphe": "check",
+    "taille_px": 20,
+    "contraste": 4.62
+   },
+   {
+    "glyphe": "priority_high",
+    "taille_px": 20,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error_outline",
+    "taille_px": 24,
+    "contraste": 5.46
+   },
+   {
+    "glyphe": "cancel",
+    "taille_px": 24,
+    "contraste": 12.63
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 24,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 24,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   }
+  ],
+  "bloc_arretes": {
+   "x": 24,
+   "y": 215,
+   "l": 678,
+   "h": 183
+  },
+  "bouton_prevenir": {
+   "x": 412,
+   "y": 277,
+   "l": 272,
+   "h": 80
+  }
+ },
+ "tablette-11p-paysage-1194x834-tactile-apres-prevenir": {
+  "fenetre": {
+   "l": 1194,
+   "h": 834
+  },
+  "page_h": 977,
+  "page_l": 1194,
+  "pointeur_grossier": true,
+  "survol": false,
+  "polices_chargees": [
+   "Avenir 400",
+   "Avenir 500",
+   "Avenir 800",
+   "Avenir 900",
+   "Material Icons normal"
+  ],
+  "cibles": [
+   {
+    "nom": "Aller au contenu",
+    "classe": "evitement",
+    "x": 8,
+    "y": -104,
+    "l": 165,
+    "h": 56
+   },
+   {
+    "nom": "Accueil",
+    "classe": "",
+    "x": 253,
+    "y": 0,
+    "l": 92,
+    "h": 64
+   },
+   {
+    "nom": "Trains",
+    "classe": "",
+    "x": 345,
+    "y": 0,
+    "l": 79,
+    "h": 64
+   },
+   {
+    "nom": "Incidents",
+    "classe": "",
+    "x": 424,
+    "y": 0,
+    "l": 106,
+    "h": 64
+   },
+   {
+    "nom": "Clients",
+    "classe": "",
+    "x": 530,
+    "y": 0,
+    "l": 88,
+    "h": 64
+   },
+   {
+    "nom": "Planning",
+    "classe": "",
+    "x": 618,
+    "y": 0,
+    "l": 102,
+    "h": 64
+   },
+   {
+    "nom": "Carte réseau",
+    "classe": "",
+    "x": 720,
+    "y": 0,
+    "l": 136,
+    "h": 64
+   },
+   {
+    "nom": "callTéléphone02 61 91 00 25",
+    "classe": "bouton bouton-principal bouton-critique bouton-parcours bouton-double",
+    "x": 412,
+    "y": 305,
+    "l": 272,
+    "h": 80
+   },
+   {
+    "nom": "mailMailmessage déjà rédigé",
+    "classe": "bouton bouton-principal bouton-critique bouton-parcours bouton-double",
+    "x": 412,
+    "y": 401,
+    "l": 272,
+    "h": 80
+   },
+   {
+    "nom": "Retour",
+    "classe": "bouton bouton-secondaire",
+    "x": 412,
+    "y": 497,
+    "l": 272,
+    "h": 56
+   },
+   {
+    "nom": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 630,
+    "l": 676,
+    "h": 57
+   },
+   {
+    "nom": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 688,
+    "l": 604,
+    "h": 76
+   },
+   {
+    "nom": "Contacter le client de LO-40350",
+    "classe": "bouton-icone",
+    "x": 629,
+    "y": 698,
+    "l": 56,
+    "h": 56
+   },
+   {
+    "nom": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 765,
+    "l": 604,
+    "h": 76
+   },
+   {
+    "nom": "Contacter le client de LO-40343",
+    "classe": "bouton-icone",
+    "x": 629,
+    "y": 775,
+    "l": 56,
+    "h": 56
+   },
+   {
+    "nom": "Trains à l'heure en circulation · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 719,
+    "y": 584,
+    "l": 450,
+    "h": 56
+   },
+   {
+    "nom": "Trains arrivés aujourd'hui · 16expand_more",
+    "classe": "repli-bouton",
+    "x": 719,
+    "y": 641,
+    "l": 450,
+    "h": 56
+   },
+   {
+    "nom": "Incidents résolus aujourd'hui · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 719,
+    "y": 698,
+    "l": 450,
+    "h": 56
+   },
+   {
+    "nom": "Réinitialiser la démonstration",
+    "classe": "lien-bouton",
+    "x": 353,
+    "y": 908,
+    "l": 224,
+    "h": 56
+   }
+  ],
+  "ecarts_inferieurs_24px": [
+   {
+    "a": "Accueil",
+    "b": "Trains",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains",
+    "b": "Incidents",
+    "ecart_px": 0
+   },
+   {
+    "a": "Incidents",
+    "b": "Clients",
+    "ecart_px": 0
+   },
+   {
+    "a": "Clients",
+    "b": "Planning",
+    "ecart_px": 0
+   },
+   {
+    "a": "Planning",
+    "b": "Carte réseau",
+    "ecart_px": 0
+   },
+   {
+    "a": "callTéléphone02 61 91 00 25",
+    "b": "mailMailmessage déjà rédigé",
+    "ecart_px": 16
+   },
+   {
+    "a": "mailMailmessage déjà rédigé",
+    "b": "Retour",
+    "ecart_px": 16
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 11
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Trains à l'heure en circulation · 6expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 21
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 11
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 11
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 21
+   },
+   {
+    "a": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains à l'heure en circulation · 6expand_more",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 1
+   },
+   {
+    "a": "Trains arrivés aujourd'hui · 16expand_more",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 1
+   }
+  ],
+  "textes": [
+   {
+    "texte": "Aller au contenu",
+    "taille_px": 18,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": -104
+   },
+   {
+    "texte": "Tableau de marche",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 22
+   },
+   {
+    "texte": "Accueil",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Trains",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Incidents",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Clients",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Planning",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Carte réseau",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 0
+   },
+   {
+    "texte": "Samedi 12 décembre 2026",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 8
+   },
+   {
+    "texte": "12 h 32",
+    "taille_px": 24,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 27
+   },
+   {
+    "texte": "Trains arrêtés",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "1",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "comme hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Trains en retard",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "2",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "check",
+    "taille_px": 20,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 4.62,
+    "y": 166
+   },
+   {
+    "texte": "1 de moins qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Retard cumulé",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "4 h 03",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "sur 25 départs",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 138
+   },
+   {
+    "texte": "priority_high",
+    "taille_px": 20,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 166
+   },
+   {
+    "texte": "3 min de plus qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Trains en circulation",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 94
+   },
+   {
+    "texte": "9",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 119
+   },
+   {
+    "texte": "sur 48 prévus",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 138
+   },
+   {
+    "texte": "1 de plus qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 166
+   },
+   {
+    "texte": "Trains arrêtés · 1 client à prévenir",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 217
+   },
+   {
+    "texte": "LO-40346 · Rennes → Saint-Nazaire",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 362
+   },
+   {
+    "texte": "error",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 393
+   },
+   {
+    "texte": "Arrêté depuis 11 h 20",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 390
+   },
+   {
+    "texte": "Messac-Guipry",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 396
+   },
+   {
+    "texte": "Client :",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 424
+   },
+   {
+    "texte": "Carrières du Couesnon",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 424
+   },
+   {
+    "texte": "Signalisation HS - PN 214, à Savenay",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 448
+   },
+   {
+    "texte": "Délai dépassé depuis 12 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 277
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 333
+   },
+   {
+    "texte": "Téléphone",
+    "taille_px": 20,
+    "graisse": "900",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 316
+   },
+   {
+    "texte": "02 61 91 00 25",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 354
+   },
+   {
+    "texte": "mail",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 429
+   },
+   {
+    "texte": "Mail",
+    "taille_px": 20,
+    "graisse": "900",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 412
+   },
+   {
+    "texte": "message déjà rédigé",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 450
+   },
+   {
+    "texte": "Retour",
+    "taille_px": 20,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 497
+   },
+   {
+    "texte": "Incidents ouverts · 2",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 216
+   },
+   {
+    "texte": "error",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 289
+   },
+   {
+    "texte": "Critique",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 286
+   },
+   {
+    "texte": "Signalisation HS - PN 214",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 271
+   },
+   {
+    "texte": "En cours · Savenay · depuis 10 h 47 · to",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 293
+   },
+   {
+    "texte": "error_outline",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.46,
+    "y": 366
+   },
+   {
+    "texte": "Haute",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.46,
+    "y": 363
+   },
+   {
+    "texte": "Défaut radio sol-train",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 348
+   },
+   {
+    "texte": "Ouvert · Saint-Nazaire · depuis 6 h 10 ·",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 370
+   },
+   {
+    "texte": "Autres trains à surveiller · 3",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 584
+   },
+   {
+    "texte": "LO-40330",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 648
+   },
+   {
+    "texte": "Angers → Saumur · Céréales",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 638
+   },
+   {
+    "texte": "Coopérative du Val d'Authion · départ pr",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 660
+   },
+   {
+    "texte": "cancel",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 12.63,
+    "y": 647
+   },
+   {
+    "texte": "Annulé",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 644
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 647
+   },
+   {
+    "texte": "LO-40350",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 715
+   },
+   {
+    "texte": "Angers → Nantes · Chimie",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 696
+   },
+   {
+    "texte": "Chimie du Val de Loire · parti à 10 h 57",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 718
+   },
+   {
+    "texte": "warning",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 714
+   },
+   {
+    "texte": "Retard 17 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 711
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 714
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 714
+   },
+   {
+    "texte": "LO-40343",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 792
+   },
+   {
+    "texte": "Nantes → Le Mans · Acier",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 773
+   },
+   {
+    "texte": "Aciéries de l'Estuaire · parti à 9 h 49 ",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 795
+   },
+   {
+    "texte": "warning",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 791
+   },
+   {
+    "texte": "Retard 9 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 788
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 791
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 791
+   },
+   {
+    "texte": "Trains à l'heure en circulation · 6",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 599
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 600
+   },
+   {
+    "texte": "Trains arrivés aujourd'hui · 16",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 656
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 657
+   },
+   {
+    "texte": "Incidents résolus aujourd'hui · 6",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 713
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 714
+   },
+   {
+    "texte": "Exercice fictif, non affilié à SNCF. Scé",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 878
+   },
+   {
+    "texte": "Heure forcée pour la démonstration : 12 ",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 926
+   },
+   {
+    "texte": "Réinitialiser la démonstration",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 10.97,
+    "y": 908
+   }
+  ],
+  "icones": [
+   {
+    "glyphe": "check",
+    "taille_px": 20,
+    "contraste": 4.62
+   },
+   {
+    "glyphe": "priority_high",
+    "taille_px": 20,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "mail",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error_outline",
+    "taille_px": 24,
+    "contraste": 5.46
+   },
+   {
+    "glyphe": "cancel",
+    "taille_px": 24,
+    "contraste": 12.63
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 24,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 24,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   }
+  ],
+  "bloc_arretes": {
+   "x": 24,
+   "y": 215,
+   "l": 678,
+   "h": 351
+  },
+  "bouton_prevenir": null
+ },
+ "tablette-11p-portrait-834x1194-tactile": {
+  "fenetre": {
+   "l": 834,
+   "h": 1194
+  },
+  "page_h": 1464,
+  "page_l": 834,
+  "pointeur_grossier": true,
+  "survol": false,
+  "polices_chargees": [
+   "Avenir 400",
+   "Avenir 500",
+   "Avenir 800",
+   "Material Icons normal"
+  ],
+  "cibles": [
+   {
+    "nom": "Aller au contenu",
+    "classe": "evitement",
+    "x": 8,
+    "y": -104,
+    "l": 165,
+    "h": 56
+   },
+   {
+    "nom": "Accueil",
+    "classe": "",
+    "x": 24,
+    "y": 49,
+    "l": 131,
+    "h": 56
+   },
+   {
+    "nom": "Trains",
+    "classe": "",
+    "x": 155,
+    "y": 49,
+    "l": 131,
+    "h": 56
+   },
+   {
+    "nom": "Incidents",
+    "classe": "",
+    "x": 286,
+    "y": 49,
+    "l": 131,
+    "h": 56
+   },
+   {
+    "nom": "Clients",
+    "classe": "",
+    "x": 417,
+    "y": 49,
+    "l": 131,
+    "h": 56
+   },
+   {
+    "nom": "Planning",
+    "classe": "",
+    "x": 548,
+    "y": 49,
+    "l": 131,
+    "h": 56
+   },
+   {
+    "nom": "Carte réseau",
+    "classe": "",
+    "x": 679,
+    "y": 49,
+    "l": 131,
+    "h": 56
+   },
+   {
+    "nom": "Prévenir le client de LO-40346",
+    "classe": "bouton bouton-principal bouton-critique bouton-parcours",
+    "x": 42,
+    "y": 562,
+    "l": 750,
+    "h": 80
+   },
+   {
+    "nom": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 926,
+    "l": 784,
+    "h": 57
+   },
+   {
+    "nom": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 984,
+    "l": 712,
+    "h": 76
+   },
+   {
+    "nom": "Contacter le client de LO-40350",
+    "classe": "bouton-icone",
+    "x": 737,
+    "y": 994,
+    "l": 56,
+    "h": 56
+   },
+   {
+    "nom": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "classe": "ligne-bouton",
+    "x": 25,
+    "y": 1061,
+    "l": 712,
+    "h": 57
+   },
+   {
+    "nom": "Contacter le client de LO-40343",
+    "classe": "bouton-icone",
+    "x": 737,
+    "y": 1061,
+    "l": 56,
+    "h": 56
+   },
+   {
+    "nom": "Trains à l'heure en circulation · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 25,
+    "y": 1136,
+    "l": 784,
+    "h": 56
+   },
+   {
+    "nom": "Trains arrivés aujourd'hui · 16expand_more",
+    "classe": "repli-bouton",
+    "x": 25,
+    "y": 1193,
+    "l": 784,
+    "h": 56
+   },
+   {
+    "nom": "Incidents résolus aujourd'hui · 6expand_more",
+    "classe": "repli-bouton",
+    "x": 25,
+    "y": 1250,
+    "l": 784,
+    "h": 56
+   },
+   {
+    "nom": "Réinitialiser la démonstration",
+    "classe": "lien-bouton",
+    "x": 353,
+    "y": 1395,
+    "l": 224,
+    "h": 56
+   }
+  ],
+  "ecarts_inferieurs_24px": [
+   {
+    "a": "Accueil",
+    "b": "Trains",
+    "ecart_px": 0
+   },
+   {
+    "a": "Trains",
+    "b": "Incidents",
+    "ecart_px": 0
+   },
+   {
+    "a": "Incidents",
+    "b": "Clients",
+    "ecart_px": 0
+   },
+   {
+    "a": "Clients",
+    "b": "Planning",
+    "ecart_px": 0
+   },
+   {
+    "a": "Planning",
+    "b": "Carte réseau",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40330 Angers → Saumur · CéréalesCoopérative du ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 11
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40350",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 1
+   },
+   {
+    "a": "LO-40350 Angers → Nantes · ChimieChimie du Val de ",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 1
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "ecart_px": 11
+   },
+   {
+    "a": "Contacter le client de LO-40350",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 11
+   },
+   {
+    "a": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "b": "Contacter le client de LO-40343",
+    "ecart_px": 0
+   },
+   {
+    "a": "LO-40343 Nantes → Le Mans · AcierAciéries de l'Est",
+    "b": "Trains à l'heure en circulation · 6expand_more",
+    "ecart_px": 18
+   },
+   {
+    "a": "Contacter le client de LO-40343",
+    "b": "Trains à l'heure en circulation · 6expand_more",
+    "ecart_px": 19
+   },
+   {
+    "a": "Trains à l'heure en circulation · 6expand_more",
+    "b": "Trains arrivés aujourd'hui · 16expand_more",
+    "ecart_px": 1
+   },
+   {
+    "a": "Trains arrivés aujourd'hui · 16expand_more",
+    "b": "Incidents résolus aujourd'hui · 6expand_more",
+    "ecart_px": 1
+   }
+  ],
+  "textes": [
+   {
+    "texte": "Aller au contenu",
+    "taille_px": 18,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": -104
+   },
+   {
+    "texte": "Tableau de marche",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 14
+   },
+   {
+    "texte": "Accueil",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 49
+   },
+   {
+    "texte": "Trains",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 49
+   },
+   {
+    "texte": "Incidents",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 49
+   },
+   {
+    "texte": "Clients",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 49
+   },
+   {
+    "texte": "Planning",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 49
+   },
+   {
+    "texte": "Carte réseau",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 11.98,
+    "y": 49
+   },
+   {
+    "texte": "Samedi 12 décembre 2026",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 0
+   },
+   {
+    "texte": "12 h 32",
+    "taille_px": 24,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 19
+   },
+   {
+    "texte": "Trains arrêtés",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 135
+   },
+   {
+    "texte": "1",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 160
+   },
+   {
+    "texte": "comme hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 207
+   },
+   {
+    "texte": "Trains en retard",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 135
+   },
+   {
+    "texte": "2",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 160
+   },
+   {
+    "texte": "check",
+    "taille_px": 20,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 4.62,
+    "y": 207
+   },
+   {
+    "texte": "1 de moins qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 207
+   },
+   {
+    "texte": "Retard cumulé",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 265
+   },
+   {
+    "texte": "4 h 03",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 291
+   },
+   {
+    "texte": "sur 25 départs",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 310
+   },
+   {
+    "texte": "priority_high",
+    "taille_px": 20,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 338
+   },
+   {
+    "texte": "3 min de plus qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 338
+   },
+   {
+    "texte": "Trains en circulation",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 265
+   },
+   {
+    "texte": "9",
+    "taille_px": 36,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 291
+   },
+   {
+    "texte": "sur 48 prévus",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 310
+   },
+   {
+    "texte": "1 de plus qu'hier",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 338
+   },
+   {
+    "texte": "Trains arrêtés · 1 client à prévenir",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 389
+   },
+   {
+    "texte": "LO-40346 · Rennes → Saint-Nazaire",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 449
+   },
+   {
+    "texte": "error",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 480
+   },
+   {
+    "texte": "Arrêté depuis 11 h 20",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 477
+   },
+   {
+    "texte": "Messac-Guipry",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 482
+   },
+   {
+    "texte": "Client :",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 511
+   },
+   {
+    "texte": "Carrières du Couesnon",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 511
+   },
+   {
+    "texte": "Signalisation HS - PN 214, à Savenay",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 535
+   },
+   {
+    "texte": "Prévenir le client",
+    "taille_px": 20,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 562
+   },
+   {
+    "texte": "Délai dépassé depuis 12 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 650
+   },
+   {
+    "texte": "Incidents ouverts · 2",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 700
+   },
+   {
+    "texte": "error",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.96,
+    "y": 763
+   },
+   {
+    "texte": "Critique",
+    "taille_px": 16,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 5.96,
+    "y": 760
+   },
+   {
+    "texte": "Signalisation HS - PN 214",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 755
+   },
+   {
+    "texte": "En cours · Savenay · depuis 10 h 47 · to",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 776
+   },
+   {
+    "texte": "error_outline",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 5.46,
+    "y": 821
+   },
+   {
+    "texte": "Haute",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 5.46,
+    "y": 818
+   },
+   {
+    "texte": "Défaut radio sol-train",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 813
+   },
+   {
+    "texte": "Ouvert · Saint-Nazaire · depuis 6 h 10 ·",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 834
+   },
+   {
+    "texte": "Autres trains à surveiller · 3",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 11.57,
+    "y": 879
+   },
+   {
+    "texte": "LO-40330",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 944
+   },
+   {
+    "texte": "Angers → Saumur · Céréales",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 934
+   },
+   {
+    "texte": "Coopérative du Val d'Authion · départ pr",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 956
+   },
+   {
+    "texte": "cancel",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 12.63,
+    "y": 942
+   },
+   {
+    "texte": "Annulé",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 939
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 942
+   },
+   {
+    "texte": "LO-40350",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 1011
+   },
+   {
+    "texte": "Angers → Nantes · Chimie",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 992
+   },
+   {
+    "texte": "Chimie du Val de Loire · parti à 10 h 57",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 1013
+   },
+   {
+    "texte": "warning",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 1010
+   },
+   {
+    "texte": "Retard 17 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 1007
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 1010
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 1010
+   },
+   {
+    "texte": "LO-40343",
+    "taille_px": 18,
+    "graisse": "800",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 1078
+   },
+   {
+    "texte": "Nantes → Le Mans · Acier",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 1069
+   },
+   {
+    "texte": "Aciéries de l'Estuaire · parti à 9 h 49 ",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 8.21,
+    "y": 1090
+   },
+   {
+    "texte": "warning",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 9.27,
+    "y": 1077
+   },
+   {
+    "texte": "Retard 9 min",
+    "taille_px": 16,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 9.27,
+    "y": 1074
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 1077
+   },
+   {
+    "texte": "call",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 11.98,
+    "y": 1077
+   },
+   {
+    "texte": "Trains à l'heure en circulation · 6",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 1151
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 1152
+   },
+   {
+    "texte": "Trains arrivés aujourd'hui · 16",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 1208
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 1209
+   },
+   {
+    "texte": "Incidents résolus aujourd'hui · 6",
+    "taille_px": 18,
+    "graisse": "500",
+    "police": "Avenir",
+    "contraste": 12.63,
+    "y": 1265
+   },
+   {
+    "texte": "expand_more",
+    "taille_px": 24,
+    "graisse": "400",
+    "police": "\"Material Icons\"",
+    "contraste": 8.21,
+    "y": 1266
+   },
+   {
+    "texte": "Exercice fictif, non affilié à SNCF. Scé",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 1343
+   },
+   {
+    "texte": "Heure forcée pour la démonstration : 12 ",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 7.52,
+    "y": 1413
+   },
+   {
+    "texte": "Réinitialiser la démonstration",
+    "taille_px": 16,
+    "graisse": "400",
+    "police": "Avenir",
+    "contraste": 10.97,
+    "y": 1395
+   }
+  ],
+  "icones": [
+   {
+    "glyphe": "check",
+    "taille_px": 20,
+    "contraste": 4.62
+   },
+   {
+    "glyphe": "priority_high",
+    "taille_px": 20,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error",
+    "taille_px": 24,
+    "contraste": 5.96
+   },
+   {
+    "glyphe": "error_outline",
+    "taille_px": 24,
+    "contraste": 5.46
+   },
+   {
+    "glyphe": "cancel",
+    "taille_px": 24,
+    "contraste": 12.63
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 24,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "warning",
+    "taille_px": 24,
+    "contraste": 9.27
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "call",
+    "taille_px": 24,
+    "contraste": 11.98
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   },
+   {
+    "glyphe": "expand_more",
+    "taille_px": 24,
+    "contraste": 8.21
+   }
+  ],
+  "bloc_arretes": {
+   "x": 24,
+   "y": 387,
+   "l": 786,
+   "h": 297
+  },
+  "bouton_prevenir": {
+   "x": 42,
+   "y": 562,
+   "l": 750,
+   "h": 80
+  }
+ }
+}
