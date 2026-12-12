@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 07, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 09, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -10,7 +10,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 
 En cours :
 - 2a est à son deuxième point d'arrêt (référentiel et zones grises) et attend Alexis : validation du référentiel, police, logo, icônes.
-- 2b a reçu les décisions d'Alexis (D-031) et attend sa réponse sur le mode d'intégration de la police avant d'écrire `tokens.css`.
+- 2b a écrit `tokens.css` et continue son design system. La mise en ligne des fichiers de police est suspendue à la réponse d'Alexis au Pilote (O-21).
 - 3 a reçu deux décisions d'Alexis sur le classement (D-034) et attend le reste : rangs 5 à 7, 10 et 11, dimensions de capture, `PRODUCT.md`.
 
 ## Prochaine action
@@ -24,7 +24,7 @@ En cours :
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
 | O-20 | **2a attend** (point d'arrêt 2). Tranché : base WCS, déclinaison « SNCF Groupe », Rail Logistics Europe documentée sans être appliquée (D-032). Reste : valider `brand/sncf/referentiel.md` ; police ; logo ; icônes ; et confirmer les sources retenues et le relevé dans le code des sites, sur lesquels 2a a suivi ses propres recommandations faute de réponse explicite. | Suivre 2a : Avenir en premier choix sans fournir les fichiers, avec la pile de repli de WCS ; logo du dépôt WCS avec la mention « exercice fictif » ; Material Icons. Confirmer les sources d'un mot. |
-| O-21 | **2b attend** : mode d'intégration de PP Neue Montreal. La licence d'essai interdit l'usage sur un site public et le dépôt des fichiers sur internet ; elle permet l'intégration dans un PDF. Le reste est tranché (D-031). | Proposition de 2b : appeler la police seulement si elle est installée sur le poste, Arial corrigé en repli. À savoir : le jury verra alors Arial en ligne. La vraie police peut apparaître dans le PDF de l'audit envoyé directement, et à l'écran d'Alexis pendant la restitution. Autre voie : acheter la licence web. |
+| O-21 | **Le Pilote attend Alexis** : mettre ou non les fichiers de PP Neue Montreal en ligne. Alexis a dit chez 2b de les servir sur le site, « il ne sera pas divulgué en ligne dans tous les cas ». Or le dépôt GitHub est public et le site Vercel aura une adresse publique ; la licence d'essai interdit les deux. Les fichiers sont sur le poste, hors du dépôt (D-033). | (a) Ne rien mettre en ligne : Arial corrigé pour le jury, la vraie police sur l'écran d'Alexis. (b) Servir les fichiers sur Vercel sans les mettre dans le dépôt git. (c) Tout pousser, dépôt compris. (d) Acheter la licence web. Recommandation : (a), ou (d) si le rendu de la police compte ; dans tous les cas, pas dans le dépôt public. |
 | O-22 | **3 attend** (audit). Tranché : tablette au rang 1, problème 7 reformulé (D-034). Reste : rangs 5 à 7, 10 et 11 ; dimensions de capture ; validation de `PRODUCT.md`. | Garder le reste de l'ordre proposé, en montant l'animation d'entrée du rang 7 au rang 5 ; dimensions A (1920 × 1080, 1194 × 834, 834 × 1194) ; valider `PRODUCT.md` après lecture |
 | O-23 | À poser avant la conception : données à ajouter (client, heure d’arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Sera proposé par l’agent 4 en phase A |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
@@ -36,7 +36,7 @@ En cours :
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
 | 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Point d'arrêt 2 atteint à 14 h 57 (référentiel, zones grises), attend Alexis** |
-| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | **Décisions reçues (D-031) ; attend Alexis sur l'intégration de la police (14 h 57)** |
+| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | `tokens.css` écrit ; design system en cours ; mise en ligne de la police en attente d'Alexis (15 h 09) |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | **Tête du classement tranchée à 15 h 07 (D-034) ; attend Alexis sur le reste** |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Rôle confirmé ; attend le design system SNCF et l’audit validés |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
