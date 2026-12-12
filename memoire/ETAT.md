@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 09, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 08, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -36,7 +36,7 @@ En cours :
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
 | 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Point d'arrêt 2 atteint à 14 h 57 (référentiel, zones grises), attend Alexis** |
-| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | `tokens.css` écrit ; design system en cours ; mise en ligne de la police en attente d'Alexis (15 h 09) |
+| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | `tokens.css` écrit ; design system en cours ; mise en ligne de la police en attente d'Alexis (15 h 08) |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | **Tête du classement tranchée à 15 h 07 (D-034) ; attend Alexis sur le reste** |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Rôle confirmé ; attend le design system SNCF et l’audit validés |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
