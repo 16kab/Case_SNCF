@@ -176,7 +176,9 @@ Opus 5.5 · 12/12/2026
 
 ## 3. À trancher
 
-**R-20. L'audit fait 4 pages A4 ; le brief dit « 2 pages max ».** Page 1 : 247 px de trop, environ 14 lignes de 9 pt. Page 2 : 85 px, environ 10 lignes réparties sur deux colonnes. Le resserrage de la mise en page est déjà fait ; la taille du texte est au plancher (9 pt).
+**R-20.** **Tranché : (A)**, par le Pilote sur délégation, à relire par Alexis. Page 2 faite (voir § 4) ; page 1 en attente des constats raccourcis de l'Auditeur.
+
+*Texte soumis :* **L'audit fait 4 pages A4 ; le brief dit « 2 pages max ».** Page 1 : 247 px de trop, environ 14 lignes de 9 pt. Page 2 : 85 px, environ 10 lignes réparties sur deux colonnes. Le resserrage de la mise en page est déjà fait ; la taille du texte est au plancher (9 pt).
 - (A) **Raccourcir les textes.** Page 1 : l'Auditeur raccourcit ses constats d'une ligne chacun environ. Page 2 : je fusionne des lignes du bilan (camembert et graphique ; « Prévenir le client » et contact d'un train en retard ou annulé ; délai dépassé avec le bloc « Trains arrêtés »), et je raccourcis les plus longues.
 - (B) Garder les textes et passer à 3 ou 4 pages : contraire au brief.
 - (C) Garder les textes à l'écran et, à l'impression seulement, retirer les verbatims des cartes 1 à 4 et les pistes. Gain non mesuré ; à l'œil, la page 1 tiendrait de justesse et la page 2 resterait trop longue. Le PDF dirait moins que la page web.
@@ -318,6 +320,13 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, 16 h 06, via le Pilote : R-16, option (A). L'Auditeur a inversé 9 et 10 dans `audit/audit.md` et `audit/RAPPORT.md` à 16 h 02. Vérifié : titres 9 « Clavier et lecteurs d'écran » et 10 « Langues et formats mélangés » ; liens relancés, tous résolus. R-17 soumis à Alexis.
 - 12/12, 16 h 41, via le Pilote : « r19 : remplace » et « filtre on sen passe ». Cartes 1 et 8 du Process : les citations (propos rapportés par 2b ; validation globale des zones grises) sont remplacées par la ligne « Ce qu'Alexis a décidé » de `memoire/ce-qui-na-pas-marche.md`. Pas de filtre sur le registre des décisions.
 - 12/12, via le Pilote : « R17 : A / R18 : A ». R-17 : rien de plus, la capture garde les repères 2, 3 et 4. R-18 : Salted reste sur le bouton de la page courante ; D-046 est complété par D-062. Rien à changer dans les pages.
+
+- 12/12, vers 17 h 35, le Pilote par délégation (R-20, option A) : on raccourcit pour tenir en 2 pages. Page 2, appliqué :
+  - Ajouté : « Délai dépassé » fusionné avec « Prévenir le client » ; « tout en français » avec « identité SNCF » ; lignes « entrée de menu sans page » et « exercice fictif » retirées (elles ne répondent à aucune plainte) ;
+  - Conservé : « Statuts en toutes lettres » et « Automobiles et Chimie » retirés ; « Locomotive, wagons… » fusionné avec « Les dix trains d'origine » ; liste des six entrées du menu retirée ;
+  - Données modifiées : toutes gardées, trois raccourcies.
+  
+  Mesure : page 2 = 996 px + pied 34 px, pour 1 032 px utiles. Elle tient, avec 2 px de marge. PDF à 3 pages : la page 1 déborde encore, en attente des constats raccourcis de l'Auditeur.
 
 ## 5. Ce qui n'a pas marché
 

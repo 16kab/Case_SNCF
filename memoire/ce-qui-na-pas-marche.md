@@ -60,7 +60,40 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - La suite : à 16 h 41, en voyant la page, Alexis demande le menu en bleu (D-066). Le Pilote lui redit les deux mesures qui avaient fondé le blanc : le logo du groupe et le focus clavier disparaissent sur ce bleu. Cinq minutes plus tard, il annule (D-068). Le bandeau reste blanc.
 - Ce qu'on en retient : un choix de mise en page s'était glissé dans le fichier censé ne contenir que la marque. La règle « ce que la marque fournit d'un côté, nos arbitrages de l'autre » a tenu parce qu'un second agent a relu le code d'origine.
 
+**9. La première page mise en forme : présentée comme conforme, reprise en deux tours** (16 h 26 à 16 h 51).
+- Ce qui était présenté : le Pilote avait regardé la capture de la page et l'avait annoncée conforme à la structure validée.
+- Ce qu'Alexis a vu en l'ouvrant sur tablette (D-064) : le bloc des trains arrêtés « vrm gros », une hiérarchie « pas bonne du tout », et des mentions « Dégradation » et « Amélioration » trop voyantes pour une simple information.
+- Le second tour (D-066, 16 h 43) : « Reste 32 min » était encore trop gros. Le retard cumulé a remplacé la ponctualité, et une flèche a remplacé les mots. Trois minutes plus tard, la flèche a laissé la place à une coche ou à un point d'exclamation, sans fond (D-069).
+- Ce qu'on en retient : le Pilote vérifiait que chaque élément demandé était là, pas que l'ensemble se lisait. Le poids relatif des blocs ne se juge pas sur une liste de contrôle.
+
+**10. Le bouton rouge : demandé, monté, vu, retiré** (16 h 51 à 17 h 04).
+- Ce qu'Alexis a demandé : quand le délai d'une heure est dépassé, le bouton « Prévenir le client » passe au rouge, avec une mention dessous (D-070).
+- Ce qui a été monté : un bouton rouge que le design system de SNCF ne prévoit pas, donc des variables ajoutées, et un survol bricolé faute de rouge plus foncé.
+- Ce qu'Alexis a décidé en le voyant : « ok remet le bouton en bleu mais laisse le texte en rouge en dessous » (D-074).
+- Ce qu'on en retient : treize minutes entre la demande et son retrait. L'essai à l'écran a tranché plus vite qu'une discussion ; le bouton est resté celui de la marque.
+
+**11. Ce que le Contrôleur a trouvé, et ce que le Pilote a mal conseillé** (16 h 53 à 17 h 12).
+- Deux promesses de la conception n'étaient pas tenues : au doigt, les lignes voisines se touchaient alors que 16 px d'écart étaient annoncés ; le texte du train descendait de 85 px à l'ouverture du parcours.
+- Sur l'écart, le Pilote recommandait de s'en tenir aux boutons d'action. Alexis a retenu l'option du Contrôleur, les lignes aussi (D-073). Coût mesuré : sur tablette, on voit une ligne et trois quarts de la liste des autres trains à l'ouverture, au lieu de deux et deux tiers.
+- Le gris foncé de l'en-tête des trains arrêtés était présenté comme un choix de l'outil. Le Contrôleur a montré que la marque fournit cette valeur ; elle a reçu son nom dans le fichier de la marque (D-072). Le pied de page avait le défaut inverse, le même que le bandeau de l'entrée 8 : un pied clair sous un nom de composant de marque, alors que celui de SNCF est foncé (D-074).
+- Une consigne du Pilote a produit un défaut : pour réaligner les étiquettes, il avait fait réserver une place vide sur la ligne sans bouton. Alexis : « c'est trop bizarre de les décaler sans raison ». La place vide a disparu quand toutes les lignes ont reçu le bouton.
+- Ce qu'on en retient : le contrôle a été fait par une session qui n'avait rien lu de la conception. C'est elle qui a trouvé ce que le concepteur et le Pilote ne voyaient plus.
+
+**12. Un audit écrit par des agents, pour des agents** (17 h 04 à 17 h 13).
+- Ce qui était en ligne dans les rendus : des phrases comme « tout message d'état est calculé à partir des données », et un bilan où quatre problèmes de l'audit n'avaient aucune réponse.
+- Ce qu'Alexis a dit : « faut parler dans un langage qui peut etre comprehensible » (D-076). Il a aussi donné le verdict d'ensemble dans ses propres mots, placé en tête de l'audit (D-075), et demandé que le graphique illisible, noyé dans une phrase, soit dit nettement.
+- Le contrecoup : réécrit en clair, l'audit est passé à quatre pages pour deux autorisées par le brief. Les textes ont été raccourcis (D-078).
+- Ce qu'on en retient : les agents avaient gardé le vocabulaire du code qu'ils lisaient. Personne ne s'était demandé qui lirait la page.
+
+**13. Une hypothèse que personne n'avait écrite** (17 h 08).
+- La question d'Alexis : « les incidents, comment ils sont remontés ? parce qu'ils ont des noms mais j'ai pas moyen de rentrer ca ».
+- La réponse : la page les lit dans le fichier de données, comme le prototype. Le brief ne dit pas qui les saisit. Quatre agents avaient travaillé avec cette hypothèse sans la formuler.
+- Ce qu'Alexis a décidé : l'accueil reste une page de lecture, et l'hypothèse est écrite (D-077).
+
 ## Ce qui reste non vérifié
 
 - Aucun essai au soleil ni avec des gants : les tailles et les contrastes de la tablette reposent sur des calculs et des normes, pas sur un test.
+- Aucun essai sur une vraie tablette, ni avec un lecteur d'écran ; l'ouverture réelle du téléphone et du mail n'a pas été essayée.
+- La légende des compteurs a été retirée à la demande d'Alexis (D-070) : les définitions (« en retard » à partir de 5 minutes, par exemple) ne sont plus à l'écran, et le problème 6 de l'audit n'a plus de réponse visible sur ce point.
+- « Délai dépassé depuis … », en rouge sur blanc, est à 5,96:1, sous le seuil de 7:1 retenu pour l'échéance. C'est un écart assumé.
 - Les erreurs que chaque agent a déclarées lui-même sont dans la rubrique 5 de son `RAPPORT.md` (`audit/`, `brand/sncf/`, `brand/artefact3000/`, `design/`, `rendus/`).

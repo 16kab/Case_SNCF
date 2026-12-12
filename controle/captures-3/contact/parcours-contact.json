@@ -1,0 +1,89 @@
+{
+ "tablette-paysage": {
+  "etapes": [
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "mention": "check\nClient contacté à 11 h 48 par téléphone",
+  "mention_boite": {
+   "x": 133,
+   "y": 658,
+   "l": 353,
+   "h": 20
+  },
+  "etiquette_boite": {
+   "x": 498,
+   "y": 631,
+   "l": 87,
+   "h": 27
+  },
+  "ligne_boite": {
+   "x": 25,
+   "y": 603,
+   "l": 676,
+   "h": 82
+  },
+  "bouton_nom": "Contacter le client de LO-40330",
+  "bouton_expanded": "false",
+  "focus": "Contacter le client de LO-40330"
+ },
+ "tablette-portrait": {
+  "etapes": [
+   "ok",
+   "absent : contactTelephone-LO-40330",
+   "absent : contactConfirmer-LO-40330"
+  ],
+  "mention": "check\nClient contacté à 11 h 48 par téléphone",
+  "mention_boite": {
+   "x": 133,
+   "y": 1260,
+   "l": 461,
+   "h": 20
+  },
+  "etiquette_boite": {
+   "x": 606,
+   "y": 1233,
+   "l": 87,
+   "h": 27
+  },
+  "ligne_boite": {
+   "x": 25,
+   "y": 1205,
+   "l": 784,
+   "h": 185
+  },
+  "bouton_nom": "Contacter le client de LO-40330",
+  "bouton_expanded": "true",
+  "focus": "Fermer"
+ },
+ "ecran-24p": {
+  "etapes": [
+   "ok",
+   "absent : contactTelephone-LO-40330",
+   "absent : contactConfirmer-LO-40330"
+  ],
+  "mention": "check\nClient contacté à 11 h 48 par téléphone",
+  "mention_boite": {
+   "x": 651,
+   "y": 592,
+   "l": 271,
+   "h": 20
+  },
+  "etiquette_boite": {
+   "x": 933,
+   "y": 589,
+   "l": 87,
+   "h": 27
+  },
+  "ligne_boite": {
+   "x": 25,
+   "y": 575,
+   "l": 1112,
+   "h": 157
+  },
+  "bouton_nom": "Contacter le client de LO-40330",
+  "bouton_expanded": "true",
+  "focus": "Fermer"
+ }
+}

@@ -155,8 +155,8 @@
               <span class="etiquette" data-gravite="bloquant">Bloquant</span>
             </div>
             <p class="probleme-verbatim">« Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. » <span class="code">V3</span></p>
-            <p class="probleme-constat">La page ne s'adapte pas à la tablette : le menu occupe un quart à un tiers de l'écran, les colonnes Écart et Statut sortent de l'écran, les textes font 10 à 12 px et se détachent mal du fond. Aucun des 42 éléments qui ont l'air cliquables ne fait quoi que ce soit.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Concevoir la page pour la tablette d'abord : moins d'éléments, plus grands, plus contrastés, utilisables avec des gants.</p>
+            <p class="probleme-constat">Sur tablette, la page ne s'adapte pas : les colonnes Écart et Statut sortent de l'écran et les textes de 10 à 12 px se détachent mal du fond. Aucun bouton ne fait quoi que ce soit.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Concevoir d'abord pour la tablette : moins d'éléments, plus grands, plus contrastés.</p>
           </div>
         </li>
 
@@ -168,7 +168,7 @@
               <span class="etiquette" data-gravite="bloquant">Bloquant</span>
             </div>
             <p class="probleme-verbatim">« Quand j'ouvre l'outil, je veux savoir en cinq secondes ce qui ne va pas. » <span class="code">V1</span></p>
-            <p class="probleme-constat">La page affiche « Tout roule ! » quoi qu'il arrive. Ce jour-là, un train est bloqué, un autre annulé, quatre sont en retard et un incident critique est ouvert. Il faut faire défiler plus d'un écran pour voir le premier train.</p>
+            <p class="probleme-constat">La page affiche « Tout roule ! » quoi qu'il arrive, alors qu'un train est bloqué et qu'un incident critique est ouvert. Il faut faire défiler plus d'un écran pour voir le premier train.</p>
             <p class="probleme-piste"><strong>Piste.</strong> Ce qui ne va pas occupe le premier écran ; la page ne dit « tout va bien » que si c'est vrai.</p>
           </div>
         </li>
@@ -181,8 +181,8 @@
               <span class="etiquette" data-gravite="bloquant">Bloquant</span>
             </div>
             <p class="probleme-verbatim">« Quand un train est arrêté, il faut que je prévienne le client dans l'heure. Aujourd'hui je le fais de tête. » <span class="code">V4</span></p>
-            <p class="probleme-constat">Le train bloqué est à l'avant-dernière ligne du tableau, signalé par une petite étiquette violette, la couleur du décor. La page ne dit ni pour quel client il roule, ni depuis quand il est arrêté, ni combien de temps il reste pour prévenir.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Pour chaque train arrêté, afficher le client à prévenir, l'heure de l'arrêt et le temps qui reste. Ces informations manquent dans les données fournies : il faut les ajouter, et le dire.</p>
+            <p class="probleme-constat">Le train bloqué est à l'avant-dernière ligne du tableau. La page ne dit ni pour quel client il roule, ni depuis quand il est arrêté, ni combien de temps il reste pour prévenir.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Pour chaque train arrêté : le client à prévenir, l'heure de l'arrêt et le temps qui reste.</p>
           </div>
         </li>
 
@@ -194,8 +194,8 @@
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
             <p class="probleme-verbatim">« Les camemberts, je ne les lis jamais. Je veux savoir si c'est pire qu'hier. » <span class="code">V2</span></p>
-            <p class="probleme-constat">Tous les chiffres portent une flèche verte vers le haut, même quand la situation se dégrade : « Retard cumulé +12 % » se lit comme une bonne nouvelle. Rien ne dit à quoi ils se comparent, et la veille n'apparaît nulle part. Le camembert n'affiche aucune valeur. Le graphique « Activité » occupe les deux tiers de la largeur sans dire ce qu'il montre : deux courbes sans nom, sans légende ni unité.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Comparer chaque chiffre à celui d'hier, et dire clairement si c'est mieux ou pire. Un graphique ne reste que s'il dit ce qu'il mesure.</p>
+            <p class="probleme-constat">Tous les chiffres portent une flèche verte vers le haut, même « Retard cumulé +12 % ». Rien sur la veille. Le graphique « Activité » ne dit pas ce qu'il montre : deux courbes sans nom ni unité.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Comparer chaque chiffre à celui d'hier, et dire clairement si c'est mieux ou pire.</p>
           </div>
         </li>
 
@@ -206,8 +206,8 @@
               <h2 class="probleme-titre">Rien n'est trié : le grave et l'anodin pèsent pareil</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">Rien n'est classé par urgence : les trains sont dans l'ordre des départs, les incidents résolus sont mêlés aux incidents ouverts, et la gravité n'est indiquée que par un fin trait de couleur, sans un mot. Huit chiffres de même taille, dont plusieurs ne servent pas à réguler (CO2 évité, satisfaction client).</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Le plus urgent en premier ; ce qui est résolu ou hors du métier passe au second plan ; la gravité s'écrit en toutes lettres.</p>
+            <p class="probleme-constat">Rien n'est classé par urgence : incidents résolus et ouverts sont mêlés, la gravité n'est donnée que par un fin trait de couleur. Huit chiffres de même taille, dont plusieurs ne servent pas à réguler.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Le plus urgent en premier, le résolu au second plan, la gravité écrite en toutes lettres.</p>
           </div>
         </li>
 
@@ -218,8 +218,8 @@
               <h2 class="probleme-titre">Des chiffres qui se contredisent, sans date ni heure</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">Les chiffres du haut ne correspondent pas aux listes : ponctualité à 94,2 % alors que six trains affichés sur dix sont en retard, bloqués ou annulés ; « 12 incidents ouverts » pour sept incidents affichés, dont quatre non résolus. Aucune heure de mise à jour. « En route » et « Retard » ne s'opposent pas : un train en retard roule aussi.</p>
-            <p class="probleme-piste"><strong>Piste.</strong> Des chiffres qui correspondent aux listes affichées dessous ; un train n'a qu'un seul statut à la fois.</p>
+            <p class="probleme-constat">Les chiffres du haut contredisent les listes : ponctualité à 94,2 % alors que six trains affichés sur dix sont en retard, bloqués ou annulés. Aucune heure de mise à jour.</p>
+            <p class="probleme-piste"><strong>Piste.</strong> Des chiffres qui correspondent aux listes affichées dessous ; un seul statut par train.</p>
           </div>
         </li>
 
@@ -230,7 +230,7 @@
               <h2 class="probleme-titre">Une animation d'entrée fait attendre près de deux secondes, à chaque ouverture</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">À chaque ouverture, les blocs apparaissent l'un après l'autre et les chiffres défilent de zéro jusqu'à leur valeur : pendant près de deux secondes, la page ne se lit pas. La page s'ouvre 30 à 40 fois par jour.</p>
+            <p class="probleme-constat">À chaque ouverture, les chiffres défilent de zéro à leur valeur : pendant près de deux secondes, la page ne se lit pas.</p>
           </div>
         </li>
         <li class="probleme" id="p8">
@@ -240,7 +240,7 @@
               <h2 class="probleme-titre">Le décor et les fonctions sans objet prennent la place de l'information</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">Un grand bandeau de bienvenue, un menu de 14 entrées, une recherche, une offre « Upgrade to Pro » dans un outil interne, une pastille de notifications qui clignote, 37 émojis : autant de place prise sur ce que le régulateur vient chercher.</p>
+            <p class="probleme-constat">Bandeau de bienvenue, menu de 14 entrées, offre « Upgrade to Pro », émojis : le décor prend la place de l'information.</p>
           </div>
         </li>
         <!-- 9 et 10 permutés par Alexis le 12/12 à 16 h : « classe la 10 en 9 pour la regrouper avec les autres majeur » -->
@@ -251,7 +251,7 @@
               <h2 class="probleme-titre">Fermée au clavier et aux lecteurs d'écran</h2>
               <span class="etiquette" data-gravite="majeur">Majeur</span>
             </div>
-            <p class="probleme-constat">Sans souris, la page est inutilisable : rien ne montre où l'on se trouve, et seuls 4 éléments sur 46 s'atteignent au clavier. Un lecteur d'écran ne sait ni où est le menu, ni où est le contenu ; la gravité des incidents n'est donnée que par la couleur.</p>
+            <p class="probleme-constat">Sans souris, la page est inutilisable : seuls 4 éléments sur 46 s'atteignent au clavier, et rien ne montre où l'on se trouve.</p>
           </div>
         </li>
         <li class="probleme" id="p10">
@@ -261,7 +261,7 @@
               <h2 class="probleme-titre">Anglais et français mêlés, nombres au format américain, contenus de remplissage</h2>
               <span class="etiquette" data-gravite="mineur">Mineur</span>
             </div>
-            <p class="probleme-constat">Anglais et français se mélangent (« Welcome back », « Overview », « Settings »), les nombres sont écrits à l'américaine (« 1,284.5 t »), l'outil s'appelle « RailFlow AI » et du faux texte « Lorem ipsum » figure parmi les incidents.</p>
+            <p class="probleme-constat">Anglais et français se mélangent, les nombres sont écrits à l'américaine (« 1,284.5 t ») et du faux texte figure parmi les incidents.</p>
           </div>
         </li>
         <li class="probleme" id="p11">
@@ -271,7 +271,7 @@
               <h2 class="probleme-titre">Aucune trace de l'identité SNCF</h2>
               <span class="etiquette" data-gravite="constat">Constat</span>
             </div>
-            <p class="probleme-constat">Rien ne rattache la page à SNCF : une marque inventée, « RailFlow AI », des dégradés violets et roses, des effets de verre dépoli, la police Inter.</p>
+            <p class="probleme-constat">Rien ne rattache la page à SNCF : une marque inventée, « RailFlow AI », et des dégradés violets et roses.</p>
           </div>
         </li>
         <li class="probleme" id="p12">
@@ -281,7 +281,7 @@
               <h2 class="probleme-titre">La page dépend de quatre services extérieurs</h2>
               <span class="etiquette" data-gravite="mineur">Mineur</span>
             </div>
-            <p class="probleme-constat">Pour s'afficher, la page va chercher sa mise en forme, ses graphiques, sa police et une photo sur quatre sites extérieurs. Si l'un d'eux ne répond pas, elle peut perdre sa mise en page ou ses graphiques (déduit du code, non testé).</p>
+            <p class="probleme-constat">Pour s'afficher, la page va chercher sa mise en forme, ses graphiques, sa police et une photo sur quatre sites extérieurs.</p>
           </div>
         </li>
       </ol>
@@ -323,18 +323,14 @@
           <tbody>
             <tr><td>Pour chaque compteur, l'écart avec hier à la même heure (« 1 de moins qu'hier »), avec une coche si c'est mieux, un point d'exclamation si c'est pire</td><td>V2, <a href="#p4">P4</a></td></tr>
             <tr><td>En tête de page, un bloc « Trains arrêtés » : le client, depuis quand le train est arrêté, le temps qui reste pour prévenir</td><td>V4, <a href="#p3">P3</a></td></tr>
-            <tr><td>Un bouton « Prévenir le client » : appeler ou écrire, puis confirmer que le client est prévenu</td><td>V4 ; décision d'Alexis</td></tr>
-            <tr><td>« Délai dépassé depuis … » en rouge quand l'heure est passée</td><td>V4 ; demande d'Alexis</td></tr>
+            <tr><td>Un bouton « Prévenir le client » : appeler ou écrire, puis confirmer ; « Délai dépassé depuis … » en rouge quand l'heure est passée</td><td>V4 ; décisions d'Alexis</td></tr>
             <tr><td>Un bouton pour contacter le client d'un train en retard ou annulé</td><td>Demande d'Alexis</td></tr>
             <tr><td>Les incidents du plus grave au moins grave, la gravité écrite en toutes lettres</td><td><a href="#p5">P5</a>, <a href="#p9">P9</a></td></tr>
             <tr><td>Chaque incident nomme les trains qu'il touche</td><td><a href="#p3">P3</a></td></tr>
             <tr><td>Sur tablette, de gros boutons et un texte plus grand, pour les gants et le soleil</td><td>V3, <a href="#p1">P1</a></td></tr>
             <tr><td>Une page qui se parcourt au clavier</td><td><a href="#p9">P9</a></td></tr>
-            <tr><td>L'identité SNCF : logo, couleurs et police tirés du design system public de la marque</td><td><a href="#p11">P11</a></td></tr>
-            <tr><td>Tout en français, heures et nombres au format français</td><td><a href="#p10">P10</a></td></tr>
+            <tr><td>L'identité SNCF (logo, couleurs, police du design system public de la marque), tout en français, heures et nombres au format français</td><td><a href="#p11">P11</a>, <a href="#p10">P10</a></td></tr>
             <tr><td>Quand tout va bien, la page le dit (« Aucun train arrêté »), et seulement si c'est vrai</td><td><a href="#p2">P2</a></td></tr>
-            <tr><td>Une entrée de menu sans page le dit quand on appuie dessus</td><td><a href="#p8">P8</a></td></tr>
-            <tr><td>Mention « exercice fictif, non affilié à SNCF »</td><td>Règle du projet</td></tr>
           </tbody>
         </table>
 
@@ -344,12 +340,9 @@
           <tbody>
             <tr><td>« Trains en circulation »</td><td>Gardé à la demande d'Alexis ; le chiffre correspond maintenant aux trains listés</td></tr>
             <tr><td>« Retard cumulé »</td><td>Repris à la place de la ponctualité, à la demande d'Alexis ; comparé à la veille</td></tr>
-            <tr><td>Un menu</td><td>Réduit à six entrées, en haut de page : Accueil, Trains, Incidents, Clients, Planning, Carte réseau</td></tr>
-            <tr><td>Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart</td><td>Gardés tels quels ; les écarts sont exacts</td></tr>
-            <tr><td>Locomotive, wagons, tonnage, conducteur</td><td>Dans le détail de chaque train, qu'on déplie</td></tr>
+            <tr><td>Un menu</td><td>Réduit à six entrées, en haut de page</td></tr>
+            <tr><td>Les dix trains d'origine, avec leurs écarts exacts</td><td>Gardés tels quels ; locomotive, wagons, tonnage et conducteur dans le détail qu'on déplie</td></tr>
             <tr><td>Les incidents : titre, lieu, heure, gravité, statut</td><td>Affichés, triés ; les résolus sont repliés</td></tr>
-            <tr><td>Statuts en toutes lettres</td><td>Gardés et agrandis</td></tr>
-            <tr><td>Types « Automobiles » et « Chimie », absents de la liste du brief</td><td>Gardés : la liste du brief est lue comme des exemples</td></tr>
           </tbody>
         </table>
 
@@ -358,12 +351,12 @@
           <thead><tr><th scope="col">Modification</th><th scope="col">Nature</th></tr></thead>
           <tbody>
             <tr><td>La date du 11/08/2026 disparaît : la page suit l'heure de l'appareil</td><td>Format</td></tr>
-            <tr><td>Des trains sur toute la journée (une cinquantaine), chacun avec son heure d'arrivée</td><td>Inventé</td></tr>
+            <tr><td>Une cinquantaine de trains sur la journée, avec heure d'arrivée</td><td>Inventé</td></tr>
             <tr><td>Un client par train, avec téléphone et courriel</td><td>Inventé : noms, numéros et adresses fictifs</td></tr>
             <tr><td>« Bloqué » devient « Arrêté », avec l'heure, le lieu et la reprise</td><td>Renommé et complété</td></tr>
-            <tr><td>Incidents : heure de résolution, trains touchés ; incidents sur toute la journée</td><td>Complété et inventé</td></tr>
+            <tr><td>Incidents : heure de résolution, trains touchés ; d'autres sur la journée</td><td>Complété et inventé</td></tr>
             <tr><td>Les chiffres de la veille, pour comparer</td><td>Inventé</td></tr>
-            <tr><td>Train annulé : plus de retard de « 0 min » ; un train est en retard à partir de 5 min</td><td>Corrigé, règle ajoutée</td></tr>
+            <tr><td>Train annulé sans « 0 min » ; en retard à partir de 5 min</td><td>Corrigé, règle ajoutée</td></tr>
             <tr><td>Incident « Lorem ipsum », données des anciens graphiques</td><td>Supprimé</td></tr>
           </tbody>
         </table>
