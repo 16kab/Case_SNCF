@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 29, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 30, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -9,7 +9,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 **Phase : exercice en cours, fin de l'étape 1 (marques) et début de l'étape 2 (conception).** Chrono lancé à 14 h 34 le 12/12 (`temps.md`). Audit validé à 15 h 10.
 
 En cours :
-- 2a a fini ses trois tâches (15 h 29) et attend Alexis : validation du référentiel, icônes, suite du niveau 3 (O-20).
+- 2a corrige la page d'essai (bouton au survol, bandeaux d'alerte) et fait une seconde vérification des valeurs dans du code publié par SNCF, depuis 15 h 30 (D-045).
 - 2b est à son point d'arrêt 3 bis depuis 15 h 27 (Salted, construction du site, design system mis à jour) et attend Alexis (O-27).
 - 3 a terminé : audit validé par Alexis (D-036).
 - 4 reprend la structure (version 2) depuis 15 h 29, après les retours d'Alexis (D-044). Il attend aussi le design system SNCF pour le point 5 et le rendu visuel.
@@ -24,7 +24,7 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | **2a attend** : (1) valider le référentiel SNCF sur `brand/sncf/page-test.html` ; (2) icônes, sur `brand/sncf/comparatif-icones.html` : Material Icons (Apache 2.0, pas de picto « retard » ni « perturbation ») ou police SNCF (pictos ferroviaires, aucune licence trouvée) ; (3) niveau 3 bloqué par des 403 : en rester là, relever deux ou trois valeurs dans son navigateur, ou chercher d'autres dépôts. | Valider après comparaison à l'œil avec le site du groupe ; Material Icons, les états se disant par le libellé ; en rester là pour le niveau 3 si l'œil concorde |
+| O-20 | **Référentiel SNCF** : non validé. 2a corrige la page d'essai et recoupe les valeurs (paquet npm, site de documentation de WCS, autres sites officiels). Icônes : comparatif prêt (`brand/sncf/comparatif-icones.html`), pas encore tranché. | Attendre le retour de 2a ; si rien ne recoupe, Alexis enregistre la page du site du groupe depuis son navigateur et 2a en lit le CSS. Icônes : Material Icons. |
 | O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. | — |
@@ -40,7 +40,7 @@ En cours :
 | Agent | Modèle · effort | Fiche | Statut |
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
-| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Trois tâches finies à 15 h 29, attend Alexis** (référentiel, icônes, niveau 3) |
+| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Corrige la page d'essai et recoupe les valeurs depuis 15 h 30 |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | **Point d'arrêt 3 bis atteint à 15 h 27, attend Alexis** |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Reprend la structure (version 2) depuis 15 h 29 |

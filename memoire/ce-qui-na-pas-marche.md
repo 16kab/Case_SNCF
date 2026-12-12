@@ -55,3 +55,9 @@ Pendant la préparation, le Pilote a daté plusieurs entrées de la mémoire san
 - En lisant la licence fournie avec ces fichiers, 2b a relevé qu'elle interdit l'usage sur un site public et le dépôt des fichiers sur internet. Or les rendus sont un site Vercel, déployé depuis un dépôt public.
 - Corrigé avant tout dégât : aucun fichier de police n'est entré dans le dépôt ; `.gitignore` et `.vercelignore` les refusent désormais (D-033). Le mode d'intégration est soumis à Alexis.
 - Ce que le Pilote en retient : sa recommandation initiale (« sans embarquer de police payante ») ne disait pas de lire la licence avant de choisir. La vérification de licence aurait dû figurer dans la fiche de 2b.
+
+**14. Une capture regardée trop vite** (15 h 30).
+- Le Pilote a regardé la capture de la page d'essai SNCF et l'a présentée à Alexis sans réserve. Une capture ne montre pas les survols : le bouton principal du bandeau devenait bleu sur bleu au survol, et c'est Alexis qui l'a vu en ouvrant la page.
+- Les bandeaux d'alerte à bordure latérale épaisse sont un tic d'interface générée, que la liste d'unslop permet de repérer. Ni 2a ni le Pilote ne l'ont signalé. Alexis l'a fait retirer.
+- Ce que le Pilote en retient : une page se contrôle en l'ouvrant et en survolant ses éléments, ou en capturant ses états ; et une page de marque passe elle aussi par la liste des tics avant d'être montrée.
+- Même constat sur la structure, quelques minutes plus tôt : le Pilote a recommandé « option A partout » sur treize points, et Alexis en a renversé quatre. L'hypothèse « client prévenu » était présentée comme un fait ; il a fallu sa question pour la faire apparaître.

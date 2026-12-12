@@ -173,3 +173,10 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > fait en sorte que l'horaire soit dynamique à 100%, on part d'une base a 00h01, et un reset a 00h00. Donc meme si on est mardin jeudi ou samedi, à 9h48 sur chaque jour on aura les meme stat
 
 *Ce que ça a changé :* décision D-044. Quatre propositions de l'agent 4, que le Pilote recommandait, sont renversées (formulation, compteurs, navigation, heure figée). Alexis a aussi fait apparaître qu'une hypothèse de conception, « client prévenu », était présentée comme allant de soi.
+
+### Prompt 16 — la page d'essai SNCF, regardée de près
+
+> le bouton principal en hover, le texte est bleu sur fond bleu, ca va pas. Et fait une double vérification avec le site de la sncf dans son code pour etre sur que le code que tu as es le bon.
+> les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca
+
+*Ce que ça a changé :* décision D-045. La page d'essai a servi à ce pour quoi Alexis l'avait demandée : un défaut de contraste et un tic visuel sont apparus à l'œil, que ni 2a ni le Pilote n'avaient relevés sur la capture.
