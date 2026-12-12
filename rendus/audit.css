@@ -319,12 +319,12 @@
   .bilan table, .bilan tbody, .bilan tr, .bilan caption { display: block; }
   .bilan thead { display: none; }
   .bilan table { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
-  .bilan table + table { margin-top: var(--espace-3); }
+  .bilan table + table { margin-top: var(--espace-2); }
   .bilan caption { font-size: var(--taille-texte-petit); line-height: var(--interligne-legende); padding-bottom: var(--espace-1); break-after: avoid; }
   .bilan tr { padding-block: var(--espace-1); border-top: var(--rendu-trait) solid var(--couleur-bordure); break-inside: avoid; }
   .bilan td { display: inline; padding: 0; border: 0; }
   .bilan td + td { width: auto; }
   .bilan td + td::before { content: " — "; }
   .bilan a { text-decoration: none; }
-  .decision { margin-top: var(--espace-3); padding-top: var(--espace-2); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .decision { margin-top: var(--espace-2); padding-top: var(--espace-2); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
 }

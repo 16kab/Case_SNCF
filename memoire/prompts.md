@@ -297,3 +297,9 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > le reste est ok
 
 *Ce que ça a changé :* décision D-070. La légende des compteurs, ajoutée pour répondre au problème 6 de l'audit, sort de l'écran ; l'état « délai dépassé » gagne un bouton rouge.
+
+### Prompt 30 — prévenir aussi le client d'un train en retard
+
+> dans autres trains à surveiller, rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté
+
+*Ce que ça a changé :* décision D-071. Le contact du client, que le brief ne demande que pour un train arrêté, s'étend aux trains en retard.
