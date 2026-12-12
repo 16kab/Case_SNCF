@@ -164,3 +164,12 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > 8. go pour b mais le poste c'est UX/AI Designer
 
 *Ce que ça a changé :* décisions D-039 à D-043. Le référentiel SNCF n'est plus validé sur pièces mais sur une page d'essai, et recoupé par un relevé des sites en ligne. La DA des rendus passe d'un jeu de variables à une reproduction de la construction et des animations du site de l'agence.
+
+### Prompt 15 — la structure reprise sur cinq points
+
+> le "pire qu'hier" en formulation est horrible. ca doit etre dynamique en fonction de si c'est bien ou non. Comment fonctionne le "client prévenu" parce que j'ai pas ca dans le brief, comment tu sais que ca fonctionne comme ca, et c'est qui le client,
+> Je pense qu'il faut rajouter le taux de poncutalité ainsi que le nombre de train en circulation. Le kpi de incidentrs ouverts fait doublon vu qu'il est indiqué dans la rubrique sur la droite
+> il doit y avoir un menu de navigation meme sans les pages derrière, donc retravaille inteligemment le menu
+> fait en sorte que l'horaire soit dynamique à 100%, on part d'une base a 00h01, et un reset a 00h00. Donc meme si on est mardin jeudi ou samedi, à 9h48 sur chaque jour on aura les meme stat
+
+*Ce que ça a changé :* décision D-044. Quatre propositions de l'agent 4, que le Pilote recommandait, sont renversées (formulation, compteurs, navigation, heure figée). Alexis a aussi fait apparaître qu'une hypothèse de conception, « client prévenu », était présentée comme allant de soi.

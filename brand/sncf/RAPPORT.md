@@ -1,6 +1,10 @@
 # Rapport de l'agent 2a, Référent marque SNCF
 
-**État au 12/12/2026, 14 h 56 : étapes 1 à 5 faites, en attente de la validation d'Alexis.** Étape 6, le design system, pas commencée.
+**État au 12/12/2026, 15 h 30 : étapes 1 à 5 faites.**
+- Le référentiel n'est pas validé : Alexis veut d'abord juger la charte sur une page.
+- `tokens.css` (provisoire), `page-test.html` et `comparatif-icones.html` sont faits.
+- Le relevé dans le code des sites (niveau 3) est fait, mais un seul site sur six a pu être lu.
+- Restent `design-system.md` et `specimen.html`, après validation.
 
 ## 1. Résultat
 
@@ -9,7 +13,12 @@
 - `comparaison-declinaisons-wcs.md` : ce qui change entre les quatre déclinaisons de WCS.
 - `referentiel.md` : couleurs, rôles, statuts, contrastes mesurés, typographie, espacements, rayons, logo, icônes, composants, accessibilité. Chaque ligne porte sa source et son niveau de confiance.
 - `reflexes-vs-verifie.md` : sur 8 codes couleur « connus » du modèle, un seul est en usage (dans un autre rôle), un est abandonné depuis 2019, six n'existent pas.
-- `zones-grises.md` : 9 zones où la marque ne dit rien pour un outil métier, avec leurs options.
+- `zones-grises.md` : 9 zones où la marque ne dit rien pour un outil métier, avec leurs options, et l'écart de droits sur Avenir.
+- `tokens.css` : valeurs `--ref-` et rôles, selon la convention de CLAUDE.md, avec les ajouts D-039. Provisoire tant que le référentiel n'est pas validé.
+- `page-test.html` : page générique à la charte « SNCF Groupe », pour juger à l'œil. Elle n'utilise que les rôles.
+- `comparatif-icones.html` : 14 pictos dans la police d'icônes SNCF et dans Material Icons, à 16, 24 et 32 px, tout en local.
+- `releve-sites.md` : niveau 3, écrit par un sous-agent. Cinq sites sur six bloqués (403) ; rle-group.com lu.
+- `polices/` (ignoré par git) : Avenir en 6 graisses, police d'icônes SNCF, Material Icons et sa licence. `logo/sncf-groupe.svg`.
 
 ## 2. Preuves
 
@@ -19,27 +28,28 @@
 - **Réflexes** : les huit codes « connus » ont été cherchés dans les tokens des quatre déclinaisons et dans `src/` ; sept en sont absents.
 - **Pages web** : lues par des sous-agents de lecture (groupe-sncf.com bloqué en 403 ; Monotype, CB News, Bootstrap Métier et rle-group.com lus). Les citations viennent de leurs rapports. Les URL sont dans `sources.md`.
 
+- **Pages de test** : capturées en Chromium sans affichage (le navigateur de Playwright déjà installé sur le poste). Avenir, le logo et les deux polices d'icônes se chargent. `page-test.html` ne contient aucune couleur, taille ou espacement en dur (recherche dans son bloc de style). Seules exceptions : les largeurs de mise en page, en `ch`, et, dans le comparatif, les trois tailles d'icônes testées (16, 24, 32 px), demandées par Alexis.
+- **Material Icons** : police, table des noms et licence (Apache 2.0) téléchargées depuis google/material-design-icons. Chaque nom utilisé a été vérifié dans la table.
+- **Police d'icônes SNCF** : 192 glyphes, noms et points de code lus dans le fichier SVG de la police.
+
 Non vérifié :
 - les pages de documentation Storybook de WCS (elles ne s'affichent pas sans navigateur ; leur source `.mdx` a été lue à la place) ;
-- l'aspect de chaque composant ;
-- la licence de la police Avenir et de la police d'icônes.
+- l'aspect de chaque composant WCS ;
+- la licence de la police Avenir et de la police d'icônes SNCF ;
+- les couleurs de WCS sur un site SNCF en ligne : aucun site à la marque SNCF n'a pu être lu (403).
+- `modern-web-guidance` n'a pas été consultée avant d'écrire les deux pages de test (urgence de dix minutes). Ce sont des motifs simples, mais le contrôle prévu par CLAUDE.md n'a pas été fait.
 
 ## 3. À trancher
 
-Avant le design system :
-1. **Valider le référentiel** (`referentiel.md`).
-2. **Police**
-   - a. les fichiers Avenir publiés dans le dépôt WCS ;
-   - b. seulement la pile de repli déclarée par WCS (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`) ;
-   - c. Avenir en premier choix sans fournir les fichiers, avec cette même pile en repli.
-   - Recommandation : c.
-3. **Logo**
-   - a. ne pas l'afficher ;
-   - b. afficher le fichier du dépôt WCS, avec la mention « exercice fictif, non affilié à SNCF ».
-   - Recommandation : b.
-4. **Icônes**
-   - a. Material Icons, que WCS utilise aussi ;
-   - b. la police d'icônes SNCF du dépôt.
+1. **Valider le référentiel**, après avoir regardé `page-test.html`.
+2. **Icônes**, avec `comparatif-icones.html` :
+   - a. Material Icons. Licence Apache 2.0, dessin régulier aux petites tailles, cinq styles. Mais pas d'icône « retard » ni « perturbation ».
+   - b. Police d'icônes SNCF. Elle a les pictos ferroviaires (`circle-delay`, `circle-disruption`, `circle-cancelled`), mais pas de licence trouvée, un téléphone et un camion seulement en version « large », et rien pour le fret.
+   - Recommandation : a. Les états du train se disent par le libellé et la couleur.
+3. **Niveau 3 bloqué** : les sites à la marque SNCF refusent la lecture automatisée.
+   - a. En rester là : les couleurs de WCS ne sont pas recoupées en ligne, mais WCS est une source officielle.
+   - b. Alexis ouvre deux ou trois pages SNCF dans son navigateur et relève quelques valeurs avec l'inspecteur (environ 5 minutes).
+   - c. Chercher d'autres dépôts de code publics de SNCF.
    - Recommandation : a.
 
 Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propositions de l'agent 4.
@@ -52,7 +62,13 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 | 12/12/2026 | Une valeur seulement observée n'entre que validée une par une (CLAUDE.md, règle 2) | Question posée par l'agent 2a avant le départ |
 | 12/12/2026 | Base de marque : WCS, déclinaison « SNCF Groupe » | Seule source officielle, publique et chiffrée ; entité fret dans le groupe |
 | 12/12/2026 | Rail Logistics Europe : documentée, pas appliquée (option a) | Charte réservée aux employés, aucune valeur publique, pas de design system |
-| 12/12/2026 | Sources retenues et pas de relevé dans le code des sites : mes recommandations, appliquées faute de réponse explicite d'Alexis et signalées comme telles | À confirmer par Alexis |
+| 12/12/2026 | Sources retenues et pas de relevé dans le code des sites : mes recommandations, appliquées faute de réponse explicite d'Alexis et signalées comme telles | Remplacé par la décision suivante |
+| 12/12/2026 | Bootstrap Métier, dernière version de 2019 : trop daté. Le niveau 3 (relevé dans le code des sites) est lancé | « de quand date l'ancien kit métier ? s'il est trop daté, on va récupérer les bonnes valeurs du DS dans les sites de la sncf » |
+| 12/12/2026 | Référentiel pas encore validé : d'abord une page de test à la charte | « fait moi très rapidement une landing page en utilisant cette charte pour etre sur que c'est al bonne et qu'on part pas sur du faux » |
+| 12/12/2026 | Police : (a), les fichiers Avenir du dépôt WCS, rangés dans `polices/` hors git, l'écart de droits consigné | Transmis par le Pilote |
+| 12/12/2026 | Logo : (b), le fichier du dépôt WCS avec la mention « exercice fictif » | Transmis par le Pilote |
+| 12/12/2026 | Icônes : pas tranché ; « montre moi un comparatif des deux types d'icones » | Transmis par le Pilote |
+| 12/12/2026 | Convention des variables : cinq ajouts, valables pour les deux marques (D-039) | Proposés par l'agent 2b |
 
 ## 5. Ce qui n'a pas marché
 
@@ -62,12 +78,16 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 - **Python absent** de la machine ; le traitement des JSON s'est fait avec Node.
 - **Documentation WCS illisible sans navigateur** (Storybook) ; on a lu les sources `.mdx` du dépôt à la place.
 - **Bootstrap Métier**, le seul kit SNCF conçu pour les outils métier, est abandonné depuis 2019 et ne donne aucune valeur de couleur.
+- **Niveau 3 presque vide** : groupe-sncf.com, sncf-voyageurs.com et sncf-connect.com (DataDome), sncf-reseau.com (Cloudflare) et hexafret.com (AWS) refusent tous la lecture automatisée. Nous n'avons rien contourné. Seul rle-group.com a été lu : il partage avec WCS la police Avenir et le rayon de 10 px, mais pas les couleurs (vert `#00894f`, statuts Bootstrap par défaut).
+- **Pas de Chrome ni d'Edge installés** : les captures de contrôle ont été faites avec le Chromium de Playwright déjà présent sur le poste. Il a affiché une erreur de bac à sable (sandbox), sans effet sur la capture.
 - **Modèle** : la session a démarré sur Fable 5.2 au lieu d'Opus 5.5 prévu par la fiche ; l'écart a été signalé, et Alexis a basculé sur Opus 5.5 avant le départ. Aucune recherche n'avait été faite avant la bascule.
 
 ## 6. Prompts clés
 
 - Alexis, avec une capture de la page « Identités de marque » : « le probleme de S1 c'est que meme moi je n'y ai pas acces, il faut un compte sncf employé mais y'a l'identité RLE qui pourrait nous allerr vu qu'on cible les régulateurs. Quelles sont tes recommandations ? »
 - Alexis : « go pour le 1. Concernant le 2. on va prendre la solution a »
+- Alexis, par le Pilote : « concernant les valeurs du wcs, fait moi très rapidement une landing page en utilisant cette charte pour etre sur que c'est al bonne et qu'on part pas sur du faux »
+- Alexis, par le Pilote : « de quand date l'ancien kit métier ? s'il est trop daté, on va récupérer les bonnes valeurs du DS dans les sites de la sncf »
 
 ## Échanges avec d'autres agents
 

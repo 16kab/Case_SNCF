@@ -20,7 +20,10 @@
 - Polices : éditeur et licence lus dans les métadonnées des fichiers servis par le site, puis vérifiés sur les sites des fonderies. EULA d'essai de Pangram lue en entier dans le zip fourni par Alexis.
 - Contrastes : calculés avec la formule de luminance relative de WCAG 2 (script Node, résultats dans `referentiel.md`).
 - `specimen.html` : script de contrôle → toutes les variables utilisées existent dans `tokens.css`, aucune variable `--ref-` n'est utilisée, aucune couleur en dur hors des libellés de texte.
-- **Non fait** : aucun contrôle visuel dans un navigateur, ni capture du spécimen. Aucun navigateur piloté n'est autorisé dans cette session.
+- **Contrôle visuel fait par le Pilote** (12/12, après le second tour), parce que ma session n'a pas d'outil de navigateur : capture en Chromium sans affichage, 1 440 px de large, `memoire/verifications/specimen-artefact3000-1440px.png`.
+  - Le Pilote constate que PP Neue Montreal et Salted se chargent, que le logo s'affiche en en-tête et en pied de page, que rien ne déborde, et que le pied de page porte la signature et la mention.
+  - J'ai relu la capture : même constat. Toutes les graisses (300, 400, 400 italique, 600, 800) et les accents en Salted s'affichent.
+- **Non vérifié, ni par le Pilote ni par moi** : les survols (passage en Salted, libellé doublé) et toutes les animations. Ils ne sont lus que dans le code.
 - **Non fait** : relevé du site du Studio Digital (rendu en JavaScript) et du site du groupe Artefact. Les deux sont hors périmètre par décision d'Alexis.
 
 ### Second tour (demande d'Alexis via le Pilote, vers 15 h 30)
@@ -29,7 +32,7 @@
 - Reporté dans `tokens.css` : Salted (`--police-accent`), `--largeur-*`, `--hauteur-entete`, `--duree-*`, `--courbe-*`.
 - Reporté dans `design-system.md` (§ 3 bis, composants, manques).
 - Reporté dans `specimen.html` : survols en Salted, libellé doublé, bandeau de signature, nouvelle mention d'auteur.
-- **Toujours non fait : contrôle visuel dans un navigateur.** Aucun outil de navigateur n'est disponible dans la session : les animations sont lues dans le code, pas vues en fonctionnement.
+- **Contrôle visuel** : capture statique faite par le Pilote (voir « Preuves »). Les animations et les survols sont lus dans le code, pas vus en fonctionnement.
 
 ## 3. À trancher
 
