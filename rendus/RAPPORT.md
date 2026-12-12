@@ -396,6 +396,12 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
+- Pilote → agent 6, 12/12, vers 17 h 33, retouches d'Alexis vues sur le site en ligne (« y'a une grande barre blanche en bas et il me faut une possibilité de switch rapidement entre l'audit et l'app que je propose ») :
+  - pied collé au bas de la fenêtre : page en colonne flexible, rétablie en bloc à l'impression ;
+  - pilule « Page refondue » (`../refonte/`) avant « Audit » et « Process », sur les quatre pages ;
+  - Process : 81 décisions et 37 prompts (lus dans la mémoire après son écriture), étape 17 h 30 ajoutée.
+  - Vérifié : 2560 × 1440 et 1440 × 900 ; pilule à 390 px ; PDF à 2 pages ; liens résolus. Guide Modern Web Guidance cherché pour ce motif (« sticky footer ») : aucun guide propre, motif écrit sans guide.
+
 - Pilote → agent 6, 12/12, vers 17 h 45, retouches d'Alexis sur le Process :
   - deux cartes retirées (« option A partout » et « audit illisible d'un coup d'œil », « retire de partout ») : 11 changements de direction, numérotés comme le fichier réécrit ;
   - prompt 15 : la phrase sur le « client prévenu » retirée de l'affichage, sans marque de coupe ; introduction, titre et « Ce que ça a changé » ajustés pour rester vrais. `memoire/prompts.md` n'est pas touché.

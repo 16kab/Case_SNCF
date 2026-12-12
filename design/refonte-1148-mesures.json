@@ -349,6 +349,20 @@
         "hauteur": 48
       },
       {
+        "texte": "Audit",
+        "haut": 1020,
+        "bas": 1068,
+        "largeur": 51,
+        "hauteur": 48
+      },
+      {
+        "texte": "Process",
+        "haut": 1020,
+        "bas": 1068,
+        "largeur": 64,
+        "hauteur": 48
+      },
+      {
         "texte": "Réinitialiser la démonstration",
         "haut": 1020,
         "bas": 1068,
@@ -709,6 +723,20 @@
         "hauteur": 56
       },
       {
+        "texte": "Audit",
+        "haut": 1223,
+        "bas": 1279,
+        "largeur": 56,
+        "hauteur": 56
+      },
+      {
+        "texte": "Process",
+        "haut": 1223,
+        "bas": 1279,
+        "largeur": 71,
+        "hauteur": 56
+      },
+      {
         "texte": "Réinitialiser la démonstration",
         "haut": 1223,
         "bas": 1279,
@@ -1066,6 +1094,20 @@
         "haut": 1872,
         "bas": 1928,
         "largeur": 784,
+        "hauteur": 56
+      },
+      {
+        "texte": "Audit",
+        "haut": 2026,
+        "bas": 2082,
+        "largeur": 56,
+        "hauteur": 56
+      },
+      {
+        "texte": "Process",
+        "haut": 2026,
+        "bas": 2082,
+        "largeur": 71,
         "hauteur": 56
       },
       {

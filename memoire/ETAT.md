@@ -1,12 +1,12 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 32, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 35, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice en cours. La page refondue est validée par Alexis (D-079, 17 h 17), après deux passages du Contrôleur. Les rendus sont en mise à jour finale ; reste la relecture d'Alexis et la mise en ligne.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
+**Phase : le site est en ligne sur `https://casesncf.vercel.app` depuis 17 h 35 (D-081), déployé par la CLI depuis le poste. Page validée (D-079, portrait D-080), rendus à jour. Reste : supprimer le projet Vercel créé par erreur (accord d'Alexis attendu), la relecture d'Alexis, la restitution.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
 
 À 17 h 18 :
 - 2a et 2b ont terminé : design systems SNCF (D-060) et Artefact 3000 (D-046) validés. 2a a ajouté le rôle de surface inverse (D-072) et aligné les rôles du pied sur `wcs-footer` (D-074).

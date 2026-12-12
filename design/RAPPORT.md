@@ -9,7 +9,7 @@
 - `design/conception.md`, version 3 (validée) : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario sur 24 heures.
 - `design/mesures-contraste.md` : les mesures du point 5 (contrastes, écarts entre aplats, sensibilité au reflet, taille physique des cibles).
 - `DESIGN.md` (à la racine) : la page décrite par ses rôles, sans aucune valeur ; renvoie à `tokens.css` et à `extensions.css`.
-- `design/essais-parcours.json` : 99 essais passés dans Chromium, tous réussis (dernier passage vers 17 h 40, après les corrections des rapports 1 et 2 du Contrôleur et les cinq décisions d'Alexis) ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
+- `design/essais-parcours.json` : 99 essais passés dans Chromium, tous réussis (dernier passage à 17 h 32, après les corrections des rapports 1 et 2 du Contrôleur et les cinq décisions d'Alexis) ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
 - `design/captures/refonte-1148-*.png` : la page à 11 h 48 aux trois formats (premier écran et page entière) ; `essai-*.png` : chaque étape de « Prévenir le client », le délai dépassé, trois trains arrêtés sur tablette, trois autres heures ; `refonte-etats-interactifs.png` : repos, survol, appui et focus de chaque élément.
 - `design/outils/` : `generer-scenario.mjs`, `mesures-contraste.mjs`, `captures.mjs`, `essais-parcours.mjs`.
 - Fil de fer et versions précédentes : `design/fil-de-fer*.html`, `design/v1/`.
@@ -168,7 +168,6 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 | Date | Décision | Ses mots (transmis par le Pilote) |
 |---|---|---|
 | 12/12/2026 | La formulation « Pire qu'hier : +2 » est refusée ; le traitement doit dépendre du sens. | « le "pire qu'hier" en formulation est horrible. ca doit etre dynamique en fonction de si c'est bien ou non. » |
-| 12/12/2026 | « Client prévenu » : à justifier, rien d'inféré ne doit passer pour un fait. | « Comment fonctionne le "client prévenu" parce que j'ai pas ca dans le brief, comment tu sais que ca fonctionne comme ca, et c'est qui le client » |
 | 12/12/2026 | Ajouter le taux de ponctualité et le nombre de trains en circulation ; retirer le compteur « Incidents ouverts ». | « Je pense qu'il faut rajouter le taux de poncutalité ainsi que le nombre de train en circulation. Le kpi de incidentrs ouverts fait doublon vu qu'il est indiqué dans la rubrique sur la droite » |
 | 12/12/2026 | Il y a un menu de navigation, même sans pages derrière. | « il doit y avoir un menu de navigation meme sans les pages derrière, donc retravaille inteligemment le menu » |
 | 12/12/2026 | L'heure est entièrement dynamique : départ à 00 h 01, remise à zéro à 00 h 00, mêmes chiffres à la même heure quel que soit le jour. | « fait en sorte que l'horaire soit dynamique à 100%, on part d'une base a 00h01, et un reset a 00h00. Donc meme si on est mardin jeudi ou samedi, à 9h48 sur chaque jour on aura les meme stat » |
@@ -252,7 +251,7 @@ Consigne d'Alexis dans cette session, mot pour mot :
 
 - « Lis CLAUDE.md puis agents/2a-marque-sncf.md, et dis moi qui tu es » — la ligne de lancement collée par erreur, à l'origine du mauvais rôle.
 
-Ses cinq retours sur le fil de fer v1, puis ses quatre réponses sur le client et la veille, transmis par le Pilote, sont cités mot pour mot en section 4 : ils ont produit la version 2 et sa mise à jour.
+Ses retours sur le fil de fer v1, puis ses réponses sur le client et la veille, transmis par le Pilote, sont cités mot pour mot en section 4 : ils ont produit la version 2 et sa mise à jour.
 
 Échanges qui ont changé mon travail :
 

@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 17:31:03",
+  "date": "12/12/2026 17:32:43",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -257,7 +257,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "17 h 30"
+      "constat": "17 h 32"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -1245,6 +1245,99 @@
       ]
     },
     {
+      "essai": "pied : liens « Audit » et « Process » vers les rendus, dans le même onglet",
+      "resultat": "réussi",
+      "constat": [
+        {
+          "texte": "Audit",
+          "href": "../rendus/audit.html",
+          "cible": null,
+          "l": 51,
+          "h": 48
+        },
+        {
+          "texte": "Process",
+          "href": "../rendus/process.html",
+          "cible": null,
+          "l": 64,
+          "h": 48
+        },
+        {
+          "texte": "Réinitialiser la démonstration",
+          "href": null,
+          "cible": null,
+          "l": 198,
+          "h": 48
+        }
+      ]
+    },
+    {
+      "essai": "pied, tablette paysage au doigt : cibles de 56 px au moins, 16 px entre deux liens",
+      "resultat": "réussi",
+      "constat": {
+        "liens": [
+          {
+            "texte": "Audit",
+            "href": "../rendus/audit.html",
+            "cible": null,
+            "l": 56,
+            "h": 56
+          },
+          {
+            "texte": "Process",
+            "href": "../rendus/process.html",
+            "cible": null,
+            "l": 71,
+            "h": 56
+          },
+          {
+            "texte": "Réinitialiser la démonstration",
+            "href": null,
+            "cible": null,
+            "l": 224,
+            "h": 56
+          }
+        ],
+        "ecarts": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "essai": "pied, tablette portrait au doigt : cibles de 56 px au moins, 16 px entre deux liens",
+      "resultat": "réussi",
+      "constat": {
+        "liens": [
+          {
+            "texte": "Audit",
+            "href": "../rendus/audit.html",
+            "cible": null,
+            "l": 56,
+            "h": 56
+          },
+          {
+            "texte": "Process",
+            "href": "../rendus/process.html",
+            "cible": null,
+            "l": 71,
+            "h": 56
+          },
+          {
+            "texte": "Réinitialiser la démonstration",
+            "href": null,
+            "cible": null,
+            "l": 224,
+            "h": 56
+          }
+        ],
+        "ecarts": [
+          16,
+          16
+        ]
+      }
+    },
+    {
       "essai": "logo : texte de remplacement « SNCF Groupe »",
       "resultat": "réussi",
       "constat": null
@@ -1718,6 +1811,18 @@
       "l": 450
     },
     {
+      "texte": "Audit",
+      "parcours": false,
+      "h": 48,
+      "l": 51
+    },
+    {
+      "texte": "Process",
+      "parcours": false,
+      "h": 48,
+      "l": 64
+    },
+    {
       "texte": "Réinitialiser la démonstrati",
       "parcours": false,
       "h": 48,
@@ -1862,6 +1967,18 @@
       "parcours": false,
       "h": 56,
       "l": 450
+    },
+    {
+      "texte": "Audit",
+      "parcours": false,
+      "h": 56,
+      "l": 56
+    },
+    {
+      "texte": "Process",
+      "parcours": false,
+      "h": 56,
+      "l": 71
     },
     {
       "texte": "Réinitialiser la démonstrati",
