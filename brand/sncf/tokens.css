@@ -2,9 +2,11 @@
    Tokens de la marque SNCF, déclinaison « SNCF Groupe »
    Agent 2a, 12/12/2026.
 
-   ÉTAT : provisoire. Le référentiel n'est pas encore validé par Alexis ;
-   ce fichier sert à la page de test (page-test.html) qui doit permettre
-   de juger la charte à l'œil.
+   ÉTAT : validé. Référentiel validé par Alexis le 12/12/2026 sur la
+   déclinaison WCS « SNCF Groupe » (« Gardons les valeurs WCS alors,
+   cloturons le point. »). Une seule déclinaison active ici.
+   Le relevé RLE, non retenu, est conservé à part comme preuve
+   (rle-non-retenu.css) et ne doit jamais être lié depuis la page refondue.
 
    Source unique des valeurs : design system WCS (Web Components SNCF),
    https://github.com/SNCFdevelopers/wcs, branche develop, v7.8.0, licence MIT,
@@ -204,8 +206,8 @@
   --couleur-succes-icone: var(--ref-couleur-vert-600);                  /* surface.success.default */
   --couleur-information-icone: var(--ref-couleur-bleu-700);             /* surface.information.default */
 
-  /* Titres, bandeau, pied de page, boutons : rôles groupés pour que la couleur
-     principale se change en un seul bloc (voir plus bas, [data-accent="rle"]). */
+  /* Titres, bandeau, pied de page, boutons : rôles groupés par composant,
+     chacun pointant vers la valeur WCS que le composant utilise. */
   --couleur-titre: var(--ref-couleur-neutral-800);               /* text.primary « heading » */
   --couleur-bandeau-fond: var(--ref-couleur-bleu-700);           /* surface.brand */
   --couleur-bandeau-titre: var(--ref-couleur-neutral-0);         /* text.inverse */

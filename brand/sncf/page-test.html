@@ -131,19 +131,6 @@
   /* Pied de page */
   .pied { background: var(--couleur-pied-fond); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); color: var(--couleur-pied-texte); }
   .pied strong { color: var(--couleur-pied-titre); }
-  .pied .logos { display: none; gap: var(--espace-2xl); align-items: center; margin-bottom: var(--espace-l); }
-
-  /* Logos : SNCF Groupe (WCS) par défaut ; version RLE : logos du site rle-group.com
-     (sprite /sites/all/assets/prothis/images/css_sprites.6544b5be.png, positions relevées dans son CSS). */
-  .logo-rle, .logo-rle-blanc, .logo-sncf-blanc { display: block; background-image: url("logo/rle-sprites.png"); background-repeat: no-repeat; }
-  .logo-rle { display: none; background-position: -135px -137px; width: 10.125rem; height: 3.75rem; }   /* .bg-logo_header */
-  .logo-rle-blanc { background-position: -141px -10px; width: 10.75rem; height: 4.125rem; }            /* .bg-logo_rle (pied) */
-  .logo-sncf-blanc { background-position: -333px -10px; width: 7.0625rem; height: 5.125rem; }          /* .bg-logo_sncf_groupe (pied) */
-  :root[data-accent="rle"] .logo-sncf { display: none; }
-  :root[data-accent="rle"] .logo-rle { display: block; }
-  :root[data-accent="rle"] .pied .logos { display: flex; }
-  /* RLE ne fournit pas de bouton sans fond sur fond clair : rangée masquée dans la version RLE. */
-  :root[data-accent="rle"] .seulement-wcs { display: none; }
   .version { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); margin-left: var(--espace-l); }
 </style>
 </head>
@@ -152,7 +139,6 @@
 <header class="entete">
   <div class="conteneur">
     <img class="logo-sncf" src="logo/sncf-groupe.svg" alt="SNCF Groupe">
-    <span class="logo-rle" role="img" aria-label="Rail Logistics Europe"></span>
     <nav aria-label="Navigation de démonstration">
       <a href="#boutons">Boutons</a>
       <a href="#cartes">Cartes</a>
@@ -189,7 +175,7 @@
         <div class="etat"><button class="bouton bouton-secondaire force-focus">Annuler</button><span>focus clavier</span></div>
         <div class="etat"><button class="bouton bouton-secondaire" disabled>Annuler</button><span>désactivé</span></div>
       </div>
-      <div class="rangee seulement-wcs" style="margin-top: var(--espace-xl)">
+      <div class="rangee" style="margin-top: var(--espace-xl)">
         <div class="etat"><button class="bouton bouton-sans-fond">Plus tard</button><span>repos</span></div>
         <div class="etat"><button class="bouton bouton-sans-fond force-survol">Plus tard</button><span>survol</span></div>
         <div class="etat"><button class="bouton bouton-sans-fond force-appui">Plus tard</button><span>appui</span></div>
@@ -305,7 +291,6 @@
 
 <footer class="pied">
   <div class="conteneur">
-    <div class="logos"><span class="logo-rle-blanc" role="img" aria-label="Rail Logistics Europe"></span><span class="logo-sncf-blanc" role="img" aria-label="SNCF Groupe"></span></div>
     <p><strong>Exercice fictif, non affilié à SNCF.</strong> Page de test réalisée pour un case de design. Valeurs tirées du design system public WCS (github.com/SNCFdevelopers/wcs, licence MIT), déclinaison « SNCF Groupe ». Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis.</p>
   </div>
 </footer>

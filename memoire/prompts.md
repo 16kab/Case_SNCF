@@ -224,3 +224,9 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > ah, les docs de l'audit, quand je clique sur memoire/ce-qui-na-pas-marche.md, je veux une vraie interface, pas juste une ouverture d'un .md tout moche
 
 *Ce que ça a changé :* décision D-054. Le plan initial servait les fichiers du process tels quels ; ils sont maintenant lus par une page du site, qui garde un lien vers le fichier brut.
+
+### Prompt 22 — un audit qui se comprend en l'ouvrant
+
+> je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit
+
+*Ce que ça a changé :* décision D-055. La page d'audit était exacte mais entièrement en texte ; elle est reprise pour qu'un lecteur qui arrive saisisse l'essentiel d'un coup d'œil. C'est la même exigence que le verbatim 1 des régulateurs, appliquée à notre propre rendu.
