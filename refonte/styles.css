@@ -38,6 +38,11 @@ body {
   color: var(--couleur-texte);
   background: var(--couleur-fond);
   overflow-wrap: break-word;
+  /* La page occupe au moins la fenêtre : le pied reste en bas quand le contenu est court
+     (rapport 2 du Contrôleur, N2). */
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
 }
 
 h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
@@ -222,6 +227,7 @@ button { font: inherit; color: inherit; }
    -------------------------------------------------------------------------- */
 
 .page {
+  flex: 1 0 auto;
   container: page / inline-size;
   padding: var(--espace-l) var(--espace-xl) var(--espace-xl);
 }
@@ -537,7 +543,8 @@ button { font: inherit; color: inherit; }
 
 .ligne-repere { font-weight: var(--graisse-forte); font-variant-numeric: tabular-nums; }
 .ligne-texte { font-weight: var(--graisse-moyenne); }
-.ligne-detail { display: block; font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+/* Le détail peut passer sur deux lignes en tablette : interligne du texte courant (rapport 2 du Contrôleur, N3). */
+.ligne-detail { display: block; font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); line-height: var(--interligne-large); color: var(--couleur-texte-secondaire); }
 .ligne-statut { text-align: end; white-space: nowrap; color: var(--metier-calme-texte); }
 
 .detail {
@@ -552,14 +559,20 @@ button { font: inherit; color: inherit; }
 .detail dd { font-weight: var(--graisse-forte); }
 
 /* Train en retard : contacter le client (décision d'Alexis, D-071).
-   Le bouton à icône est un wcs-button en mode contour, carré, à la taille des cibles (D-058, Z-4) ;
-   le chevron du dépli en est séparé par la marge de la ligne. Pas de décompte, pas de rouge. */
-.ligne-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.ligne-contact > .contact,
-.ligne-contact > .detail { grid-column: 1 / -1; }
-/* Deux cibles sur la même ligne : l'écart entre cibles les sépare (16 px au doigt, D-058 ;
-   rapport 1 du Contrôleur, M1). La ligne rend à droite ce que l'écart lui prend. */
-.ligne-contact > .ligne-bouton { padding-inline-end: var(--espace-s); }
+   Le bouton à icône est un wcs-button en mode contour, carré, à la taille des cibles (D-058, Z-4).
+   Pas de décompte, pas de rouge.
+   La colonne du bouton est réservée sur toutes les lignes de la liste, y compris celles qui n'en ont pas
+   (train annulé) : chevrons et étiquettes restent alignés d'une ligne à l'autre (rapport 2 du Contrôleur, N1).
+   Deux cibles sur la même ligne : l'écart entre cibles les sépare, 16 px au doigt (D-058 ;
+   rapports 1 et 2 du Contrôleur, M1 et N4). La ligne rend à droite ce que l'écart lui prend. */
+.lignes-contact > .ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--metier-ecart-cibles) + var(--metier-cible) + var(--espace-l));
+  align-items: center;
+}
+.lignes-contact > .ligne > .contact,
+.lignes-contact > .ligne > .detail { grid-column: 1 / -1; }
+.lignes-contact .ligne-bouton { padding-inline-end: var(--espace-s); }
 
 .bouton-icone {
   display: inline-grid;

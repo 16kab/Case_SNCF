@@ -329,7 +329,7 @@ function gabaritTrain(s) {
   const boutonContact = aContacter
     ? `<button type="button" class="bouton-icone" data-action="contacter" data-train="${id}" data-cle="contacter-${id}" aria-label="Contacter le client de ${id}" aria-expanded="${contactOuvert || contact?.etat === 'en-cours'}" aria-controls="contact-${id}">${icone('call')}</button>
     ${gabaritContact(s, contact, contactOuvert)}` : '';
-  return `<li class="ligne${aContacter ? ' ligne-contact' : ''}">
+  return `<li class="ligne">
     <button type="button" class="ligne-bouton" data-action="deplier" data-train="${id}" data-cle="deplier-${id}" aria-expanded="${ouvert}" aria-controls="detail-${id}">
       <span class="ligne-repere">${id}</span>
       <span class="ligne-texte">${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}<span class="ligne-detail">${e(client.nom)} · ${horaire}</span>${contacte}</span>

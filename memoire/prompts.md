@@ -313,3 +313,20 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > qu'il fasse La checklist d'unslop et l'audit d'impeccable
 
 Ce que ça a changé : Alexis prend l'option du Contrôleur contre celle du Pilote sur l'écart entre les lignes ; les deux contrôles de surface, que le Contrôleur avait déclarés non faits, sont demandés (D-073).
+
+### 32. 17 h 04 — le bouton rouge retiré, le verdict de l'audit dans ses mots
+
+> t'as indiqué aussi dans les retours de l'audit que le graph était illisible, on sait pas de quoi cva s'agit, ca manque d'info.
+>
+> Globalement dans mes mots, l'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble
+>
+> ok remet le bouton en bleu mais laisse le texte en rouge en dessous
+> ok pour les contacts des trains en retard
+>
+> M2. A
+> 2. A
+> 3. y'a plus vu qu'on enleve le bouton rouge
+> 4. B
+> 5. on ne l'enregistre pas
+
+Ce que ça a changé : le bouton rouge demandé à 16 h 52 est retiré une fois vu à l'écran (D-074) ; l'audit reçoit un verdict d'ensemble écrit par Alexis (D-075).

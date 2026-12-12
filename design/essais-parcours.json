@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 16:56:56",
+  "date": "12/12/2026 17:03:42",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -237,7 +237,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "16 h 56"
+      "constat": "17 h 03"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -448,32 +448,32 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": null,
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         },
         "survol": {
           "texte": "rgb(51, 51, 51)",
           "fond": "rgb(245, 249, 252)",
           "contraste": 11.94,
           "contour": null,
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         },
         "appui": {
           "texte": "rgb(51, 51, 51)",
           "fond": "rgb(234, 242, 249)",
           "contraste": 11.17,
           "contour": null,
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         },
         "focus": {
           "texte": "rgb(51, 51, 51)",
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         }
       }
     },
@@ -670,6 +670,58 @@
       "constat": null
     },
     {
+      "essai": "autres trains : chevrons et étiquettes alignés, avec ou sans bouton téléphone",
+      "resultat": "réussi",
+      "constat": {
+        "lignes": 5,
+        "sans_bouton": 1,
+        "chevrons": [
+          605
+        ],
+        "statuts": [
+          569
+        ]
+      }
+    },
+    {
+      "essai": "le texte du train ne bouge pas quand le parcours s'ouvre (tablette paysage, au doigt)",
+      "resultat": "réussi",
+      "constat": {
+        "avant": 277,
+        "apres": 277
+      }
+    },
+    {
+      "essai": "cibles au doigt, tablette paysage : 16 px au moins entre deux cibles voisines de la page (replis et contact ouverts)",
+      "resultat": "réussi",
+      "constat": {
+        "cibles": 37,
+        "replis_ouverts": 3,
+        "replis_fermes": 0,
+        "panneau_contact": true,
+        "proches": []
+      }
+    },
+    {
+      "essai": "le texte du train ne bouge pas quand le parcours s'ouvre (tablette portrait, au doigt)",
+      "resultat": "réussi",
+      "constat": {
+        "avant": 449,
+        "apres": 449
+      }
+    },
+    {
+      "essai": "cibles au doigt, tablette portrait : 16 px au moins entre deux cibles voisines de la page (replis et contact ouverts)",
+      "resultat": "réussi",
+      "constat": {
+        "cibles": 37,
+        "replis_ouverts": 3,
+        "replis_fermes": 0,
+        "panneau_contact": true,
+        "proches": []
+      }
+    },
+    {
       "essai": "cibles au doigt : 80 px au moins pour le parcours « Prévenir le client »",
       "resultat": "réussi",
       "constat": [
@@ -714,6 +766,29 @@
         ],
         "fenetre": 834
       }
+    },
+    {
+      "essai": "écran 24 pouces à 11 h 48 : pas de bande blanche sous le pied",
+      "resultat": "réussi",
+      "constat": {
+        "bas_du_pied": 1080,
+        "fenetre": 1080,
+        "page": 1080
+      }
+    },
+    {
+      "essai": "écran 24 pouces à 12 h 32 : pas de bande blanche sous le pied",
+      "resultat": "réussi",
+      "constat": {
+        "bas_du_pied": 1080,
+        "fenetre": 1080,
+        "page": 1080
+      }
+    },
+    {
+      "essai": "logo : texte de remplacement « SNCF Groupe »",
+      "resultat": "réussi",
+      "constat": null
     },
     {
       "essai": "aucune erreur dans la console pendant les essais",
@@ -878,32 +953,32 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": null,
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         },
         "survol": {
           "texte": "rgb(51, 51, 51)",
           "fond": "rgb(245, 249, 252)",
           "contraste": 11.94,
           "contour": null,
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         },
         "appui": {
           "texte": "rgb(51, 51, 51)",
           "fond": "rgb(234, 242, 249)",
           "contraste": 11.17,
           "contour": null,
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         },
         "focus": {
           "texte": "rgb(51, 51, 51)",
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 69,
-          "largeur": 612
+          "hauteur": 74,
+          "largeur": 604
         }
       }
     },
@@ -1108,14 +1183,14 @@
     {
       "texte": "LO-40330\n      Angers → Saum",
       "parcours": false,
-      "h": 52,
-      "l": 676
+      "h": 55,
+      "l": 604
     },
     {
       "texte": "LO-40334\n      Saint-Nazaire",
       "parcours": false,
-      "h": 69,
-      "l": 612
+      "h": 74,
+      "l": 604
     },
     {
       "texte": "call",
@@ -1126,8 +1201,8 @@
     {
       "texte": "LO-40350\n      Angers → Nant",
       "parcours": false,
-      "h": 69,
-      "l": 612
+      "h": 74,
+      "l": 604
     },
     {
       "texte": "call",
@@ -1138,8 +1213,8 @@
     {
       "texte": "LO-40341\n      Tours → Le Ma",
       "parcours": false,
-      "h": 69,
-      "l": 612
+      "h": 74,
+      "l": 604
     },
     {
       "texte": "call",
@@ -1150,8 +1225,8 @@
     {
       "texte": "LO-40343\n      Nantes → Le M",
       "parcours": false,
-      "h": 69,
-      "l": 612
+      "h": 74,
+      "l": 604
     },
     {
       "texte": "call",
@@ -1248,14 +1323,14 @@
     {
       "texte": "LO-40330\n      Angers → Saum",
       "parcours": false,
-      "h": 57,
-      "l": 676
+      "h": 82,
+      "l": 588
     },
     {
       "texte": "LO-40334\n      Saint-Nazaire",
       "parcours": false,
-      "h": 76,
-      "l": 604
+      "h": 82,
+      "l": 588
     },
     {
       "texte": "call",
@@ -1266,8 +1341,8 @@
     {
       "texte": "LO-40350\n      Angers → Nant",
       "parcours": false,
-      "h": 76,
-      "l": 604
+      "h": 82,
+      "l": 588
     },
     {
       "texte": "call",
@@ -1278,8 +1353,8 @@
     {
       "texte": "LO-40341\n      Tours → Le Ma",
       "parcours": false,
-      "h": 76,
-      "l": 604
+      "h": 82,
+      "l": 588
     },
     {
       "texte": "call",
@@ -1290,8 +1365,8 @@
     {
       "texte": "LO-40343\n      Nantes → Le M",
       "parcours": false,
-      "h": 76,
-      "l": 604
+      "h": 82,
+      "l": 588
     },
     {
       "texte": "call",

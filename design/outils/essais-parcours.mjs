@@ -322,6 +322,38 @@ try {
   await tactile(true);
   await aller(url('11:48'));
   verifier('tactile simulé : la page voit un pointeur grossier', (await js('matchMedia("(pointer: coarse)").matches')) === true, null);
+  // Rapports 1 et 2 du Contrôleur (M1 option B, N4, N1, m1).
+  const ecartsCibles = () => js(`(() => {
+    const c = [...document.querySelectorAll('#contenu a[href], #contenu button')].filter((el) => el.offsetParent)
+      .map((el) => ({ nom: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 30), r: el.getBoundingClientRect() }));
+    const proches = [];
+    for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+      const a = c[i].r, b = c[j].r;
+      const ecart = Math.round(Math.max(a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom) * 10) / 10;
+      if (ecart < 16) proches.push({ a: c[i].nom, b: c[j].nom, ecart });
+    }
+    return { cibles: c.length, replis_ouverts: document.querySelectorAll('.repli-bouton[aria-expanded="true"]').length, replis_fermes: document.querySelectorAll('.repli-bouton[aria-expanded="false"]').length, panneau_contact: !!document.querySelector('.contact:not([hidden])'), proches };
+  })()`);
+  const ouvrirTout = () => js(`for (let i = 0; i < 12; i++) { const b = document.querySelector('.repli-bouton[aria-expanded="false"]'); if (!b) break; b.click(); } document.querySelector('.bouton-icone')?.click();`);
+  const colonnes = await js(`(() => { const x = (s) => [...new Set([...document.querySelectorAll('#trains ' + s)].map((el) => Math.round(el.getBoundingClientRect().right)))]; return { lignes: document.querySelectorAll('#trains > .ligne').length, sans_bouton: document.querySelectorAll('#trains > .ligne:not(:has(.bouton-icone))').length, chevrons: x('.ligne-bouton > .icone'), statuts: x('.ligne-statut') }; })()`);
+  verifier('autres trains : chevrons et étiquettes alignés, avec ou sans bouton téléphone', colonnes.sans_bouton >= 1 && colonnes.chevrons.length === 1 && colonnes.statuts.length === 1, colonnes);
+  const hautTexte = () => js(`Math.round([...document.querySelectorAll('#arretes .arret')].find((el) => el.textContent.includes('LO-40346')).querySelector('.arret-train').getBoundingClientRect().top + scrollY)`);
+  const hautAvant = await hautTexte();
+  await cliquerTactile(cle('prevenir-LO-40346'));
+  const hautApres = await hautTexte();
+  verifier('le texte du train ne bouge pas quand le parcours s\'ouvre (tablette paysage, au doigt)', hautAvant === hautApres, { avant: hautAvant, apres: hautApres });
+  await ouvrirTout();
+  const prochesPaysage = await ecartsCibles();
+  verifier('cibles au doigt, tablette paysage : 16 px au moins entre deux cibles voisines de la page (replis et contact ouverts)', prochesPaysage.replis_fermes === 0 && prochesPaysage.panneau_contact && prochesPaysage.proches.length === 0, prochesPaysage);
+  await aller(url('11:48'), 834, 1194);
+  const hautAvantPortrait = await hautTexte();
+  await cliquerTactile(cle('prevenir-LO-40346'));
+  const hautApresPortrait = await hautTexte();
+  verifier('le texte du train ne bouge pas quand le parcours s\'ouvre (tablette portrait, au doigt)', hautAvantPortrait === hautApresPortrait, { avant: hautAvantPortrait, apres: hautApresPortrait });
+  await ouvrirTout();
+  const prochesPortrait = await ecartsCibles();
+  verifier('cibles au doigt, tablette portrait : 16 px au moins entre deux cibles voisines de la page (replis et contact ouverts)', prochesPortrait.replis_fermes === 0 && prochesPortrait.panneau_contact && prochesPortrait.proches.length === 0, prochesPortrait);
+  await aller(url('11:48'));
   await cliquerTactile(cle('prevenir-LO-40346'));
   const ciblesDoigt = await relever();
   verifier('cibles au doigt : 80 px au moins pour le parcours « Prévenir le client »', ciblesDoigt.filter((c) => c.parcours).length >= 2 && ciblesDoigt.filter((c) => c.parcours).every((c) => c.h >= 80), ciblesDoigt.filter((c) => c.parcours));
@@ -338,6 +370,14 @@ try {
   verifier('trois trains arrêtés, tablette en paysage : le bloc tient dans le premier écran', trois.trains === 3 && trois.bas_du_bloc <= trois.fenetre, trois);
   await photo('essai-7-trois-trains-arretes-tablette-paysage');
   await tactile(false);
+
+  // Rapport 2 du Contrôleur, N2 : à l'écran 24 pouces, le pied touche le bas de la fenêtre.
+  for (const h of ['11:48', '12:32']) {
+    await aller(url(h), 1920, 1080);
+    const pied = await js('({ bas_du_pied: Math.round(document.querySelector(".pied").getBoundingClientRect().bottom + scrollY), fenetre: innerHeight, page: document.documentElement.scrollHeight })');
+    verifier(`écran 24 pouces à ${h.replace(':', ' h ')} : pas de bande blanche sous le pied`, pied.bas_du_pied >= pied.fenetre && pied.bas_du_pied === pied.page, pied);
+  }
+  verifier('logo : texte de remplacement « SNCF Groupe »', (await js('document.querySelector(".bandeau-logo").alt')) === 'SNCF Groupe', null);
 
   verifier('aucune erreur dans la console pendant les essais', erreursDePage.length === 0, erreursDePage);
   writeFileSync(join(sortie, 'essais-parcours.json'), JSON.stringify({ date: new Date().toLocaleString('fr-FR'), essais, etats: releve, ciblesSouris, ciblesDoigt, troisTrainsArretes: trois }, null, 2));

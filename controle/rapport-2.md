@@ -134,7 +134,7 @@ Il n'y a ni P0 ni nouveau P1. Les P1 déjà connus restent M1 (en correction) et
 4. Bas de page sans légende ; lien d'évitement agrandi.
 5. Recherche de valeurs en dur dans `refonte/` et `design/extensions.css`.
 6. m1 (texte du train qui ne descend plus) et m4 (« SNCF Groupe »).
-7. Trois trains arrêtés dans le premier écran de la tablette, si une heure du scénario les montre.
+7. Trois trains arrêtés dans le premier écran de la tablette. **Aucune heure du scénario ne les montre** : `data.js:97-105` ne superpose jamais plus de deux arrêts (09 h 12 à 12 h 30 avec 11 h 20 à 13 h 10, puis 20 h 00 à 22 h 20 avec 21 h 30 à 22 h 30). Pour le vérifier, il faut ajouter un arrêt dans la copie de la page chargée en mémoire, sans toucher aux fichiers, et le dire comme tel. Sinon, le point reste « non vérifié ».
 
 ## Ce qui n'a pas marché
 
