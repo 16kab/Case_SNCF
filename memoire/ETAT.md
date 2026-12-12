@@ -1,27 +1,28 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 17, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 18, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice en cours. Audit, structure, les deux marques et les zones grises sont validés. La page refondue est construite et en second tour de retouches ; les rendus sont montés.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
+**Phase : exercice en cours. La page refondue est validée par Alexis (D-079, 17 h 17), après deux passages du Contrôleur. Les rendus sont en mise à jour finale ; reste la relecture d'Alexis et la mise en ligne.** Chrono lancé à 14 h 34 le 12/12 (`temps.md`).
 
-À 16 h 45 :
-- 2a et 2b ont terminé : design systems SNCF (D-060) et Artefact 3000 (D-046) validés.
-- 3 a terminé l'audit (D-036, rangs 9 et 10 échangés par D-057) et fait la passe de cohérence sur les `.md` (D-065).
-- 4 a livré la page stylée (16 h 12) et fait deux tours de retouches (D-064 ; D-066, D-068, D-069) ; il met ses textes à jour.
-- 5 a remis son rapport 1 à 16 h 54 ; passage 2 quand la page sera stable.
-- 6 a monté l'audit, la page d'entrée, la page de lecture et le Process (D-054 à D-057, D-062, D-065, D-067).
+À 17 h 18 :
+- 2a et 2b ont terminé : design systems SNCF (D-060) et Artefact 3000 (D-046) validés. 2a a ajouté le rôle de surface inverse (D-072) et aligné les rôles du pied sur `wcs-footer` (D-074).
+- 3 a terminé l'audit, la passe de cohérence (D-065), puis l'ajout du verdict d'Alexis et du graphique (D-075) et la réécriture en langage clair (D-076).
+- 4 a livré la page : deux tours de retouches, délai dépassé (D-070, D-074), contact des trains en retard ou annulés (D-071, D-074), corrections des deux contrôles (D-073). `refonte/` ne bouge plus depuis 17 h 12.
+- 5 a remis `rapport-1.md` et `rapport-2.md` (unslop, impeccable 15 sur 20, mesures sur la page stable : tout ce qui est mesuré tient).
+- 6 met les rendus à jour : audit en langage clair ramené à 2 pages (D-078), captures « après » refaites, Process recompté.
 
 ## Prochaine action
 
-1. À la remise du second tour de l'agent 4 : contrôler les captures, les montrer à Alexis, relancer le Contrôleur.
-2. Corriger les fichiers d'état relevés par la passe de cohérence (`audit/coherence-dossier.md`) ; répartir le reste entre les propriétaires.
-3. Après le rapport du Contrôleur : présenter les constats à Alexis, renvoyer les corrections retenues à l'agent 4.
-4. Avant la mise en ligne : relecture par Alexis des textes des rendus, recomptage des chiffres du Process, accord d'Alexis. Déploiement par la CLI, puis vérifications en ligne (polices, `.md`, `/.claude/skills-provenance.md`).
-5. Signaler à Alexis les moments à capturer à l'écran (D-022).
+1. À la remise de l'agent 6 : vérifier ses trois captures et le nombre de pages du PDF d'audit.
+2. Relecture par Alexis des textes des rendus (liste dans `rendus/RAPPORT.md`) et des entrées 9 à 13 de `ce-qui-na-pas-marche.md`.
+3. Accord explicite d'Alexis pour la mise en ligne, et nom du projet Vercel. La CLI est installée et connectée sur le poste ; le projet n'est pas encore lié.
+4. Déploiement par la CLI depuis la racine, puis vérifications en ligne : polices, pages de lecture des `.md`, `/.claude/skills-provenance.md`, redirection de la racine, en-tête `noindex`.
+5. Heure de fin dans `temps.md`, signal à l'agent 6 si le Process affiche une durée.
+6. Préparer la restitution : 45 minutes dont 10 de modification en direct. Rappeler « Réinitialiser la démonstration » avant de montrer la page.
 
 ## Points ouverts (à trancher par Alexis)
 
@@ -34,11 +35,11 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | O-23 | Tranché : données ajoutées et client du train (D-047, D-049) ; seuils pour le soleil et les gants (D-058). | — |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | Rendus : nouveau Process, page de lecture avec sommaire et fiches. R-19 et filtre tranchés (D-067). À suivre : bilan de l'audit à mettre à jour après D-066 (retard cumulé, ponctualité), texte alternatif de l'image « après », mention « version en cours », rapports du Contrôleur, captures des échanges, recomptage final, relecture par Alexis des textes reformulés. | — |
-| O-31 | **Contrôle, rapport 1** (`controle/rapport-1.md`). À trancher : M1, l'écart de 16 px entre cibles vaut-il pour tout ou pour les seuls boutons d'action ; M2, le 7:1 vise-t-il le train, l'échéance et le bouton seulement ; corrections m1 (texte qui descend de 85 px) et m4 (logo « SNCF Groupe ») à renvoyer à l'agent 4. Non fait par le Contrôleur : unslop, impeccable audit, clavier, lecteurs d'écran. | M1 : écart pour les boutons d'action, lignes de liste contiguës ; M2 : oui, l'écrire ; m1 et m4 : corriger |
+| O-28 | **Rendus : mise à jour finale en cours chez l'agent 6** (signal envoyé à 17 h 17). Audit en langage clair, verdict d'Alexis en tête, cartes 7 à 12 avec constat seul (D-075 à D-078). À vérifier à sa remise : PDF d'audit à 2 pages, captures « après », chiffres du Process (79 décisions dont 9 du Pilote, 35 prompts, 13 entrées de « ce qui n'a pas marché »). Puis relecture des textes par Alexis. |
+| O-31 | **Contrôle : clos.** Rapport 1 tranché (D-073 : M1 option B, m1, m4 ; D-074 : M2 option A ; D-072 : m5). Rapport 2 : unslop et impeccable faits, corrections N1 à N4 appliquées, mesures sur la page stable conformes. Non fait : trois trains arrêtés au premier écran, parcours de contact en portrait, lecteur d'écran réel. |
 | O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur. Corrigés par le Pilote, l'Auditeur, 2a, 2b et l'agent 6 ; en cours chez l'agent 4. « UX/AI Designer » partout (D-070) ; les effets de survol non montés restent non montés. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
-| O-26 | Second tour validé (D-070). **Dernier passage en cours chez l'agent 4** : bouton rouge et mention « Délai dépassé » ; légende retirée ; lien d'évitement agrandi ; icône de contact du client sur les trains en retard, puis mention « contacté » (D-071). Question posée à Alexis : les trains annulés aussi ? Contrôleur en cours, prévenu des trois changements. | Trains en retard seulement, comme il l'a dit |
+| O-26 | **Page : validée par Alexis à 17 h 17 (D-079).** Restent non vérifiés : vraie tablette, soleil, gants, lecteur d'écran, ouverture réelle du téléphone et du mail. Écarts assumés : légende retirée (le problème 6 n'a plus de réponse à l'écran sur les définitions), « Délai dépassé » à 5,96:1. |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025). Pas de confirmation explicite d'Alexis ; il a depuis validé le plan du site (D-055) et la page de lecture (D-054), qui en dépendent. La question lui sera reposée avec la demande de mise en ligne. | Oui |
 | O-17 | Clos : la séparation entre la marque (`brand/`) et les extensions de l'outil métier (`design/extensions.css`) est en place ; Alexis a validé le design system SNCF (D-060) et les zones grises (D-058) sur cette base. | — |
 
