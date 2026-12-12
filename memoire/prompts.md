@@ -348,3 +348,11 @@ Ce que ça a changé : la page d'audit était écrite par des agents pour des ag
 > les incidents, comment ils sont remontés ? parce qu'ils ont des noms mais j'ai pas moyen de rentrer ca
 
 Ce que ça a changé : une consigne du Pilote (réserver une place vide sur la ligne sans bouton) est jugée bizarre par Alexis et retirée ; la question sur les incidents montre une hypothèse que personne n'avait écrite.
+
+### 35. 17 h 17 — la page est validée
+
+> incidents : page de lecture, cartes 7 à 12 : constat seul
+
+> ok page validée, mets à jour les rendus
+
+Ce que ça a changé : fin des retouches de la page (D-077, D-079) ; le travail passe aux rendus et à la mise en ligne.

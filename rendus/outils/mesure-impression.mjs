@@ -32,10 +32,16 @@ for (let essai = 0; essai < 5; essai++) {
   if (n && !n.errorText) break;
 }
 await new Promise(r => setTimeout(r, 2500));
-const expr = `JSON.stringify([...document.querySelectorAll('main > .section, main > section, footer')].map(e => {
-  const r = e.getBoundingClientRect();
-  return { bloc: (e.querySelector('h1,h2')?.textContent || e.tagName).trim().slice(0, 50), hauteur: Math.round(r.height) };
-}))`;
+// En-tête compté avec la première section, pied avec la dernière : marges comprises (écart entre le haut de l'un et le bas de l'autre).
+const expr = `(() => {
+  const s = [...document.querySelectorAll('main > section')];
+  const h = document.querySelector('body > header'), f = document.querySelector('body > footer');
+  return JSON.stringify(s.map((e, i) => {
+    const haut = (i === 0 && h ? h : e).getBoundingClientRect().top;
+    const bas = (i === s.length - 1 && f ? f : e).getBoundingClientRect().bottom;
+    return { bloc: (e.querySelector('h1,h2')?.textContent || e.tagName).trim().slice(0, 50) + (i === 0 ? ' (+ en-tête)' : '') + (i === s.length - 1 ? ' (+ pied)' : ''), hauteur: Math.round(bas - haut) };
+  }));
+})()`;
 const res = await cmd('Runtime.evaluate', { expression: expr, returnByValue: true });
 for (const b of JSON.parse(res.result.value)) {
   console.log(`${String(b.hauteur).padStart(5)} px  (${Math.round(100 * b.hauteur / HAUTEUR_PAGE)} % d'une page)  ${b.bloc}`);
