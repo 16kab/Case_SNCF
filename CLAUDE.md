@@ -1,6 +1,6 @@
 # Case design Artefact 3000 — refonte du Tableau de marche (SNCF fret)
 
-Case d'entretien UX/AI Designer. Alexis doit auditer un prototype généré par IA, refondre sa page d'accueil dans l'identité SNCF et justifier chaque choix. Le jury regarde autant la façon de diriger l'outil que le résultat. Ce fichier et tout ce dossier font partie du rendu : ils seront lus.
+Case d'entretien Product Designer, poste visé : UX/AI Designer. Alexis doit auditer un prototype généré par IA, refondre sa page d'accueil dans l'identité SNCF et justifier chaque choix. Le jury regarde autant la façon de diriger l'outil que le résultat. Ce fichier et tout ce dossier font partie du rendu : ils seront lus.
 
 - Brief complet : `case/brief.md`. Prototype à refondre : `case/prototype/` (lecture seule).
 - État du projet, décisions, journal : `memoire/`. Commencer chaque session par `memoire/ETAT.md`.
