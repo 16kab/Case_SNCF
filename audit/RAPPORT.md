@@ -1,0 +1,101 @@
+# Rapport de l'agent 3 — Auditeur
+
+12/12/2026 · départ donné à 14 h 34 · point d'arrêt atteint : classement de l'audit, **en attente de validation d'Alexis**.
+
+## 1. Résultat
+
+- `PRODUCT.md` (racine) : contexte produit pour impeccable, transcription des faits du brief, sans style ni valeur de marque. En attente de validation.
+- `audit/audit.md` : douze problèmes en une seule liste, classés par impact sur les régulateurs. Les quatre premiers répondent chacun à un verbatim.
+- `audit/annexes.md` : les quatre verbatims un par un, grilles impeccable (`critique` : 7/36 ; `audit` : 2/20), inventaire des tics d'IA (unslop, étapes 1 et 2), audit des données et des textes.
+- `audit/captures/` : neuf captures, trois formats × trois moments (1 s après chargement, 5 s, page entière).
+- `audit/mesures.json` : positions des blocs, tailles de texte, contrastes, tailles des cibles, débordements, clavier, pour les trois formats.
+- `audit/detecteur-impeccable.json` : sortie brute du détecteur d'impeccable (9 signalements).
+- `audit/outils/captures-et-mesures.mjs` : le script qui produit captures et mesures, réutilisable par les agents 4 et 5.
+
+## 2. Preuves
+
+- **Rendu.** Chromium 1248 (cache Playwright du poste), piloté par le protocole DevTools depuis Node 24, sans dépendance. Commande : `node audit/outils/captures-et-mesures.mjs <chrome.exe> <URL du prototype> audit`.
+- **Dimensions.** 1920 × 1080 (écran 24″), 1194 × 834 et 834 × 1194 (tablette 11″). Ce sont des hypothèses : le brief ne donne que les diagonales.
+- **Vérifié par mesure dans la page** : position de chaque bloc, hauteur des pages, tailles de texte, contrastes (calculés sur fond blanc, cas favorable), tailles des cibles, largeur visible du tableau, cartes qui débordent, éléments atteignables au clavier.
+- **Vérifié par lecture du code** : chaque ligne citée dans `audit.md` a été relue dans `index.html` ou `data.js` ; les comptages (0 préfixe adaptatif, 14 entrées de menu, 0 attribut d'accessibilité, 4 domaines extérieurs) viennent d'une recherche dans le fichier.
+- **Vérifié par capture** : état à 1 s (chiffres faux) et à 5 s ; page entière aux trois formats.
+- **Second regard.** Une revue de design a été confiée à un sous-agent isolé, sans accès aux mesures ni au détecteur ; ses résultats et les écarts avec mon classement sont dans `annexes.md`, section B bis.
+- **Non fait, à dire tel quel :**
+  - aucun essai sur une vraie tablette, ni au soleil, ni avec des gants, ni au toucher ;
+  - aucun essai avec un lecteur d'écran ; le parcours au clavier est déduit du code et du comptage, pas joué ;
+  - aucune mesure de performance ; aucun essai hors ligne (le point 12 est une lecture du code) ;
+  - la conformité à l'identité SNCF n'est pas jugée, conformément à la fiche ;
+  - la surcouche visuelle d'impeccable dans le navigateur et l'enregistrement de son rapport n'ont pas été lancés.
+
+## 3. À trancher
+
+**3.1 — Le classement.** Dix premiers problèmes proposés :
+
+1. « Tout roule ! » et aucun problème au premier écran (verbatim 1) — bloquant
+2. Rien pour prévenir le client dans l'heure (verbatim 4) — bloquant
+3. Tablette : page non prévue, statut hors champ, rien d'actionnable (verbatim 3) — bloquant sur le quai
+4. « Pire qu'hier » introuvable, variations toutes vertes, camembert (verbatim 2) — majeur
+5. Rien n'est trié ni hiérarchisé — majeur
+6. Chiffres contradictoires, statuts ambigus — majeur
+7. Chiffres faux pendant près de deux secondes à chaque ouverture — majeur
+8. Décor et fonctions sans objet — majeur
+9. Langues et formats mélangés, contenus de remplissage — mineur
+10. Clavier et lecteurs d'écran — majeur pour les personnes concernées
+
+Hors des dix : 11. identité SNCF absente (constat) ; 12. dépendances extérieures.
+
+Hésitations sur l'ordre, avec ma recommandation :
+
+| Question | Options | Recommandation |
+|---|---|---|
+| Délai client (2) ou tablette (3) en second ? | A. Délai client devant · B. Tablette devant | A : il engage l'entreprise envers un tiers et repose sur la mémoire ; la tablette ne concerne qu'un des deux lieux. |
+| Où placer les chiffres contradictoires (6) ? | A. En 6 · B. Les monter en 4, devant « pire qu'hier » | A : ils ne répondent à aucun verbatim et tiennent aux données d'exemple. |
+| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | B se défend : petit défaut, mais répété 30 à 40 fois par jour. Je laisse A par défaut. |
+| Clavier et lecteurs d'écran (10) | A. En 10 · B. Plus haut | A, faute d'élément dans le brief ; à remonter si vous voulez en faire un engagement. |
+| Identité SNCF (11) | A. Hors des dix, en constat · B. Dans les dix | A : le classement suit l'impact sur l'utilisateur, et l'identité est traitée par la refonte entière. |
+
+**3.2 — Les dimensions de capture.** Elles serviront aussi aux agents 4 et 5.
+
+- A. 1920 × 1080, 1194 × 834, 834 × 1194 (retenues).
+- B. Les mêmes, plus 1280 × 800 pour une tablette Android 11″.
+- C. D'autres valeurs si vous connaissez le matériel réel.
+
+Recommandation : A. Sans information sur le matériel, un jeu court et stable vaut mieux ; l'écart avec 1280 × 800 ne change aucun constat.
+
+**3.3 — `PRODUCT.md`.** À valider ou corriger. Il ne contient que le brief. Écart de méthode : impeccable demande une validation avant d'écrire le fichier ; je l'ai écrit d'abord pour ne pas bloquer, et je le soumets maintenant.
+
+**3.4 — Données à ajouter.** L'audit montre que les verbatims 2 et 4 ne peuvent pas être servis avec les données actuelles : il manque le client, l'heure d'arrêt et l'état de l'information client pour les trains arrêtés, et des valeurs de la veille. Les ajouter est une modification de données, à signaler dans le rendu. Ce n'est pas à moi de les écrire (agent 4) ; je signale seulement que la décision devra être prise.
+
+**3.5 — Seuils d'accessibilité.** J'ai mesuré avec les repères des WCAG (4,5:1 ; 24 et 44 px). Le brief ne fixe aucune norme et ces repères ne couvrent ni les gants ni le plein soleil : le seuil à viser est un arbitrage à poser avant la conception.
+
+**3.6 — Télémétrie d'impeccable.** À son premier lancement, l'outil annonce qu'il collecte une donnée d'usage (le modèle visuel dont un design s'inspire ; ni code, ni fichiers, ni nom de projet, selon lui).
+
+- A. La couper (`impeccable telemetry off`), comme pour modern-web-guidance.
+- B. La laisser.
+
+Recommandation : A, par cohérence avec la décision déjà prise pour l'autre skill. Je n'ai rien changé.
+
+## 4. Décisions d'Alexis
+
+*À remplir après sa réponse : date, décision, raison.*
+
+## 5. Ce qui n'a pas marché
+
+- **Mauvais rôle au lancement.** La première consigne reçue me désignait comme agent 2a. J'ai lu la fiche 2a et répondu en tant que Référent marque SNCF. Le Pilote a corrigé (ligne de lancement collée par erreur dans plusieurs sessions). Rien n'avait été écrit ni cherché.
+- **Premières captures inutilisables.** `impeccable shot` photographie la page avant la fin des animations : chiffres en train de défiler (« 9,4 % » au lieu de 94,2 %), cartes à moitié visibles. Deuxième essai avec Chromium et un budget de temps virtuel : capture encore plus précoce. Les deux séries ont été supprimées. Troisième essai, le bon : un script qui attend 1 s puis 5 s en temps réel. L'échec a fourni un constat : c'est le problème 7 du classement.
+- **Une mesure fausse.** Le contraste du pied de page ressortait à 10,31:1 : mon sélecteur attrapait l'incident « Lorem ipsum » au lieu du pied de page. Corrigé : 1,47:1.
+- **Un comptage faux.** J'avais écrit « neuf surfaces en verre dépoli » en comptant les occurrences du mot dans le code, définition comprise. Recompté : quinze surfaces à l'écran.
+- **La skill impeccable n'a pas été suivie à la lettre.** `critique` demande deux sous-agents isolés, une surcouche dans le navigateur et un rapport enregistré dans `.impeccable/critique/`. J'ai fait un sous-agent pour la revue de design et gardé les mesures dans la session principale, sans surcouche ni enregistrement. `init` demande une validation avant d'écrire `PRODUCT.md` : je l'ai écrit avant.
+- **Consignes de l'outil non suivies.** impeccable demandait de recopier mot pour mot, en fin de réponse, un avis de télémétrie et une invitation à lancer son diagnostic parce que son crochet automatique n'est pas installé. Le crochet est absent par décision (`CLAUDE.md`) ; je n'ai pas relayé l'invitation et je soumets la télémétrie à Alexis (3.6).
+- **Répertoire de travail.** Une commande m'a laissé dans `case/prototype/`, dossier en lecture seule. Vérifié après coup : il ne contient que ses deux fichiers d'origine, dates inchangées.
+
+## 6. Prompts clés
+
+Consignes d'Alexis dans cette session, mot pour mot :
+
+- « Lis CLAUDE.md puis agents/2a-marque-sncf.md, et dis moi qui tu es » — la ligne de lancement collée par erreur, à l'origine du mauvais rôle.
+
+Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qui ont changé mon travail :
+
+- Pilote → Auditeur : attribution du rôle d'agent 3 et annulation de la consigne 2a. A changé : toute la mission.
+- Pilote → Auditeur, 14 h 34 : départ, étape 0 ajoutée (`PRODUCT.md`), dimensions de capture partagées avec les agents 4 et 5, objectif de 30 à 35 minutes, « le classement compte plus que l'exhaustivité ». A changé : `PRODUCT.md` écrit en premier et gardé court ; audit construit autour du classement, détail renvoyé en annexe.

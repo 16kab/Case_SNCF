@@ -42,3 +42,10 @@ impeccable range son contexte dans deux fichiers à la racine du projet, un seul
 
 **11. Des heures notées de tête.**
 Pendant la préparation, le Pilote a daté plusieurs entrées de la mémoire sans lire l'horloge. Certaines étaient fausses de vingt à trente minutes. Sans conséquence (le chrono n'était pas lancé), mais un relevé de temps doit être exact. Corrigé au départ : toutes les heures viennent désormais de l'horloge du poste.
+
+## 2026-12-12 — Exercice, étape 1
+
+**12. Ce que les agents ont déclaré eux-mêmes** (détail dans leurs `RAPPORT.md`).
+- Auditeur : deux séries de captures prises trop tôt et supprimées, parce que la page affiche des chiffres faux pendant près de deux secondes à l'ouverture (c'est devenu un problème de l'audit) ; une mesure et un comptage faux, corrigés ; la skill impeccable pas suivie à la lettre (un sous-agent au lieu de deux, `PRODUCT.md` écrit avant validation) ; des consignes de l'outil non relayées (avis de télémétrie, invitation à installer son crochet automatique), soumises à Alexis à la place.
+- Référent SNCF : la page marque du groupe SNCF refuse la lecture automatisée ; premières valeurs rapportées par des sous-agents et non lues sur les fichiers d'origine, reprises ensuite par script sur les fichiers bruts.
+- Référent Artefact 3000 : lecture du code du site refusée par le contrôle des permissions, puis autorisée par Alexis dans sa session ; le site du groupe répond « trop de requêtes ».

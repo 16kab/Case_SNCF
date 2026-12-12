@@ -1,0 +1,860 @@
+{
+  "ecran-24p-1920x1080": {
+    "fenetre": {
+      "largeur": 1920,
+      "hauteur": 1080
+    },
+    "page": {
+      "hauteur": 2130,
+      "largeur": 1920
+    },
+    "langue_declaree": "en",
+    "titre_onglet": "Dashboard - Tableau de Marche",
+    "blocs": [
+      {
+        "nom": "barre latérale",
+        "x": 0,
+        "y": 0,
+        "l": 288,
+        "h": 1080
+      },
+      {
+        "nom": "bandeau « Welcome back »",
+        "x": 320,
+        "y": 108,
+        "l": 1568,
+        "h": 228
+      },
+      {
+        "nom": "cartes d'indicateurs (bloc)",
+        "x": 320,
+        "y": 416,
+        "l": 1568,
+        "h": 368
+      },
+      {
+        "nom": "graphique Activité",
+        "x": 320,
+        "y": 816,
+        "l": 1037,
+        "h": 546
+      },
+      {
+        "nom": "camembert Causes des retards",
+        "x": 1381,
+        "y": 816,
+        "l": 507,
+        "h": 546
+      },
+      {
+        "nom": "tableau Trains du jour",
+        "x": 320,
+        "y": 1394,
+        "l": 1037,
+        "h": 608
+      },
+      {
+        "nom": "ligne du train Bloqué",
+        "x": 344,
+        "y": 1819,
+        "l": 989,
+        "h": 41
+      },
+      {
+        "nom": "liste Derniers incidents",
+        "x": 1381,
+        "y": 1394,
+        "l": 507,
+        "h": 608
+      },
+      {
+        "nom": "incident Critique",
+        "x": 1405,
+        "y": 1458,
+        "l": 459,
+        "h": 64
+      }
+    ],
+    "textes": [
+      {
+        "nom": "libellé d'indicateur",
+        "exemple": "Taux de ponctualité",
+        "taille_px": 14,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "variation d'indicateur",
+        "exemple": "↑ +2.4%",
+        "taille_px": 12,
+        "couleur": "rgb(16, 185, 129)",
+        "fond": "rgb(236, 253, 245)",
+        "contraste": 2.41
+      },
+      {
+        "nom": "en-tête de colonne",
+        "exemple": "ID",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "identifiant de train",
+        "exemple": "LO-40312",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "cellule de tableau",
+        "exemple": "Nantes → Le Mans",
+        "taille_px": 12,
+        "couleur": "rgb(75, 85, 99)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 7.56
+      },
+      {
+        "nom": "pastille En route",
+        "exemple": "En route",
+        "taille_px": 10,
+        "couleur": "rgb(4, 120, 87)",
+        "fond": "rgb(209, 250, 229)",
+        "contraste": 4.84
+      },
+      {
+        "nom": "pastille Retard",
+        "exemple": "Retard",
+        "taille_px": 10,
+        "couleur": "rgb(194, 65, 12)",
+        "fond": "rgb(255, 237, 213)",
+        "contraste": 4.52
+      },
+      {
+        "nom": "pastille Annulé",
+        "exemple": "Annulé",
+        "taille_px": 10,
+        "couleur": "rgb(107, 114, 128)",
+        "fond": "rgb(243, 244, 246)",
+        "contraste": 4.39
+      },
+      {
+        "nom": "pastille Bloqué",
+        "exemple": "Bloqué",
+        "taille_px": 10,
+        "couleur": "rgb(126, 34, 206)",
+        "fond": "rgb(243, 232, 255)",
+        "contraste": 5.92
+      },
+      {
+        "nom": "incident : lieu et heure",
+        "exemple": "Savenay · 10:47",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "incident : statut",
+        "exemple": "Ouvert",
+        "taille_px": 10,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "lien Voir plus",
+        "exemple": "Voir plus →",
+        "taille_px": 12,
+        "couleur": "rgb(168, 85, 247)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 3.96
+      },
+      {
+        "nom": "sélecteur de période",
+        "exemple": "Aujourd'hui7 jours",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "pied de page",
+        "exemple": "© 2026 RailFlow AI — Lorem ips",
+        "taille_px": 12,
+        "couleur": "rgb(209, 213, 219)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 1.47
+      },
+      {
+        "nom": "placeholder de recherche (couleur du champ)",
+        "exemple": "",
+        "taille_px": 14,
+        "couleur": "rgb(0, 0, 0)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 21
+      },
+      {
+        "nom": "compteur de notifications",
+        "exemple": "99+",
+        "taille_px": 10,
+        "couleur": "rgb(255, 255, 255)",
+        "fond": "rgb(236, 72, 153)",
+        "contraste": 3.53
+      }
+    ],
+    "cibles": [
+      {
+        "nom": "entrée de menu",
+        "x": 24,
+        "y": 104,
+        "l": 240,
+        "h": 44
+      },
+      {
+        "nom": "recherche",
+        "x": 320,
+        "y": 32,
+        "l": 384,
+        "h": 44
+      },
+      {
+        "nom": "cloche",
+        "x": 1724,
+        "y": 32,
+        "l": 44,
+        "h": 44
+      },
+      {
+        "nom": "bouton Exporter",
+        "x": 360,
+        "y": 248,
+        "l": 220,
+        "h": 48
+      },
+      {
+        "nom": "carte d'indicateur",
+        "x": 320,
+        "y": 416,
+        "l": 374,
+        "h": 172
+      },
+      {
+        "nom": "sélecteur de période",
+        "x": 1248,
+        "y": 840,
+        "l": 85,
+        "h": 24
+      },
+      {
+        "nom": "lien Voir plus",
+        "x": 1269,
+        "y": 1422,
+        "l": 65,
+        "h": 16
+      },
+      {
+        "nom": "ligne de tableau",
+        "x": 344,
+        "y": 1491,
+        "l": 989,
+        "h": 41
+      },
+      {
+        "nom": "incident",
+        "x": 1405,
+        "y": 1458,
+        "l": 459,
+        "h": 64
+      }
+    ],
+    "tableau": {
+      "largeur_visible": 989,
+      "largeur_contenu": 989,
+      "colonnes": 11,
+      "lignes": 10
+    },
+    "indicateurs_debordants": 0,
+    "clavier": {
+      "elements_cliquables_sans_focus": 42,
+      "elements_focalisables": 4,
+      "boutons_sans_action": 2
+    },
+    "images_sans_alt": 1,
+    "emojis_dans_la_page": 37
+  },
+  "tablette-11p-paysage-1194x834": {
+    "fenetre": {
+      "largeur": 1194,
+      "hauteur": 834
+    },
+    "page": {
+      "hauteur": 2000,
+      "largeur": 1194
+    },
+    "langue_declaree": "en",
+    "titre_onglet": "Dashboard - Tableau de Marche",
+    "blocs": [
+      {
+        "nom": "barre latérale",
+        "x": 0,
+        "y": 0,
+        "l": 288,
+        "h": 834
+      },
+      {
+        "nom": "bandeau « Welcome back »",
+        "x": 320,
+        "y": 108,
+        "l": 842,
+        "h": 228
+      },
+      {
+        "nom": "cartes d'indicateurs (bloc)",
+        "x": 320,
+        "y": 416,
+        "l": 842,
+        "h": 368
+      },
+      {
+        "nom": "graphique Activité",
+        "x": 320,
+        "y": 816,
+        "l": 553,
+        "h": 304
+      },
+      {
+        "nom": "camembert Causes des retards",
+        "x": 897,
+        "y": 816,
+        "l": 265,
+        "h": 304
+      },
+      {
+        "nom": "tableau Trains du jour",
+        "x": 320,
+        "y": 1152,
+        "l": 553,
+        "h": 720
+      },
+      {
+        "nom": "ligne du train Bloqué",
+        "x": 344,
+        "y": 1705,
+        "l": 901,
+        "h": 57
+      },
+      {
+        "nom": "liste Derniers incidents",
+        "x": 897,
+        "y": 1152,
+        "l": 265,
+        "h": 720
+      },
+      {
+        "nom": "incident Critique",
+        "x": 921,
+        "y": 1216,
+        "l": 217,
+        "h": 80
+      }
+    ],
+    "textes": [
+      {
+        "nom": "libellé d'indicateur",
+        "exemple": "Taux de ponctualité",
+        "taille_px": 14,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "variation d'indicateur",
+        "exemple": "↑ +2.4%",
+        "taille_px": 12,
+        "couleur": "rgb(16, 185, 129)",
+        "fond": "rgb(236, 253, 245)",
+        "contraste": 2.41
+      },
+      {
+        "nom": "en-tête de colonne",
+        "exemple": "ID",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "identifiant de train",
+        "exemple": "LO-40312",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "cellule de tableau",
+        "exemple": "Nantes → Le Mans",
+        "taille_px": 12,
+        "couleur": "rgb(75, 85, 99)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 7.56
+      },
+      {
+        "nom": "pastille En route",
+        "exemple": "En route",
+        "taille_px": 10,
+        "couleur": "rgb(4, 120, 87)",
+        "fond": "rgb(209, 250, 229)",
+        "contraste": 4.84
+      },
+      {
+        "nom": "pastille Retard",
+        "exemple": "Retard",
+        "taille_px": 10,
+        "couleur": "rgb(194, 65, 12)",
+        "fond": "rgb(255, 237, 213)",
+        "contraste": 4.52
+      },
+      {
+        "nom": "pastille Annulé",
+        "exemple": "Annulé",
+        "taille_px": 10,
+        "couleur": "rgb(107, 114, 128)",
+        "fond": "rgb(243, 244, 246)",
+        "contraste": 4.39
+      },
+      {
+        "nom": "pastille Bloqué",
+        "exemple": "Bloqué",
+        "taille_px": 10,
+        "couleur": "rgb(126, 34, 206)",
+        "fond": "rgb(243, 232, 255)",
+        "contraste": 5.92
+      },
+      {
+        "nom": "incident : lieu et heure",
+        "exemple": "Savenay · 10:47",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "incident : statut",
+        "exemple": "Ouvert",
+        "taille_px": 10,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "lien Voir plus",
+        "exemple": "Voir plus →",
+        "taille_px": 12,
+        "couleur": "rgb(168, 85, 247)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 3.96
+      },
+      {
+        "nom": "sélecteur de période",
+        "exemple": "Aujourd'hui7 jours",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "pied de page",
+        "exemple": "© 2026 RailFlow AI — Lorem ips",
+        "taille_px": 12,
+        "couleur": "rgb(209, 213, 219)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 1.47
+      },
+      {
+        "nom": "placeholder de recherche (couleur du champ)",
+        "exemple": "",
+        "taille_px": 14,
+        "couleur": "rgb(0, 0, 0)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 21
+      },
+      {
+        "nom": "compteur de notifications",
+        "exemple": "99+",
+        "taille_px": 10,
+        "couleur": "rgb(255, 255, 255)",
+        "fond": "rgb(236, 72, 153)",
+        "contraste": 3.53
+      }
+    ],
+    "cibles": [
+      {
+        "nom": "entrée de menu",
+        "x": 24,
+        "y": 104,
+        "l": 240,
+        "h": 44
+      },
+      {
+        "nom": "recherche",
+        "x": 320,
+        "y": 32,
+        "l": 384,
+        "h": 44
+      },
+      {
+        "nom": "cloche",
+        "x": 998,
+        "y": 32,
+        "l": 44,
+        "h": 44
+      },
+      {
+        "nom": "bouton Exporter",
+        "x": 360,
+        "y": 248,
+        "l": 220,
+        "h": 48
+      },
+      {
+        "nom": "carte d'indicateur",
+        "x": 320,
+        "y": 416,
+        "l": 193,
+        "h": 172
+      },
+      {
+        "nom": "sélecteur de période",
+        "x": 764,
+        "y": 840,
+        "l": 85,
+        "h": 24
+      },
+      {
+        "nom": "lien Voir plus",
+        "x": 785,
+        "y": 1180,
+        "l": 65,
+        "h": 16
+      },
+      {
+        "nom": "ligne de tableau",
+        "x": 344,
+        "y": 1249,
+        "l": 901,
+        "h": 57
+      },
+      {
+        "nom": "incident",
+        "x": 921,
+        "y": 1216,
+        "l": 217,
+        "h": 80
+      }
+    ],
+    "tableau": {
+      "largeur_visible": 505,
+      "largeur_contenu": 901,
+      "colonnes": 11,
+      "lignes": 10
+    },
+    "indicateurs_debordants": 0,
+    "clavier": {
+      "elements_cliquables_sans_focus": 42,
+      "elements_focalisables": 4,
+      "boutons_sans_action": 2
+    },
+    "images_sans_alt": 1,
+    "emojis_dans_la_page": 37
+  },
+  "tablette-11p-portrait-834x1194": {
+    "fenetre": {
+      "largeur": 834,
+      "hauteur": 1194
+    },
+    "page": {
+      "hauteur": 2476,
+      "largeur": 842
+    },
+    "langue_declaree": "en",
+    "titre_onglet": "Dashboard - Tableau de Marche",
+    "blocs": [
+      {
+        "nom": "barre latérale",
+        "x": 0,
+        "y": 0,
+        "l": 288,
+        "h": 1194
+      },
+      {
+        "nom": "bandeau « Welcome back »",
+        "x": 320,
+        "y": 108,
+        "l": 482,
+        "h": 320
+      },
+      {
+        "nom": "cartes d'indicateurs (bloc)",
+        "x": 320,
+        "y": 508,
+        "l": 482,
+        "h": 480
+      },
+      {
+        "nom": "graphique Activité",
+        "x": 320,
+        "y": 1020,
+        "l": 313,
+        "h": 208
+      },
+      {
+        "nom": "camembert Causes des retards",
+        "x": 657,
+        "y": 1020,
+        "l": 145,
+        "h": 208
+      },
+      {
+        "nom": "tableau Trains du jour",
+        "x": 320,
+        "y": 1260,
+        "l": 313,
+        "h": 1088
+      },
+      {
+        "nom": "ligne du train Bloqué",
+        "x": 344,
+        "y": 1813,
+        "l": 901,
+        "h": 57
+      },
+      {
+        "nom": "liste Derniers incidents",
+        "x": 657,
+        "y": 1260,
+        "l": 145,
+        "h": 1088
+      },
+      {
+        "nom": "incident Critique",
+        "x": 681,
+        "y": 1372,
+        "l": 97,
+        "h": 96
+      }
+    ],
+    "textes": [
+      {
+        "nom": "libellé d'indicateur",
+        "exemple": "Taux de ponctualité",
+        "taille_px": 14,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "variation d'indicateur",
+        "exemple": "↑ +2.4%",
+        "taille_px": 12,
+        "couleur": "rgb(16, 185, 129)",
+        "fond": "rgb(236, 253, 245)",
+        "contraste": 2.41
+      },
+      {
+        "nom": "en-tête de colonne",
+        "exemple": "ID",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "identifiant de train",
+        "exemple": "LO-40312",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "cellule de tableau",
+        "exemple": "Nantes → Le Mans",
+        "taille_px": 12,
+        "couleur": "rgb(75, 85, 99)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 7.56
+      },
+      {
+        "nom": "pastille En route",
+        "exemple": "En route",
+        "taille_px": 10,
+        "couleur": "rgb(4, 120, 87)",
+        "fond": "rgb(209, 250, 229)",
+        "contraste": 4.84
+      },
+      {
+        "nom": "pastille Retard",
+        "exemple": "Retard",
+        "taille_px": 10,
+        "couleur": "rgb(194, 65, 12)",
+        "fond": "rgb(255, 237, 213)",
+        "contraste": 4.52
+      },
+      {
+        "nom": "pastille Annulé",
+        "exemple": "Annulé",
+        "taille_px": 10,
+        "couleur": "rgb(107, 114, 128)",
+        "fond": "rgb(243, 244, 246)",
+        "contraste": 4.39
+      },
+      {
+        "nom": "pastille Bloqué",
+        "exemple": "Bloqué",
+        "taille_px": 10,
+        "couleur": "rgb(126, 34, 206)",
+        "fond": "rgb(243, 232, 255)",
+        "contraste": 5.92
+      },
+      {
+        "nom": "incident : lieu et heure",
+        "exemple": "Savenay · 10:47",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "incident : statut",
+        "exemple": "Ouvert",
+        "taille_px": 10,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "lien Voir plus",
+        "exemple": "Voir plus →",
+        "taille_px": 12,
+        "couleur": "rgb(168, 85, 247)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 3.96
+      },
+      {
+        "nom": "sélecteur de période",
+        "exemple": "Aujourd'hui7 jours",
+        "taille_px": 12,
+        "couleur": "rgb(156, 163, 175)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 2.54
+      },
+      {
+        "nom": "pied de page",
+        "exemple": "© 2026 RailFlow AI — Lorem ips",
+        "taille_px": 12,
+        "couleur": "rgb(209, 213, 219)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 1.47
+      },
+      {
+        "nom": "placeholder de recherche (couleur du champ)",
+        "exemple": "",
+        "taille_px": 14,
+        "couleur": "rgb(0, 0, 0)",
+        "fond": "blanc (hypothèse favorable)",
+        "contraste": 21
+      },
+      {
+        "nom": "compteur de notifications",
+        "exemple": "99+",
+        "taille_px": 10,
+        "couleur": "rgb(255, 255, 255)",
+        "fond": "rgb(236, 72, 153)",
+        "contraste": 3.53
+      }
+    ],
+    "cibles": [
+      {
+        "nom": "entrée de menu",
+        "x": 24,
+        "y": 104,
+        "l": 240,
+        "h": 44
+      },
+      {
+        "nom": "recherche",
+        "x": 320,
+        "y": 32,
+        "l": 338,
+        "h": 44
+      },
+      {
+        "nom": "cloche",
+        "x": 658,
+        "y": 32,
+        "l": 34,
+        "h": 44
+      },
+      {
+        "nom": "bouton Exporter",
+        "x": 360,
+        "y": 316,
+        "l": 196,
+        "h": 72
+      },
+      {
+        "nom": "carte d'indicateur",
+        "x": 320,
+        "y": 508,
+        "l": 103,
+        "h": 228
+      },
+      {
+        "nom": "sélecteur de période",
+        "x": 524,
+        "y": 1044,
+        "l": 85,
+        "h": 24
+      },
+      {
+        "nom": "lien Voir plus",
+        "x": 545,
+        "y": 1288,
+        "l": 65,
+        "h": 16
+      },
+      {
+        "nom": "ligne de tableau",
+        "x": 344,
+        "y": 1357,
+        "l": 901,
+        "h": 57
+      },
+      {
+        "nom": "incident",
+        "x": 681,
+        "y": 1372,
+        "l": 97,
+        "h": 96
+      }
+    ],
+    "tableau": {
+      "largeur_visible": 265,
+      "largeur_contenu": 901,
+      "colonnes": 11,
+      "lignes": 10
+    },
+    "indicateurs_debordants": 6,
+    "clavier": {
+      "elements_cliquables_sans_focus": 42,
+      "elements_focalisables": 4,
+      "boutons_sans_action": 2
+    },
+    "images_sans_alt": 1,
+    "emojis_dans_la_page": 37
+  }
+}
