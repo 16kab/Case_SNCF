@@ -382,3 +382,9 @@ Ce que ça a changé : le site était déjà en ligne par GitHub, sans les polic
 > On a tout finit sinon ?
 
 Ce que ça a changé : le verdict d'ensemble de l'audit dit aussi que le prototype montre trop peu pour un outil de travail (D-082).
+
+### 39. 17 h 44 — après la fin du chrono, une entrée de menu pour le chef de salle
+
+> rajoute un onglet analyse dans les menus pour le chef de salle
+
+Ce que ça a changé : le menu passe à sept entrées (D-083). Le chef de salle est un utilisateur qu'Alexis ajoute, le brief ne le cite pas.

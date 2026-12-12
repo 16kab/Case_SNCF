@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 42, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 44, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -15,6 +15,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 
 ## Prochaine action
 
+0. En cours depuis 17 h 44, hors chrono : entrée « Analyse » dans le menu (D-083), chez l'agent 4 ; puis bilan et captures chez l'agent 6, Process à 83 / 39 / 11, envoi en ligne.
 1. Rien ne bouge sans une demande d'Alexis. Après toute modification : commit, puis envoi par la CLI, puis vérifier en ligne qu'une police répond.
 2. Restitution, à préparer par Alexis avant l'entretien : 45 minutes dont 10 de modification en direct. Avant de montrer la page : « Réinitialiser la démonstration » ; `?heure=11:48` ou `?heure=12:32` pour choisir le moment.
 3. À dire en restitution : les limites ci-dessus ; la légende retirée (le problème 6 n'a plus de réponse à l'écran sur les définitions) ; « Délai dépassé » à 5,96:1 ; le bleu de la marque repose sur le design system WCS seul.
