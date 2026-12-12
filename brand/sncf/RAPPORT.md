@@ -78,6 +78,12 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 - **Python absent** de la machine ; le traitement des JSON s'est fait avec Node.
 - **Documentation WCS illisible sans navigateur** (Storybook) ; on a lu les sources `.mdx` du dépôt à la place.
 - **Bootstrap Métier**, le seul kit SNCF conçu pour les outils métier, est abandonné depuis 2019 et ne donne aucune valeur de couleur.
+- **Page de test, première version : quatre écarts à la marque, tous de mon fait**, relevés par Alexis ou en vérifiant ses deux remarques dans le code des composants WCS :
+  1. **Boutons « inversés » sur le bandeau bleu** (fond blanc, texte bleu), inventés. WCS n'a pas de variante sur fond de marque. Au survol, la règle générale remettait un fond bleu sous un texte bleu : bleu sur bleu, vu par Alexis. Corrigé : boutons retirés du bandeau.
+  2. **Bordure latérale épaisse (4 px) sur les alertes**, inventée. `wcs-alert` a un contour de 1 px sur tout le pourtour. Alexis : « fait bcp bcp trop ia ». Corrigé : alerte refaite d'après le composant.
+  3. **Étiquettes pleines aux couleurs des statuts**, inventées. `wcs-badge` n'a que le bleu de marque et le bleu clair. Corrigé.
+  4. **Bouton contour à 2 px et grand bouton à 56 px.** WCS donne 1 px de contour, et les tailles de bouton s, m et l (32, 40 et 48 px). Corrigé.
+  - Cause : j'ai écrit la page à partir des tokens seuls, sans lire le code des composants, et j'ai comblé de réflexe. C'est la même erreur que le témoin des réflexes, au niveau des composants.
 - **Niveau 3 presque vide** : groupe-sncf.com, sncf-voyageurs.com et sncf-connect.com (DataDome), sncf-reseau.com (Cloudflare) et hexafret.com (AWS) refusent tous la lecture automatisée. Nous n'avons rien contourné. Seul rle-group.com a été lu : il partage avec WCS la police Avenir et le rayon de 10 px, mais pas les couleurs (vert `#00894f`, statuts Bootstrap par défaut).
 - **Pas de Chrome ni d'Edge installés** : les captures de contrôle ont été faites avec le Chromium de Playwright déjà présent sur le poste. Il a affiché une erreur de bac à sable (sandbox), sans effet sur la capture.
 - **Modèle** : la session a démarré sur Fable 5.2 au lieu d'Opus 5.5 prévu par la fiche ; l'écart a été signalé, et Alexis a basculé sur Opus 5.5 avant le départ. Aucune recherche n'avait été faite avant la bascule.

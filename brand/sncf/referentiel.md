@@ -110,6 +110,35 @@ Méthode : formule de contraste WCAG 2.x (luminance relative sRGB), calculée pa
 
 Deux couleurs de statut de la marque ne passent pas seules sur fond blanc : le vert succès en texte et l'ambre en bordure. Voir `zones-grises.md`.
 
+### Contrastes des composants, par état (mesurés le 12/12/2026)
+
+**Boutons**, d'après `wcs-button`. Trois modes seulement, `plain`, `stroked` et `clear` (`src/components/button/button-interface.ts`), et **aucune variante sur fond de marque**. Contour de focus : `border.focus.base` `#002d51`, 2 px.
+
+| Mode | Repos | Survol | Appui | Focus (contour / page) | Désactivé |
+|---|---|---|---|---|---|
+| plein : blanc sur `#003865` / `#002d51` / `#001d33` | 11,98:1 | 14,05:1 | 17,16:1 | 14,05:1 | `#b9b9b9` sur `#f2f2f2` : 1,75:1 |
+| contour : `#003865` / `#002d51` / `#001d33` sur blanc / `#f5f9fc` / `#eaf2f9` | 11,98:1 (bordure : 11,98:1) | 13,28:1 | 15,17:1 | 14,05:1 | `#b9b9b9` sur blanc : 1,96:1 |
+| sans fond : mêmes couleurs que contour, sans bordure | 11,98:1 | 13,28:1 | 15,17:1 | 14,05:1 | 1,96:1 |
+
+Les états désactivés sont sous 3:1. Les WCAG exemptent les composants inactifs ; c'est la valeur de la marque.
+
+**Alertes**, d'après `wcs-alert` (`src/components/alert/alert.scss`) :
+- fond `surface.<statut>.lighter` (le plus clair, `lightest`, pour critique) ;
+- contour de 1 px en `border.<statut>` sur tout le pourtour, rayon `base` ;
+- icône Material (`error`, `warning`, `check_circle`, `info`) en `surface.<statut>.default` ;
+- titre en `text.primary`, graisse heavy ; sous-titre en `text.secondary`, 14 px.
+
+| Statut | Fond | Titre `#333333` | Sous-titre `#4d4f53` | Icône |
+|---|---|---|---|---|
+| critique | `#fcf3f3` | 11,58:1 | 7,52:1 | `#c80e0e` : 5,46:1 |
+| avertissement | `#fcf5e1` | 11,60:1 | 7,54:1 | `#daaa00` : **1,98:1, insuffisant** |
+| succès | `#e8f6f2` | 11,37:1 | 7,38:1 | `#008566` : 4,16:1 |
+| information | `#eaf2f9` | 11,17:1 | 7,26:1 | `#003865` : 10,59:1 |
+
+**Badges**, d'après `wcs-badge` : deux couleurs seulement, aucune de statut.
+- Défaut : blanc sur `#003865`, 11,98:1.
+- « lighter » : `#333333` sur `#eaf2f9`, 11,17:1.
+
 ---
 
 ## 2. Typographie

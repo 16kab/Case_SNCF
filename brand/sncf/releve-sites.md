@@ -109,3 +109,107 @@ Pistes possibles (non tentées, hors mandat de ce relevé, à trancher par Alexi
 - RLE diverge sur tout le reste : aucune couleur WCS hors du blanc. Marque en vert (`#005b35`, `#00894f`), texte `#212529` / `#000`, statuts de framework (`--bs-danger #dc3545`, `--bs-warning #ffc107`, `--bs-success #198754`, `--bs-info #0dcaf0`).
 - Aucune variable WCS ni SNCF sur RLE : uniquement des variables `--bs-*` ; les couleurs du thème sont écrites en dur.
 - Sur les sites portés par la marque SNCF Groupe, Réseau et Voyageurs, aucune valeur WCS n'a pu être confirmée ni infirmée par ce relevé.
+
+---
+
+## Double vérification, 12/12/2026
+
+**Niveau 3 : observation. Même règle que plus haut : rien n'entre dans le référentiel sans validation d'Alexis.**
+
+- Date et heure : 12/12/2026, 15:30 à 15:33 (heure locale du poste ; l'en-tête `Date` de wcs.dev.sncf indique 14:31:52 GMT).
+- Outil : `curl` (User-Agent générique `curl/8 (releve-css)`), une requête par site tiers, arrêt au premier refus ; résolution des variables `var(--…)` par script Node. Aucun navigateur, aucune usurpation, aucun service tiers de contournement.
+- Référence comparée : valeurs WCS « SNCF Groupe » lues par l'agent 2a dans le dépôt github.com/SNCFdevelopers/wcs (branche develop, v7.8.0, `design-tokens/tokens/sncf-groupe-*.json`). Ce relevé ne relit pas le dépôt GitHub.
+
+### A. Sources essayées
+
+| # | Source | URL | Lue ? | Code HTTP / raison | Fichiers lus |
+|---|---|---|---|---|---|
+| 1 | Paquet npm `wcs-core` | https://data.jsdelivr.com/v1/package/npm/wcs-core ; https://registry.npmjs.org/wcs-core ; https://cdn.jsdelivr.net/npm/wcs-core@7.8.1/… | **oui** | 200 partout | `design-tokens/dist/sncf-groupe.css` (48 329 o), `design-tokens/dist/sncf-groupe.json` (327 467 o), `dist/wcs/wcs.css` (5 008 o), `package.json` ; pour comparaison `wcs-core@7.8.0/design-tokens/dist/sncf-groupe.css` |
+| 2 | Documentation WCS (Storybook) | https://wcs.dev.sncf/ puis https://wcs.dev.sncf/iframe.html | **oui** | 200 (`Last-Modified: Tue, 22 Sep 2026 08:28:47 GMT`) | `index.html` (gestionnaire Storybook), `iframe.html` (aperçu), `wcs.css`, `sncf-groupe.css` ; en-tête seul de `avenir-roman.woff` (200, `font/woff`) |
+| 3 | sncf.com | https://www.sncf.com/fr | non | 301 vers `https://www.groupe-sncf.com:443/` (site déjà en 403 DataDome au premier relevé) ; redirection non suivie, conformément à la consigne de ne pas réessayer | aucun |
+| 4 | Recrutement | https://recrutement.sncf.com/fr | non | aucune réponse : le nom d'hôte ne se résout pas (`Could not resolve host`) | aucun |
+| 5 | SNCF Open Data | https://ressources.data.sncf.com/ puis https://ressources.data.sncf.com/pages/accueil/ | **oui** | 302 vers `/pages/accueil/`, puis 200 (352 408 o, titre « Accueil — SNCF Open Data », plateforme Opendatasoft) | `index.html` ; feuille de thème du site https://s3-eu-west-1.amazonaws.com/aws-ec2-eu-1-opendatasoft-staticfileset/datasncf/stylesheet/12.css (15 139 o, `Last-Modified: Mon, 11 Mar 2024`). Les 23 autres feuilles liées sont celles de la plateforme Opendatasoft (`/static/…`, `front-angular.css`) : non analysées |
+| 6 | Digital SNCF | https://www.digital.sncf.com/ | non | connexion réinitialisée (`Recv failure: Connection was reset`), pas de code HTTP | aucun |
+| 7 | Gares & Connexions | https://www.garesetconnexions.sncf/fr | non | **403**, page de défi DataDome (`X-DataDome: protected`, `geo.captcha-delivery.com`), derrière Cloudflare | aucun |
+| 8 | Fondation SNCF | https://www.fondation-sncf.org/ | non | délai de connexion dépassé (21 s), pas de code HTTP | aucun |
+| 9 | TER | https://www.ter.sncf.com/ | non | 301 vers `https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/en-france/ter/` (site à ne pas réessayer) ; redirection non suivie | aucun |
+| 10 | Transilien | https://www.transilien.com/ | non | **403**, `X-DataDome: protected`, derrière Cloudflare | aucun |
+| 11 | SNCF Immobilier | https://www.sncf-immobilier.fr/ | non | le nom d'hôte ne se résout pas | aucun |
+
+Faits sur le paquet npm :
+- Dernière version : **7.8.1**, publiée le **22/09/2026 à 08:49:36 UTC** (registre npm, `time["7.8.1"]`) ; 7.8.0 publiée le 17/09/2026 à 17:47:42 UTC. `dist-tags.latest` = 7.8.1 (registre et jsDelivr).
+- `package.json` : `"description": "Web Components SNCF"`, `"author": "SNCF"`, licence MIT, mainteneur npm `nexyll`. **Le champ `repository` pointe vers `git+https://gitlab.com/SNCF/wcs.git`** (et `homepage` vers https://gitlab.com/SNCF/wcs#readme), pas vers github.com/SNCFdevelopers/wcs.
+- Le fichier `sncf-groupe.css` est **identique octet pour octet** en 7.8.0 et en 7.8.1.
+- Les variables du thème sont déclarées sous le sélecteur `.sncf-groupe { … }` (428 variables de premier niveau), puis surchargées dans des blocs de composants (`.sncf-groupe .wcs-success`, `.wcs-critical`, etc.). Le tableau ci-dessous ne retient que le bloc de premier niveau.
+- Le paquet ne contient **aucun fichier de police Avenir** (seule police distribuée : `dist/collection/assets/fonts/icons/icons.svg`) et `wcs.css` ne déclare aucun `@font-face`.
+
+Faits sur wcs.dev.sncf :
+- Storybook, version non relevée (`STORYBOOK_FRAMEWORK = "web-components-vite"`). L'aperçu `iframe.html` charge `wcs.css`, `sncf-holding.css`, `sncf-voyageurs.css`, `sncf-reseau.css`, `sncf-groupe.css` ; `<body class="sncf-holding">` par défaut.
+- `wcs.css` et `sncf-groupe.css` servis par wcs.dev.sncf sont **identiques octet pour octet** à ceux de `wcs-core@7.8.1` sur npm.
+- `iframe.html` déclare six `@font-face` « Avenir » auto-hébergés : `avenir-lighter.woff` (100), `avenir-book.woff` (300), `avenir-roman.woff` (400), `avenir-medium.woff` (500), `avenir-heavy.woff` (800), `avenir-black.woff` (900). L'interface du gestionnaire Storybook, elle, utilise « Nunito Sans ».
+
+### B. Tableau de recoupement
+
+Variables lues : noms `--wcs-semantic-…` du bloc `.sncf-groupe`, valeur résolue en suivant les `var()` jusqu'à la primitive. « = npm » : fichier identique, donc même valeur.
+
+| Valeur clé | Valeur WCS (dépôt) | wcs-core npm 7.8.1 (`sncf-groupe.css`) | wcs.dev.sncf | SNCF Open Data (ressources.data.sncf.com) | Concorde ? |
+|---|---|---|---|---|---|
+| Primaire | `#003865` | `#003865` : `--wcs-semantic-color-background-action-primary-default` et `--wcs-semantic-color-background-surface-brand` → `--wcs-primitive-color-bleu-700` | = npm | non trouvé (0 occ. thème et HTML ; couleur d'action du site `--links` / `--highlight` = `#0088CE`) | oui (npm, doc) ; non trouvé (Open Data) |
+| Survol | `#002d51` | `#002d51` : `--wcs-semantic-color-background-action-primary-hover` → `bleu-800` | = npm | non trouvé | oui (npm, doc) ; non trouvé (Open Data) |
+| Appui | `#001d33` | `#001d33` : `--wcs-semantic-color-background-action-primary-press` → `bleu-900` | = npm | non trouvé | oui (npm, doc) ; non trouvé (Open Data) |
+| Texte primaire | `#333333` | `#333333` : `--wcs-semantic-color-text-primary` → `neutral-800` | = npm | **trouvé** : thème `:root { --text: #333333; --titles; --section-titles; --header-background; --footer-background }` (18 occ. thème, 30 dans le HTML) | oui (npm, doc, Open Data) |
+| Texte secondaire | `#4d4f53` | `#4d4f53` : `--wcs-semantic-color-text-secondary` → `neutral-700` | = npm | **trouvé** (2 occ.) dans la CSS de page embarquée au HTML : `.usecase-description { color: #4D4F53 }` et un bloc voisin ; absent de la feuille de thème | oui (npm, doc) ; partiellement (Open Data, usage ponctuel) |
+| Texte tertiaire | `#747678` | `#747678` : `--wcs-semantic-color-text-tertiary` → `neutral-600` | = npm | **trouvé** (2 occ.) dans la CSS de page embarquée : `background-color: #747678` (bouton, texte `#FFFFFF`), pas en couleur de texte | oui (npm, doc) ; partiellement (Open Data, autre usage) |
+| Fond `#ffffff` | `#ffffff` | `#ffffff` : `--wcs-semantic-color-background-surface-primary` → `neutral-0` | = npm | trouvé : `--boxes-background`, `--section-titles-background` (16 occ. thème) | oui (npm, doc, Open Data) |
+| Fond `#f4f5f6` | `#f4f5f6` | `#f4f5f6` : `--wcs-semantic-color-background-surface-secondary` → `neutral-100` | = npm | non trouvé (fond de page `--page-background: #F2F2F2`) | oui (npm, doc) ; non trouvé (Open Data) |
+| Bordure `#d7d7d7` | `#d7d7d7` | `#d7d7d7` : `--wcs-semantic-color-border-secondary` → `neutral-300` | = npm | **trouvé** (3 occ. thème) : `.portal-header { border-bottom }`, `.ods-responsive-menu-collapsible__toggle { border-bottom-color }`, `.ods-responsive-menu-placeholder--active { border-bottom }` | oui (npm, doc, Open Data) |
+| Bordure `#747678` | `#747678` | `#747678` : `--wcs-semantic-color-border-primary` → `neutral-600` | = npm | non trouvé en bordure (voir texte tertiaire) | oui (npm, doc) ; non trouvé (Open Data) |
+| Critique | `#c80e0e` | `#c80e0e` : `--wcs-semantic-color-background-action-critical-default`, `--wcs-semantic-color-background-surface-critical-default`, `--wcs-semantic-color-text-critical`, `--wcs-semantic-color-foreground-critical`, `--wcs-semantic-color-border-critical` → `critical-500` | = npm | non trouvé | oui (npm, doc) ; non trouvé (Open Data) |
+| Avertissement | `#daaa00` / texte `#4a412a` | `#daaa00` : `--wcs-semantic-color-background-action-warning-default`, `--wcs-semantic-color-background-surface-warning-default`, `--wcs-semantic-color-border-warning` → `ambre-500` ; `#4a412a` : `--wcs-semantic-color-foreground-warning` et `--wcs-semantic-color-background-action-warning-press` → `ambre-700` | = npm | non trouvés | oui (npm, doc) ; non trouvé (Open Data) |
+| Succès | `#00b388` / `#008566` | `#00b388` : `--wcs-semantic-color-background-action-success-default`, `--wcs-semantic-color-foreground-success`, `--wcs-semantic-color-border-success` → `vert-500` ; `#008566` : `--wcs-semantic-color-background-action-success-hover`, `--wcs-semantic-color-background-surface-success-default` → `vert-600` | = npm | non trouvés | oui (npm, doc) ; non trouvé (Open Data) |
+| Information | `#002d51` / `#006aaa` | `#002d51` : `--wcs-semantic-color-foreground-information`, `--wcs-semantic-color-border-information` → `bleu-800` ; `#006aaa` : `--wcs-semantic-color-background-action-information-default` → `bleu-600`. À noter : `--wcs-semantic-color-background-surface-information-default` vaut `#003865` (`bleu-700`) | = npm | non trouvés (le thème contient `#006aa3`, 1 occ., `.ods-catalog-card__keyword:hover { background-color }` : valeur différente de `#006aaa`) | oui (npm, doc) ; non trouvé (Open Data) |
+| Police | « Avenir » + pile Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif | `dist/wcs/wcs.css` : `:root { --wcs-font-sans-serif: Avenir, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" }` et `body { font-weight: 300; font-family: var(--wcs-font-sans-serif) }`. Le thème `sncf-groupe.css` ne contient pas de famille, seulement des graisses commentées « Avenir Roman / Book / Heavy… ». Aucun fichier Avenir dans le paquet | = npm pour la pile ; fichiers Avenir servis par le site (6 `@font-face`, 100 à 900) | **Avenir trouvé** : `body { font-family: 'Avenir', Helvetica, Arial, sans-serif }` ; 3 `@font-face` « Avenir » (`AvenirLTStd-Book` normal, `AvenirLTStd-Roman` 500, `AvenirLTStd-Heavy` bold) hébergés sur le S3 Opendatasoft | oui pour la pile (npm, doc ; npm ajoute trois polices emoji en fin de pile) ; partiellement (Open Data : même famille, pile différente) |
+| Rayon de base | 10px | `--wcs-semantic-border-radius-base: var(--wcs-primitive-size-100)` → `10px` (autres : `none` 0, `full` 99999px) | = npm | non trouvé : `7px` (14 occ. dans le HTML, 7 dans le thème), `4px` (1), `50%`, `borderRadius: "6px"` dans la configuration JSON de la page | oui (npm, doc) ; non (Open Data) |
+
+### C. Conclusion
+
+**Recoupé**
+- Les 15 valeurs couleur clés distinctes (`#003865`, `#002d51`, `#001d33`, `#333333`, `#4d4f53`, `#747678`, `#ffffff`, `#f4f5f6`, `#d7d7d7`, `#c80e0e`, `#daaa00`, `#4a412a`, `#00b388`, `#008566`, `#006aaa`), le rayon de base 10px et la pile de polices commençant par « Avenir » : identiques dans le paquet npm `wcs-core` 7.8.1 (publié par « SNCF », 22/09/2026) et sur https://wcs.dev.sncf (fichiers servis identiques octet pour octet au paquet). Les rôles sémantiques correspondent à ceux du dépôt (primaire, survol, appui, textes, fonds, bordures, statuts).
+- `#333333` (texte), `#ffffff` (fonds de blocs) et `#d7d7d7` (bordures d'en-tête) : présents aussi dans le thème de SNCF Open Data (ressources.data.sncf.com).
+- Famille « Avenir » : chargée et appliquée au `body` sur SNCF Open Data, et servie en six graisses par wcs.dev.sncf.
+
+**Non recoupé**
+- Toutes les valeurs, hors de l'écosystème WCS lui-même : npm et wcs.dev.sncf sont deux canaux de diffusion du même code (fichiers identiques). Ils prouvent ce que WCS publie, pas ce que les sites SNCF servent.
+- `#003865`, `#002d51`, `#001d33` (primaire, survol, appui) : absents de SNCF Open Data, dont la couleur d'action est `#0088CE` ; aucun autre site à la marque lu.
+- `#f4f5f6`, statuts (`#c80e0e`, `#daaa00`, `#4a412a`, `#00b388`, `#008566`, `#002d51`, `#006aaa`) : absents de SNCF Open Data ; aucun autre site lu.
+- `#4d4f53` et `#747678` : présents sur SNCF Open Data seulement en usage ponctuel (2 occurrences chacun dans la CSS d'une page), `#747678` en fond de bouton et non en texte ou bordure.
+- Rayon 10px : SNCF Open Data utilise 7px.
+- Pile de repli complète : SNCF Open Data déclare `'Avenir', Helvetica, Arial, sans-serif`, pas la pile WCS.
+- Correspondance avec le dépôt cité : le paquet npm déclare comme source `gitlab.com/SNCF/wcs`, pas `github.com/SNCFdevelopers/wcs` ; le lien entre les deux dépôts n'a pas été vérifié ici.
+- Sites non lus : sncf.com et ter.sncf.com (redirigent vers groupe-sncf.com et sncf-voyageurs.com, déjà bloqués), garesetconnexions.sncf et transilien.com (403 DataDome), recrutement.sncf.com et sncf-immobilier.fr (nom d'hôte non résolu), digital.sncf.com (connexion réinitialisée), fondation-sncf.org (délai dépassé).
+
+**Ligne finale** : un seul site à la marque SNCF hors WCS a pu être lu, SNCF Open Data (ressources.data.sncf.com, portail hébergé par Opendatasoft, feuille de thème datée du 11/03/2024) ; aucun site principal du groupe (Groupe, Voyageurs, Réseau, Connect, Gares & Connexions, Transilien, TER) n'a pu être lu.
+
+---
+
+## Historique de WCS : y a-t-il un vert « groupe » ? (agent 2a, 12/12/2026, vers 15 h 45)
+
+Question posée après qu'Alexis a vu du vert en couleur principale sur groupe-sncf.com dans son navigateur.
+
+**Méthode.**
+- Lecture par l'API publique de GitLab (gitlab.com/SNCF/wcs, le dépôt où WCS est développé ; GitHub n'en est qu'un miroir) et de GitHub. Lecture seule, aucune authentification.
+- 72 branches listées. Les fichiers de tokens ont été lus sur les branches `develop` (GitLab, 12/11/2026), `v8` et `chore/sync-figma-tokens` (30/11/2026), et `feat/theme/sncf-groupe-burgundy` (12/11/2026). Ils ont été lus aussi sur `master` et `develop` côté GitHub.
+- Historique de `design-tokens/tokens/` sur GitHub : 36 commits, du 23/10/2024 au 16/05/2025.
+
+**Établi.**
+
+| Fait | Source |
+|---|---|
+| Sur toutes les branches lues, la couleur de marque de « sncf-groupe » est `#003865` (bleu). Aucune version de ce thème n'a eu de vert. | fichiers `sncf-groupe-*.json` des 6 branches ; commit de création du thème « groupe » : 16/05/2025 |
+| Le seul thème WCS à couleur principale verte est **« sncf-voyageurs »** : `#065654` (`vert.700`). | toutes branches |
+| Les verts relevés chez RLE (`#005b35`, `#00894f`) n'apparaissent dans **aucun** fichier de tokens WCS, sur aucune branche. | recherche dans les fichiers téléchargés |
+| Un **nouveau thème « sncf-groupe-burgundy »** est en cours : couleur de marque `#612132` (`corail.700`), commit « feat(theme): add sncf-groupe-burgundy theme » du 12/11/2026. La branche n'est pas fusionnée dans `develop`. | branche `feat/theme/sncf-groupe-burgundy` |
+| Sur `chore/sync-figma-tokens` (30/11/2026) : texte principal `#121212` au lieu de `#333333`. Les polices sont nommées : `family-primary` Avenir, `family-secondary` Avenir Next Condensed, `family-alt` Arial. Mention d'un mode sombre dans les messages de commit. Non fusionné. | branche `chore/sync-figma-tokens` |
+| Le paquet npm `wcs-core` 7.8.1 (22/09/2026) et le site wcs.dev.sncf servent exactement les valeurs lues dans le dépôt. | section « Double vérification » ci-dessus |
+
+**Ce que cela ne dit pas.** WCS est le design system des produits numériques SNCF ; il ne dit pas ce que le site institutionnel groupe-sncf.com affiche. Le vert vu par Alexis n'est pas une valeur de WCS « groupe ». Ce peut être la couleur du site, d'une rubrique ou d'une autre identité : c'est **non établi** tant que la page n'a pas été lue.

@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 33, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 35, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -9,10 +9,10 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 **Phase : exercice en cours, fin de l'étape 1 (marques) et début de l'étape 2 (conception).** Chrono lancé à 14 h 34 le 12/12 (`temps.md`). Audit validé à 15 h 10.
 
 En cours :
-- 2a corrige la page d'essai, puis relève les constantes de tous les sites SNCF qui répondent (depuis 15 h 33). Le bleu de la déclinaison « SNCF Groupe » est contredit par le site du groupe, vu en vert par Alexis.
+- 2a a corrigé la page d'essai (trois ajouts de son cru retirés) et relève les constantes des sites SNCF qui répondent. Le bleu de « SNCF Groupe » est contredit par le site du groupe, vu en vert par Alexis.
 - 2b est à son point d'arrêt 3 bis depuis 15 h 27 (Salted, construction du site, design system mis à jour) et attend Alexis (O-27).
 - 3 a terminé : audit validé par Alexis (D-036).
-- 4 reprend la structure (version 2) depuis 15 h 29, après les retours d'Alexis (D-044). Il attend aussi le design system SNCF pour le point 5 et le rendu visuel.
+- 4 a remis la version 2 de la structure à 15 h 33 et attend Alexis : sept nouveaux points et neuf anciens (O-26).
 
 ## Prochaine action
 
@@ -31,7 +31,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | **2b attend** : (1) valider le design system Artefact 3000 (`brand/artefact3000/specimen.html`, rendu vérifié par le Pilote, survols non vérifiés) ; (2) cinq nouveaux ajouts à la convention (`--police-accent`, `--largeur-*`, `--hauteur-entete`, `--duree-*`, `--courbe-*`) ; (3) animations dans les rendus : toutes, survols seulement, aucune ; (4) respecter « réduire les animations » ; (5) manques à traiter avec l'agent 6. | Valider ; accepter les ajouts ; survols seulement, parce que notre audit reproche au prototype une animation d'ouverture qui fait perdre du temps ; respecter la préférence ; laisser l'agent 6 proposer les manques |
-| O-26 | **Structure de la page** : cinq retours d'Alexis appliqués par l'agent 4 (D-044), version 2 en cours. Restent sans réponse : T-1, T-2, T-2a, T-3, T-4 (4a, 4b, 4d, 4e), T-5, T-5a, et le fonctionnement de « client prévenu ». | À revoir sur la version 2 |
+| O-26 | **4 attend** (structure, version 2, `design/RAPPORT.md`). Nouveaux : T-7 formulation de la comparaison ; T-8 client prévenu (décompte seul, décompte et déclaration, ou plus) ; T-9 quatre ou cinq compteurs ; T-6 menu (entrées, disposition) ; T-4a taille du scénario (50, 20 à 25, ou 10 trains) ; T-4f référence « hier » ; T-10 forcer l'heure. Anciens : T-1, T-2, T-2a, T-3, T-4, T-4b, T-4d, T-4e, T-5. | T-7 A ou sa variante de mots ; T-8 B, dit comme hypothèse ; T-9 A ; T-6 bandeau du haut, en revoyant l'aspect des entrées sans page ; T-4a A ; T-4f A ; T-10 A. Deux remarques du Pilote : alléger les compteurs (définitions hors des cartes), et ne pas laisser les entrées « à venir » ressembler à des emplacements vides. |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 
@@ -43,7 +43,7 @@ En cours :
 | 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Corrige la page d'essai, puis relevé élargi des sites et des constantes (depuis 15 h 33) |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | **Point d'arrêt 3 bis atteint à 15 h 27, attend Alexis** |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
-| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Reprend la structure (version 2) depuis 15 h 29 |
+| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | **Version 2 remise à 15 h 33, attend Alexis** ; attend aussi le design system SNCF |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
 | 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Rôle confirmé ; attend le design system Artefact 3000, l’audit et la conception validés |
 
