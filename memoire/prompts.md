@@ -400,4 +400,6 @@ Ce que ça a changé : le menu passe à sept entrées (D-083). Le chef de salle 
 >
 > puis prépare moi le mail suite a ce case en mettant l'url du site et du github
 
-Ce que ça a changé : la durée de l'exercice passe dans les titres des rendus ; l'icône d'onglet vient de la marque, avec sa source (D-085).
+> non pas la peine de rouvrir le chrono pour ça, y'a rien de plus qui a été rajouté dans l'exercice du case, c'est justre pour le rendu, an,nule ca
+
+Ce que ça a changé : la durée de l'exercice passe dans les titres des rendus ; l'icône d'onglet vient de la marque, avec sa source. Le Pilote avait rouvert le chrono de lui-même : Alexis l'annule, la durée reste 3 h 21 (D-085).
