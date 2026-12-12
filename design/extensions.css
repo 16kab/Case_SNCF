@@ -79,12 +79,13 @@
 
   /* ----- En-tête du bloc des trains arrêtés. D-064, Alexis : « pour la rubrique trains arrêtés, je veux un
      bandeau plus foncé, pour vraiment différencier ». D-066, Alexis : « trains arrêtés tu peux le mettre
-     en noir ou gris foncé ? ». Aplat au gris du texte primaire de la marque (text.primary), texte blanc :
-     12,63:1. La marque n'a pas de rôle de surface foncée neutre : c'est un arbitrage de l'outil.
+     en noir ou gris foncé ? ». Aplat à la surface inverse de la marque (background.surface.inverse, le fond
+     de wcs-footer et de l'infobulle sombre de WCS ; rôle ajouté à tokens.css par 2a le 12/12 à 16 h 57),
+     texte blanc : 12,63:1. C'est une valeur de la marque, pas un arbitrage de l'outil.
      Le contour du bloc prend la même couleur. L'en-tête ne porte aucun élément focalisable.
-     Réversible en une ligne : pour revenir au bleu de D-064 (11,98:1), remplacer var(--couleur-texte)
+     Réversible en une ligne : pour revenir au bleu de D-064 (11,98:1), remplacer var(--couleur-surface-inverse)
      par var(--couleur-surface-marque) ci-dessous. ----- */
-  --metier-entete-action-fond: var(--couleur-texte);                  /* D-066 */
+  --metier-entete-action-fond: var(--couleur-surface-inverse);        /* D-066 */
   --metier-entete-action-texte: var(--couleur-texte-inverse);         /* D-064 */
 
   /* ----- Cibles et densité à la souris (Z-4, Z-5) : les tailles de wcs-button et du texte courant. ----- */

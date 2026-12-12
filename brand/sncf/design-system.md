@@ -23,6 +23,7 @@ Non retenu : le relevé du site de Rail Logistics Europe (`rle-non-retenu.css`, 
 | `--couleur-surface-tertiaire` | `#d7d7d7` | surface tertiaire | — |
 | `--couleur-surface-marque` | `#003865` | badge ; dans WCS, aussi le fond de la navigation latérale (`wcs-nav`) et du menu général (`wcs-galactic-menu`) | blanc dessus 11,98:1 |
 | `--couleur-surface-accent-legere` | `#eaf2f9` | surface d'accent, badge clair | — |
+| `--couleur-surface-inverse` | `#333333` | surface sombre (`background.surface.inverse`) : fond du pied de page `wcs-footer`, de l'infobulle sombre, du badge secondaire | blanc dessus 12,63:1 |
 | `--couleur-texte` | `#333333` | titres, étiquettes (`text.primary`) | 12,63:1 |
 | `--couleur-texte-secondaire` | `#4d4f53` | paragraphes (`text.secondary`) | 8,21:1 |
 | `--couleur-texte-tertiaire` | `#747678` | texte d'appoint, indication de champ | 4,56:1, AA de justesse |
@@ -178,6 +179,7 @@ Ce que la marque ne fournit pas pour un outil de régulation. Constats, sans pro
 4. **Contraste en plein soleil.** Aucune règle. L'engagement publié est le AA des WCAG 2.0, sans disposition pour l'extérieur.
 5. **Cibles tactiles avec des gants.** Boutons jusqu'à 48 px (l), composants jusqu'à 56 px (xl). Aucune règle pour un usage ganté.
 6. **Graphiques.** Ni palette de données ni composant de graphique.
-7. **Thème sombre, ton de voix, règles d'usage du logo.** Absents des sources publiques ; les chartes sont réservées aux employés SNCF.
+7. **Focus sur fond sombre ou de marque.** WCS prévoit un contour de focus blanc dans ce cas (`border.focus.base-on-secondary` et `border.focus.alt-on-secondary` = `#ffffff`). Aucun rôle dans `tokens.css` : sans usage tant que l'en-tête reste blanc (D-059).
+8. **Thème sombre, ton de voix, règles d'usage du logo.** Absents des sources publiques ; les chartes sont réservées aux employés SNCF.
 
 Le détail et les options de chaque zone sont dans `zones-grises.md`.

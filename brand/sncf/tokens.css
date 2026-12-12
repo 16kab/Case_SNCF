@@ -173,6 +173,10 @@
   --couleur-surface-tertiaire: var(--ref-couleur-neutral-300);   /* background.surface.tertiary */
   --couleur-surface-marque: var(--ref-couleur-bleu-700);         /* background.surface.brand */
   --couleur-surface-accent-legere: var(--ref-couleur-bleu-200);  /* background.surface.accent.lighter */
+  --couleur-surface-inverse: var(--ref-couleur-neutral-800);     /* background.surface.inverse, « Inverse background for contrast (mostly black) »
+                                                                    (sncf-groupe-semantic.json). Sert dans WCS au fond de wcs-footer, de l'infobulle
+                                                                    sombre (style/tooltip.scss), du badge .wcs-secondary et du voile de wcs-galactic-menu.
+                                                                    Texte dessus : text.inverse (blanc), 12,63:1. */
 
   /* Textes */
   --couleur-texte: var(--ref-couleur-neutral-800);               /* text.primary « heading, label » */

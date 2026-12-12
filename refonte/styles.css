@@ -541,6 +541,54 @@ button { font: inherit; color: inherit; }
 .detail dt { color: var(--couleur-texte-secondaire); }
 .detail dd { font-weight: var(--graisse-forte); }
 
+/* Train en retard : contacter le client (décision d'Alexis, D-071).
+   Le bouton à icône est un wcs-button en mode contour, carré, à la taille des cibles (D-058, Z-4) ;
+   le chevron du dépli en est séparé par la marge de la ligne. Pas de décompte, pas de rouge. */
+.ligne-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.ligne-contact > .contact,
+.ligne-contact > .detail { grid-column: 1 / -1; }
+
+.bouton-icone {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--metier-cible);
+  block-size: var(--metier-cible);
+  margin-inline-end: var(--espace-l);
+  padding: 0;
+  border: var(--bordure-fine) solid var(--couleur-bouton-secondaire-bordure);
+  border-radius: var(--rayon-base);
+  background: transparent;
+  color: var(--couleur-bouton-secondaire-texte);
+  cursor: pointer;
+}
+.bouton-icone:active {
+  background: var(--couleur-bouton-secondaire-fond-appui);
+  color: var(--couleur-bouton-secondaire-texte-appui);
+  border-color: var(--couleur-bouton-secondaire-bordure-appui);
+}
+@media (hover: hover) {
+  .bouton-icone:hover:not(:active) {
+    background: var(--couleur-bouton-secondaire-fond-survol);
+    color: var(--couleur-bouton-secondaire-texte-survol);
+    border-color: var(--couleur-bouton-secondaire-bordure-survol);
+  }
+}
+
+/* Les deux choix, puis la confirmation, s'ouvrent sous la ligne. */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--metier-ecart-cibles);
+  padding: var(--espace-m) var(--espace-l);
+  background: var(--couleur-surface-secondaire);
+}
+.contact > p { flex-basis: 100%; font-weight: var(--graisse-moyenne); }
+
+/* La mention du contact, dans la ligne : une coche et des mots. */
+.ligne-contacte { display: flex; align-items: center; gap: var(--espace-2xs); font-weight: var(--graisse-moyenne); color: var(--metier-succes-texte); }
+.ligne-contacte .icone { font-size: 1.25em; color: var(--metier-succes-icone); }
+
 /* --------------------------------------------------------------------------
    Le reste, replié
    -------------------------------------------------------------------------- */

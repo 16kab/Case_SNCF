@@ -303,3 +303,13 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > dans autres trains à surveiller, rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté
 
 *Ce que ça a changé :* décision D-071. Le contact du client, que le brief ne demande que pour un train arrêté, s'étend aux trains en retard.
+
+### 31. 16 h 58 — réponse au rapport 1 du Contrôleur
+
+> M1 : B
+> Après « Prévenir le client », le texte du train descend d'environ 85 px. Correction en une ligne.
+> Le logo est décrit « SNCF » pour les lecteurs d'écran, au lieu de « SNCF Groupe ». d'accord
+>
+> qu'il fasse La checklist d'unslop et l'audit d'impeccable
+
+Ce que ça a changé : Alexis prend l'option du Contrôleur contre celle du Pilote sur l'écart entre les lignes ; les deux contrôles de surface, que le Contrôleur avait déclarés non faits, sont demandés (D-073).

@@ -74,7 +74,7 @@ Le reste, replié : trains à l'heure en circulation, trains arrivés aujourd'hu
 
 Retours d'Alexis : ajouter le taux de ponctualité et le nombre de trains en circulation ; retirer « Incidents ouverts », qui double le bloc de droite.
 
-| Compteur | Définition, en légende sous les compteurs | Plus, c'est… |
+| Compteur | Définition (affichée en légende jusqu'à D-070 ; depuis, écrite ici et dans `DESIGN.md` seulement) | Plus, c'est… |
 |---|---|---|
 | Trains arrêtés | en ligne, à l'arrêt | une dégradation |
 | Trains en retard | 5 min de retard ou plus au départ, train ni arrivé ni arrêté ; un train attendu, pas encore parti, compte aussi | une dégradation |
@@ -218,7 +218,9 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Action « Prévenir le client », puis téléphone ou mail, avec annulation **[v3]** | V4, V3 ; décision d'Alexis |
 | Tri par urgence, gravité en mots | P5, P9 |
 | Lien entre un incident et les trains qu'il touche | P3 |
-| Définition de chaque compteur et seuil du retard écrits en légende | P6 |
+| ~~Définition de chaque compteur et seuil du retard écrits en légende~~ — retirée de l'écran à la demande d'Alexis (D-070). Les définitions ne sont plus affichées ; elles restent dans ce document (§ 2) et dans `DESIGN.md`. Le problème 6 de l'audit (chiffres ambigus) n'a donc plus de réponse à l'écran sur ce point | P6 |
+| Bouton pour contacter le client d'un train en retard (téléphone ou mail, puis confirmation), et mention « Client contacté à … » sur la ligne **[D-071]** | Demande d'Alexis, 12/12 à 16 h 53 ; même déroulé que V4, sans délai |
+| Bouton rouge et mention « Délai dépassé depuis … » quand l'heure est passée **[D-070]** | V4, V1 ; demande d'Alexis |
 | États vides calculés (« Aucun train arrêté ») | P2 |
 | Réponse écrite quand on appuie sur une entrée de menu sans page **[v3]** | P8 : aucun appui sans réponse, aucun faux lien |
 | Mention « exercice fictif, non affilié à SNCF » | `CLAUDE.md` |
@@ -335,7 +337,7 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 - Le fil de fer est écrit à la main, sans recherche modern-web-guidance : il sera jeté.
 - Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures n'était pas écrit à cette date (il l'est depuis : `refonte/data.js`).
 
-## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprises de 16 h 24 et 16 h 41 comprises)
+## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprises de 16 h 24, 16 h 41 et 16 h 51 comprises)
 
 Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page construite s'en écarte sur les points suivants. Les premiers sont mes choix de construction ; les suivants répondent aux reprises demandées par Alexis (D-064, D-066, D-068, D-069).
 
@@ -343,7 +345,9 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 |---|---|---|---|
 | Questions du § 7 | Cinq questions préparées | Tranchées : points Z-1 à Z-8, validés par Alexis (D-058) | Détail et options écartées dans `RAPPORT.md`, § 3 ; rôles dans `design/extensions.css` |
 | Bandeau | Bandeau avec menu, 77 px en paysage | Bandeau blanc de `wcs-header`, 65 px, logo SNCF Groupe, menu sur le modèle de `wcs-tabs` | Z-8 |
-| Légende des compteurs | Sous les compteurs | En bas de page | Elle se lit une fois ; en haut elle prenait 50 px du premier écran de la tablette |
+| Légende des compteurs | Sous les compteurs | En bas de page, puis retirée de l'écran (D-070) | Alexis, 16 h 51 : « retire Hier : vendredi 11 décembre, à la même heure. […] » |
+| Délai dépassé | Étiquette rouge « Délai dépassé » au-dessus du bouton | Bouton rouge, et dessous, en petit, « Délai dépassé depuis 12 min » ; « Reste … » disparaît dans cet état | Alexis, D-070 : « quand le délai est dépassé, le bouton devient rouge avec une mention délai dépassé en dessosu en petit » |
+| Trains en retard | Ligne dépliable, sans action | Bouton à icône pour contacter le client ; après contact, « Client contacté à 11 h 48 par mail » sur la ligne | Alexis, D-071 : « rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté » |
 | Échéance | « À prévenir avant 12 h 20 · Reste 32 min » | « Reste 32 min », puis « avant 12 h 20 » sur la même ligne | Le temps qui reste se lit d'abord |
 | Texte d'un train arrêté | Train, marchandise, client, arrêt, cause sur cinq à six lignes | Quatre lignes : train et parcours ; étiquette « Arrêté depuis… » et lieu ; client et marchandise ; cause | Faire tenir trois trains arrêtés dans le premier écran de la tablette |
 | Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |
@@ -353,7 +357,7 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 | Ligne d'un train arrêté | Tout le texte à la même taille | Trois niveaux : train, « Reste 32 min » et bouton ; étiquette « Arrêté depuis 11 h 20 » et lieu ; client, marchandise et cause en texte secondaire | Alexis, 16 h 24 : « La hiérarchisation de l'info est pas bonne du tout » |
 | Durée de l'arrêt | « Arrêté depuis 28 min » | Retirée : l'étiquette donne l'heure d'arrêt, la colonne de droite le temps qui reste et l'heure limite | La même information était écrite quatre fois |
 | Comparaison à hier | Étiquette de sens en pastille | Un point d'exclamation (dégradation) ou une coche (amélioration), sans fond ni cercle, à côté de l'écart ; le mot reste pour les lecteurs d'écran | Alexis, D-064 : « ca reste de l'information donc ca doit etre plus petit » ; D-069 : « juste un check et juste un point d'exclamation » |
-| Titre du bloc des trains arrêtés | Titre sur fond clair, contour gris | En-tête en aplat gris foncé, texte clair, contour de la même couleur (bleu de marque de 16 h 34 à 16 h 48) | Alexis, D-064 : « je veux un bandeau plus foncé » ; D-066 : « en noir ou gris foncé » |
+| Titre du bloc des trains arrêtés | Titre sur fond clair, contour gris | En-tête en aplat gris foncé (la surface inverse de la marque, `--couleur-surface-inverse`), texte clair, contour de la même couleur (bleu de marque de 16 h 34 à 16 h 48) | Alexis, D-064 : « je veux un bandeau plus foncé » ; D-066 : « en noir ou gris foncé » |
 | Troisième compteur | Ponctualité au départ | Retard cumulé : « 4 h 03 sur 24 départs », « 28 min de plus qu'hier » | Alexis, D-066 : « La kpi de retard cumulés est intéressante a avoir à mettre a la place de ponctualité au départ » |
 | « Reste 32 min » | Même taille que le reste | À la taille et à la graisse du numéro de train (24 px au doigt entre 16 h 34 et 16 h 48) | Alexis, D-066 : « le "reste 32mn" est tjrs très gros » |
 | Menu | Bandeau blanc | Inchangé : un menu en bleu a été demandé (D-066) puis annulé (D-068), le logo y tombant à 1,35:1 | Alexis, D-068 : « ok annule le choix du menu en bleu alors » |
@@ -364,4 +368,4 @@ Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 |---|---|
 | Tablette paysage 1194 × 834 | Bandeau, compteurs (199 px), trains arrêtés (548 px), incidents ouverts (571 px). Avec trois trains arrêtés : 685 px (834 avant les reprises) |
 | Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (946 px) |
-| Écran 24″ 1920 × 1080 | Toute la page (971 px) |
+| Écran 24″ 1920 × 1080 | Toute la page (936 px) |

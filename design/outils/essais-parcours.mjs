@@ -165,6 +165,40 @@ try {
   await cliquer(cle('reinitialiser'));
   verifier('« Réinitialiser » remet la démonstration à zéro', (await texte('#titre-arretes')) === 'Trains arrêtés · 1 client à prévenir', await texte('#titre-arretes'));
 
+  // ------------------------------------------------------------------ 4 bis. Train en retard : contacter le client (D-071)
+  const ligne = (train) => js(`document.querySelector('${cle(`contacter-${train}`)}')?.closest('li').textContent.replace(/\\s+/g, ' ').trim() ?? null`);
+  verifier('train en retard : bouton de contact avec un nom accessible', (await js(`document.querySelector('${cle('contacter-LO-40334')}')?.getAttribute('aria-label')`)) === 'Contacter le client de LO-40334', await ligne('LO-40334'));
+  verifier('train annulé : pas de bouton de contact', (await js(`!document.querySelector('${cle('contacter-LO-40330')}')`)) === true, null);
+  await js(`document.querySelector('${cle('contacter-LO-40334')}').scrollIntoView({ block: 'center' })`);
+  await photo('essai-8-retard-avant-contact');
+  await cliquer(cle('contacter-LO-40334'));
+  const liensRetard = await js(`[...document.querySelectorAll('#contact-LO-40334 a.bouton')].map((a) => a.getAttribute('href').slice(0, 44))`);
+  verifier('« Contacter » ouvre téléphone et mail', liensRetard.length === 2 && liensRetard[0].startsWith('tel:+33') && liensRetard[1].startsWith('mailto:'), liensRetard);
+  verifier('le focus passe sur « Téléphone »', (await js('document.activeElement?.dataset.cle')) === 'contactTelephone-LO-40334', await js('document.activeElement?.dataset.cle'));
+  await cliquer(cle('contactRetour-LO-40334'));
+  verifier('« Retour » referme le contact', (await js(`document.getElementById('contact-LO-40334').hidden`)) === true, null);
+  await cliquer(cle('contacter-LO-40334'));
+  await cliquer(cle('contactTelephone-LO-40334'));
+  await pause(300);
+  verifier('« Téléphone » : la ligne note l\'appel et demande la confirmation', /Appel lancé à 11 h 48/.test(await ligne('LO-40334')) && /Client contacté/.test(await ligne('LO-40334')), await ligne('LO-40334'));
+  await cliquer(cle('contactReessayer-LO-40334'));
+  verifier('« Pas joint, réessayer » rouvre les deux choix', (await js(`document.querySelectorAll('#contact-LO-40334 a.bouton').length`)) === 2, null);
+  await cliquer(cle('contactMail-LO-40334'));
+  await pause(300);
+  await cliquer(cle('contactConfirmer-LO-40334'));
+  verifier('« Client contacté » : la ligne le dit, avec l\'heure et le moyen', /Client contacté à 11 h 48 par mail/.test(await ligne('LO-40334')), await ligne('LO-40334'));
+  verifier('le titre des trains arrêtés ne compte pas ce contact', (await texte('#titre-arretes')) === 'Trains arrêtés · 1 client à prévenir', await texte('#titre-arretes'));
+  await js(`document.querySelector('${cle('contacter-LO-40334')}').scrollIntoView({ block: 'center' })`);
+  await photo('essai-9-retard-client-contacte');
+  await aller(url('11:48'));
+  verifier('après rechargement, le contact reste noté', /Client contacté à 11 h 48 par mail/.test(await ligne('LO-40334')), await ligne('LO-40334'));
+  await cliquer(cle('contacter-LO-40334'));
+  await cliquer(cle('contactAnnuler-LO-40334'));
+  verifier('« Pas contacté » retire la mention', !/Client contacté/.test(await ligne('LO-40334')), await ligne('LO-40334'));
+  await js(`(() => { localStorage.setItem('tableau-de-marche', JSON.stringify({ jour: '2000-01-01', declarations: { 'contact:LO-40334': { etat: 'prevenu', a: 700, par: 'mail' } } })); })()`);
+  await aller(url('11:48'));
+  verifier('si le jour a changé, le contact est effacé', !/Client contacté/.test(await ligne('LO-40334')), await ligne('LO-40334'));
+
   // ------------------------------------------------------------------ 5. Autres heures
   for (const [h, attendu] of [['00:05', /Aucun train arrêté à 0 h 05/], ['12:32', /Délai dépassé depuis 12 min/], ['21:48', /Prévenir le client/]]) {
     await aller(url(h));

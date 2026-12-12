@@ -41,7 +41,7 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 
 ## Mise en page
 
-- **Ordre** : bandeau ; quatre compteurs comparés à hier ; trains arrêtés ; incidents ouverts ; autres trains à surveiller ; le reste, replié ; légende ; pied de page.
+- **Ordre** : bandeau ; quatre compteurs comparés à hier ; trains arrêtés ; incidents ouverts ; autres trains à surveiller ; le reste, replié ; pied de page. Les définitions des compteurs ne sont pas affichées (décision d'Alexis) : trains en retard, 5 min de retard ou plus au départ, train ni arrivé ni arrêté ; retard cumulé, minutes de retard au départ additionnées pour tous les trains partis depuis minuit ; en circulation, parti, pas encore arrivé ; hier, la veille à la même heure.
 - **Deux colonnes** dès que le conteneur de la page atteint le seuil « tablette paysage » de WCS ; une colonne en dessous. Les requêtes portent sur le conteneur, pas sur la fenêtre.
 - **Premier écran de la tablette en paysage** : bandeau, compteurs, trains arrêtés et incidents ouverts. Jusqu'à trois trains arrêtés tiennent sans défiler.
 - **Deux densités, selon le pointeur et non selon la largeur** : à la souris, lignes et boutons à `--hauteur-composant-l` ; au doigt, lignes à `--hauteur-composant-xl` et actions du parcours « Prévenir le client » à `--metier-cible-parcours`, séparées par `--metier-ecart-cibles`.
@@ -49,7 +49,7 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 
 ## Profondeur
 
-Aucune ombre : la marque n'en a plus. Les blocs se distinguent par un filet (`--bordure-fine`, `--couleur-bordure`), un titre sur `--couleur-surface-secondaire` et l'espace entre eux. Le bloc des trains arrêtés est le seul à porter un en-tête en aplat gris foncé (le gris du texte primaire), texte clair, et un contour de la même couleur (`--metier-entete-action-fond`, `--metier-entete-action-texte`, `--bordure-moyenne`).
+Aucune ombre : la marque n'en a plus. Les blocs se distinguent par un filet (`--bordure-fine`, `--couleur-bordure`), un titre sur `--couleur-surface-secondaire` et l'espace entre eux. Le bloc des trains arrêtés est le seul à porter un en-tête en aplat gris foncé (la surface inverse de la marque, `--couleur-surface-inverse`), texte clair, et un contour de la même couleur (`--metier-entete-action-fond`, `--metier-entete-action-texte`, `--bordure-moyenne`).
 
 Aucun bandeau, carte ou alerte ne porte de filet d'accent épais sur un côté (décision D-045).
 
@@ -67,8 +67,10 @@ Chaque composant reprend un composant WCS, lu dans son code. L'étiquette de sta
 | Bandeau | `wcs-header` | Fond blanc, filet bas, logo, nom de l'outil, menu, date et heure |
 | Menu | `wcs-tabs` | Trait sous la page courante ; une entrée sans page répond par un message |
 | Compteur | `wcs-card`, mode plat | Nom, chiffre, glyphe de sens, écart avec hier en mots. Quatre compteurs : trains arrêtés, trains en retard, retard cumulé, trains en circulation |
-| Bouton principal, secondaire, discret | `wcs-button`, modes plein, contour, sans fond | Le bouton discret sert au seul retour en arrière, « Pas prévenu » |
-| Ligne de train, ligne d'incident | `wcs-list-item` | La ligne de train se déplie |
+| Bouton principal, secondaire, discret | `wcs-button`, modes plein, contour, sans fond | Le bouton discret sert aux retours en arrière, « Pas prévenu » et « Pas contacté » |
+| Bouton rouge du délai dépassé | aucun (ajout) | Le bouton principal du parcours quand l'heure est passée : `--metier-bouton-critique-*`, liseré clair au survol et à l'appui, mention « Délai dépassé depuis … » dessous |
+| Bouton à icône | `wcs-button`, mode contour, carré | « Contacter le client » d'un train en retard ; ouvre sous la ligne les deux choix puis la confirmation |
+| Ligne de train, ligne d'incident | `wcs-list-item` | La ligne de train se déplie ; celle d'un train en retard porte le bouton de contact, puis la mention « Client contacté à … » |
 | Étiquette de statut | aucun (ajout) | Recette de couleur de `wcs-alert`, forme de `wcs-badge` ; cinq formes : critique pleine, critique claire, avertissement, neutre, succès |
 | Focus | `focus-outline.scss` | Contour en tirets, décalé |
 

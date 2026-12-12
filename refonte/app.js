@@ -167,12 +167,16 @@ function ecrireMemoire(declarations) {
 const vue = {
   declarations: lireMemoire(),
   choixOuvert: null,          // identifiant du train dont on choisit « Téléphone » ou « Mail »
+  contactOuvert: null,        // train en retard dont le contact est ouvert (D-071)
   lignesDepliees: new Set(),  // trains dont le détail est déplié
   replisOuverts: new Set(),   // listes repliées qui ont été ouvertes
   depasses: null,             // trains en délai dépassé à la dernière mise à jour (pour l'annonce)
 };
 
 const $ = (id) => document.getElementById(id);
+// Le contact du client d'un train en retard (D-071) se range à part de celui d'un train arrêté :
+// le même train peut être en retard le matin et arrêté plus tard.
+const cleContact = (train) => `contact:${train}`;
 // Tout texte venu des données passe par ici avant d'entrer dans la page.
 const e = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Icône décorative (Material Icons, police locale) : le mot est toujours écrit à côté.
@@ -209,6 +213,23 @@ function lienMail(s) {
     `Votre train ${train.id} (${train.de} → ${train.vers}, ${train.marchandise.toLowerCase()}) est arrêté à ${arret.lieu} depuis ${heure(minutes(arret.debut))}.`,
     `Cause : ${incident.titre}, à ${incident.lieu}.`,
     'Nous vous tiendrons informé de la reprise.', '',
+    'La régulation',
+  ].join('\n');
+  const simple = (texte) => texte.replace(/\u00a0/g, ' ');
+  return `mailto:${client.courriel}?subject=${encodeURIComponent(simple(objet))}&body=${encodeURIComponent(simple(corps))}`;
+}
+
+// Courriel pour un train en retard (D-071) : même principe que pour un train arrêté, autre objet.
+function lienMailRetard(s) {
+  const { train, client, statut, retard } = s;
+  const objet = `Train ${train.id} en retard de ${duree(retard)}`;
+  const fait = statut === 'attendu'
+    ? `n'est pas encore parti : il était prévu à ${heure(minutes(train.depPrevu))}.`
+    : `est parti à ${heure(minutes(train.depReel))} au lieu de ${heure(minutes(train.depPrevu))}, soit ${duree(retard)} de retard.`;
+  const corps = [
+    'Bonjour,', '',
+    `Votre train ${train.id} (${train.de} → ${train.vers}, ${train.marchandise.toLowerCase()}) ${fait}`,
+    'Nous vous tiendrons informé de son avancement.', '',
     'La régulation',
   ].join('\n');
   const simple = (texte) => texte.replace(/\u00a0/g, ' ');
@@ -264,6 +285,31 @@ function gabaritArrete(s) {
   </li>`;
 }
 
+// Train en retard (décision d'Alexis, D-071) : contacter le client, depuis la ligne.
+// Même déroulé que pour un train arrêté (téléphone ou mail, puis confirmation), sans délai ni décompte.
+function gabaritContact(s, contact, ouvert) {
+  const { train, client } = s;
+  const id = e(train.id);
+  const bouton = (action, texte, classe) =>
+    `<button type="button" class="bouton ${classe}" data-action="${action}" data-train="${id}" data-cle="${action}-${id}">${texte}</button>`;
+  let contenu = '';
+  if (contact?.etat === 'en-cours') {
+    contenu = `<p>${contact.par === 'mail' ? 'Mail ouvert' : 'Appel lancé'} à ${heure(contact.a)} · ${e(client.nom)}</p>
+      ${bouton('contactConfirmer', 'Client contacté', 'bouton-principal')}
+      ${bouton('contactReessayer', 'Pas joint, réessayer', 'bouton-secondaire')}`;
+  } else if (ouvert && contact?.etat === 'prevenu') {
+    contenu = `<p>${e(client.nom)} : contacté à ${heure(contact.a)} par ${e(contact.par)}</p>
+      ${bouton('contactRetour', 'Fermer', 'bouton-secondaire')}
+      ${bouton('contactAnnuler', 'Pas contacté', 'bouton-discret')}`;
+  } else if (ouvert) {
+    contenu = `<p>Contacter ${e(client.nom)}</p>
+      <a class="bouton bouton-principal bouton-double" href="${e(lienTelephone(client))}" data-action="contactMoyen" data-moyen="téléphone" data-train="${id}" data-cle="contactTelephone-${id}">${icone('call')}<b>Téléphone</b><span>${e(client.telephone)}</span></a>
+      <a class="bouton bouton-principal bouton-double" href="${e(lienMailRetard(s))}" data-action="contactMoyen" data-moyen="mail" data-train="${id}" data-cle="contactMail-${id}">${icone('mail')}<b>Mail</b><span>message déjà rédigé</span></a>
+      ${bouton('contactRetour', 'Retour', 'bouton-secondaire')}`;
+  }
+  return `<div class="contact" id="contact-${id}"${contenu ? '' : ' hidden'}>${contenu}</div>`;
+}
+
 // Une ligne de train dépliable : le statut à droite, le détail (locomotive, wagons…) au dépli.
 function gabaritTrain(s) {
   const { train, client, statut, retard } = s;
@@ -274,13 +320,23 @@ function gabaritTrain(s) {
     : statut === 'attendu' ? `prévu à ${heure(minutes(train.depPrevu))}, pas encore parti`
     : retard > 0 ? `parti à ${heure(minutes(train.depReel))} au lieu de ${heure(minutes(train.depPrevu))}`
     : `parti à ${heure(minutes(train.depReel))}`;
-  return `<li class="ligne">
+  // Train en retard, pas encore arrivé : un bouton pour contacter le client, et la mention du contact (D-071).
+  const aContacter = s.enRetard && (statut === 'attendu' || statut === 'en-circulation');
+  const contact = aContacter ? vue.declarations[cleContact(train.id)] : null;
+  const contactOuvert = aContacter && vue.contactOuvert === train.id;
+  const contacte = contact?.etat === 'prevenu'
+    ? `<span class="ligne-detail ligne-contacte">${icone('check')}Client contacté à ${heure(contact.a)} par ${e(contact.par)}</span>` : '';
+  const boutonContact = aContacter
+    ? `<button type="button" class="bouton-icone" data-action="contacter" data-train="${id}" data-cle="contacter-${id}" aria-label="Contacter le client de ${id}" aria-expanded="${contactOuvert || contact?.etat === 'en-cours'}" aria-controls="contact-${id}">${icone('call')}</button>
+    ${gabaritContact(s, contact, contactOuvert)}` : '';
+  return `<li class="ligne${aContacter ? ' ligne-contact' : ''}">
     <button type="button" class="ligne-bouton" data-action="deplier" data-train="${id}" data-cle="deplier-${id}" aria-expanded="${ouvert}" aria-controls="detail-${id}">
       <span class="ligne-repere">${id}</span>
-      <span class="ligne-texte">${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}<span class="ligne-detail">${e(client.nom)} · ${horaire}</span></span>
+      <span class="ligne-texte">${e(train.de)} → ${e(train.vers)} · ${e(train.marchandise)}<span class="ligne-detail">${e(client.nom)} · ${horaire}</span>${contacte}</span>
       <span class="ligne-statut">${statut === 'annule' ? etiquette('neutre', 'cancel', mot) : s.enRetard ? etiquette('avertissement', 'warning', mot) : mot}</span>
       ${icone(ouvert ? 'expand_less' : 'expand_more')}
     </button>
+    ${boutonContact}
     <dl class="detail" id="detail-${id}"${ouvert ? '' : ' hidden'}>
       <div><dt>Locomotive</dt><dd>${e(train.loco)}</dd></div>
       <div><dt>Wagons</dt><dd>${nombre(train.wagons)}</dd></div>
@@ -405,6 +461,31 @@ const actions = {
     afficher(); focusSur(`prevenir-${train}`);
     annoncer(`Corrigé : le client de ${train} est de nouveau à prévenir.`);
   },
+  // Train en retard (D-071) : même déroulé que pour un train arrêté, sans délai.
+  contacter(train) {
+    vue.contactOuvert = vue.contactOuvert === train ? null : train;
+    afficher();
+    const fait = vue.declarations[cleContact(train)]?.etat === 'prevenu';
+    focusSur(vue.contactOuvert ? (fait ? `contactRetour-${train}` : `contactTelephone-${train}`) : `contacter-${train}`);
+  },
+  contactRetour(train) { vue.contactOuvert = null; afficher(); focusSur(`contacter-${train}`); },
+  contactMoyen(train, cible) {
+    const par = cible.dataset.moyen;
+    vue.contactOuvert = null;
+    declarer(cleContact(train), { etat: DEMANDER_CONFIRMATION ? 'en-cours' : 'prevenu', a: maintenant(), par });
+    setTimeout(() => { afficher(); focusSur(DEMANDER_CONFIRMATION ? `contactConfirmer-${train}` : `contacter-${train}`); }, 0);
+  },
+  contactConfirmer(train) {
+    declarer(cleContact(train), { etat: 'prevenu', a: maintenant(), par: vue.declarations[cleContact(train)].par });
+    afficher(); focusSur(`contacter-${train}`);
+    annoncer(`Client de ${train} noté comme contacté.`);
+  },
+  contactReessayer(train) { declarer(cleContact(train), null); vue.contactOuvert = train; afficher(); focusSur(`contactTelephone-${train}`); },
+  contactAnnuler(train) {
+    declarer(cleContact(train), null); vue.contactOuvert = null;
+    afficher(); focusSur(`contacter-${train}`);
+    annoncer(`Corrigé : le client de ${train} n'est pas noté comme contacté.`);
+  },
   deplier(train) { basculer(vue.lignesDepliees, train); afficher(); },
   repli(_, cible) { basculer(vue.replisOuverts, cible.dataset.repli); afficher(); },
   // Entrée de menu sans page : l'appui répond, et dit la vérité.
@@ -413,7 +494,7 @@ const actions = {
     $('reponse-menu').textContent = `La page « ${cible.textContent.trim()} » n'est pas réalisée dans cet exercice`;
   },
   reinitialiser() {
-    vue.declarations = {}; vue.choixOuvert = null; ecrireMemoire({});
+    vue.declarations = {}; vue.choixOuvert = null; vue.contactOuvert = null; ecrireMemoire({});
     afficher(); annoncer('Démonstration réinitialisée.');
   },
 };
