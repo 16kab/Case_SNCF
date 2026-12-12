@@ -12,6 +12,23 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
+**Résultat final (12/12, 17 h 45 ; fin de l'exercice à 17 h 42, 3 h 08 depuis 14 h 34)**
+
+En ligne sur casesncf.vercel.app (`/rendus/`), déployé par le Pilote depuis le poste (D-081). Quatre pages, aux couleurs d'Artefact 3000 :
+- `index.html` : accueil, trois rendus ;
+- `audit.html` : le verdict d'Alexis, les douze problèmes en langage clair, puis ce qui a été supprimé, ajouté ou conservé, et pourquoi. **2 pages A4 à l'impression**, mesurées (page 1 : 18 px de marge ; page 2 : 36 px) ;
+- `process.html` : méthode en schéma ; frise de 19 étapes jusqu'à 17 h 42 ; 11 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 82 décisions dont 9 du Pilote, 38 prompts ;
+- `lire.html` : page de lecture des `.md`, avec sommaire et registre en fiches.
+
+Commun aux quatre pages : la pilule « Page refondue » ouvre la page dans un nouvel onglet ; le pied de page touche le bas de la fenêtre.
+
+**Non vérifié à la fin** :
+- rendu sur Safari et Firefox ; seul Chromium a servi ;
+- lecture avec un vrai lecteur d'écran ; impression sur une vraie imprimante (le compte des pages vient de l'export PDF de Chromium) ;
+- le saut vers une ancre passée dans l'adresse de la page de lecture (`lire.html?f=…#…`) ;
+- le site en ligne lui-même : mes contrôles ont été faits sur le serveur local, qui sert les mêmes fichiers ;
+- avec 18 px de marge, la page 1 de l'audit déborde dès qu'on y ajoute une ligne.
+
 **Point d'arrêt 9 : mise à jour finale après la validation de la page (D-079, 17 h 17)**
 
 - Audit :
