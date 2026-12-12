@@ -239,9 +239,9 @@ try {
   const etats = { repos: [], survol: ['hover'], appui: ['hover', 'active'], focus: ['focus', 'focus-visible'] };
   const planche = [];
   const releve = [];
-  for (const [nom, selecteur] of elements) {
+  const mesurerEtats = async ([nom, selecteur]) => {
     const { nodeId } = await cdp('DOM.querySelector', { nodeId: root.nodeId, selector: selecteur });
-    if (!nodeId) { verifier(`états : ${nom} présent`, false, selecteur); continue; }
+    if (!nodeId) { verifier(`états : ${nom} présent`, false, selecteur); return; }
     await js(`document.querySelector(${JSON.stringify(selecteur)}).scrollIntoView({ block: 'center' })`);
     const ligne = { element: nom, etats: {} };
     const images = [];
@@ -258,7 +258,14 @@ try {
     const pire = Math.min(...Object.values(ligne.etats).map((e) => e.contraste));
     verifier(`états : ${nom} — texte lisible dans tous les états (4,5:1 au moins)`, pire >= 4.5, ligne.etats);
     verifier(`états : ${nom} — contour de focus visible`, !!ligne.etats.focus.contour && !ligne.etats.repos.contour, ligne.etats.focus.contour);
-  }
+  };
+  for (const element of elements) await mesurerEtats(element);
+  // Délai dépassé (D-070) : le bouton du parcours passe au rouge. L'arrêt est avancé ICI, dans la page
+  // ouverte par l'essai, le temps de la mesure, puis remis à son heure.
+  await js(`arrets.find((a) => a.train === 'LO-40346').debut = '10:30'; afficher(); document.activeElement?.blur();`);
+  verifier('délai dépassé : la mention le dit, sans « Reste »', /Délai dépassé depuis 18 min/.test(await texte('#arretes')) && !/Reste/.test(await action('LO-40346')), await action('LO-40346'));
+  await mesurerEtats(['Bouton rouge du délai dépassé (ici « Téléphone »)', cle('telephone-LO-40346'), null]);
+  await js(`arrets.find((a) => a.train === 'LO-40346').debut = '11:20'; afficher(); document.activeElement?.blur();`);
   // Planche des états : une ligne par élément, une colonne par état.
   const html = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><body style="margin:16px;font:14px sans-serif;background:#fff;color:#000">
     <p>États des éléments interactifs, forcés par le navigateur. Sous chaque vignette : contraste du texte sur son fond.</p>

@@ -12,7 +12,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 - 2a et 2b ont terminé : design systems SNCF (D-060) et Artefact 3000 (D-046) validés.
 - 3 a terminé l'audit (D-036, rangs 9 et 10 échangés par D-057) et fait la passe de cohérence sur les `.md` (D-065).
 - 4 a livré la page stylée (16 h 12) et fait deux tours de retouches (D-064 ; D-066, D-068, D-069) ; il met ses textes à jour.
-- 5 contrôle la page depuis 16 h 49 (passage 1).
+- 5 a remis son rapport 1 à 16 h 54 ; passage 2 quand la page sera stable.
 - 6 a monté l'audit, la page d'entrée, la page de lecture et le Process (D-054 à D-057, D-062, D-065, D-067).
 
 ## Prochaine action
@@ -35,6 +35,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
 | O-28 | Rendus : nouveau Process, page de lecture avec sommaire et fiches. R-19 et filtre tranchés (D-067). À suivre : bilan de l'audit à mettre à jour après D-066 (retard cumulé, ponctualité), texte alternatif de l'image « après », mention « version en cours », rapports du Contrôleur, captures des échanges, recomptage final, relecture par Alexis des textes reformulés. | — |
+| O-31 | **Contrôle, rapport 1** (`controle/rapport-1.md`). À trancher : M1, l'écart de 16 px entre cibles vaut-il pour tout ou pour les seuls boutons d'action ; M2, le 7:1 vise-t-il le train, l'échéance et le bouton seulement ; corrections m1 (texte qui descend de 85 px) et m4 (logo « SNCF Groupe ») à renvoyer à l'agent 4. Non fait par le Contrôleur : unslop, impeccable audit, clavier, lecteurs d'écran. | M1 : écart pour les boutons d'action, lignes de liste contiguës ; M2 : oui, l'écrire ; m1 et m4 : corriger |
 | O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur. Corrigés par le Pilote, l'Auditeur, 2a, 2b et l'agent 6 ; en cours chez l'agent 4. « UX/AI Designer » partout (D-070) ; les effets de survol non montés restent non montés. | — |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
 | O-26 | Second tour validé (D-070). **Dernier passage en cours chez l'agent 4** : bouton rouge et mention « Délai dépassé » ; légende retirée ; lien d'évitement agrandi ; icône de contact du client sur les trains en retard, puis mention « contacté » (D-071). Question posée à Alexis : les trains annulés aussi ? Contrôleur en cours, prévenu des trois changements. | Trains en retard seulement, comme il l'a dit |
@@ -50,7 +51,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Audit validé à 15 h 10 (D-036). Depuis 16 h 33 : passe de cohérence sur les `.md` (D-065) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Second tour fait à 16 h 49 (D-066, D-068, D-069) ; met à jour ses textes (cohérence, D-065) |
-| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Passage 1 relancé à 16 h 49, page stable ; rapport attendu sous vingt minutes |
+| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rapport 1 remis à 16 h 54 : aucun bloquant, 2 majeurs, 4 mineurs. Passage 2 au signal « page stable » |
 | 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Audit, entrée, lecture et Process montés ; attend le bilan mis à jour (D-066) et les rapports du Contrôleur |
 
 ## Points d'arrêt prévus

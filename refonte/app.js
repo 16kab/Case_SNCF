@@ -221,8 +221,13 @@ function gabaritAction(s) {
   const id = e(train.id);
   const bouton = (action, texte, classe, extra = '') =>
     `<button type="button" class="bouton ${classe}" data-action="${action}" data-train="${id}" data-cle="${action}-${id}"${extra}>${texte}</button>`;
-  const echeance = info.etat === 'depasse'
-    ? `<p class="echeance">${etiquette('critique-plein', 'error', 'Délai dépassé')} <span class="echeance-detail">depuis ${duree(-info.reste)}, limite ${heure(info.limite)}</span></p>`
+  // Délai dépassé (décision d'Alexis, D-070) : le bouton passe au rouge et une mention le dit dessous, en petit.
+  // Elle remplace « Reste … » : le temps qui reste et le dépassement ne s'affichent jamais ensemble.
+  const depasse = info.reste <= 0;
+  const principal = depasse ? 'bouton-principal bouton-critique' : 'bouton-principal';
+  const mention = (place) => `<p class="mention-depasse mention-${place}">Délai dépassé depuis ${duree(-info.reste)}</p>`;
+  const echeance = depasse
+    ? mention('dessus')
     : `<p class="echeance"><span class="echeance-reste">Reste ${duree(info.reste)}</span> <span class="echeance-detail">avant ${heure(info.limite)}</span></p>`;
 
   if (info.etat === 'prevenu') {
@@ -233,16 +238,17 @@ function gabaritAction(s) {
   if (info.etat === 'en-cours') {
     return `${echeance}
       <p class="echeance-detail">${info.par === 'mail' ? 'Mail ouvert' : 'Appel lancé'} à ${heure(info.a)}</p>
-      ${bouton('confirmer', 'Client prévenu', 'bouton-principal bouton-parcours')}
+      ${bouton('confirmer', 'Client prévenu', `${principal} bouton-parcours`)}
       ${bouton('reessayer', 'Pas joint, réessayer', 'bouton-secondaire bouton-parcours')}`;
   }
   if (vue.choixOuvert === train.id) {
     return `${echeance}
-      <a class="bouton bouton-principal bouton-parcours bouton-double" href="${e(lienTelephone(client))}" data-action="moyen" data-moyen="téléphone" data-train="${id}" data-cle="telephone-${id}">${icone('call')}<b>Téléphone</b><span>${e(client.telephone)}</span></a>
-      <a class="bouton bouton-principal bouton-parcours bouton-double" href="${e(lienMail(s))}" data-action="moyen" data-moyen="mail" data-train="${id}" data-cle="mail-${id}">${icone('mail')}<b>Mail</b><span>message déjà rédigé</span></a>
+      <a class="bouton ${principal} bouton-parcours bouton-double" href="${e(lienTelephone(client))}" data-action="moyen" data-moyen="téléphone" data-train="${id}" data-cle="telephone-${id}">${icone('call')}<b>Téléphone</b><span>${e(client.telephone)}</span></a>
+      <a class="bouton ${principal} bouton-parcours bouton-double" href="${e(lienMail(s))}" data-action="moyen" data-moyen="mail" data-train="${id}" data-cle="mail-${id}">${icone('mail')}<b>Mail</b><span>message déjà rédigé</span></a>
       ${bouton('retour', 'Retour', 'bouton-secondaire')}`;
   }
-  return `${echeance}${bouton('prevenir', 'Prévenir le client', 'bouton-principal bouton-parcours', ` aria-label="Prévenir le client de ${id}"`)}`;
+  const prevenir = bouton('prevenir', 'Prévenir le client', `${principal} bouton-parcours`, ` aria-label="Prévenir le client de ${id}"`);
+  return depasse ? `${prevenir}${mention('dessous')}` : `${echeance}${prevenir}`;
 }
 
 function gabaritArrete(s) {
@@ -313,17 +319,13 @@ function afficher() {
 
   // Bandeau : date du poste et heure affichée
   const d = new Date();
-  const hierDate = new Date(d); hierDate.setDate(d.getDate() - 1);
   const dateLongue = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('date').textContent = dateLongue.charAt(0).toUpperCase() + dateLongue.slice(1);
   $('heure').textContent = heure(t);
   $('heure').dateTime = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
 
-  // Compteurs et légende
+  // Compteurs. Leurs définitions ne sont plus affichées (décision d'Alexis, D-070) : elles sont dans DESIGN.md.
   $('compteurs').innerHTML = etat.compteurs.map(gabaritCompteur).join('');
-  $('legende').textContent = `Hier : ${hierDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}, à la même heure. `
-    + `En retard : ${reglages.seuilRetardMin} min de retard ou plus au départ, train ni arrivé ni arrêté. `
-    + 'Retard cumulé : minutes de retard au départ, additionnées pour tous les trains partis depuis minuit. En circulation : parti, pas encore arrivé.';
 
   // Trains arrêtés
   const aPrevenir = etat.arretes.filter((s) => s.info.etat !== 'prevenu').length;

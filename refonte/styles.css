@@ -74,6 +74,10 @@ button { font: inherit; color: inherit; }
   background: var(--couleur-surface);
   color: var(--couleur-lien);
   border-radius: var(--rayon-base);
+  /* Une cible comme les autres, même si elle ne paraît qu'au focus du clavier. */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--metier-cible);
   transform: translateY(-200%);
 }
 .evitement:focus-visible { transform: none; }
@@ -314,8 +318,6 @@ button { font: inherit; color: inherit; }
 .compteur-hier-degradation .icone { color: var(--metier-sens-degradation-icone); }
 .compteur-hier-amelioration .icone { color: var(--metier-sens-amelioration-icone); }
 
-.legende { font-size: var(--metier-texte-secondaire); color: var(--couleur-texte-secondaire); }
-
 /* --------------------------------------------------------------------------
    Blocs
    -------------------------------------------------------------------------- */
@@ -384,6 +386,11 @@ button { font: inherit; color: inherit; }
 /* L'échéance n'est pas une cible : elle se colle au bouton qu'elle explique. */
 .arret-action > p { margin-block-end: calc(var(--espace-s) - var(--metier-ecart-cibles)); line-height: var(--interligne-moyen); }
 
+/* « Délai dépassé depuis … » : en petit, sous le bouton rouge (D-070). Au-dessus des boutons quand le
+   parcours est ouvert, à la place de « Reste … ». */
+.mention-depasse { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-moyenne); color: var(--metier-critique-clair-texte); }
+.arret-action > .mention-dessous { margin-block: calc(var(--espace-s) - var(--metier-ecart-cibles)) 0; }
+
 /* Le temps qui reste : à la taille et à la graisse du train (D-058, Z-3), pas plus gros
    (Alexis, D-066 : « le "reste 32 mn" est toujours très gros »). */
 .echeance-reste {
@@ -426,6 +433,13 @@ button { font: inherit; color: inherit; }
 }
 .bouton-principal:active { background: var(--couleur-bouton-principal-fond-appui); }
 
+/* Délai dépassé (décision d'Alexis, D-070) : le bouton du parcours passe au rouge. WCS n'a pas de bouton
+   critique : extension de l'outil. La marque n'a pas de rôle pour un rouge plus foncé ; le survol et
+   l'appui se marquent donc par un liseré clair à l'intérieur, le fond ne change pas. */
+.bouton-principal.bouton-critique,
+.bouton-principal.bouton-critique:active { background: var(--metier-bouton-critique-fond); color: var(--metier-bouton-critique-texte); }
+.bouton-principal.bouton-critique:active { box-shadow: inset 0 0 0 var(--bordure-epaisse) var(--metier-bouton-critique-texte); }
+
 .bouton-secondaire {
   background: transparent;
   color: var(--couleur-bouton-secondaire-texte);
@@ -451,6 +465,7 @@ button { font: inherit; color: inherit; }
 /* Le survol ne vaut que pour un pointeur qui survole : pas d'état collé après un appui au doigt. */
 @media (hover: hover) {
   .bouton-principal:hover:not(:active) { background: var(--couleur-bouton-principal-fond-survol); }
+  .bouton-principal.bouton-critique:hover:not(:active) { background: var(--metier-bouton-critique-fond); box-shadow: inset 0 0 0 var(--bordure-moyenne) var(--metier-bouton-critique-texte); }
   .bouton-secondaire:hover:not(:active) {
     background: var(--couleur-bouton-secondaire-fond-survol);
     color: var(--couleur-bouton-secondaire-texte-survol);

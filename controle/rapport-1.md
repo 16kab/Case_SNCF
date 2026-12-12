@@ -3,7 +3,8 @@
 Agent 5, Contrôleur, sur Opus 5.5. Samedi 12 décembre 2026, de 16 h 51 à 17 h 15 environ.
 
 - Page contrôlée : `refonte/index.html?heure=11:48`, dans son état de 16 h 51.
-- Deux retouches annoncées par le Pilote pendant le passage : légende retirée (D-070), état « délai dépassé » en rouge. **Elles ne sont pas contrôlées ici** ; voir « Non vérifié ».
+- Trois retouches annoncées par le Pilote pendant le passage : légende retirée (D-070), état « délai dépassé » en rouge, bouton pour contacter le client sur chaque train en retard de la liste « Autres trains à surveiller » (D-071). **Elles ne sont pas contrôlées ici** ; voir « Non vérifié ».
+- **Tout ce qui suit date d'avant ces trois retouches.** Sont concernés : M1 pour les lignes de trains, la ligne « Autres trains à surveiller » du verbatim 3, et l'étape 7 (« ajouter une colonne », grille `styles.css:493`). Ils seront refaits au passage 2.
 
 ## Méthode
 
