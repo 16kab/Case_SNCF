@@ -1,12 +1,12 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 55, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 18 h 01, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice terminé le 12/12 à 17 h 55, en 3 h 21 (chrono lancé à 14 h 34, `temps.md`). Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).**
+**Phase : exercice rouvert à 18 h 01 pour deux retouches demandées par Alexis après son « on termine » de 17 h 55 (D-085) : icône d'onglet d'Artefact 3000 (2b, puis agent 6) et durée dans les titres (agent 6). Le site est en ligne sur `https://casesncf.vercel.app`.** Chrono lancé à 14 h 34 (`temps.md`).
 
 - Page refondue validée par Alexis (D-079 ; portrait, D-080), contrôlée deux fois (`controle/rapport-1.md`, `rapport-2.md`).
 - Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (84 décisions dont 9 du Pilote, 39 prompts, 12 changements de direction).
