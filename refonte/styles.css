@@ -99,6 +99,8 @@ button { font: inherit; color: inherit; }
 /* --------------------------------------------------------------------------
    Bandeau : wcs-header (fond blanc, filet bas de 1 px, 64 px de haut, logo de
    32 px, titre de 16 px en medium). Décision D-058, Z-8.
+   Un menu sur fond bleu a été demandé puis annulé par Alexis le 12/12 (D-066, D-068) :
+   sur le bleu, les couleurs du logo tombent à 1,35:1.
    -------------------------------------------------------------------------- */
 
 .bandeau {
@@ -295,24 +297,22 @@ button { font: inherit; color: inherit; }
 }
 .compteur-rapport { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
 
-/* Comparaison à hier : une information, pas une alerte (Alexis, 12/12 à 16 h 24).
-   Une seule ligne, à la taille du texte secondaire ; le sens est dit par un mot et une petite icône. */
+/* Comparaison à hier (décisions d'Alexis, D-064 puis D-069) : une information, pas une alerte.
+   Un glyphe nu et l'écart en mots, à la taille du texte secondaire : un point d'exclamation pour une
+   dégradation, une coche pour une amélioration, sans cercle ni fond. Les deux formes diffèrent,
+   et « de plus » / « de moins » le dit aussi en toutes lettres : le sens ne tient pas à la couleur. */
 .compteur-hier {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  /* Le sens et l'écart tiennent côte à côte quand la carte est large ; sinon l'écart passe dessous, entier. */
-  gap: 0 var(--espace-s);
+  gap: var(--espace-2xs);
   margin-block-start: var(--espace-xs);
   font-size: var(--metier-texte-secondaire);
   line-height: var(--interligne-moyen);
   color: var(--couleur-texte-secondaire);
 }
-.compteur-hier > span { white-space: nowrap; }
-.sens { display: inline-flex; align-items: center; font-weight: var(--graisse-moyenne); color: var(--metier-sens-texte); white-space: nowrap; }
-.sens .icone { font-size: 1.25em; margin-inline-end: var(--espace-xs); }
-.sens-degradation .icone { color: var(--metier-sens-degradation-icone); }
-.sens-amelioration .icone { color: var(--metier-sens-amelioration-icone); }
+.compteur-hier .icone { font-size: 1.25em; }
+.compteur-hier-degradation .icone { color: var(--metier-sens-degradation-icone); }
+.compteur-hier-amelioration .icone { color: var(--metier-sens-amelioration-icone); }
 
 .legende { font-size: var(--metier-texte-secondaire); color: var(--couleur-texte-secondaire); }
 
@@ -341,8 +341,9 @@ button { font: inherit; color: inherit; }
   color: var(--couleur-titre);
 }
 
-/* Le bloc des trains arrêtés est le premier de la page : en-tête en aplat foncé, texte clair,
-   contour de la même couleur (Alexis, 12/12 à 16 h 24 : « un bandeau plus foncé, pour vraiment différencier »). */
+/* Le bloc des trains arrêtés est le premier de la page : en-tête en aplat gris foncé, texte clair,
+   contour de la même couleur (Alexis, D-064 : « un bandeau plus foncé, pour vraiment différencier » ;
+   D-066 : « trains arrêtés tu peux le mettre en noir ou gris foncé »). */
 .bloc-arretes { border: var(--bordure-moyenne) solid var(--metier-entete-action-fond); }
 .bloc-arretes > h2 {
   border-block-end: 0;
@@ -383,9 +384,10 @@ button { font: inherit; color: inherit; }
 /* L'échéance n'est pas une cible : elle se colle au bouton qu'elle explique. */
 .arret-action > p { margin-block-end: calc(var(--espace-s) - var(--metier-ecart-cibles)); line-height: var(--interligne-moyen); }
 
-/* Le temps qui reste : le plus gros texte de la ligne. */
+/* Le temps qui reste : à la taille et à la graisse du train (D-058, Z-3), pas plus gros
+   (Alexis, D-066 : « le "reste 32 mn" est toujours très gros »). */
 .echeance-reste {
-  font-size: var(--metier-texte-echeance);
+  font-size: var(--metier-texte-essentiel);
   font-weight: var(--metier-essentiel-graisse);
   color: var(--metier-essentiel-texte);
   font-variant-numeric: tabular-nums;

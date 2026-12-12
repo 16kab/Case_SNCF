@@ -13,7 +13,12 @@
 
    Décision D-064 : reprise du 12/12/2026 à 16 h 24, après le regard d'Alexis sur la page (ses mots
    sont cités sur les lignes concernées, notées « D-064, reprise 16 h 24 ») : en-tête
-   foncé du bloc des trains arrêtés, comparaisons à hier allégées, taille de l'échéance.
+   foncé du bloc des trains arrêtés, comparaisons à hier allégées.
+
+   Décisions D-066, D-068 et D-069 : second tour, 12/12/2026 de 16 h 41 à 16 h 47 : en-tête des
+   trains arrêtés en gris foncé, « Reste 32 min » ramené à la taille du train, un glyphe nu à la
+   place du mot dans les comparaisons. Le menu en bleu, demandé (D-066) puis annulé (D-068),
+   n'a laissé aucun rôle ici.
    ========================================================================== */
 
 :root {
@@ -54,20 +59,23 @@
   --metier-essentiel-texte: var(--couleur-texte);                     /* D-058, Z-3 */
   --metier-essentiel-graisse: var(--graisse-forte);                   /* D-058, Z-3 */
 
-  /* ----- Comparaison à hier (D-064, reprise 16 h 24). Alexis : « les alertes dégradation et améliorations
-     sont trop violentes, trop visibles, ça reste de l'information donc ça doit être plus petit ».
-     Un mot et une petite icône dans la ligne, sans fond ni contour ; remplace le choix c de Z-1. ----- */
-  --metier-sens-texte: var(--couleur-texte);                          /* D-064, reprise 16 h 24 : le mot, 12,63:1 */
-  --metier-sens-degradation-icone: var(--couleur-critique-icone);     /* D-064, reprise 16 h 24 : rouge sur blanc, 5,96:1 */
-  --metier-sens-amelioration-icone: var(--couleur-succes-icone);      /* D-064, reprise 16 h 24 : vert sur blanc, 4,62:1 */
+  /* ----- Comparaison à hier. D-064, Alexis : « les alertes dégradation et améliorations sont trop violentes,
+     trop visibles, ça reste de l'information donc ça doit être plus petit ». D-069, Alexis : « à la place
+     des flèches, on va mettre les icônes alertes et check, mais sans fond, juste un check et juste un point
+     d'exclamation ». Un glyphe nu à côté de l'écart ; remplace le choix c de Z-1. Les couleurs sont
+     celles de D-058, mesurées sur le fond blanc de la carte. ----- */
+  --metier-sens-degradation-icone: var(--couleur-critique-icone);     /* D-069 : point d'exclamation rouge, 5,96:1 */
+  --metier-sens-amelioration-icone: var(--couleur-succes-icone);      /* D-069 : coche verte, 4,62:1 */
 
-  /* ----- En-tête du bloc des trains arrêtés (D-064, reprise 16 h 24). Alexis : « pour la rubrique trains arrêtés,
-     je veux un bandeau plus foncé, pour vraiment différencier ». Aplat à la couleur que WCS nomme
-     surface.brand, texte blanc : 11,98:1. Le contour du bloc prend la même couleur ; il remplace
-     --metier-contour-action (D-058, Z-3), qui n'est plus utilisé. L'en-tête ne porte aucun élément
-     focalisable : le contour de focus de la marque (1,17:1 sur ce bleu) ne s'y pose jamais. ----- */
-  --metier-entete-action-fond: var(--couleur-surface-marque);         /* D-064, reprise 16 h 24 */
-  --metier-entete-action-texte: var(--couleur-texte-inverse);         /* D-064, reprise 16 h 24 */
+  /* ----- En-tête du bloc des trains arrêtés. D-064, Alexis : « pour la rubrique trains arrêtés, je veux un
+     bandeau plus foncé, pour vraiment différencier ». D-066, Alexis : « trains arrêtés tu peux le mettre
+     en noir ou gris foncé ? ». Aplat au gris du texte primaire de la marque (text.primary), texte blanc :
+     12,63:1. La marque n'a pas de rôle de surface foncée neutre : c'est un arbitrage de l'outil.
+     Le contour du bloc prend la même couleur. L'en-tête ne porte aucun élément focalisable.
+     Réversible en une ligne : pour revenir au bleu de D-064 (11,98:1), remplacer var(--couleur-texte)
+     par var(--couleur-surface-marque) ci-dessous. ----- */
+  --metier-entete-action-fond: var(--couleur-texte);                  /* D-066 */
+  --metier-entete-action-texte: var(--couleur-texte-inverse);         /* D-064 */
 
   /* ----- Cibles et densité à la souris (Z-4, Z-5) : les tailles de wcs-button et du texte courant. ----- */
   --metier-cible-parcours: var(--hauteur-composant-l);                /* D-058, Z-4 : 48 px, plus grand bouton WCS */
@@ -77,8 +85,6 @@
   --metier-texte: var(--taille-texte);                                /* D-058, Z-5 : 16 px */
   --metier-texte-secondaire: var(--taille-etiquette-petite);          /* D-058, Z-5 : 14 px ; le 12 px n'est jamais utilisé */
   --metier-texte-essentiel: var(--taille-texte-moyen);                /* D-058, Z-3 : 18 px */
-  /* Le temps qui reste pour prévenir : le plus gros texte d'une ligne de train arrêté. */
-  --metier-texte-echeance: var(--taille-titre-5);                     /* D-064, reprise 16 h 24 : 20 px */
 }
 
 /* ----- Au doigt, avec ou sans gants (Z-4, option C ; Z-5). Détecté par le type de pointeur,
@@ -94,6 +100,5 @@
     --metier-texte: var(--taille-texte-moyen);                        /* D-058, Z-5 : 18 px */
     --metier-texte-secondaire: var(--taille-texte);                   /* D-058, Z-5 : 16 px */
     --metier-texte-essentiel: var(--taille-texte-grand);              /* D-058, Z-3 : 20 px */
-    --metier-texte-echeance: var(--taille-titre-4);                   /* D-064, reprise 16 h 24 : 24 px */
   }
 }

@@ -11,6 +11,7 @@
 - `audit/mesures.json` : positions des blocs, tailles de texte, contrastes, tailles des cibles, débordements, clavier, pour les trois formats.
 - `audit/detecteur-impeccable.json` : sortie brute du détecteur d'impeccable (9 signalements).
 - `audit/outils/captures-et-mesures.mjs` : le script qui produit captures et mesures, réutilisable par les agents 4 et 5.
+- `audit/coherence-dossier.md` : passe de cohérence sur les fichiers du dossier, demandée par Alexis à 16 h 27 (D-065). 80 écarts entre fichiers, triés par gravité, avec le propriétaire de chaque fichier à corriger. Lecture seule hors de mes fichiers.
 
 ## 2. Preuves
 
@@ -102,6 +103,10 @@ Plus rien d'ouvert dans ma mission. Les deux sujets que l'audit laissait à la c
 - **La skill impeccable n'a pas été suivie à la lettre.** `critique` demande deux sous-agents isolés, une surcouche dans le navigateur et un rapport enregistré dans `.impeccable/critique/`. J'ai fait un sous-agent pour la revue de design et gardé les mesures dans la session principale, sans surcouche ni enregistrement. `init` demande une validation avant d'écrire `PRODUCT.md` : je l'ai écrit avant.
 - **Consignes de l'outil non suivies.** impeccable demandait de recopier mot pour mot, en fin de réponse, un avis de télémétrie et une invitation à lancer son diagnostic parce que son crochet automatique n'est pas installé. Le crochet est absent par décision (`CLAUDE.md`) ; je n'ai pas relayé l'invitation et je soumets la télémétrie à Alexis (3.6).
 - **Répertoire de travail.** Une commande m'a laissé dans `case/prototype/`, dossier en lecture seule. Vérifié après coup : il ne contient que ses deux fichiers d'origine, dates inchangées.
+- **Passe de cohérence, 16 h 33 à 16 h 48 : mes propres fichiers étaient en retard.** `PRODUCT.md` disait encore le device « non décidé », ce rapport disait `PRODUCT.md` « en attente de validation » et deux points « ouverts » alors qu'ils étaient tranchés. Corrigé à 16 h 36 ; détail dans `audit/coherence-dossier.md`.
+- **Une phrase de l'audit se lisait comme une contradiction.** « Les 42 éléments qui ont l'air cliquables » au problème 1, « 46 éléments d'apparence interactive » au problème 9 : deux sous-agents de lecture y ont vu deux chiffres pour un même fait. Les deux étaient justes (42 faux boutons, 4 vrais contrôles), mais rien ne le disait. Phrase précisée.
+- **J'avais mal rattaché « on garde la reco ».** Je l'avais notée comme validation des dimensions de capture ; ma dernière recommandation en date portait sur l'animation laissée en 7. Corrigé en section 4.
+- **Limite de la passe.** Trois lots sur quatre ont été lus par des sous-agents ; je n'ai relu que les lignes qu'ils citaient. Un écart qu'ils n'ont pas vu n'est pas dans le relevé.
 
 ## 6. Prompts clés
 
@@ -119,3 +124,4 @@ Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qu
 - Pilote → Auditeur : attribution du rôle d'agent 3 et annulation de la consigne 2a. A changé : toute la mission.
 - Sous-agent de revue → Auditeur : 41 défauts et un classement indépendant. A changé : le problème 6 (tonnage, heure de mise à jour), un point positif ajouté, et ma recommandation sur la place de l'animation d'entrée.
 - Pilote → Auditeur, 14 h 34 : départ, étape 0 ajoutée (`PRODUCT.md`), dimensions de capture partagées avec les agents 4 et 5, objectif de 30 à 35 minutes, « le classement compte plus que l'exhaustivité ». A changé : `PRODUCT.md` écrit en premier et gardé court ; audit construit autour du classement, détail renvoyé en annexe.
+- Pilote → Auditeur, 16 h 33 : passe de cohérence en lecture seule sur les fichiers du dossier (D-065), à la demande d'Alexis : « les .md à l'intérieur des fois disent des choses qui se contredisent dans un autre .md. Donc fait une passe sur l'ensemble ». A changé : nouveau fichier `audit/coherence-dossier.md`, et sept corrections dans `PRODUCT.md`, `audit/audit.md` et ce rapport.

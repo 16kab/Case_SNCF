@@ -1,10 +1,10 @@
 # Passe de cohérence sur les fichiers du dossier
 
-Agent 3 (Auditeur) · 12/12/2026, de 16 h 33 à HEURE_FIN · demandée par Alexis à 16 h 27 (D-065) · lecture seule hors de `audit/` et de `PRODUCT.md`
+Agent 3 (Auditeur) · 12/12/2026, de 16 h 33 à 16 h 48 · demandée par Alexis à 16 h 27 (D-065) · lecture seule hors de `audit/` et de `PRODUCT.md`
 
 Ce relevé liste les endroits où deux fichiers disent au présent des choses incompatibles. Il ne corrige rien hors de mes fichiers : chaque ligne nomme le propriétaire du fichier à reprendre.
 
-**En bref.** 80 écarts : 18 graves, 34 moyens, 28 légers. L'état final du projet est cohérent là où il compte : le registre, `brand/sncf/tokens.css`, `refonte/` et les pages de rendus disent la même chose sur la marque, le bandeau, les compteurs, le classement de l'audit et le parcours « prévenir le client ». Les écarts viennent presque tous de textes écrits tôt et jamais repris après une décision : `memoire/ETAT.md`, `brand/sncf/sources.md`, le haut de `design/conception.md`, les fiches d'agents.
+**En bref.** 80 écarts : 18 graves, 37 moyens, 25 légers. L'état final du projet est cohérent là où il compte : le registre, `brand/sncf/tokens.css`, `refonte/` et les pages de rendus disent la même chose sur la marque, le bandeau, les compteurs, le classement de l'audit et le parcours « prévenir le client ». Les écarts viennent presque tous de textes écrits tôt et jamais repris après une décision : `memoire/ETAT.md`, `brand/sncf/sources.md`, le haut de `design/conception.md`, les fiches d'agents.
 
 ## Ce qui fait foi
 
@@ -17,8 +17,8 @@ Ne sont pas comptés : `memoire/journal.md`, `memoire/prompts.md`, les rubriques
 
 - J'ai lu moi-même `memoire/` (hors journal et prompts), `agents/`, `CLAUDE.md` et mes fichiers.
 - Trois sous-agents de lecture ont pris un lot chacun : marque SNCF et `DESIGN.md` ; conception et page refondue ; marque Artefact 3000 et rendus.
-- J'ai relu chaque ligne citée ci-dessous avant de la reprendre, entre 16 h 37 et 16 h 55. Les exceptions sont listées en fin de fichier.
-- Plusieurs fichiers ont changé pendant la passe (`rendus/RAPPORT.md`, `rendus/process.html`, `memoire/decisions.md`, `design/RAPPORT.md`). Les numéros de ligne sont ceux de 16 h 55.
+- J'ai relu chaque ligne citée ci-dessous avant de la reprendre, entre 16 h 37 et 16 h 46. Les exceptions sont listées en fin de fichier.
+- Plusieurs fichiers ont changé pendant la passe (`rendus/RAPPORT.md`, `rendus/process.html`, `memoire/decisions.md`, `design/RAPPORT.md`). Les numéros de ligne sont ceux de 16 h 46.
 
 ## Gravité
 
@@ -51,7 +51,7 @@ Propriétaires, d'après « Qui écrit où » de `CLAUDE.md` : `memoire/`, `agen
 | 17 | `brand/artefact3000/tokens.css` : 11-12 ; `brand/artefact3000/zones-grises.md` : 7 | « une seule police, PP Neue Montreal ; Salted écartée » | `brand/artefact3000/tokens.css` : 73, 141 ; `brand/artefact3000/zones-grises.md` : 18 | Salted réintroduite, rôle `--police-accent` | B (D-043). Les deux fichiers se contredisent en interne | 2b |
 | 18 | `rendus/rendus.css` : 9 ; `rendus/RAPPORT.md` : 100 | Extensions `--rendu-` : « PROPOSÉES, NON VALIDÉES » | `rendus/RAPPORT.md` : 288 ; `memoire/decisions.md` : 61 | Points R validés par Alexis | B (D-055). À vérifier : le registre énumère « R-0 à R-8, R-10, R-12 », le rapport écrit « R-0 à R-14 » | Agent 6 ; Pilote pour la liste |
 
-## Gravité 2 — 34 écarts
+## Gravité 2 — 37 écarts
 
 | N° | Fichier A (ligne) | Ce que dit A | Fichier B (ligne) | Ce que dit B | Qui a raison | À corriger par |
 |---|---|---|---|---|---|---|
@@ -78,7 +78,7 @@ Propriétaires, d'après « Qui écrit où » de `CLAUDE.md` : `memoire/`, `agen
 | 39 | `design/RAPPORT.md` : 159 | « `tokens.css` donne pourtant un rôle `--couleur-bandeau-fond` à la couleur de marque » | `brand/sncf/tokens.css` : 230 ; `memoire/decisions.md` : 65 | Le rôle pointe vers le blanc | B (D-059). Phrase vraie à 15 h 58, fausse depuis | Agent 4 |
 | 40 | `design/conception.md` : 22, 104 | Comparaison à hier en étiquette (pleine, à contour, en pointillé) | `design/conception.md` : 353 ; `memoire/decisions.md` : 70 | « Un mot et une petite icône, sans fond ni contour » | B (D-064). La ligne 338 prévient que les sections 1 à 6 décrivent le fil de fer, pas le tableau du haut | Agent 4 |
 | 41 | `design/RAPPORT.md` : 49, 86 | Z-1 validé tel que proposé ; « Dégradation » en étiquette claire | `memoire/decisions.md` : 70 ; `design/extensions.css` : 28 | D-064 modifie Z-1 c ; l'étiquette n'est plus utilisée | B (D-064) | Agent 4 |
-| 42 | `rendus/audit.html` : 298 ; `design/conception.md` : 215 | Comparaison à hier « avec une étiquette de sens » | `memoire/decisions.md` : 70 | « information discrète, plus petite » | B (D-064). `conception.md` : 215 signalée par le sous-agent, non relue par moi | Agent 6 ; agent 4 |
+| 42 | `rendus/audit.html` : 298 ; `design/conception.md` : 215 | Comparaison à hier « avec une étiquette de sens » | `memoire/decisions.md` : 70 | « information discrète, plus petite » | B (D-064) | Agent 6 ; agent 4 |
 | 43 | `DESIGN.md` : 29 ; `design/extensions.css` : 45 ; `design/RAPPORT.md` : 89 | Icône verte pour « incident résolu » | `refonte/app.js` : 295, 297 | Un incident résolu garde son étiquette de gravité et « Résolu à… » en texte, sans icône verte | La page. D-058 ne demande le vert que pour « Client prévenu » : aligner les textes, ou la page | Agent 4 |
 | 44 | `design/RAPPORT.md` : 115 | Ce qui se lit pour agir, dont l'état : 7:1 et 18 px au moins | `refonte/styles.css` : 378 ; `design/extensions.css` : 95 | L'état « Arrêté depuis… » est en 16 px au doigt | À vérifier par l'agent 4 et le Contrôleur : soit l'état sort de la liste, soit il passe à 18 px | Agent 4 |
 | 45 | `design/RAPPORT.md` : 75 | Trois trains arrêtés « tiennent au pixel près (834 px sur 834) » | `design/RAPPORT.md` : 33, 72 ; `design/conception.md` : 360 | 713 px sur 834 depuis la reprise | B. La puce garde l'ancienne mesure. La largeur sur 24″ (ligne 74) reste posée alors que la ligne 49 dit « plus rien n'attend » | Agent 4 |
@@ -90,10 +90,10 @@ Propriétaires, d'après « Qui écrit où » de `CLAUDE.md` : `memoire/`, `agen
 | 51 | `brand/artefact3000/zones-grises.md` : 34, 44, 45 | Logo, licence de la police et Salted présentés en options, « à trancher » | `brand/artefact3000/zones-grises.md` : 16, 18, 26 | Tranchés en tête du même fichier | B (D-035, D-043) | 2b |
 | 52 | `brand/artefact3000/RAPPORT.md` : 14 ; `memoire/ETAT.md` : 29 | « cinq fichiers d'essai, gardés en local » ; « les cinq fichiers » | `brand/artefact3000/polices/` ; `brand/artefact3000/design-system.md` : 56 | Six fichiers (cinq PP Neue Montreal et `salted.ttf`), servis par le site | B (D-035, D-043) | 2b ; Pilote |
 | 53 | `brand/artefact3000/RAPPORT.md` : 86 | Écart au site : « survol en Salted remplacé par l'inversion des couleurs » | `brand/artefact3000/RAPPORT.md` : 34 | « survols en Salted » reportés dans le spécimen | B (D-043) | 2b |
-| 54 | `brand/artefact3000/referentiel.md` : 4 ; `brand/artefact3000/sources.md` : 37 ; `brand/artefact3000/RAPPORT.md` : 3, 19 | Code téléchargé « vers 15 h 15 » | `brand/artefact3000/sources.md` : 3 ; `memoire/decisions.md` : 37 | Sources consultées « entre 14 h 34 et 14 h 50 » ; police tranchée avant 15 h | B. Heure du journal (14 h 43, 14 h 57) rapportée par le sous-agent, non relue par moi | 2b |
+| 54 | `brand/artefact3000/referentiel.md` : 4 ; `brand/artefact3000/sources.md` : 37 ; `brand/artefact3000/RAPPORT.md` : 3, 19 | Code téléchargé « vers 15 h 15 » | `brand/artefact3000/sources.md` : 3 ; `memoire/journal.md` : 67, 71, 79 | Sources consultées « entre 14 h 34 et 14 h 50 » ; référentiel écrit à 14 h 43, police tranchée à 14 h 57, design system remis à 15 h 10 | B. La police n'a pas pu être tranchée d'après un code téléchargé un quart d'heure plus tard | 2b |
 | 55 | `brand/artefact3000/design-system.md` : 108 ; `brand/artefact3000/construction-du-site.md` : 4 ; `rendus/RAPPORT.md` : 241 | « le site du studio », « Salted signe le studio » | `brand/artefact3000/referentiel.md` : 3 ; `brand/artefact3000/RAPPORT.md` : 27 | DA de l'agence, « pas celle du Studio Digital », dont le site n'a pas été relevé | B (D-029). Écrire « l'agence » | 2b ; agent 6 |
 
-## Gravité 3 — 28 écarts
+## Gravité 3 — 25 écarts
 
 | N° | Fichier A (ligne) | Ce que dit A | Fichier B (ligne) | Ce que dit B | Qui a raison | À corriger par |
 |---|---|---|---|---|---|---|
@@ -109,14 +109,14 @@ Propriétaires, d'après « Qui écrit où » de `CLAUDE.md` : `memoire/`, `agen
 | 65 | `refonte/index.html` : 20 | Logo : « décision d'Alexis, D-053 » | `memoire/decisions.md` : 47 | Le logo relève de D-041 | Le registre | Agent 4 |
 | 66 | `design/RAPPORT.md` : 183 | « D-061 : design system SNCF et troisième série de rôles validés » | `memoire/decisions.md` : 66, 67 | D-060 valide le design system, D-061 la série | Le registre | Agent 4 |
 | 67 | `design/conception.md` : 338 | Les écarts de la page au fil de fer : « aucun ne touche à une décision d'Alexis » | `design/conception.md` : 353 | Comparaison à hier modifiée à la demande d'Alexis | B (D-064) | Agent 4 |
-| 68 | `design/RAPPORT.md` : 23 | « les deux seuils de requête de conteneur (900 px) » | `design/RAPPORT.md` : 36 | « les trois seuils (575 et 900 px) » | B, d'après le sous-agent (`refonte/styles.css`, trois requêtes) | Agent 4 |
+| 68 | `design/RAPPORT.md` : 23 | « les deux seuils de requête de conteneur (900 px) » | `design/RAPPORT.md` : 36 | « les trois seuils (575 et 900 px) » | B (`refonte/styles.css` : 200, 209, 584) | Agent 4 |
 | 69 | `design/conception.md` : 80 | Trains en retard : « en circulation, partis avec 5 min de retard ou plus » | `refonte/app.js` : 115, 331 | Compte aussi les trains attendus, pas encore partis | La page | Agent 4 |
 | 70 | `design/conception.md` : 61, 232 | « Chaque ligne de train se déplie » | `refonte/app.js` : 256-264 | Les trains arrêtés n'ont pas de détail dépliable | La page | Agent 4 |
 | 71 | `DESIGN.md` : 59 | « seule l'icône de succès a sa couleur » | `refonte/styles.css` : 314 ; `design/extensions.css` : 61 | L'icône « Dégradation » est rouge | La page (D-064) | Agent 4 |
 | 72 | `design/conception.md` : 346 | Train arrêté : train ; marchandise et client ; étiquette et lieu ; cause | `refonte/app.js` : 258-261 | Train ; étiquette et lieu ; client et marchandise ; cause | La page | Agent 4 |
 | 73 | `design/conception.md` : 127 | Page courante du menu « marquée par un fond plein » | `refonte/styles.css` : 155 ; `DESIGN.md` : 68 | Un trait sous la page courante | La page | Agent 4 |
 | 74 | `design/RAPPORT.md` : 32 | Cibles : « à la souris, 48 px au moins » | `design/refonte-1148-mesures.json` : 72-76, 397-401 | Lien « Aller au contenu » : 38 px, 41 px au doigt | La mesure. Écrire l'exception ou agrandir le lien | Agent 4 |
-| 75 | `design/RAPPORT.md` : 3, 53 | Point 5 envoyé à 15 h 58 ; page remise à 16 h 12 ; reprise à 16 h 24 ; scénario densifié à 16 h 10 | `memoire/journal.md` : 116, 128, 134 | 16 h 01, 16 h 16, 16 h 26 | Écarts de 2 à 4 minutes, sans doute envoi contre réception. Journal non relu par moi sur ces lignes | Agent 4, s'il le juge utile |
+| 75 | `design/RAPPORT.md` : 3, 53 | Point 5 envoyé à 15 h 58 ; page remise à 16 h 12 ; reprise à 16 h 24 ; scénario densifié à 16 h 10 | `memoire/journal.md` : 116, 128, 134 | 16 h 01, 16 h 16, 16 h 26 | Écarts de 2 à 4 minutes, sans doute envoi contre réception | Agent 4, s'il le juge utile |
 | 76 | `rendus/RAPPORT.md` : 12 ; `rendus/process.html` : 27 | Demande sur le Process : 16 h 27 | `rendus/process.html` : 160 | 16 h 33 | 16 h 27 est l'heure de la demande, 16 h 33 celle du lancement : à dire | Agent 6 |
 | 77 | `rendus/process.html` : 158, 208 | Zones grises validées à 16 h 05 | `memoire/decisions.md` : 70 ; `design/RAPPORT.md` : 3 | 16 h 04 | À aligner sur une seule heure | Agent 6 ou Pilote |
 | 78 | `rendus/RAPPORT.md` : 70 | « `process.html` (29) » liens vers la page de lecture | `rendus/process.html` | 49 liens `lire.html?f=` | La page | Agent 6 |
@@ -127,7 +127,7 @@ Trois détails signalés par le sous-agent du lot Artefact 3000, non relus par m
 
 ## Corrections faites dans mes propres fichiers
 
-Faites entre 16 h 36 et HEURE_FIN.
+Faites entre 16 h 36 et 16 h 48.
 
 | Fichier | Ce qui était écrit | Ce qui est écrit maintenant |
 |---|---|---|
@@ -157,7 +157,7 @@ Sur ce dernier point, deux sous-agents ont cru à une contradiction entre 42 et 
 
 ## Ce qui n'a pas été lu, ou pas relu par moi
 
-- `memoire/journal.md` et `memoire/prompts.md` : consultés par recherche de mots. Les heures du journal citées aux écarts 54 et 75 viennent des sous-agents.
+- `memoire/journal.md` et `memoire/prompts.md` : consultés par recherche de mots ; seules les lignes citées ont été relues.
 - `.claude/skills/` et `.claude/skills-provenance.md` : non ouverts.
 - `design/v1/`, `design/outils/`, les fils de fer : en-têtes seulement ou non ouverts.
 - `refonte/data.js`, `brand/sncf/specimen.html`, `brand/sncf/page-test*.html`, `brand/sncf/comparatif-icones.html`, `rendus/lire.js`, `rendus/outils/` : non lus ou lus par recherche.

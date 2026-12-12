@@ -39,7 +39,7 @@ Limites, à connaître avant de lire les preuves :
   - En portrait, six indicateurs sur huit débordent de leur carte (« 1,284.5 t » est coupé), chaque incident tient dans 97 px de large et son statut sort de la carte, la page entière déborde en largeur (842 px pour 834).
   - En paysage, l'encart « Upgrade to Pro » recouvre le bas du menu.
   - Textes de 10 à 12 px ; libellés, en-têtes de colonnes, identifiants de train, lieu et heure des incidents à 2,54:1 de contraste au mieux ; verre dépoli et dégradés pastel partout.
-  - Cibles : « Voir plus » 65 × 16 px, sélecteur de période 85 × 24 px. Et surtout : aucune action n'existe. Les 42 éléments qui ont l'air cliquables ne font rien.
+  - Cibles : « Voir plus » 65 × 16 px, sélecteur de période 85 × 24 px. Et surtout : aucune action n'existe. Les 42 éléments qui ont l'air cliquables sans être de vrais contrôles ne font rien, et les 4 vrais contrôles (champ de recherche, deux boutons, sélecteur de période) ne déclenchent rien non plus : ce sont les 46 éléments du problème 9.
 - **Qui, quand.** Le régulateur en gare de triage, tablette en main, gants, soleil.
 - **Verbatim 3.** « Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. »
 - **Preuves.** Aucun préfixe adaptatif dans `index.html` (0 occurrence de `sm:`, `md:`, `lg:`, `xl:`) ; largeurs fixes `index.html:24`, `52`, `83`, `86`, `101`. Captures `tablette-11p-*-page-entiere.png`. `mesures.json` : `tableau`, `indicateurs_debordants`, `textes`, `cibles`, `clavier`.

@@ -94,11 +94,9 @@ function informationClient(arret, t, declarations) {
 function comparer(aujourdhui, hierValeur, plusEst, ecrire = nombre) {
   const ecart = aujourdhui - hierValeur;
   const texte = ecart === 0 ? 'comme hier' : `${ecrire(Math.abs(ecart))} de ${ecart > 0 ? 'plus' : 'moins'} qu'hier`;
-  // La flèche suit le chiffre : il monte, il descend, il ne bouge pas.
-  const direction = ecart > 0 ? 'hausse' : ecart < 0 ? 'baisse' : 'egal';
   let sens = null; // null : ni bon ni mauvais (trains en circulation)
   if (plusEst) sens = ecart === 0 ? 'stable' : (ecart > 0) === (plusEst === 'degradation') ? 'degradation' : 'amelioration';
-  return { texte, sens, direction };
+  return { texte, sens };
 }
 
 // Tout ce que la page affiche, pour l'heure t (en minutes depuis minuit).
@@ -181,10 +179,10 @@ const e = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&am
 const icone = (nom) => `<span class="icone" aria-hidden="true">${nom}</span>`;
 // Étiquette de statut : une forme (design/extensions.css), une icône et un mot. Jamais la couleur seule.
 const etiquette = (forme, nomIcone, texte) => `<span class="etiquette etiquette-${forme}">${icone(nomIcone)}${texte}</span>`;
-// Comparaison à hier (décision d'Alexis, D-066) : une flèche à côté de l'écart, plus de mot.
-// La flèche dit si le chiffre monte ou descend ; sa couleur dit si c'est bon ou mauvais.
-// Le sens reste écrit pour les lecteurs d'écran.
-const FLECHE = { hausse: 'arrow_upward', baisse: 'arrow_downward', egal: 'drag_handle' };
+// Comparaison à hier (décision d'Alexis, D-069) : un glyphe nu à côté de l'écart, plus de mot.
+// Point d'exclamation pour une dégradation, coche pour une amélioration ; rien si le chiffre est
+// le même qu'hier ou n'est ni bon ni mauvais. Le sens reste écrit pour les lecteurs d'écran.
+const GLYPHE = { degradation: 'priority_high', amelioration: 'check' };
 const SENS = { degradation: 'Dégradation', amelioration: 'Amélioration', stable: 'Stable' };
 const GRAVITE = {
   Critique: ['critique-plein', 'error'],
@@ -197,7 +195,7 @@ function gabaritCompteur(c) {
   return `<li class="compteur">
     <p class="compteur-nom">${e(c.nom)}</p>
     <p class="compteur-valeur">${e(c.valeur)}${c.rapport ? ` <span class="compteur-rapport">${e(c.rapport)}</span>` : ''}</p>
-    <p class="compteur-hier compteur-hier-${c.sens ?? 'neutre'}">${icone(FLECHE[c.direction])}${c.sens ? `<span class="visuellement-cache">${SENS[c.sens]} : </span>` : ''}${e(c.texte)}</p>
+    <p class="compteur-hier compteur-hier-${c.sens ?? 'neutre'}">${GLYPHE[c.sens] ? icone(GLYPHE[c.sens]) : ''}${c.sens ? `<span class="visuellement-cache">${SENS[c.sens]} : </span>` : ''}${e(c.texte)}</p>
   </li>`;
 }
 
