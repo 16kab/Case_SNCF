@@ -164,6 +164,15 @@ code { font-family: var(--police-texte); }
   line-height: var(--interligne-texte-petit);
 }
 .virage-mots::before { content: "Alexis : "; color: var(--couleur-texte-secondaire); }
+/* Entrées sans citation d'Alexis (R-19) : la décision seule, même retrait que les mots cités */
+.virage-decision {
+  margin-top: var(--espace-2);
+  padding-left: var(--espace-3);
+  border-left: var(--rendu-trait) solid var(--couleur-bordure-forte);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.virage-decision::before { content: "Décision : "; color: var(--couleur-texte-secondaire); }
 .virage-mots p { display: inline; }
 .virage-mots p::before { content: "« "; }
 .virage-mots p::after { content: " »"; }

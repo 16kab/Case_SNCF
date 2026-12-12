@@ -1,5 +1,7 @@
 # Agent 4 — Concepteur-intégrateur
 
+> **Mise à jour du 12/12 à 16 h 45** (passe de cohérence, D-065). Cette fiche est celle du lancement ; son texte n'a pas été réécrit. Ce qui a changé depuis : la page est livrée aux trois formats et non deux (D-049) ; la construction hors marque a commencé avant les zones grises (D-050) ; les points à trancher passent par le Pilote (D-038).
+
 Modèle : Fable 5.2 · Effort : xhigh pour la conception, high pour la construction · Écrit dans : `design/`, `refonte/`
 
 Lire d'abord `CLAUDE.md`, `case/brief.md`, puis les entrées validées : `audit/audit.md`, `brand/sncf/referentiel.md`, `brand/sncf/zones-grises.md`, et le design system SNCF (`brand/sncf/design-system.md`, `tokens.css`, `specimen.html`).

@@ -57,13 +57,19 @@ Chaque ligne renvoie au registre (`decisions.md`).
 | Audit en PDF ou page web | Rendus en pages web à la DA d'Artefact 3000, sur Vercel, signés Alexis | D-008 |
 | Tablette au soleil, avec des gants | Skill `color-expert` ajoutée pour mesurer les contrastes ; l'usage réel prime sur les règles des skills | D-011 |
 
-## Ce qui reste à décider (le fond du case)
+## Le fond du case : ce qui a été décidé
 
-Rien n'est encore tranché sur le design lui-même. Ces décisions viendront aux points d'arrêt, sur proposition des agents :
+Mis à jour le 12/12 à 16 h 45. Le détail et les mots d'Alexis sont dans `decisions.md`.
 
-- Les sources de marque SNCF retenues, et les arbitrages là où la marque ne dit rien.
-- Le classement des problèmes de l'audit.
-- Le device de référence, à justifier.
-- Ce qui est supprimé, ajouté, conservé sur la page.
-- Les modifications de données, à signaler.
-- Les choix techniques de la page.
+| Sujet | Décision | Réf. |
+|---|---|---|
+| Sources de marque SNCF | Design system WCS, déclinaison « SNCF Groupe », bleu `#003865` ; valeurs du site de Rail Logistics Europe documentées, non retenues | D-053, D-060 |
+| Là où la marque ne dit rien | Statuts par un mot et une icône, vert et ambre jamais en texte, 7:1 et 18 px sur tablette, cibles de 80 px pour prévenir le client, deux densités | D-058 |
+| Classement de l'audit | Douze problèmes ; la tablette en 1 ; rangs 9 et 10 échangés | D-034, D-036, D-057 |
+| Device de référence | Tablette 11 pouces en paysage ; page livrée aux trois formats | D-049 |
+| Supprimé, ajouté, conservé | Bilan dans `design/conception.md` ; compteurs et bandeau repris après ouverture de la page par Alexis | D-044, D-049, D-064, D-066 |
+| Délai client | Le client est celui de la marchandise ; « Prévenir le client » ouvre téléphone ou mail ; prévenu après confirmation | D-047, D-052 |
+| Modifications de données | Scénario d'une cinquantaine de trains sur 24 heures, veille inventée, clients fictifs ; signalées en tête de `refonte/data.js` et dans l'audit | D-047, D-049 |
+| Technique | HTML, CSS et JavaScript sans bibliothèque ; heure réelle, forçable par l'adresse | D-044, D-049 |
+
+Reste ouvert à cette heure : le contrôle de la page par un regard neuf, la mise en ligne, la restitution.

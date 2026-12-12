@@ -172,13 +172,15 @@ trains.forEach((t) => { if (t.arrivee && min(t.arrivee) > 23 * 60 + 55) throw ne
 
 // --- La veille : relevé heure par heure, inventé, volontairement différent du jour :
 // tantôt meilleur, tantôt moins bon, pour que les trois sens de la comparaison se voient.
-// Colonnes : trains arrêtés, trains en retard, ponctualité au départ (%), trains en circulation.
+// Colonnes : trains arrêtés, trains en retard, retard cumulé depuis minuit (min), trains en circulation.
+// Le retard cumulé remplace la ponctualité au départ (décision d'Alexis, D-066, 12/12/2026) :
+// il ne peut que monter au fil de la journée.
 const hier = [
-  [0, 0, 100, 1], [0, 1, 67, 3], [1, 1, 75, 3], [1, 0, 83, 4], [0, 1, 75, 4], [0, 1, 80, 6],
-  [0, 2, 79, 7], [1, 3, 71, 6], [1, 3, 68, 6], [0, 4, 62, 6], [0, 4, 57, 7], [0, 5, 66, 8],
-  [1, 3, 62, 8], [1, 1, 58, 7], [0, 1, 60, 8], [0, 2, 64, 6], [1, 2, 66, 7], [0, 3, 61, 7],
-  [0, 2, 60, 8], [1, 1, 67, 7], [0, 1, 68, 9], [0, 2, 63, 7], [1, 2, 66, 4], [0, 1, 66, 1],
-].map(([arretes, enRetard, ponctualite, enCirculation], heure) => ({ heure, arretes, enRetard, ponctualite, enCirculation }));
+  [0, 0, 0, 1], [0, 1, 6, 3], [1, 1, 12, 3], [1, 0, 25, 4], [0, 1, 38, 4], [0, 1, 55, 6],
+  [0, 2, 70, 7], [1, 3, 110, 6], [1, 3, 140, 6], [0, 4, 185, 6], [0, 4, 205, 7], [0, 5, 215, 8],
+  [1, 3, 240, 8], [1, 1, 270, 7], [0, 1, 285, 8], [0, 2, 300, 6], [1, 2, 320, 7], [0, 3, 335, 7],
+  [0, 2, 345, 8], [1, 1, 365, 7], [0, 1, 370, 9], [0, 2, 388, 7], [1, 2, 395, 4], [0, 1, 395, 1],
+].map(([arretes, enRetard, retardCumule, enCirculation], heure) => ({ heure, arretes, enRetard, retardCumule, enCirculation }));
 
 // --- Écriture du fichier
 const ligne = (o) => '  ' + JSON.stringify(o).replace(/"([a-zA-Z]+)":/g, '$1: ').replace(/,(?=[a-zA-Z]+: )/g, ', ') + ',';
@@ -231,6 +233,6 @@ ${bloc('arrets', arrets)}
 // Incidents. prisEnCharge et resolu : null tant que ce n'est pas fait.
 ${bloc('incidents', incidents.map(sansOrigine))}
 
-// La veille, heure par heure (inventé). ponctualite en %, les autres en nombre de trains.
+// La veille, heure par heure (inventé). retardCumule en minutes depuis minuit, les autres en nombre de trains.
 ${bloc('hier', hier)}
 `);

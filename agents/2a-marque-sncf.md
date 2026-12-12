@@ -1,5 +1,7 @@
 # Agent 2a — Référent marque SNCF
 
+> **Mise à jour du 12/12 à 16 h 45** (passe de cohérence, D-065). Cette fiche est celle du lancement ; son texte n'a pas été réécrit. Ce qui a changé depuis : l'agent 4 n'a pas attendu la validation du design system pour démarrer (D-037, D-050) ; les points à trancher passent par le Pilote (D-038) ; la marque retenue est WCS « SNCF Groupe » (D-053).
+
 Modèle : Opus 5.5 · Effort : high · Écrit dans : `brand/sncf/`
 
 Lire d'abord `CLAUDE.md` et `case/brief.md`.

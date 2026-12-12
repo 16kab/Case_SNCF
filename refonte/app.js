@@ -90,13 +90,15 @@ function informationClient(arret, t, declarations) {
 }
 
 // Compare un compteur à sa valeur d'hier. `plusEst` : ce que veut dire une hausse.
-function comparer(aujourdhui, hierValeur, plusEst, unite = '') {
+// `ecrire` : comment écrire l'écart (un nombre, ou une durée pour le retard cumulé).
+function comparer(aujourdhui, hierValeur, plusEst, ecrire = nombre) {
   const ecart = aujourdhui - hierValeur;
-  const quoi = unite ? `${pluriel(Math.abs(ecart), unite)} ` : `${nombre(Math.abs(ecart))} `;
-  const texte = ecart === 0 ? 'comme hier' : `${quoi}de ${ecart > 0 ? 'plus' : 'moins'} qu'hier`;
+  const texte = ecart === 0 ? 'comme hier' : `${ecrire(Math.abs(ecart))} de ${ecart > 0 ? 'plus' : 'moins'} qu'hier`;
+  // La flèche suit le chiffre : il monte, il descend, il ne bouge pas.
+  const direction = ecart > 0 ? 'hausse' : ecart < 0 ? 'baisse' : 'egal';
   let sens = null; // null : ni bon ni mauvais (trains en circulation)
   if (plusEst) sens = ecart === 0 ? 'stable' : (ecart > 0) === (plusEst === 'degradation') ? 'degradation' : 'amelioration';
-  return { texte, sens };
+  return { texte, sens, direction };
 }
 
 // Tout ce que la page affiche, pour l'heure t (en minutes depuis minuit).
@@ -126,20 +128,17 @@ function etatA(t, declarations = {}) {
     .sort((a, b) => GRAVITES.indexOf(a.gravite) - GRAVITES.indexOf(b.gravite) || minutes(a.ouvert) - minutes(b.ouvert));
   const incidentsResolus = connus.filter((i) => i.statut === 'Résolu');
 
-  // Ponctualité au départ : parmi les départs prévus jusqu'à maintenant, ceux qui ont eu lieu
-  // (ou sont attendus) avec moins de 5 min de retard. Un train annulé compte comme non ponctuel.
-  const departsPrevus = suivis.filter((s) => s.statut !== 'prevu');
-  const departsALHeure = departsPrevus.filter((s) => s.statut !== 'annule' && !s.enRetard);
-  const ponctualite = departsPrevus.length ? Math.round((departsALHeure.length / departsPrevus.length) * 100) : null;
+  // Retard cumulé (décision d'Alexis, D-066 : il remplace la ponctualité au départ) : les minutes de
+  // retard au départ, additionnées pour tous les trains partis depuis minuit. Un départ en avance compte zéro.
+  const partis = suivis.filter((s) => s.train.depReel !== null && minutes(s.train.depReel) <= t);
+  const retardCumule = partis.reduce((somme, s) => somme + Math.max(0, minutes(s.train.depReel) - minutes(s.train.depPrevu)), 0);
   const enCirculation = par('en-circulation').length + arretes.length;
 
   const veille = hier[Math.floor(t / 60)];
   const compteurs = [
     { nom: 'Trains arrêtés', valeur: nombre(arretes.length), ...comparer(arretes.length, veille.arretes, 'degradation') },
     { nom: 'Trains en retard', valeur: nombre(enRetard.length), ...comparer(enRetard.length, veille.enRetard, 'degradation') },
-    ponctualite === null
-      ? { nom: 'Ponctualité au départ', valeur: '—', rapport: 'aucun départ prévu pour l\'instant', texte: '', sens: null }
-      : { nom: 'Ponctualité au départ', valeur: `${ponctualite} %`, rapport: `${departsALHeure.length} sur ${departsPrevus.length}`, ...comparer(ponctualite, veille.ponctualite, 'amelioration', 'point') },
+    { nom: 'Retard cumulé', valeur: duree(retardCumule), rapport: `sur ${pluriel(partis.length, 'départ')}`, ...comparer(retardCumule, veille.retardCumule, 'degradation', duree) },
     { nom: 'Trains en circulation', valeur: nombre(enCirculation), rapport: `sur ${trains.length} prévus`, ...comparer(enCirculation, veille.enCirculation, null) },
   ];
 
@@ -182,14 +181,11 @@ const e = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&am
 const icone = (nom) => `<span class="icone" aria-hidden="true">${nom}</span>`;
 // Étiquette de statut : une forme (design/extensions.css), une icône et un mot. Jamais la couleur seule.
 const etiquette = (forme, nomIcone, texte) => `<span class="etiquette etiquette-${forme}">${icone(nomIcone)}${texte}</span>`;
-// Sens d'une comparaison à hier : une information, pas une alerte (Alexis, 12/12 à 16 h 24).
-// Une petite icône et un mot dans la ligne, sans fond ni contour.
-const sens = (forme, nomIcone, texte) => `<span class="sens sens-${forme}">${icone(nomIcone)}${texte}</span>`;
-const SENS = {
-  degradation: ['degradation', 'error_outline', 'Dégradation'],
-  amelioration: ['amelioration', 'check_circle', 'Amélioration'],
-  stable: ['stable', 'drag_handle', 'Stable'],
-};
+// Comparaison à hier (décision d'Alexis, D-066) : une flèche à côté de l'écart, plus de mot.
+// La flèche dit si le chiffre monte ou descend ; sa couleur dit si c'est bon ou mauvais.
+// Le sens reste écrit pour les lecteurs d'écran.
+const FLECHE = { hausse: 'arrow_upward', baisse: 'arrow_downward', egal: 'drag_handle' };
+const SENS = { degradation: 'Dégradation', amelioration: 'Amélioration', stable: 'Stable' };
 const GRAVITE = {
   Critique: ['critique-plein', 'error'],
   Haute: ['critique-clair', 'error_outline'],
@@ -201,7 +197,7 @@ function gabaritCompteur(c) {
   return `<li class="compteur">
     <p class="compteur-nom">${e(c.nom)}</p>
     <p class="compteur-valeur">${e(c.valeur)}${c.rapport ? ` <span class="compteur-rapport">${e(c.rapport)}</span>` : ''}</p>
-    <p class="compteur-hier">${c.sens ? sens(...SENS[c.sens]) : ''}<span>${e(c.texte)}</span></p>
+    <p class="compteur-hier compteur-hier-${c.sens ?? 'neutre'}">${icone(FLECHE[c.direction])}${c.sens ? `<span class="visuellement-cache">${SENS[c.sens]} : </span>` : ''}${e(c.texte)}</p>
   </li>`;
 }
 
@@ -329,7 +325,7 @@ function afficher() {
   $('compteurs').innerHTML = etat.compteurs.map(gabaritCompteur).join('');
   $('legende').textContent = `Hier : ${hierDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}, à la même heure. `
     + `En retard : ${reglages.seuilRetardMin} min de retard ou plus au départ, train ni arrivé ni arrêté. `
-    + 'Ponctualité : départs à l\'heure sur départs prévus depuis minuit. En circulation : parti, pas encore arrivé.';
+    + 'Retard cumulé : minutes de retard au départ, additionnées pour tous les trains partis depuis minuit. En circulation : parti, pas encore arrivé.';
 
   // Trains arrêtés
   const aPrevenir = etat.arretes.filter((s) => s.info.etat !== 'prevenu').length;

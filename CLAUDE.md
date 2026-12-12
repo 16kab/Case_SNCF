@@ -81,7 +81,7 @@ modern-web-guidance : télémétrie coupée par `.mwgrc`. Requêtes génériques
 
 ## Qui écrit où
 
-Les sessions ne partagent pas leur contexte ; elles se parlent par fichiers. Chaque agent n'écrit que dans son dossier.
+Les sessions ne partagent pas leur contexte ; elles se parlent par fichiers et par messages directs (voir « Communication entre sessions »). Chaque agent n'écrit que dans son dossier.
 
 | Dossier | Propriétaire | Contenu |
 |---|---|---|
@@ -119,10 +119,10 @@ Les pages n'utilisent que les rôles, jamais une valeur `--ref-` ni une valeur e
 
 ## Mise en ligne
 
-Un seul projet Vercel, déployé depuis la racine du dépôt. Les pages s'ouvrent donc de la même façon en local et en ligne, avec des liens relatifs (`../brand/sncf/tokens.css`), sans copie ni script.
+Un seul projet Vercel, déployé depuis la racine du dossier, par la CLI depuis le poste et jamais par l'intégration GitHub : les polices sont servies par le site mais absentes du dépôt (D-035). Les pages s'ouvrent donc de la même façon en local et en ligne, avec des liens relatifs (`../brand/sncf/tokens.css`), sans copie ni script.
 
 - Page refondue : `/refonte/`. Site de rendus : `/rendus/`, vers lequel la racine redirige.
-- Les fichiers bruts du process (`CLAUDE.md`, `agents/`, `memoire/`) sont servis tels quels ; le site de rendus y renvoie par liens relatifs.
+- Les fichiers bruts du process (`CLAUDE.md`, `agents/`, `memoire/`) sont servis tels quels ; le site de rendus les ouvre dans une page de lecture (`rendus/lire.html`), avec un lien vers le fichier brut (D-054).
 - `vercel.json` interdit l'indexation de tout le site. La page refondue porte la mention « exercice fictif, non affilié à SNCF ».
 - Rien ne part en ligne sans l'accord d'Alexis ; c'est le Pilote qui déploie.
 

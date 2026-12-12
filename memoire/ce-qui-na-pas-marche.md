@@ -57,6 +57,7 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - Ce qui était en place : le fichier de variables de la marque SNCF donnait au bandeau de la page un fond bleu.
 - Ce que le concepteur a trouvé en lisant le code du design system : l'en-tête de SNCF est blanc. Sur du bleu, le logo du groupe tombe à 1,35:1 de contraste. Le bleu venait de la page d'essai du référent, pas d'un composant.
 - Ce qu'Alexis a décidé : bandeau blanc (D-058). Les variables ont été corrigées (D-059).
+- La suite : à 16 h 41, en voyant la page, Alexis demande le menu en bleu (D-066). Le Pilote lui redit les deux mesures qui avaient fondé le blanc : le logo du groupe et le focus clavier disparaissent sur ce bleu. Cinq minutes plus tard, il annule (D-068). Le bandeau reste blanc.
 - Ce qu'on en retient : un choix de mise en page s'était glissé dans le fichier censé ne contenir que la marque. La règle « ce que la marque fournit d'un côté, nos arbitrages de l'autre » a tenu parce qu'un second agent a relu le code d'origine.
 
 ## Ce qui reste non vérifié

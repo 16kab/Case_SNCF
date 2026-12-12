@@ -1,5 +1,7 @@
 # Agent 6 — Intégrateur des rendus
 
+> **Mise à jour du 12/12 à 16 h 45** (passe de cohérence, D-065). Cette fiche est celle du lancement ; son texte n'a pas été réécrit. Ce qui a changé depuis : le site a quatre pages : les fichiers `.md` s'ouvrent dans une page de lecture, avec un lien vers le fichier brut (D-054) ; la posture est fixée par D-043 (signature « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ») ; le Process a été repris pour être plus digeste (D-065).
+
 Modèle : Opus 5.5 · Effort : high · Écrit dans : `rendus/`
 
 Lire d'abord `CLAUDE.md`, `case/brief.md` (tableau « Ce que vous nous rendez »), puis `brand/artefact3000/referentiel.md` et le design system Artefact 3000 (`design-system.md`, `tokens.css`, `specimen.html`).

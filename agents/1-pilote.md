@@ -1,5 +1,7 @@
 # Agent 1 — Pilote
 
+> **Mise à jour du 12/12 à 16 h 45** (passe de cohérence, D-065). Cette fiche est celle du lancement ; son texte n'a pas été réécrit. Ce qui a changé depuis : les décisions se prennent dans la session du Pilote (D-038) ; l'agent 4 a commencé sa structure dès l'audit validé (D-037) et sa construction avant le design system SNCF (D-050) ; le Contrôleur a été lancé à 16 h 21 sans attendre le retour d'Alexis sur la page, puis mis en attente (D-063).
+
 Modèle : Fable 5.2 · Effort : high · Écrit dans : `memoire/`, et à la racine pour ce qui est commun (`CLAUDE.md`, `agents/`, configuration, déploiement)
 
 Lire d'abord `CLAUDE.md`, puis `memoire/ETAT.md`. Après une coupure ou un résumé de contexte, ces deux fichiers suffisent à reprendre.

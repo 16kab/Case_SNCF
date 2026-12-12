@@ -159,7 +159,6 @@ Opus 5.5 · 12/12/2026
 
 ## 3. À trancher
 
-**R-19. Deux citations du Process** (soumis à Alexis par le Pilote, qui recommande la ligne de décision). Carte 1 : « non non, tu vas la mettre sur le site… », propos rapportés par 2b (journal, 15 h 08). Carte 8 : « ok pour tous les Z », validation des huit zones grises dont le bandeau (journal, 16 h 05). Rien ne change avant sa réponse.
 
 **R-18. Salted sur le bouton de la page courante.** Dans l'en-tête, le bouton de la page où l'on est (« Audit » sur l'audit, « Process » sur le Process) est en Salted, sans survol. C'est voulu : `construction-du-site.md` § 4.5 relève la « rubrique active du menu » en Salted sur le site d'Artefact, et `design-system.md` liste « l'état actif » parmi les quatre usages de Salted. Ce n'est pas un survol resté dans la capture, qui est prise sans pointeur. La page d'entrée n'a pas de bouton courant, d'où la différence. Le Pilote fait remarquer que D-046 ne parle que du survol.
 - (A) Garder : c'est l'usage du site, et la page courante se lit sans dépendre de la couleur.
@@ -292,6 +291,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, via le Pilote : R-15, « Très bien (a) ». Les plaintes restent en tête.
 - 12/12, 16 h, via le Pilote : plaintes dans l'ordre 1 2 3 4 ; repères numérotés au lieu de a b c d, légende retirée ; plus d'espace sous la légende des gravités ; le 10 passe en 9 avec les autres majeurs, « de même dans les docs ». Appliqué (voir point d'arrêt 5).
 - 12/12, 16 h 06, via le Pilote : R-16, option (A). L'Auditeur a inversé 9 et 10 dans `audit/audit.md` et `audit/RAPPORT.md` à 16 h 02. Vérifié : titres 9 « Clavier et lecteurs d'écran » et 10 « Langues et formats mélangés » ; liens relancés, tous résolus. R-17 soumis à Alexis.
+- 12/12, 16 h 41, via le Pilote : « r19 : remplace » et « filtre on sen passe ». Cartes 1 et 8 du Process : les citations (propos rapportés par 2b ; validation globale des zones grises) sont remplacées par la ligne « Ce qu'Alexis a décidé » de `memoire/ce-qui-na-pas-marche.md`. Pas de filtre sur le registre des décisions.
 - 12/12, via le Pilote : « R17 : A / R18 : A ». R-17 : rien de plus, la capture garde les repères 2, 3 et 4. R-18 : Salted reste sur le bouton de la page courante ; D-046 est complété par D-062. Rien à changer dans les pages.
 
 ## 5. Ce qui n'a pas marché
@@ -308,7 +308,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - **Exposant « 9e »** détaché du chiffre dans la légende de la capture. Remplacé par du texte, puis la légende a été retirée (décision de 16 h).
 - **Process sur une colonne à 1440 px.** Deux colonnes de largeur courte (514 px) plus l'écart ne tiennent pas dans le bloc (1 042 px) : l'index des fichiers tombait sur une seule colonne, très longue. Vu sur la capture ; passé à deux colonnes fixes dès 870 px.
 - **Titres repris d'un fichier qui a changé.** J'ai monté la liste des échecs sur l'ancienne version de `ce-qui-na-pas-marche.md` (15 entrées) ; le Pilote l'avait réécrite à 16 h 08 à la demande d'Alexis. Refait avec les huit nouveaux titres. Les chiffres et les titres sont recopiés, pas lus en direct : ils sont à recompter avant la mise en ligne.
-- **Un chiffre affirmé sans vérifier.** J'ai écrit « 62 décisions, toutes tranchées par Alexis » en lisant le chapeau du registre (« Rien n'y entre sans l'accord d'Alexis »), sans lire la colonne « Tranché par ». Six sont du Pilote, par délégation. Relevé par le Pilote, corrigé.
+- **Un chiffre affirmé sans vérifier.** J'ai écrit « 62 décisions, toutes tranchées par Alexis » en lisant le chapeau du registre tel qu'il était alors (« Rien n'y entre sans l'accord d'Alexis » ; il a été corrigé depuis), sans lire la colonne « Tranché par ». Six sont du Pilote, par délégation. Relevé par le Pilote, corrigé.
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés

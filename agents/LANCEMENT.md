@@ -1,5 +1,7 @@
 # Sessions et démarrage
 
+> **Mise à jour du 12/12 à 16 h 45** (passe de cohérence, D-065). Cette fiche est celle du lancement ; son texte n'a pas été réécrit. Ce qui a changé depuis : l'agent 4 est parti dès l'audit validé, sans attendre le design system SNCF (D-037, D-050) ; le Contrôleur a été lancé à 16 h 21 sans attendre le retour d'Alexis sur la page, puis mis en attente (D-063).
+
 Une session par agent, nommée comme lui. Les rôles ont été attribués par message du Pilote le 12/12 et confirmés par chaque session. Les départs sont donnés par le Pilote, par message, quand les entrées de l'agent sont validées par Alexis.
 
 | Agent | Nom de la session | Modèle · effort (réglé par Alexis) | Fiche | Démarre quand |

@@ -1,5 +1,7 @@
 # Agent 2b — Référent marque Artefact 3000
 
+> **Mise à jour du 12/12 à 16 h 45** (passe de cohérence, D-065). Cette fiche est celle du lancement ; son texte n'a pas été réécrit. Ce qui a changé depuis : la posture des rendus est fixée par D-043 : signature « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne visible « Case de recrutement, document non officiel » ; Salted, d'abord écartée (D-031), est réintroduite pour les survols et la page courante (D-043, D-046, D-062).
+
 Modèle : Opus 5.5 · Effort : medium · Écrit dans : `brand/artefact3000/`
 
 Lire d'abord `CLAUDE.md` et `case/brief.md`.
