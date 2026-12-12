@@ -21,7 +21,7 @@ Non retenu : le relevé du site de Rail Logistics Europe (`rle-non-retenu.css`, 
 | `--couleur-fond`, `--couleur-surface` | `#ffffff` | fond de page, cartes | — |
 | `--couleur-surface-secondaire` | `#f4f5f6` | surface secondaire, pied de page | — |
 | `--couleur-surface-tertiaire` | `#d7d7d7` | surface tertiaire | — |
-| `--couleur-surface-marque` | `#003865` | bandeau, badge | blanc dessus 11,98:1 |
+| `--couleur-surface-marque` | `#003865` | badge ; dans WCS, aussi le fond de la navigation latérale (`wcs-nav`) et du menu général (`wcs-galactic-menu`) | blanc dessus 11,98:1 |
 | `--couleur-surface-accent-legere` | `#eaf2f9` | surface d'accent, badge clair | — |
 | `--couleur-texte` | `#333333` | titres, étiquettes (`text.primary`) | 12,63:1 |
 | `--couleur-texte-secondaire` | `#4d4f53` | paragraphes (`text.secondary`) | 8,21:1 |
@@ -87,6 +87,12 @@ Material Icons, style plein, police locale (`polices/material-icons/`, Apache 2.
 ---
 
 ## 2. Composants (lus dans le code WCS)
+
+### En-tête — `src/components/header/header.scss`
+
+- Fond **blanc** (`surface.primary`), filet bas de 1 px `#d7d7d7` (`border.secondary`). Hauteur 64 px (8 × 8), marges horizontales 16 px, écart 16 px.
+- Logo de 32 px de haut. Titre `#333333`, graisse moyenne, 16 px. Le composant ne colore que le titre.
+- Rôles : `--couleur-bandeau-fond`, `--couleur-bandeau-titre`, `--couleur-bandeau-texte`, `--couleur-bandeau-bordure` (décision d'Alexis du 12/12/2026, point Z-8). Le bandeau bleu des premières pages d'essai était un choix de mise en page de l'agent 2a, pas une règle de la marque.
 
 ### Bouton — `src/components/button/button.scss`
 

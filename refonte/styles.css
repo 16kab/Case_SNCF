@@ -464,5 +464,5 @@ button { font: inherit; color: inherit; }
   .bloc-reste { grid-area: reste; }
 
   /* Le texte à gauche, l'échéance et l'action à droite, sous le pouce. */
-  .arret { grid-template-columns: 1fr minmax(calc(4 * var(--espace-5xl)), auto); }
+  .arret { grid-template-columns: 1fr calc(4.5 * var(--espace-5xl)); }
 }

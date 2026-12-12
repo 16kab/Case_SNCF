@@ -3,8 +3,22 @@
 Opus 5.5 · 12/12/2026
 - Point d'arrêt 1 : plan du site, manques du design system, gabarits, problèmes classés.
 - Point d'arrêt 2 : page 2 de l'audit (arbitrages), logo corrigé, gabarit de la page Process.
+- Point d'arrêt 3 : tête de l'audit lisible d'un coup d'œil.
+- Point d'arrêt 4 : page de lecture des fichiers `.md`.
+- Point d'arrêt 5 : page d'entrée ; tête de l'audit reprise selon les décisions de 16 h.
 
 ## 1. Résultat
+
+**Point d'arrêt 5 : page d'entrée, tête de l'audit reprise** (12/12, 16 h)
+
+- `rendus/index.html` + `index.css` : titre « Refonte du Tableau de marche », chapeau, trois lignes dans l'ordre de R-0 : 01 Page refondue (`../refonte/`), 02 Audit & recos, 03 Configuration IA et process. Au survol ou au focus d'une ligne, sa pilule s'inverse et passe en Salted.
+- `rendus/audit.html`, tête de page, quatre changements demandés par Alexis :
+  1. plaintes dans l'ordre des problèmes 1, 2, 3, 4 (V3, V1, V4, V2) ;
+  2. repères de la capture numérotés comme les problèmes (2, 3, 4) ; la légende a–d est retirée, remplacée par une description lue par les lecteurs d'écran ;
+  3. plus d'espace sous la légende des gravités (`--espace-7` à l'écran, `--espace-3` à l'impression) ;
+  4. « Fermée au clavier et aux lecteurs d'écran » passe en 9 (majeur), « Anglais et français mêlés » en 10 (mineur) : bande, fiches `#p9`/`#p10` et renvois de la page 2 (« Émojis… » → P8, P10 ; « Tri par urgence… » → P5, P9).
+- **Pas de repère 1** : le problème 1 (tablette) ne se voit pas sur la capture 24″. Les anciens repères b (premier train, 1 394 px) et c (incident critique, 1 458 px) sont retirés : ils illustraient tous deux le problème 2, que le pli et le chiffre « 1 394 px » montrent déjà.
+- `audit/audit.md` n'est pas modifié (dossier de l'Auditeur) : la numérotation 9/10 y reste l'ancienne. Voir « À trancher ».
 
 **Point d'arrêt 4 : page de lecture des fichiers .md** (D-054)
 
@@ -27,7 +41,7 @@ Opus 5.5 · 12/12/2026
 
 - En tête de `rendus/audit.html`, à l'écran, quatre éléments tirés de `audit/audit.md` et `audit/mesures.json` :
   1. **Quatre plaintes, quatre problèmes** : chaque verbatim, le problème qui y répond (lien vers sa fiche) et sa gravité.
-  2. **Capture annotée** : `audit/captures/ecran-24p-1920x1080-page-entiere.png`, avec le pli du premier écran à 1 080 px (dessous, voile dérivé du fond) et quatre repères placés d'après les mesures : « Tout roule ! » ; premier train à 1 394 px ; incident critique à 1 458 px ; train bloqué à 1 819 px.
+  2. **Capture annotée** : `audit/captures/ecran-24p-1920x1080-page-entiere.png`, avec le pli du premier écran à 1 080 px (dessous, voile dérivé du fond) et quatre repères placés d'après les mesures : « Tout roule ! » ; premier train à 1 394 px ; incident critique à 1 458 px ; train bloqué à 1 819 px. (Repris à 16 h : voir point d'arrêt 5.)
   3. **Quatre chiffres** : 1 394 px (P2) ; 0 colonne client sur 11 (P3) ; 1,7 s d'animation (P7) ; 42 éléments d'apparence cliquable qui ne font rien (P1).
   4. **Bande des douze problèmes** par rang, avec le traitement de gravité de R-2, et le total : 3 bloquants · 6 majeurs · 2 mineurs · 1 constat.
 - Aucune couleur ajoutée, aucun graphique : les seules images sont la capture de l'Auditeur et les étiquettes du site.
@@ -58,6 +72,14 @@ Opus 5.5 · 12/12/2026
 
 ## 2. Preuves
 
+**Point d'arrêt 5**
+
+- `rendus/verification/rendus-entree-1440.png` et `rendus-entree-390.png` : page d'entrée ; à 390 px, document de 390 px, pas de débordement.
+- `rendus/verification/rendus-audit-premier-ecran.png` (1440 px) : plaintes 1 à 4, repères 2, 3, 4, bande avec 9 majeur et 10 mineur, espace sous la légende.
+- `rendus/verification/rendus-audit-telephone.png` (390 px, émulation) : pas de débordement.
+- `rendus/verification/rendus-audit.pdf` : toujours 2 pages A4.
+- `verifier-liens.mjs` : tous les liens et ancres résolus, y compris le logo (`./`), maintenant que la page d'entrée existe.
+
 **Point d'arrêt 4**
 
 - `rendus/verification/lire-ce-qui-na-pas-marche-1440.png`, `-390.png`, `lire-decisions-1440.png`, `-1440-haut.png`, `-390.png` : rendu par le serveur local. Largeur du document égale à celle de la fenêtre aux deux formats : le tableau de `decisions.md` défile seul.
@@ -85,7 +107,19 @@ Opus 5.5 · 12/12/2026
 
 ## 3. À trancher
 
-**R-15. Ce qu'on montre en premier** (choix de fond, deux options).
+**R-16. Numérotation 9/10 dans `audit/audit.md`.** Le site place maintenant « clavier et lecteurs d'écran » en 9 et « anglais et français mêlés » en 10 ; le fichier de l'Auditeur garde l'ordre inverse, et la page de lecture l'affiche tel quel. Je n'écris pas dans `audit/`.
+- (A) Le Pilote demande à l'Auditeur d'inverser 9 et 10 dans `audit/audit.md`.
+- (B) On laisse l'écart, signalé par une phrase sous la bande : « ordre revu après l'audit ».
+
+Recommandation : (A). Alexis a demandé « fais de même dans les docs » ; un lecteur qui clique « audit complet » doit retrouver les mêmes numéros.
+
+**R-17. Repère du problème 1.** Il n'apparaît pas sur la capture 24″.
+- (A) Rien de plus : le problème 1 reste en tête de la liste des plaintes.
+- (B) Ajouter la capture tablette de l'Auditeur, petite, avec le repère 1.
+
+Recommandation : (A) pour l'instant ; la place sous les chiffres est réservée à l'avant/après.
+
+**R-15. Ce qu'on montre en premier** (choix de fond, deux options). **Tranché : (A).**
 - (A) **Les quatre plaintes d'abord**, la capture annotée à côté sur grand écran et dessous sur téléphone. **Montée.** Le lecteur part des utilisateurs : chaque plainte mène à son problème.
 - (B) **La capture annotée d'abord**, les plaintes ensuite. Le lecteur voit le prototype et le pli du premier écran avant de lire quoi que ce soit.
 
@@ -93,7 +127,7 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
 
 **Textes reformulés par l'agent 6, à relire par Alexis sur la page (R-9, R-13)** :
 - page 1 : titre, chapeau, titres raccourcis des douze problèmes, constats et pistes des problèmes 1 à 6 ;
-- tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture (a à d), textes des quatre chiffres, total de la bande ;
+- tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture, textes des quatre chiffres, total de la bande ;
 - page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
 
 **R-0. Plan du site et découpage du contenu.**
@@ -198,7 +232,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12, via le Pilote (D-055) : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ». R-0 à R-14 validés selon mes recommandations. R-9 et R-13 : Alexis relira ses textes sur la page avant l'envoi. R-14 : traité par le Pilote (`vercel.json`).
 - 12/12, via le Pilote (D-054) : les fichiers `.md` s'ouvrent dans une page de lecture aux gabarits du site, avec un lien « Voir le fichier brut ».
 
-Décision sur R-15 : en attente.
+- 12/12, via le Pilote : R-15, « Très bien (a) ». Les plaintes restent en tête.
+- 12/12, 16 h, via le Pilote : plaintes dans l'ordre 1 2 3 4 ; repères numérotés au lieu de a b c d, légende retirée ; plus d'espace sous la légende des gravités ; le 10 passe en 9 avec les autres majeurs, « de même dans les docs ». Appliqué (voir point d'arrêt 5) ; pour `audit/audit.md`, voir R-16.
 
 ## 5. Ce qui n'a pas marché
 
@@ -210,6 +245,8 @@ Décision sur R-15 : en attente.
 - **Capture téléphone écrasée.** `verifier.mjs` réécrivait la capture téléphone par l'ancienne méthode (fenêtre d'environ 500 px), après `capture-mobile.mjs` : une capture fausse a failli passer pour bonne. Le format téléphone est retiré de `verifier.mjs`.
 - **Troisième page pour une ligne.** Après l'ajout de la ligne R-10, la seconde ligne du pied de page passait en page 3. À l'impression, signature et mention tiennent maintenant sur une ligne.
 - **Page 2 sur trois pages** au premier export. Corrigé en passant le bilan en lignes « élément — raison » à l'impression (R-12).
+- **Captures téléphone vides.** `capture-mobile.mjs` échouait par moments : fichier de port de Chromium verrouillé (EBUSY), puis navigation interrompue (`net::ERR_ABORTED`) qui laissait une page blanche de 980 px, capturée comme si c'était la page. Corrigé : nouvelles tentatives, et le script affiche l'adresse réellement chargée.
+- **Exposant « 9e »** détaché du chiffre dans la légende de la capture. Remplacé par du texte, puis la légende a été retirée (décision de 16 h).
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
@@ -217,6 +254,7 @@ Décision sur R-15 : en attente.
 - Alexis, via le Pilote, 12/12 : « go pour b mais le poste c'est UX/AI Designer ».
 - Alexis, via le Pilote, 12/12 : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ».
 - Alexis, via le Pilote, 12/12 : « ah, les docs de l'audit, quand je clique sur memoire/ce-qui-na-pas-marche.md, je veux une vraie interface, pas juste une ouverture d'un .md tout moche ».
+- Alexis, via le Pilote, 12/12, 16 h : « tries les plaintes par ordre (1 2 3 4 ) » ; « sur la capture, mets plutot 1 2 3 4 plutot que abcd et retire les notation abcd e ndessous. » ; « ajoute aussi plus d'espaces en dessous de gravité bloquant mmajeur mineur. Et classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup ».
 
 **Échanges qui ont changé le travail**
 

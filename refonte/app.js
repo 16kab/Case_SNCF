@@ -382,7 +382,8 @@ const actions = {
     afficher(); focusSur(`annuler-${train}`);
     annoncer(`Client de ${train} noté comme prévenu.`);
   },
-  reessayer(train) { declarer(train, null); vue.choixOuvert = train; afficher(); focusSur(`telephone-${train}`); },
+  // Le client reste à prévenir, même si le scénario le disait prévenu avant un « Annuler ».
+  reessayer(train) { declarer(train, { etat: 'a-prevenir' }); vue.choixOuvert = train; afficher(); focusSur(`telephone-${train}`); },
   // « Annuler » : le client n'est plus considéré comme prévenu, y compris si le scénario le prévoyait.
   annuler(train) {
     declarer(train, { etat: 'a-prevenir' });

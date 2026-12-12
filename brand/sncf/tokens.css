@@ -223,9 +223,14 @@
   /* Titres, bandeau, pied de page, boutons : rôles groupés par composant,
      chacun pointant vers la valeur WCS que le composant utilise. */
   --couleur-titre: var(--ref-couleur-neutral-800);               /* text.primary « heading » */
-  --couleur-bandeau-fond: var(--ref-couleur-bleu-700);           /* surface.brand */
-  --couleur-bandeau-titre: var(--ref-couleur-neutral-0);         /* text.inverse */
-  --couleur-bandeau-texte: var(--ref-couleur-neutral-0);         /* text.inverse */
+  /* Bandeau = en-tête de page, aligné sur wcs-header (src/components/header/header.scss),
+     décision d'Alexis du 12/12/2026 à 16 h 04 (point Z-8 de l'agent 4, option A).
+     Avant : fond bleu de marque, choix de mise en page de la page d'essai de l'agent 2a,
+     pas une valeur d'usage de la marque. Noms gardés pour ne pas casser refonte/styles.css. */
+  --couleur-bandeau-fond: var(--ref-couleur-neutral-0);          /* --wcs-header-background-color : surface.primary */
+  --couleur-bandeau-titre: var(--ref-couleur-neutral-800);       /* --wcs-header-title-color : text.primary (graisse medium, label-1 16px) */
+  --couleur-bandeau-texte: var(--ref-couleur-neutral-800);       /* wcs-header ne colore que le titre ; le reste hérite. Aligné sur le titre. */
+  --couleur-bandeau-bordure: var(--ref-couleur-neutral-300);     /* --wcs-header-border-bottom : 1px border.secondary */
   --couleur-pied-fond: var(--ref-couleur-neutral-100);           /* surface.secondary */
   --couleur-pied-texte: var(--ref-couleur-neutral-700);          /* text.secondary */
   --couleur-pied-titre: var(--ref-couleur-neutral-800);          /* text.primary */

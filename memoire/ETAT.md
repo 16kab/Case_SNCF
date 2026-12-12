@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 03, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 05, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -32,9 +32,9 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | Tranché (D-056, D-057) : plaintes d'abord, rangées par rang ; repères 1 à 4 sans légende ; plus d'espace sous la bande ; problèmes 9 et 10 échangés dans l'audit, les rendus et la conception. **En cours** chez l'agent 6, l'Auditeur et l'agent 4. Reste la relecture par Alexis des textes condensés (liste dans `rendus/RAPPORT.md`). | Contrôler la capture de la tête refaite et les renvois P9 / P10 |
+| O-28 | Tête de l'audit refaite (D-056, D-057), page d'entrée montée. **À trancher, R-17** : la capture ne porte que les repères 2, 3 et 4, le problème tablette ne s'y voit pas ; ajouter ou non la capture tablette avec le repère 1. Reste la relecture par Alexis des textes condensés. | (A) rien de plus : la place est réservée à l'avant / après |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
-| O-26 | **À trancher : point 5 de l'agent 4, Z-1 à Z-8** (`design/RAPPORT.md` § 3) : statuts du métier, vert et ambre, soleil, gants, densité, tableau, focus, bandeau blanc ou bleu. Présenté à Alexis à 16 h 01. | Suivre l'agent 4 sur tout, avec une réserve à vérifier sur le premier écran pour les cibles de 80 px (Z-4) |
+| O-26 | Tranché (D-058) : Z-1 à Z-8 validés. En cours chez l'agent 4 : `design/extensions.css`, mise en forme de la page, captures aux trois formats. À contrôler : le premier écran tablette avec trois trains arrêtés (boutons de 80 px). | — |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 
