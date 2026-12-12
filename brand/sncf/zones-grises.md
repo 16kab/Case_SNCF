@@ -98,4 +98,27 @@ Rien sur la densité : hauteur de ligne, nombre de lignes visibles, écran 24″
 
 ## 10. Police, logo, icônes : droits
 
-Ce sont des questions de référentiel plus que de zones grises. Elles sont listées à la fin de `referentiel.md` et seront présentées à Alexis avec le référentiel.
+### Police Avenir : écart de droits, accepté par Alexis
+
+Décision d'Alexis du 12/12/2026 : option (a), on utilise les fichiers Avenir du dépôt WCS. L'écart est consigné tel quel :
+- **Ce qui est établi**
+  - Avenir est la police de marque (Monotype, S3 ; WCS, S4).
+  - Le dépôt public WCS en distribue six fichiers `.woff` (`example/angular/public/fonts/`), et son guide de démarrage dit de les télécharger.
+- **Ce qui ne l'est pas**
+  - Aucune licence d'usage de la police hors de SNCF n'a été trouvée.
+  - La licence MIT du dépôt couvre le code ; rien ne dit qu'elle couvre la police.
+  - Avenir est une police commerciale de Monotype, que Monotype décrit comme déployée en interne chez SNCF.
+- **Comment on limite l'écart**
+  - Les fichiers sont dans `brand/sncf/polices/`, ignoré par git (le dépôt est public), et servis seulement par le site via la CLI Vercel, comme la police d'Artefact 3000 (D-035).
+  - Jamais en base64.
+  - La page porte la mention « exercice fictif, non affilié à SNCF ».
+
+### Logo
+
+Décision d'Alexis du 12/12/2026 : option (b), le fichier `sncf-groupe.svg` du dépôt WCS, avec la mention « exercice fictif, non affilié à SNCF ». Aucune règle d'usage publique (zone de protection, taille minimale) : la charte est réservée aux employés SNCF.
+
+### Icônes
+
+Pas encore tranché. Comparatif : `comparatif-icones.html`.
+- Police d'icônes SNCF : licence non trouvée.
+- Material Icons : Apache License 2.0.

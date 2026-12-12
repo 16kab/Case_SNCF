@@ -23,18 +23,28 @@
 - **Non fait** : aucun contrôle visuel dans un navigateur, ni capture du spécimen. Aucun navigateur piloté n'est autorisé dans cette session.
 - **Non fait** : relevé du site du Studio Digital (rendu en JavaScript) et du site du groupe Artefact. Les deux sont hors périmètre par décision d'Alexis.
 
+### Second tour (demande d'Alexis via le Pilote, vers 15 h 30)
+
+- `construction-du-site.md` : pages et gabarits, en-tête, sections, grille, largeurs, pied de page, animations (durées et courbes, avec leur fichier et leur position), usages exacts de Salted.
+- Reporté dans `tokens.css` : Salted (`--police-accent`), `--largeur-*`, `--hauteur-entete`, `--duree-*`, `--courbe-*`.
+- Reporté dans `design-system.md` (§ 3 bis, composants, manques).
+- Reporté dans `specimen.html` : survols en Salted, libellé doublé, bandeau de signature, nouvelle mention d'auteur.
+- **Toujours non fait : contrôle visuel dans un navigateur.** Aucun outil de navigateur n'est disponible dans la session : les animations sont lues dans le code, pas vues en fonctionnement.
+
 ## 3. À trancher
 
-1. **Validation du design system et du spécimen.** L'agent 6 ne démarre qu'après cette validation.
-2. **Ajouts à la convention des variables** (`design-system.md`, § 4) : `--couleur-texte-inverse`, `--couleur-bordure-forte`, `--graisse-*`, `--interligne-*`, tailles nommées par usage. Recommandation : les accepter, le site les rend nécessaires. À répercuter dans `CLAUDE.md` par le Pilote.
-3. ~~Mise en ligne des fichiers de police~~ : tranché, D-035 (voir section 4).
-5. **Mention d'auteur des rendus** : il y a une tension entre la fiche 2b (« ils ne se présentent pas comme une publication du studio ») et les mots d'Alexis en D-035 (« je dois me faire passer pour un salarié de artefact qui bosse avec la sncf »). Le pied de page du spécimen dit aujourd'hui « Case réalisé par Alexis pour Artefact 3000. Document non officiel, ne constitue pas une publication du studio. » Options :
-   - (a) garder cette mention ;
-   - (b) écrire depuis le rôle fictif (« Alexis, Product Designer — Artefact ») en gardant la mention « exercice fictif » ;
-   - (c) aucune mention.
+1. **Validation du design system et du spécimen**, après le second tour. L'agent 6 ne démarre qu'après cette validation.
+2. **Nouveaux ajouts à la convention** : `--police-accent`, `--largeur-*`, `--hauteur-entete`, `--duree-*`, `--courbe-*`. Recommandation : les accepter, sans eux l'agent 6 ne peut pas reproduire le mouvement ni les largeurs.
+3. **Animations dans le site de rendus** : rideau d'introduction, transitions entre pages en 1 s, défilement amorti. Options :
+   - (a) tout reprendre ;
+   - (b) ne garder que les survols (Salted, libellé doublé) ;
+   - (c) aucune animation.
    
-   Recommandation : (b). C'est le rôle que le brief fait jouer (« Artefact l'accompagne sur la refonte »), et « exercice fictif » reprend l'avertissement du brief lui-même.
-4. **Manques** pour l'audit (`design-system.md`, § 5) : tableau, niveaux de gravité, listes, impression, colonne de lecture, mention d'auteur. Ils sont à trancher avec l'agent 6.
+   Recommandation : (b). Les survols sont la signature visible du studio. Le rideau et les transitions alourdissent un document de deux pages A4 qui sera aussi imprimé.
+4. **Préférence « réduire les animations »** : le site ne la respecte que sur la liste des campagnes. Recommandation : la respecter partout dans les rendus. Ce n'est pas une valeur de marque, mais une règle d'accessibilité.
+5. **Manques** pour l'audit (`design-system.md`, § 5) : tableau, niveaux de gravité, listes, impression, colonne de lecture. Ils sont à trancher avec l'agent 6.
+
+Points déjà tranchés : convention (cinq premiers ajouts), mise en ligne des polices (D-035), mention d'auteur (option b, « UX/AI Designer ») : voir section 4.
 
 ## 4. Décisions d'Alexis
 
@@ -48,6 +58,9 @@
 | 12/12 | Rouge `#fe0135` non utilisé ; l'agence seule, sans le groupe Artefact | « on n'utilise pas le rouge », « on se tient à l'agence » |
 | 12/12 | Police servie sur le site, malgré l'EULA d'essai | « tu vas la mettre sur le site, c'est pas grave il ne sera pas divulgué en ligne dans tous les cas ». Mise en ligne suspendue par le Pilote en attendant la confirmation d'Alexis (dépôt public). |
 | 12/12 (D-035, via le Pilote) | Option b : fichiers de police servis par Vercel, hors du dépôt git public (`.gitignore` les écarte, `.vercelignore` non) ; déploiement par la CLI | « on fait le b, on est dans un cadre d'exercice pour une embauche, et je dois me faire passer pour un salarié de artefact qui bosse avec la sncf ». **Écart de licence** : l'EULA d'essai (2.1, 2.6 ii) interdit l'usage sur un site public et le dépôt des fichiers en ligne ; décision prise en connaissance de cet écart. |
+| 12/12 (via le Pilote) | Design system pas encore validé : réintroduire Salted, analyser la construction du site | « je t'ai finalement mis salted parce que j'ai vu que dans les boutons c'est la police en hover. […] Je veux aussi que t'analyses la construction du site, des pages, des animations, pour fournir un document à l'identique de leur DA ». Salted fournie par Alexis, origine non vérifiée ; écart de licence consigné. |
+| 12/12 (via le Pilote) | Cinq ajouts à la convention acceptés, pour les deux marques | « ok » |
+| 12/12 (via le Pilote) | Posture des rendus : option b | « go pour b mais le poste c'est UX/AI Designer » |
 | 12/12, 15 h 12 (via le Pilote) | Les décisions à trancher passent désormais par la session du Pilote | « demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation » |
 
 ## 5. Ce qui n'a pas marché

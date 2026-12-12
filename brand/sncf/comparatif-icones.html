@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparatif des icônes : police SNCF (WCS) et Material Icons — exercice fictif</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Tout est local : aucune ressource chargée depuis un serveur extérieur. */
+  @font-face { font-family: "Icones SNCF"; src: url("polices/icones/icons.woff2") format("woff2"), url("polices/icones/icons.woff") format("woff"); font-display: block; }
+  @font-face { font-family: "Material Icons"; src: url("polices/material-icons/MaterialIcons-Regular.ttf") format("truetype"); font-display: block; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--couleur-fond); color: var(--couleur-texte); font-family: var(--police-texte); font-size: var(--taille-texte); line-height: var(--interligne-large); }
+  .conteneur { max-width: 140ch; margin-inline: auto; padding: var(--espace-2xl) var(--espace-xl); }
+  h1 { font-size: var(--taille-titre-2); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-m); }
+  h2 { font-size: var(--taille-titre-4); font-weight: var(--graisse-forte); margin: var(--espace-3xl) 0 var(--espace-m); }
+  p, li { color: var(--couleur-texte-secondaire); max-width: 90ch; }
+  table { border-collapse: collapse; width: 100%; margin-top: var(--espace-xl); }
+  th, td { border-bottom: var(--bordure-fine) solid var(--couleur-bordure); padding: var(--espace-m) var(--espace-s); text-align: left; vertical-align: middle; }
+  th { font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-forte); color: var(--couleur-texte); background: var(--couleur-surface-secondaire); }
+  th.groupe { text-align: center; border-left: var(--bordure-moyenne) solid var(--couleur-bordure); }
+  td.debut { border-left: var(--bordure-moyenne) solid var(--couleur-bordure); }
+  td.nom { font-weight: var(--graisse-forte); }
+  code { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); display: block; }
+  .remarque { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); display: block; max-width: 28ch; }
+  .i { color: var(--couleur-accent); line-height: 1; display: inline-block; font-weight: normal; font-style: normal; }
+  .sncf { font-family: "Icones SNCF"; }
+  .mat { font-family: "Material Icons"; font-feature-settings: "liga"; text-transform: none; letter-spacing: normal; white-space: nowrap; }
+  /* Tailles testées, demandées par Alexis : 16, 24 et 32 px. */
+  .t16 { font-size: 16px; }
+  .t24 { font-size: 24px; }
+  .t32 { font-size: 32px; }
+  .fiche { display: grid; grid-template-columns: repeat(auto-fit, minmax(40ch, 1fr)); gap: var(--espace-xl); margin-top: var(--espace-xl); }
+  .fiche section { border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); padding: var(--espace-xl); }
+  .fiche h3 { margin: 0 0 var(--espace-s); font-size: var(--taille-titre-5); font-weight: var(--graisse-forte); }
+  .fiche dl { margin: 0; display: grid; grid-template-columns: 14ch 1fr; gap: var(--espace-s) var(--espace-l); }
+  .fiche dt { font-weight: var(--graisse-moyenne); color: var(--couleur-texte); }
+  .fiche dd { margin: 0; color: var(--couleur-texte-secondaire); }
+  .alerte { background: var(--couleur-avertissement-fond); border-left: var(--bordure-epaisse) solid var(--couleur-avertissement); padding: var(--espace-m) var(--espace-l); border-radius: var(--rayon-base); color: var(--couleur-texte); }
+  .pied { margin-top: var(--espace-3xl); padding-top: var(--espace-l); border-top: var(--bordure-fine) solid var(--couleur-bordure); font-size: var(--taille-etiquette-petite); color: var(--couleur-texte-secondaire); }
+</style>
+</head>
+<body>
+<main class="conteneur">
+  <h1>Comparatif des icônes</h1>
+  <p>Les mêmes pictogrammes, côte à côte, dans les deux familles que WCS utilise : la police d'icônes « SNCF » de son dépôt, et Material Icons (composant <code style="display:inline">wcs-mat-icon</code>). Tailles 16, 24 et 32 px, couleur d'accent de la marque. Agent 2a, 12/12/2026.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2">Picto</th>
+        <th class="groupe" colspan="4">Police d'icônes SNCF (dépôt WCS)</th>
+        <th class="groupe" colspan="4">Material Icons (Google)</th>
+      </tr>
+      <tr>
+        <th class="groupe">Glyphe</th><th>16</th><th>24</th><th>32</th>
+        <th class="groupe">Glyphe</th><th>16</th><th>24</th><th>32</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="nom">Train</td>
+        <td class="debut"><code>itinerary-train</code><span class="remarque">aussi <code style="display:inline">large-itinerary-train</code>, <code style="display:inline">tgv-family</code></span></td><td><span class="i sncf t16">&#xF16D;</span></td><td><span class="i sncf t24">&#xF16D;</span></td><td><span class="i sncf t32">&#xF16D;</span></td>
+        <td class="debut"><code>train</code></td><td><span class="i mat t16">train</span></td><td><span class="i mat t24">train</span></td><td><span class="i mat t32">train</span></td></tr>
+      <tr><td class="nom">Alerte</td>
+        <td class="debut"><code>warning</code><span class="remarque">aussi <code style="display:inline">large-warning</code>, <code style="display:inline">alert-notification</code></span></td><td><span class="i sncf t16">&#xF1BE;</span></td><td><span class="i sncf t24">&#xF1BE;</span></td><td><span class="i sncf t32">&#xF1BE;</span></td>
+        <td class="debut"><code>warning</code></td><td><span class="i mat t16">warning</span></td><td><span class="i mat t24">warning</span></td><td><span class="i mat t32">warning</span></td></tr>
+      <tr><td class="nom">Horloge</td>
+        <td class="debut"><code>clock</code></td><td><span class="i sncf t16">&#xF127;</span></td><td><span class="i sncf t24">&#xF127;</span></td><td><span class="i sncf t32">&#xF127;</span></td>
+        <td class="debut"><code>schedule</code></td><td><span class="i mat t16">schedule</span></td><td><span class="i mat t24">schedule</span></td><td><span class="i mat t32">schedule</span></td></tr>
+      <tr><td class="nom">Retard</td>
+        <td class="debut"><code>circle-delay</code></td><td><span class="i sncf t16">&#xF117;</span></td><td><span class="i sncf t24">&#xF117;</span></td><td><span class="i sncf t32">&#xF117;</span></td>
+        <td class="debut"><code>more_time</code><span class="remarque">pas d'icône « retard » : la plus proche</span></td><td><span class="i mat t16">more_time</span></td><td><span class="i mat t24">more_time</span></td><td><span class="i mat t32">more_time</span></td></tr>
+      <tr><td class="nom">Annulé</td>
+        <td class="debut"><code>circle-cancelled</code></td><td><span class="i sncf t16">&#xF116;</span></td><td><span class="i sncf t24">&#xF116;</span></td><td><span class="i sncf t32">&#xF116;</span></td>
+        <td class="debut"><code>cancel</code></td><td><span class="i mat t16">cancel</span></td><td><span class="i mat t24">cancel</span></td><td><span class="i mat t32">cancel</span></td></tr>
+      <tr><td class="nom">Perturbation</td>
+        <td class="debut"><code>circle-disruption</code></td><td><span class="i sncf t16">&#xF119;</span></td><td><span class="i sncf t24">&#xF119;</span></td><td><span class="i sncf t32">&#xF119;</span></td>
+        <td class="debut"><code>report</code><span class="remarque">pas d'icône « perturbation » : la plus proche</span></td><td><span class="i mat t16">report</span></td><td><span class="i mat t24">report</span></td><td><span class="i mat t32">report</span></td></tr>
+      <tr><td class="nom">Téléphone</td>
+        <td class="debut"><code>large-phone</code><span class="remarque">n'existe qu'en version « large »</span></td><td><span class="i sncf t16">&#xF187;</span></td><td><span class="i sncf t24">&#xF187;</span></td><td><span class="i sncf t32">&#xF187;</span></td>
+        <td class="debut"><code>phone</code></td><td><span class="i mat t16">phone</span></td><td><span class="i mat t24">phone</span></td><td><span class="i mat t32">phone</span></td></tr>
+      <tr><td class="nom">Message</td>
+        <td class="debut"><code>message</code></td><td><span class="i sncf t16">&#xF19A;</span></td><td><span class="i sncf t24">&#xF19A;</span></td><td><span class="i sncf t32">&#xF19A;</span></td>
+        <td class="debut"><code>chat</code></td><td><span class="i mat t16">chat</span></td><td><span class="i mat t24">chat</span></td><td><span class="i mat t32">chat</span></td></tr>
+      <tr><td class="nom">Validation</td>
+        <td class="debut"><code>checked</code></td><td><span class="i sncf t16">&#xF112;</span></td><td><span class="i sncf t24">&#xF112;</span></td><td><span class="i sncf t32">&#xF112;</span></td>
+        <td class="debut"><code>check_circle</code></td><td><span class="i mat t16">check_circle</span></td><td><span class="i mat t24">check_circle</span></td><td><span class="i mat t32">check_circle</span></td></tr>
+      <tr><td class="nom">Fermeture</td>
+        <td class="debut"><code>close</code></td><td><span class="i sncf t16">&#xF129;</span></td><td><span class="i sncf t24">&#xF129;</span></td><td><span class="i sncf t32">&#xF129;</span></td>
+        <td class="debut"><code>close</code></td><td><span class="i mat t16">close</span></td><td><span class="i mat t24">close</span></td><td><span class="i mat t32">close</span></td></tr>
+      <tr><td class="nom">Flèche</td>
+        <td class="debut"><code>arrow-next</code></td><td><span class="i sncf t16">&#xF107;</span></td><td><span class="i sncf t24">&#xF107;</span></td><td><span class="i sncf t32">&#xF107;</span></td>
+        <td class="debut"><code>arrow_forward</code></td><td><span class="i mat t16">arrow_forward</span></td><td><span class="i mat t24">arrow_forward</span></td><td><span class="i mat t32">arrow_forward</span></td></tr>
+      <tr><td class="nom">Information</td>
+        <td class="debut"><code>circle-information</code></td><td><span class="i sncf t16">&#xF11D;</span></td><td><span class="i sncf t24">&#xF11D;</span></td><td><span class="i sncf t32">&#xF11D;</span></td>
+        <td class="debut"><code>info</code></td><td><span class="i mat t16">info</span></td><td><span class="i mat t24">info</span></td><td><span class="i mat t32">info</span></td></tr>
+      <tr><td class="nom">Camion (fret)</td>
+        <td class="debut"><code>large-truck</code><span class="remarque">n'existe qu'en version « large » ; aucun wagon</span></td><td><span class="i sncf t16">&#xF191;</span></td><td><span class="i sncf t24">&#xF191;</span></td><td><span class="i sncf t32">&#xF191;</span></td>
+        <td class="debut"><code>local_shipping</code></td><td><span class="i mat t16">local_shipping</span></td><td><span class="i mat t24">local_shipping</span></td><td><span class="i mat t32">local_shipping</span></td></tr>
+      <tr><td class="nom">Actualiser</td>
+        <td class="debut"><code>refresh</code></td><td><span class="i sncf t16">&#xF1A6;</span></td><td><span class="i sncf t24">&#xF1A6;</span></td><td><span class="i sncf t32">&#xF1A6;</span></td>
+        <td class="debut"><code>refresh</code></td><td><span class="i mat t16">refresh</span></td><td><span class="i mat t24">refresh</span></td><td><span class="i mat t32">refresh</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Source, licence, manques</h2>
+  <div class="fiche">
+    <section>
+      <h3>Police d'icônes SNCF</h3>
+      <dl>
+        <dt>Source</dt><dd>Dépôt WCS, <code style="display:inline">example/angular/public/fonts/icons/</code> (woff2, woff, ttf, svg, eot). Le guide de démarrage WCS dit : « Download the SNCF icons from the Angular example project ». Commit <code style="display:inline">cb2d573</code>, 17/09/2026.</dd>
+        <dt>Contenu</dt><dd>192 glyphes, nommés dans le fichier SVG de la police (du <code style="display:inline">add</code> au <code style="display:inline">young-service</code>), aux points de code U+F101 à U+F1C0. Usage : <code style="display:inline">font-family: "icons"</code> dans les composants WCS (fil d'Ariane, navigation).</dd>
+        <dt>Licence</dt><dd><strong>Non trouvée.</strong> Le dépôt est sous licence MIT pour le code ; rien ne dit que cette licence couvre les dessins des icônes.</dd>
+        <dt>Manques</dt><dd>Jeu pensé pour les voyageurs : lignes de métro, de RER et de tram, réseaux sociaux, services à bord. Rien pour le fret : pas de wagon, pas de conteneur, pas de locomotive seule. Téléphone et camion n'existent qu'en version « large ». Pas de variantes de style (plein, contour).</dd>
+        <dt>Atout</dt><dd>Des pictos métier ferroviaires que Material n'a pas : <code style="display:inline">circle-delay</code> (retard), <code style="display:inline">circle-disruption</code> (perturbation), <code style="display:inline">circle-cancelled</code> (annulé).</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>Material Icons</h3>
+      <dl>
+        <dt>Source</dt><dd>Dépôt google/material-design-icons, <code style="display:inline">font/MaterialIcons-Regular.ttf</code> et sa table de noms, téléchargés le 12/12/2026. Dernière modification de la police : 19/09/2022. Copie locale : <code style="display:inline">polices/material-icons/</code>.</dd>
+        <dt>Usage dans WCS</dt><dd>Composant <code style="display:inline">wcs-mat-icon</code>, familles « Material Icons », « Outlined », « Two Tone », « Round », « Sharp » (<code style="display:inline">src/components/mat-icon/mat-icon-google-stylesheets.scss</code>).</dd>
+        <dt>Licence</dt><dd><strong>Apache License 2.0</strong>, fichier <code style="display:inline">LICENSE</code> du dépôt, copié à côté de la police.</dd>
+        <dt>Manques</dt><dd>Pas d'icône « retard » ni « perturbation » : le tableau montre les plus proches (<code style="display:inline">more_time</code>, <code style="display:inline">report</code>), qui ne disent pas la même chose. Pas d'identité SNCF : c'est le jeu générique de Google.</dd>
+        <dt>Atout</dt><dd>2 235 noms dans la table de la police (2 189 glyphes distincts), licence claire, cinq styles.</dd>
+      </dl>
+    </section>
+  </div>
+
+  <p class="alerte">Si on choisit Material Icons, les états du train (retard, perturbation, annulé) n'ont pas d'icône dédiée : il faudra les dire par le libellé et la couleur. Si on choisit la police SNCF, la licence des dessins n'est pas établie, comme pour Avenir.</p>
+
+  <p class="pied"><strong>Exercice fictif, non affilié à SNCF.</strong> Page de travail pour un case de design.</p>
+</main>
+</body>
+</html>

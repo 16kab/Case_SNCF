@@ -38,6 +38,7 @@ Les pages ont été lues avec l'outil de lecture web de Claude Code, qui renvoie
 | S12 | Métadonnées des fichiers de police servis par le site (`/_next/static/media/…`) | observation | Neue Montreal : Pangram Pangram Foundry. Salted, Salted Pieces, Salted Sweet : PintassilgoPrints, 2018. Les fichiers n'ont été lus que pour ces mentions ; ils ne sont pas réutilisés. |
 | S13 | https://pangrampangram.com/faq | officielle (fonderie) | Conditions de la version d'essai de Neue Montreal et types de licence. |
 | S14 | https://www.pintassilgoprints.com/fonts/salted/ | officielle (fonderie) | Salted est payante (licences web, application, poste de travail), sans version d'essai mentionnée. |
+| S15 | Code du site, second relevé vers 15 h 30 : `/sitemap.xml`, HTML de `/agence`, scripts `/_next/static/chunks/` (dont 6102-…, layout-…, page-e3247…, 2017-…) | observation | Pages, gabarits, grille, animations, usages de Salted : voir `construction-du-site.md`. |
 | — | https://pangrampangram.com/products/Neue-Montreal · https://www.myfonts.com/collections/salted-font-pintassilgo-prints · https://www.artefact.com/ (3 pages) | — | Non lues : réponse « 429 Trop de requêtes ». |
 
 **Décision d'Alexis, 12/12/2026** : DA de l'**agence** (www.artefact3000.com) ; `curl` autorisé vers artefact3000.com ; continuer à chercher une DA plus complète (Artefact 3000 ou groupe Artefact).
