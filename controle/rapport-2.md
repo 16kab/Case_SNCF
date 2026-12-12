@@ -136,6 +136,37 @@ Il n'y a ni P0 ni nouveau P1. Les P1 déjà connus restent M1 (en correction) et
 6. m1 (texte du train qui ne descend plus) et m4 (« SNCF Groupe »).
 7. Trois trains arrêtés dans le premier écran de la tablette. **Aucune heure du scénario ne les montre** : `data.js:97-105` ne superpose jamais plus de deux arrêts (09 h 12 à 12 h 30 avec 11 h 20 à 13 h 10, puis 20 h 00 à 22 h 20 avec 21 h 30 à 22 h 30). Pour le vérifier, il faut ajouter un arrêt dans la copie de la page chargée en mémoire, sans toucher aux fichiers, et le dire comme tel. Sinon, le point reste « non vérifié ».
 
+## C bis. Mesures sur la page stable (signal du Pilote, vers 17 h 50)
+
+Pièces :
+- [`captures-3/1148/`](captures-3/1148/) et [`captures-3/1232/`](captures-3/1232/) : trois formats, tablette en tactile émulé, `mesures.json` ;
+- [`captures-3/contact/`](captures-3/contact/) : parcours du bouton de contact, [`outils/parcours-contact.mjs`](outils/parcours-contact.mjs).
+
+| # | Point | Verdict | Preuve |
+|---|---|---|---|
+| 1 | **M1** : écarts au doigt entre lignes de trains et lignes repliées | **Tient** | Aucun écart sous 16 px hors menu, en paysage comme en portrait, à 11 h 48 et à 12 h 32 (`mesures.json`). Lignes de trains : 82 px de haut, 17 px entre deux lignes (y = 668, 767, 867…). Le menu reste à 0 px, comme décidé. À la souris (24″), les lignes se touchent toujours (0 à 1 px) : c'est conforme, les 16 px ne valent qu'au doigt (`extensions.css:107`). |
+| 1 | **N4** : bouton téléphone et ligne dépliable | **Tient** | Paysage : la ligne s'arrête à x = 613, le bouton commence à x = 629 (16 px). Bouton de 56 × 56. À la souris : 48 × 48, écart de 8 px. |
+| 2 | **Délai dépassé** (12 h 32) | **Tient** | Bouton bleu ordinaire, 11,98:1, 80 px de haut au doigt. « Délai dépassé depuis 12 min » en rouge dessous : 5,96:1, 16 px au doigt, 14 px à la souris. Plus aucun rôle `--metier-bouton-critique-*` (recherche dans `refonte/` et `extensions.css` : rien). La mention est sous le seuil de 7:1, mais elle n'est pas dans le périmètre de M2 (a), qui couvre le train, l'échéance et le bouton : **conforme à la décision**. |
+| 3 | **Autres trains** : bouton sur toutes les lignes, alignement (N1) | **Tient** | Cinq boutons sur cinq lignes à 11 h 48, train annulé compris, tous en x = 629 (paysage) et x = 1073 (24″). Chevrons et étiquettes en colonne : N1 a disparu. |
+| 3 | Nom accessible | **Tient** | « Contacter le client de LO-40330 » et suivants ; `aria-expanded` et `aria-controls` présents (`app.js:336`). |
+| 3 | Parcours du train annulé (LO-40330) | **Tient** | Contacter → Téléphone (02 61 91 00 11) / Mail / Retour → « Client contacté » → mention « Client contacté à 11 h 48 par téléphone » sous le texte (paysage), le focus revient sur le bouton de contact. |
+| 3 | Mention aux deux largeurs | **Tient** | Tablette : sous le détail du train (y = 658, étiquette à y = 631). 24″ (dès 1 800 px) : sur la ligne de l'étiquette, à sa gauche (y = 592 contre 589). |
+| 3 | Coût annoncé par l'agent 4 | **Constaté** | En tablette paysage à 11 h 48, on voit la première ligne de « Autres trains » entière et le haut de la seconde. Le chiffre de 99 px annoncé correspond à 82 px de ligne plus 17 px d'écart. |
+| 4 | **m1** : le texte du train ne descend plus | **Tient** | « LO-40346 » à y = 277 avant et après l'appui sur « Prévenir le client ». |
+| 4 | **m4** : texte de remplacement du logo | **Tient** | `alt="SNCF Groupe"` (`index.html:21`). |
+| 4 | **N2** : bande blanche sous le pied de page | **Tient** | `body` en `min-block-size: 100dvh` (`styles.css:45`) : à 12 h 32, à l'écran 24″, le pied est collé en bas de la fenêtre (`captures-3/1232/ecran-24p-…png`). |
+| 4 | **N3** : interligne des détails | **Tient** | `.ligne-detail` en `--interligne-large` (`styles.css:546`). |
+| 5 | Valeurs en dur et rôles | **Tient** | `refonte/` : aucune couleur hexadécimale, `rgb` ou `hsl`, aucun `px` hors des seuils de conteneur (899, 575, 900, 1800 px, déjà déclarés). `extensions.css` : uniquement des `var(--…)` ; l'en-tête des trains arrêtés pointe sur `--couleur-surface-inverse` (m5 réglé). |
+| 6 | Trois trains arrêtés dans le premier écran | **Non vérifié** | Aucune heure du scénario n'en montre trois (`data.js:97-105`, deux au plus). L'ajout d'un arrêt dans la page chargée en mémoire n'a pas reçu l'accord d'Alexis. |
+| 7 | Pied de page resté clair | **Tient** | `background: var(--couleur-surface-secondaire)`, texte secondaire (`styles.css:662-663`) ; il ne passe plus par `--couleur-pied-*`. À l'écran : gris très clair. |
+
+**Constat de méthode** : le choix d'un contact est gardé d'un chargement à l'autre de la page.
+- Au deuxième et au troisième format de mon parcours, le train LO-40330 était déjà noté « contacté » : mon script recharge l'adresse dans le même profil de navigateur, et la page avait gardé le choix fait au format précédent.
+- Le parcours complet n'a donc été rejoué qu'en paysage ; aux deux autres formats, seule la mention a été vérifiée.
+- C'est un comportement de la page, pas un défaut : « Réinitialiser la démonstration » remet tout à zéro. Le jury doit le savoir avant la démonstration.
+
+**Ce qui n'a pas marché ici** : la capture `contact-tablette-paysage.png` a été prise sans émulation tactile (oubli dans `parcours-contact.mjs`) : elle montre la densité de bureau. Le parcours fonctionnel reste valable ; toutes les mesures de taille et d'écart viennent de `mesures-refonte.mjs`, qui émule le tactile.
+
 ## Décisions d'Alexis (transmises par le Pilote, 12/12/2026)
 
 - Constats envoyés à l'agent 4 : N1, N2, N3, N4, avec M1, m1 et m4. N5 n'est pas retenu, il est noté pour la restitution ; N6 non plus, c'est la forme de `wcs-badge`.

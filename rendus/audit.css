@@ -309,7 +309,7 @@
   .verdict blockquote, .verdict blockquote p, .verdict figcaption { display: inline; }
   .verdict figcaption::before { content: " — "; }
   /* Deux pages A4 (brief) : étiquettes à la hauteur d'une ligne de légende, cartes resserrées */
-  .legende-gravite { gap: var(--espace-1) var(--espace-2); }
+  .legende-gravite { gap: var(--espace-1) var(--espace-3); margin-bottom: var(--espace-2); flex-wrap: nowrap; white-space: nowrap; }
   .legende-paire { gap: var(--espace-1); }
   .legende-gravite .etiquette { padding-inline: var(--espace-1); }
   .legende-gravite .etiquette,

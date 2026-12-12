@@ -85,7 +85,7 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - Le contrecoup : réécrit en clair, l'audit est passé à quatre pages pour deux autorisées par le brief. Les textes ont été raccourcis (D-078).
 - Ce qu'on en retient : les agents avaient gardé le vocabulaire du code qu'ils lisaient. Personne ne s'était demandé qui lirait la page.
 
-**13. Une hypothèse que personne n'avait écrite** (17 h 08).
+**13. Une hypothèse que personne n'avait écrite** (17 h 09).
 - La question d'Alexis : « les incidents, comment ils sont remontés ? parce qu'ils ont des noms mais j'ai pas moyen de rentrer ca ».
 - La réponse : la page les lit dans le fichier de données, comme le prototype. Le brief ne dit pas qui les saisit. Quatre agents avaient travaillé avec cette hypothèse sans la formuler.
 - Ce qu'Alexis a décidé : l'accueil reste une page de lecture, et l'hypothèse est écrite (D-077).
