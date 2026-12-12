@@ -4,7 +4,7 @@
 
 ## 1. Résultat
 
-- `PRODUCT.md` (racine) : contexte produit pour impeccable, transcription des faits du brief, sans style ni valeur de marque. En attente de validation.
+- `PRODUCT.md` (racine) : contexte produit pour impeccable, transcription des faits du brief, sans style ni valeur de marque. Validé par Alexis sans correction (section 4).
 - `audit/audit.md` : douze problèmes en une seule liste, classés par impact sur les régulateurs. Les quatre premiers répondent chacun à un verbatim.
 - `audit/annexes.md` : les quatre verbatims un par un, grilles impeccable (`critique` : 7/36 ; `audit` : 2/20), inventaire des tics d'IA (unslop, étapes 1 et 2), audit des données et des textes.
 - `audit/captures/` : neuf captures, trois formats × trois moments (1 s après chargement, 5 s, page entière).
@@ -80,7 +80,7 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 |---|---|---|
 | 12/12/2026 | La tablette passe en 1 du classement (je proposais le rang 3). | « si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » |
 | 12/12/2026 | Le problème 7 est reformulé : il ne s'agit pas de chiffres faux mais d'une animation en cours, qui fait perdre du temps. | « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » |
-| 12/12/2026 | L'animation d'entrée reste au rang 7, ce qui était ma recommandation au moment de la question. | « on laisse en 7, on garde la reco » |
+| 12/12/2026 | L'animation d'entrée reste au rang 7, ce qui était ma recommandation au moment de la question (j'avais d'abord recommandé le rang 5, avant qu'Alexis reformule le problème). | « on laisse en 7, on garde la reco » |
 | 12/12/2026 | Le reste de l'ordre est validé tel quel (rangs 5, 6, 8 à 12). | « je valide » |
 | 12/12/2026 | Dimensions de capture validées, conformément à ma recommandation : 1920 × 1080, 1194 × 834, 834 × 1194. Elles valent pour les agents 4 et 5. | « je valide » |
 | 12/12/2026 | `PRODUCT.md` validé sans correction. | « je valide » |

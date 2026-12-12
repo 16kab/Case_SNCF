@@ -275,3 +275,15 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > en parralèle, retravaille tout l'onglet process pour qu'il soit plus digeste à lire, et meme les .md à l'intérieur des fois disent des choses qui se contredisent dans un autre .md. Donc fait une passe sur l'ensemble
 
 *Ce que ça a changé :* décision D-065. Avec six sessions qui écrivent chacune dans leur dossier et plusieurs décisions renversées, des fichiers décrivaient encore un état dépassé. Une passe de cohérence est ajoutée avant la remise.
+
+### Prompt 28 — second tour sur la page
+
+> le "reste 32mn" est tjrs très gros. le reste est ok . La kpi de retard cumulés est intéressante a avoir à mettre a la place de ponctualité au départ vu que ca parle de la meme chose globalement
+> sur les kpi, a la place d'avoir du texte dégradation et amélioration, + l'icone, on va gagner en place et mettre une fleche qui monte ou qui descende direct a coté du texte x de plus/moins qu'hier
+>
+> Met plutot le menu en bleu, et trains arrêtés tu peux le mettre en noir ou gris foncé ?
+>
+> r19 : remplace
+> filtre on sen passe
+
+*Ce que ça a changé :* décisions D-066 et D-067. Alexis revient sur trois de ses propres choix après les avoir vus à l'écran : la ponctualité qu'il avait ajoutée, les mots de la comparaison, le bandeau blanc.
