@@ -1,8 +1,8 @@
 # Relevé en texte — www.artefact3000.com (agence)
 
-Agent 2b · 12/12/2026, vers 15 h. Étape 3, partie lisible sans le code : ton, structure, vocabulaire.
+Agent 2b · 12/12/2026, 14 h 37. Étape 3, partie lisible sans le code : ton, structure, vocabulaire.
 Pages lues : https://www.artefact3000.com/ , /expertises , /secteurs (outil de lecture web, texte converti).
-Confiance : **observation seule**. Couleurs, polices, grille et espacements ne sont **pas relevés** : il faut l'accès au code (en attente d'Alexis).
+Confiance : **observation seule**. Couleurs, polices, grille et espacements ne sont **pas relevés ici** : ils l'ont été ensuite dans le code du site (`referentiel.md`, `construction-du-site.md`).
 Le site du Studio Digital (studio.artefact3000.com) n'est pas lisible en texte : rien n'en est relevé ici.
 
 ## Ton de voix

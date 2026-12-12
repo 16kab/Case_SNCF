@@ -2,7 +2,7 @@
 
 Agent 2a, 12/12/2026. Recherche faite **après** l'écriture de `00-reflexes.md`.
 
-Les pages web ont été lues par des sous-agents de lecture web, qui ont rapporté des citations et des valeurs. À la première recherche (vers 14 h 45), les valeurs de WCS venaient de leur rapport, avec la fin du fichier sémantique résumée par l'outil.
+Les pages web ont été lues par des sous-agents de lecture web, qui ont rapporté des citations et des valeurs. À la première recherche (juste après le témoin de 14 h 35), les valeurs de WCS venaient de leur rapport, avec la fin du fichier sémantique résumée par l'outil.
 
 **Mise à jour du 12/12/2026, après la première recherche** : toutes les valeurs de WCS retenues dans `referentiel.md` ont été relues par moi sur les fichiers bruts (les huit fichiers JSON des quatre déclinaisons téléchargés, aplatis et résolus par script, puis une copie du dépôt pour le code des composants). Aucune valeur du référentiel ne repose sur le seul rapport d'un sous-agent. Restent de la parole de sous-agents : les **citations** des pages web (S2, S3, S5, S7) et le relevé de `releve-sites-elargi.md`, non retenu.
 

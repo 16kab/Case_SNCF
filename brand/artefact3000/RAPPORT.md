@@ -1,6 +1,6 @@
 # RAPPORT — Agent 2b, Référent marque Artefact 3000
 
-12/12/2026 · départ 14 h 34 · point d'arrêt 3 (design system) vers 15 h 15. Opus 5.5 ; niveau d'effort non visible depuis la session.
+12/12/2026 · départ 14 h 34 · point d'arrêt 3 (design system) vers 15 h 10. Opus 5.5 ; niveau d'effort non visible depuis la session.
 
 ## 1. Résultat
 
@@ -11,12 +11,12 @@
   - `design-system.md` : fondations, règles, composants, ajouts à la convention, manques ;
   - `specimen.html` : page de démonstration ;
   - `logo.svg` ;
-  - `polices/` : cinq fichiers d'essai, gardés en local.
+  - `polices/` : six fichiers, les cinq PP Neue Montreal d'essai et `salted.ttf`, servis par le site et hors du dépôt git (D-035, D-043).
 - **Autres fichiers** : `sources.md`, `releve-texte.md`, `referentiel.md`, `zones-grises.md`.
 
 ## 2. Preuves
 
-- Sources datées : `sources.md` (S1 à S14). Code téléchargé avec `curl` le 12/12 vers 15 h 15 ; fichiers cités en tête de `referentiel.md` et de `tokens.css`.
+- Sources datées : `sources.md` (S1 à S15). Code téléchargé avec `curl` le 12/12 entre 14 h 39 et 14 h 41, seconde lecture (S15) vers 15 h 23 (heures tirées de l'historique de la session) ; fichiers cités en tête de `referentiel.md` et de `tokens.css`.
 - Polices : éditeur et licence lus dans les métadonnées des fichiers servis par le site, puis vérifiés sur les sites des fonderies. EULA d'essai de Pangram lue en entier dans le zip fourni par Alexis.
 - Contrastes : calculés avec la formule de luminance relative de WCAG 2 (script Node, résultats dans `referentiel.md`).
 - `specimen.html` : script de contrôle → toutes les variables utilisées existent dans `tokens.css`, aucune variable `--ref-` n'est utilisée, aucune couleur en dur hors des libellés de texte.
@@ -45,7 +45,7 @@
    - (b) ne garder que les survols (Salted, libellé doublé) ;
    - (c) aucune animation.
    
-   Recommandation : (b). Les survols sont la signature visible du studio. Le rideau et les transitions alourdissent un document de deux pages A4 qui sera aussi imprimé.
+   Recommandation : (b). Les survols sont la signature visible de l'agence. Le rideau et les transitions alourdissent un document de deux pages A4 qui sera aussi imprimé.
 4. **Préférence « réduire les animations »** : le site ne la respecte que sur la liste des campagnes. Recommandation : la respecter partout dans les rendus. Ce n'est pas une valeur de marque, mais une règle d'accessibilité.
 5. **Manques** pour l'audit (`design-system.md`, § 5) : tableau, niveaux de gravité, listes, impression, colonne de lecture. Ils sont à trancher avec l'agent 6.
 
@@ -83,7 +83,7 @@ Points déjà tranchés : convention (cinq premiers ajouts), mise en ligne des p
 - **Recommandation non suivie, puis réouverte** : j'avais recommandé de ne pas servir la police en ligne ; Alexis a décidé de la servir. Le Pilote a ensuite suspendu la mise en ligne, faute de compatibilité avec un dépôt public.
 - **Spécimen** : le logo chargé par `<img>` n'hérite pas de `currentColor`. Je l'ai corrigé avec `filter: invert(1)` en pied de page.
 - **Écart à la règle « pas de valeur en dur »** : les dimensions de composants (bouton de 260 × 52 px, étiquette de 30 px de haut, épaisseur de bordure de 1 px) et la mise en page du spécimen sont en px. Ce ne sont ni des couleurs, ni des polices, ni des rayons, ni des espacements.
-- **Écarts au site** : graisse 450 remplacée par 400 et 500 par 600 (absentes des fichiers d'essai) ; survol en Salted remplacé par l'inversion des couleurs.
+- **Écarts au site** : graisse 450 remplacée par 400 et 500 par 600 (absentes des fichiers d'essai). Au premier tour, sans Salted (D-031), le survol en Salted avait été remplacé par l'inversion des couleurs ; depuis D-043, le survol passe bien en Salted (`specimen.html`).
 
 ## 6. Prompts clés
 

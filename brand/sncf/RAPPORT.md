@@ -8,7 +8,7 @@
 - Design system livré : `tokens.css`, `design-system.md`, `specimen.html`.
 - Je reste disponible pour les questions de fait de l'agent 4.
 
-Étapes précédentes, pour mémoire : vers 16 h, RLE désigné comme référence de DA (8 valeurs observées à valider) ; à 15 h 30, étapes 1 à 5 faites, référentiel en attente d'une page de test.
+Étapes précédentes, pour mémoire : à 15 h 30, étapes 1 à 5 faites, référentiel en attente d'une page de test ; à 15 h 42, RLE désigné comme référence de DA (D-048, 8 valeurs observées à valider) ; à 15 h 52, marque close sur WCS (D-053).
 
 ## 1. Résultat
 
@@ -16,10 +16,10 @@
 - `sources.md` : 7 sources, classées par niveau, de S1 à S7 ; sources écartées avec la raison.
 - `comparaison-declinaisons-wcs.md` : ce qui change entre les quatre déclinaisons de WCS.
 - `referentiel.md` : couleurs, rôles, statuts, contrastes mesurés, typographie, espacements, rayons, logo, icônes, composants, accessibilité. Chaque ligne porte sa source et son niveau de confiance.
-- `reflexes-vs-verifie.md` : sur 8 codes couleur « connus » du modèle, un seul est en usage (dans un autre rôle), un est abandonné depuis 2019, six n'existent pas.
+- `reflexes-vs-verifie.md` : sur 8 codes couleur « connus » du modèle, un seul est en usage (dans un autre rôle), un a été abandonné à WCS 5.0.0 (02/05/2024, `CHANGELOG.md` ; « 2019 » écrit d'abord, sans source, corrigé le 12/12/2026), six n'existent pas.
 - `zones-grises.md` : 9 zones où la marque ne dit rien pour un outil métier, avec leurs options, et l'écart de droits sur Avenir.
 - `tokens.css` : **validé**. Valeurs `--ref-` et rôles, selon la convention de CLAUDE.md (ajouts D-039 et D-046). Une seule déclinaison active, WCS « SNCF Groupe ».
-- `design-system.md` : fondations, six composants relus dans le code WCS (bouton, champ, tableau, alerte, badge, carte) avec leurs états et leurs contrastes, règles d'usage, rubrique « Manques ».
+- `design-system.md` : fondations, sept composants relus dans le code WCS (bouton, champ, tableau, alerte, badge, carte, puis en-tête après le point Z-8) avec leurs états et leurs contrastes, règles d'usage, rubrique « Manques ».
 - `specimen.html` : chaque rôle et chaque composant, avec ses états ; n'utilise que les rôles.
 - `page-test.html` : page générique à la charte « SNCF Groupe » ; n'utilise que les rôles.
 - `comparatif-icones.html` : 14 pictos dans la police d'icônes SNCF et dans Material Icons, à 16, 24 et 32 px, tout en local.
@@ -31,7 +31,7 @@
 
 - **Tokens WCS** : les 8 fichiers JSON (quatre déclinaisons) ont été téléchargés depuis le dépôt public, aplatis et résolus par script. Les valeurs du référentiel sont lues sur ces fichiers bruts, et non dans le rapport d'un sous-agent.
 - **Code WCS** : copie du dépôt (commit `cb2d573`, 17/09/2026) pour la police (`src/style/global.scss`, ligne 9), les ombres (`elevation.scss`), les points de rupture, le logo (`stories/assets/images/sncf-groupe.svg`) et les icônes.
-- **Contrastes** : formule WCAG 2.x calculée par script sur 19 couples.
+- **Contrastes** : formule WCAG 2.x calculée par script sur 17 couples de la palette (tableau « Contrastes mesurés » de `referentiel.md` ; « 19 » écrit d'abord, recompté le 12/12/2026), puis sur les couples des composants par état.
 - **Réflexes** : les huit codes « connus » ont été cherchés dans les tokens des quatre déclinaisons et dans `src/` ; sept en sont absents.
 - **Pages web** : lues par des sous-agents de lecture (groupe-sncf.com bloqué en 403 ; Monotype, CB News, Bootstrap Métier et rle-group.com lus). Les citations viennent de leurs rapports. Les URL sont dans `sources.md`.
 
@@ -39,15 +39,15 @@
 - **Material Icons** : police, table des noms et licence (Apache 2.0) téléchargées depuis google/material-design-icons. Chaque nom utilisé a été vérifié dans la table.
 - **Police d'icônes SNCF** : 192 glyphes, noms et points de code lus dans le fichier SVG de la police.
 
-- **Composants** : `button.scss`, `button-interface.ts`, `input.scss`, `grid.scss`, `alert.scss`, `badge.scss`, `card.scss`, `card-body.scss` et `style/focus-outline.scss` lus dans la copie du dépôt. Contrastes des nouveaux couples (champs, tableau) calculés par script.
+- **Composants** : `button.scss`, `button-interface.ts`, `input.scss`, `grid.scss`, `alert.scss`, `badge.scss`, `card.scss`, `card-body.scss`, `header.scss` et `style/focus-outline.scss` lus dans la copie du dépôt. Contrastes des nouveaux couples (champs, tableau) calculés par script.
 - **Spécimen et page de test** : contrôle par script (Node) : aucune variable non définie, aucune valeur `--ref-`, aucune couleur ni taille en dur dans les styles. Survols vérifiés en Chromium piloté par `playwright-core` sur la page locale : les 19 éléments réels changent d'état au survol, le texte garde au moins 13,28:1 sur son fond ; focus clavier en tirets 2 px décalé de 4 px ; focus de champ plein 2 px. Avenir et Material Icons chargées. Captures relues.
 - **modern-web-guidance** consultée avant le spécimen (requêtes génériques) : tableau avec `caption`, `th scope`, cadre défilant `role="region"` et `tabindex="0"` ; focus par `:focus-visible` ; transitions de couleur seulement si le poste n'a pas demandé de réduire les animations ; `aria-invalid` et `aria-describedby` sur le champ en erreur.
 
 Non vérifié :
 - les pages de documentation Storybook de WCS (elles ne s'affichent pas sans navigateur ; leur source `.mdx` a été lue à la place) ;
-- le code des composants WCS autres que les six relus ;
+- le code des composants WCS autres que les sept relus ;
 - la licence de la police Avenir et de la police d'icônes SNCF ;
-- les couleurs de WCS sur un site SNCF en ligne : aucun site à la marque SNCF n'a pu être lu (403).
+- les couleurs de WCS sur un site SNCF en ligne : les sites principaux du groupe refusent la lecture (403) ; le seul site à la marque SNCF hors WCS qui a pu être lu, SNCF Open Data, ne sert pas le bleu `#003865`. Le bleu retenu n'a été vu en usage sur aucun des huit sites lus : il repose sur WCS seul, source officielle (S4, S4 bis).
 - `modern-web-guidance` n'a pas été consultée avant d'écrire les deux pages de test (urgence de dix minutes). Elle l'a été avant le spécimen.
 - Le rendu sur tablette 11″ et sur écran 24″ : le spécimen n'a été capturé qu'en 1 280 px de large.
 
@@ -82,7 +82,7 @@ Toutes étaient de l'**observation** (rle-group.com/fr, CSS servi le 12/12/2026 
 - c. Garder le bleu WCS en principal, et RLE seulement en logo et pied de page.
 - Je mesure, je ne dérive pas de couleur. Recommandation : b. Le vert foncé reste celui de RLE et passe le contraste AAA, et il se distingue du statut.
 
-Ce point est devenu sans objet avec le choix du bleu WCS (option c de fait).
+Ce point est devenu sans objet avec le choix du bleu WCS : rien de RLE n'est retenu (D-053), ni couleur, ni logo, ni pied de page. Ce n'est donc pas l'option c, qui gardait le logo et le pied de page de RLE.
 
 1. ~~**Valider le référentiel**~~ : validé le 12/12/2026.
 2. ~~**Icônes**~~, tranché le 12/12/2026 : Material Icons (D-051). Pour mémoire, les options présentées avec `comparatif-icones.html` :
@@ -95,7 +95,7 @@ Ce point est devenu sans objet avec le choix du bleu WCS (option c de fait).
    - c. Chercher d'autres dépôts de code publics de SNCF.
    - Recommandation : a.
 
-Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propositions de l'agent 4.
+Les zones grises (`zones-grises.md`) devaient être tranchées plus tard, avec les propositions de l'agent 4 : c'est fait, Alexis les a tranchées à 16 h 04 (Z-1 à Z-8, D-058).
 
 ## 4. Décisions d'Alexis
 

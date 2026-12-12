@@ -3,7 +3,7 @@
 Agent 2b · consultées le 12/12/2026, entre 14 h 34 et 14 h 50.
 Classement : *officielle* (publiée par Artefact 3000 ou le groupe Artefact), *indirecte* (presse, site tiers), *observation* (relevé dans le code d'un site).
 
-Les pages ont été lues avec l'outil de lecture web de Claude Code, qui renvoie le texte de la page converti, sans le code HTML ni les feuilles de style. Aucune couleur ni police n'a donc encore été relevée (voir « Limite d'outil » en bas).
+Les pages ont été lues avec l'outil de lecture web de Claude Code, qui renvoie le texte de la page converti, sans le code HTML ni les feuilles de style. Cet outil ne permettait donc de relever ni couleur ni police (voir « Limite d'outil » en bas) ; elles ont été relevées ensuite dans le code du site (S11, S15).
 
 ## Étape 1 — Identification
 
@@ -29,16 +29,16 @@ Les pages ont été lues avec l'outil de lecture web de Claude Code, qui renvoie
 
 **Conclusion de l'étape 2 : aucune charte publique d'Artefact 3000 n'a été trouvée.** La direction artistique ne pourra être qu'*observée* sur les sites officiels (étape 3), avec le niveau de confiance « observation seule ».
 
-## Étape 3 — Relevé (en cours)
+## Étape 3 — Relevé
 
 | # | Source | Type | Ce qu'elle établit |
 |---|---|---|---|
 | S10 | https://www.artefact3000.com/expertises · https://www.artefact3000.com/secteurs (et S1), lues vers 15 h | officielle (texte) | Ton, structure des pages, vocabulaire, motifs des cartes : voir `releve-texte.md`. |
-| S11 | Code du site de l'agence, téléchargé avec `curl` vers 15 h 15 (autorisé par Alexis) : `/_next/static/css/d61339be3ab61088.css`, `/_next/static/css/1833d3c33c9d4867.css`, HTML de `/`, `/campagnes`, `/campagnes/tf1-le-streaming-qui-fait-du-bien`, `/contact`, `/presse`, `/expertises`, 34 scripts `/_next/static/chunks/` | observation | Couleurs déclarées `--artefact-black/white/red`, polices, échelle typographique, rayons, espacements, composants : voir `referentiel.md`. |
+| S11 | Code du site de l'agence, téléchargé avec `curl` entre 14 h 39 et 14 h 41 (autorisé par Alexis) : `/_next/static/css/d61339be3ab61088.css`, `/_next/static/css/1833d3c33c9d4867.css`, HTML de `/`, `/campagnes`, `/campagnes/tf1-le-streaming-qui-fait-du-bien`, `/contact`, `/presse`, `/expertises`, 34 scripts `/_next/static/chunks/` | observation | Couleurs déclarées `--artefact-black/white/red`, polices, échelle typographique, rayons, espacements, composants : voir `referentiel.md`. |
 | S12 | Métadonnées des fichiers de police servis par le site (`/_next/static/media/…`) | observation | Neue Montreal : Pangram Pangram Foundry. Salted, Salted Pieces, Salted Sweet : PintassilgoPrints, 2018. Les fichiers n'ont été lus que pour ces mentions ; ils ne sont pas réutilisés. |
 | S13 | https://pangrampangram.com/faq | officielle (fonderie) | Conditions de la version d'essai de Neue Montreal et types de licence. |
 | S14 | https://www.pintassilgoprints.com/fonts/salted/ | officielle (fonderie) | Salted est payante (licences web, application, poste de travail), sans version d'essai mentionnée. |
-| S15 | Code du site, second relevé vers 15 h 30 : `/sitemap.xml`, HTML de `/agence`, scripts `/_next/static/chunks/` (dont 6102-…, layout-…, page-e3247…, 2017-…) | observation | Pages, gabarits, grille, animations, usages de Salted : voir `construction-du-site.md`. |
+| S15 | Code du site, second relevé vers 15 h 23 : `/sitemap.xml`, HTML de `/agence`, scripts `/_next/static/chunks/` (dont 6102-…, layout-…, page-e3247…, 2017-…) | observation | Pages, gabarits, grille, animations, usages de Salted : voir `construction-du-site.md`. |
 | — | https://pangrampangram.com/products/Neue-Montreal · https://www.myfonts.com/collections/salted-font-pintassilgo-prints · https://www.artefact.com/ (3 pages) | — | Non lues : réponse « 429 Trop de requêtes ». |
 
 **Décision d'Alexis, 12/12/2026** : DA de l'**agence** (www.artefact3000.com) ; `curl` autorisé vers artefact3000.com ; continuer à chercher une DA plus complète (Artefact 3000 ou groupe Artefact).

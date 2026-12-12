@@ -1,7 +1,7 @@
 # Référentiel — Artefact 3000 (site de l'agence)
 
 Agent 2b · 12/12/2026. DA retenue par Alexis le 12/12 : celle de l'**agence** (www.artefact3000.com), pas celle du Studio Digital.
-Aucune charte publique n'existe (voir `sources.md`, étape 2). **Tout ce qui suit est relevé dans le code du site**, téléchargé avec `curl` le 12/12/2026 vers 15 h 15, avec l'accord d'Alexis.
+Aucune charte publique n'existe (voir `sources.md`, étape 2). **Tout ce qui suit est relevé dans le code du site**, téléchargé avec `curl` le 12/12/2026 entre 14 h 39 et 14 h 41, avec l'accord d'Alexis.
 
 Niveaux de confiance :
 - **déclaré** : la valeur est nommée par le site lui-même (variable CSS au nom de la marque) ;
@@ -49,7 +49,7 @@ Contrastes mesurés (formule WCAG 2) :
 
 Licence d'essai de Neue Montreal, d'après la FAQ de la fonderie (https://pangrampangram.com/faq, lue le 12/12/2026) : « All of our fonts are free to try for personal use as long as it is not used in a commercial project. » Usages personnels cités : « Personal portfolios, Client pitches, personal projects […] ». Le portfolio est admis « (PDF, print or web!) ». Une licence web est exigée « for any website, microsite and subdomain where the font is embedded ». La page produit n'a pas pu être lue (réponse « 429 Trop de requêtes »).
 
-**Repli du site lui-même** : pour chacune des quatre polices, le site déclare un repli sur `local("Arial")`, avec des corrections de métrique (`size-adjust`, `ascent-override`…) pour que la mise en page ne bouge pas au chargement (B). C'est le seul repli que la source établit. Le choix d'un repli libre est à trancher (voir `zones-grises.md`).
+**Repli du site lui-même** : pour chacune des quatre polices, le site déclare un repli sur `local("Arial")`, avec des corrections de métrique (`size-adjust`, `ascent-override`…) pour que la mise en page ne bouge pas au chargement (B). C'est le seul repli que la source établit. C'est le repli retenu dans `tokens.css` ; aucune police libre de remplacement n'a été cherchée, les polices du site étant servies (D-035, D-043).
 
 ### Échelle typographique relevée (classes nommées par le site, A)
 

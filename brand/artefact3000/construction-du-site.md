@@ -1,7 +1,7 @@
 # Construction du site de l'agence — Artefact 3000
 
 Agent 2b · 12/12/2026, vers 15 h 30. Relevé dans le code de https://artefact3000.com/, téléchargé avec `curl` (autorisé par Alexis).
-But : que l'agent 6 monte des pages qui se lisent comme celles du studio. Ce que le site ne fournit pas reste dans `design-system.md`, rubrique « Manques ».
+But : que l'agent 6 monte des pages qui se lisent comme celles de l'agence. Ce que le site ne fournit pas reste dans `design-system.md`, rubrique « Manques ».
 
 **Fichiers cités**
 - **[A]** `/_next/static/css/d61339be3ab61088.css` ;
