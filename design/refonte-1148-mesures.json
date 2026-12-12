@@ -139,6 +139,13 @@
         "hauteur": 55
       },
       {
+        "texte": "call",
+        "haut": 578,
+        "bas": 626,
+        "largeur": 48,
+        "hauteur": 48
+      },
+      {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
         "haut": 630,
         "bas": 685,
@@ -492,6 +499,13 @@
         "hauteur": 82
       },
       {
+        "texte": "call",
+        "haut": 681,
+        "bas": 737,
+        "largeur": 56,
+        "hauteur": 56
+      },
+      {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
         "haut": 767,
         "bas": 850,
@@ -843,6 +857,13 @@
         "bas": 1385,
         "largeur": 696,
         "hauteur": 60
+      },
+      {
+        "texte": "call",
+        "haut": 1327,
+        "bas": 1383,
+        "largeur": 56,
+        "hauteur": 56
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",

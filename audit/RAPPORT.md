@@ -94,6 +94,7 @@ Précision de l'auditeur sur la première décision, pour que le rendu reste exa
 Plus rien d'ouvert dans ma mission. Les deux sujets que l'audit laissait à la conception (3.4 et 3.5) ont été tranchés depuis chez l'agent 4.
 | 12/12/2026, 17 h 00 | Verdict d'ensemble placé en tête de l'audit, dans ses mots et à son nom. | « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. » (transmis par le Pilote) |
 | 12/12/2026, 17 h 00 | Le constat sur le graphique « Activité » est détaillé dans le problème 4, sans nouveau problème ni changement de rang. | « t'as indiqué aussi dans les retours de l'audit que le graph était illisible, on sait pas de quoi cva s'agit, ca manque d'info. » (transmis par le Pilote) |
+| 12/12/2026, 17 h 06 | Constats et pistes réécrits en langage clair, dans `audit/audit.md` et pour la page des rendus. Faits, gravités et classement inchangés. | « dans l'audit, y'a des lignes un peu inutiles et je pense qu'il en manque […] ca veut pas dire grand chose ca : tout message d'état est calculé à partir des données. faut parler dans un langage qui peut etre comprehensible » (transmis par le Pilote) |
 
 ## 5. Ce qui n'a pas marché
 
@@ -111,6 +112,7 @@ Plus rien d'ouvert dans ma mission. Les deux sujets que l'audit laissait à la c
 - **Limite de la passe.** Trois lots sur quatre ont été lus par des sous-agents ; je n'ai relu que les lignes qu'ils citaient. Un écart qu'ils n'ont pas vu n'est pas dans le relevé.
 - **Le graphique tenait en une phrase.** « Le graphique « Activité » trace deux courbes sans légende ni unité », en fin de problème 4 : trop court pour être repris dans la carte des rendus, où il avait disparu. Alexis l'a relevé à 17 h 00. Le constat est maintenant détaillé, avec les lignes du prototype.
 - **L'audit n'avait pas de verdict d'ensemble.** Douze problèmes classés, mais aucune phrase qui dise le défaut de fond. C'est Alexis qui l'a formulée ; elle est en tête, à son nom.
+- **L'audit parlait le langage du code.** « Écrit en dur », « aucun point de rupture », « tout message d'état est calculé à partir des données », « des statuts qui s'excluent » : justes, mais illisibles pour qui n'est pas développeur, et ces phrases étaient reprises telles quelles dans la page des rendus. Alexis l'a relevé à 17 h. Vingt-six passages réécrits ; les preuves gardent leurs renvois au code. Non fait : `audit/annexes.md` garde son vocabulaire technique, et je n'ai ni retiré de ligne ni ajouté de problème, alors qu'Alexis dit aussi « y'a des lignes un peu inutiles et je pense qu'il en manque ».
 
 ## 6. Prompts clés
 
@@ -130,3 +132,4 @@ Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qu
 - Pilote → Auditeur, 14 h 34 : départ, étape 0 ajoutée (`PRODUCT.md`), dimensions de capture partagées avec les agents 4 et 5, objectif de 30 à 35 minutes, « le classement compte plus que l'exhaustivité ». A changé : `PRODUCT.md` écrit en premier et gardé court ; audit construit autour du classement, détail renvoyé en annexe.
 - Pilote → Auditeur, 16 h 33 : passe de cohérence en lecture seule sur les fichiers du dossier (D-065), à la demande d'Alexis : « les .md à l'intérieur des fois disent des choses qui se contredisent dans un autre .md. Donc fait une passe sur l'ensemble ». A changé : nouveau fichier `audit/coherence-dossier.md`, et sept corrections dans `PRODUCT.md`, `audit/audit.md` et ce rapport.
 - Pilote → Auditeur, 17 h 00 : deux ajouts demandés par Alexis, le verdict d'ensemble en tête et le graphique dans le problème 4. A changé : `audit/audit.md` (nouvelle rubrique « Verdict d'Alexis », problème 4 détaillé), texte envoyé à l'agent 6 pour `rendus/audit.html`.
+- Pilote → Auditeur, 17 h 06 : troisième demande d'Alexis, constats et pistes en langage clair. A changé : vingt-six passages de `audit/audit.md`, douze paires constat / piste envoyées à l'agent 6 pour `rendus/audit.html`.

@@ -264,11 +264,14 @@
       </ol>
     </section>
 
-    <!-- PAGE 2 : arbitrages. Repris de design/conception.md, version 3 (validée par Alexis, D-049), § 1, § 4 et § 5,
-         dans les mots de l'agent 4 ; seules les marques de version [v2] [v3] sont retirées. Feu vert du Pilote le 12/12. -->
+    <!-- PAGE 2 : arbitrages. Contenu de design/conception.md (§ 1, § 4, § 5) et des décisions d'Alexis jusqu'à D-071,
+         RÉÉCRIT par l'agent 6 en langage clair à la demande d'Alexis (12/12, vers 17 h : « faut parler dans un langage qui
+         peut etre comprehensible ») : chaque ligne dit ce que la personne voit ou ce qu'elle y gagne. Ce n'est plus le texte
+         de l'agent 4. Chaque ligne ajoutée a été vérifiée dans refonte/ (app.js, styles.css, design/extensions.css,
+         design/essais-parcours.json) le 12/12 vers 17 h 10. Textes à relire par Alexis. -->
     <section class="section" aria-labelledby="titre-arbitrages">
       <h2 class="titre-section" id="titre-arbitrages">Arbitrages : supprimé, ajouté, pourquoi</h2>
-      <p class="lecture">Device de référence : <strong>tablette 11″ en paysage</strong> (1194 × 834), page livrée aux trois formats. Tout ce qui passe sur le quai passe en salle ; l'inverse est faux (<a href="#p1">P1</a>).</p>
+      <p class="lecture">Appareil de référence : <strong>la tablette 11″ en paysage</strong>. La page marche aussi sur l'écran 24″ et sur la tablette en portrait. Ce qui marche sur le quai marche en salle ; l'inverse est faux (<a href="#p1">P1</a>).</p>
       <p class="renvois">P1 à P12 : problèmes de la page précédente. V1 à V4 : verbatims.</p>
 
       <div class="bilan">
@@ -276,18 +279,18 @@
           <caption>Supprimé</caption>
           <thead><tr><th scope="col">Élément du prototype</th><th scope="col">Raison</th></tr></thead>
           <tbody>
-            <tr><td>Bandeau « Welcome back, Admin! », « Tout roule ! », boutons « Exporter le rapport » et « insights IA »</td><td>Message faux écrit en dur, 228 px au premier écran (<a href="#p2">P2</a>, <a href="#p8">P8</a>)</td></tr>
-            <tr><td>Huit entrées de menu sur quatorze, recherche, cloche « 99+ », bascule de thème, portrait, encart « Upgrade to Pro »</td><td>Sans lien avec les quatre verbatims, ou fonctions inexistantes (<a href="#p8">P8</a>)</td></tr>
-            <tr><td>Indicateur « Taux de ponctualité »</td><td>Alexis : remplacé par le retard cumulé, « vu que ca parle de la meme chose globalement »</td></tr>
-            <tr><td>Indicateurs « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité »</td><td>Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (<a href="#p5">P5</a>, <a href="#p6">P6</a>)</td></tr>
-            <tr><td>Indicateur « Satisfaction client »</td><td>Alexis : « la satisfaction client n'est pas nécessaire dans un train de marchandises »</td></tr>
-            <tr><td>Variations en pourcentage, toutes en vert avec une flèche vers le haut</td><td>Sans référence et de sens faux (<a href="#p4">P4</a>)</td></tr>
+            <tr><td>Bandeau « Welcome back, Admin! … Tout roule ! » et ses deux boutons</td><td>Message faux, affiché quoi qu'il arrive, sur un cinquième du premier écran (<a href="#p2">P2</a>, <a href="#p8">P8</a>)</td></tr>
+            <tr><td>Huit entrées de menu sur quatorze, recherche, cloche « 99+ », mode sombre, portrait, encart « Upgrade to Pro »</td><td>Sans rapport avec les quatre plaintes, ou ne mènent nulle part (<a href="#p8">P8</a>)</td></tr>
+            <tr><td>« Taux de ponctualité »</td><td>Alexis : remplacé par le retard cumulé, « vu que ca parle de la meme chose globalement »</td></tr>
+            <tr><td>« Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité »</td><td>Répétaient la liste des incidents, ou sans rapport avec la régulation (<a href="#p5">P5</a>, <a href="#p6">P6</a>)</td></tr>
+            <tr><td>« Satisfaction client »</td><td>Alexis : « la satisfaction client n'est pas nécessaire dans un train de marchandises »</td></tr>
+            <tr><td>Variations en pourcentage, toutes vertes avec une flèche vers le haut</td><td>On ne sait pas à quoi elles se comparent, et un retard qui augmente y passe pour une bonne nouvelle (<a href="#p4">P4</a>)</td></tr>
             <tr><td>Camembert « Causes des retards »</td><td>V2 : « les camemberts, je ne les lis jamais »</td></tr>
-            <tr><td>Courbe « Activité » et sélecteur « Aujourd'hui / 7 jours »</td><td>Deux séries sans nom ni unité (<a href="#p4">P4</a>)</td></tr>
-            <tr><td>Tableau à onze colonnes, date répétée deux fois par ligne, lien « Voir plus »</td><td>Colonnes utiles hors champ sur tablette (<a href="#p1">P1</a>)</td></tr>
-            <tr><td>Animations d'entrée, compteurs qui défilent, effets au survol</td><td>Près de deux secondes perdues à chaque ouverture (<a href="#p7">P7</a>)</td></tr>
-            <tr><td>Émojis, « Lorem ipsum », nom « RailFlow AI », anglais, formats américains</td><td><a href="#p8">P8</a>, <a href="#p10">P10</a></td></tr>
-            <tr><td>Tailwind, Chart.js, Google Fonts, service de portraits</td><td>Quatre dépendances extérieures (<a href="#p12">P12</a>)</td></tr>
+            <tr><td>Graphique « Activité »</td><td>Deux courbes sans légende ni unité : on ne sait pas ce qu'elles montrent (<a href="#p4">P4</a>)</td></tr>
+            <tr><td>Tableau à onze colonnes, date répétée deux fois par ligne</td><td>Sur tablette, les colonnes Écart et Statut sortaient de l'écran (<a href="#p1">P1</a>)</td></tr>
+            <tr><td>Animations d'ouverture, compteurs qui défilent</td><td>Près de deux secondes d'attente à chaque ouverture (<a href="#p7">P7</a>)</td></tr>
+            <tr><td>Émojis, « Lorem ipsum », nom « RailFlow AI », textes en anglais</td><td>Décor et textes de remplissage (<a href="#p8">P8</a>, <a href="#p10">P10</a>)</td></tr>
+            <tr><td>Quatre services extérieurs (mise en forme, graphiques, polices, portraits)</td><td>Sans eux, la page ne s'affichait pas correctement (<a href="#p12">P12</a>)</td></tr>
           </tbody>
         </table>
 
@@ -295,15 +298,19 @@
           <caption>Ajouté</caption>
           <thead><tr><th scope="col">Élément</th><th scope="col">Raison</th></tr></thead>
           <tbody>
-            <tr><td>Date et heure réelles, mises à jour chaque minute</td><td><a href="#p6">P6</a> ; décision d'Alexis</td></tr>
-            <tr><td>Écart avec hier à la même heure, en mots, avec un signe de sens : coche ou point d'exclamation</td><td>V2, <a href="#p4">P4</a></td></tr>
-            <tr><td>Bloc « Trains arrêtés » : client, heure d'arrêt, heure limite, temps restant</td><td>V4, <a href="#p3">P3</a></td></tr>
-            <tr><td>Action « Prévenir le client », puis téléphone ou mail, avec annulation</td><td>V4, V3 ; décision d'Alexis</td></tr>
-            <tr><td>Tri par urgence, gravité en mots</td><td><a href="#p5">P5</a>, <a href="#p9">P9</a></td></tr>
-            <tr><td>Lien entre un incident et les trains qu'il touche</td><td><a href="#p3">P3</a></td></tr>
-            <tr><td>« Délai dépassé depuis … » en rouge ; contacter aussi le client d'un train en retard</td><td>V4, V1 ; demandes d'Alexis</td></tr>
-            <tr><td>États vides calculés (« Aucun train arrêté »)</td><td><a href="#p2">P2</a></td></tr>
-            <tr><td>Réponse écrite quand on appuie sur une entrée de menu sans page</td><td><a href="#p8">P8</a> : aucun appui sans réponse, aucun faux lien</td></tr>
+            <tr><td>Pour chaque compteur, l'écart avec hier à la même heure (« 1 de moins qu'hier »), avec une coche si c'est mieux, un point d'exclamation si c'est pire</td><td>V2, <a href="#p4">P4</a></td></tr>
+            <tr><td>En tête de page, un bloc « Trains arrêtés » : le client, depuis quand le train est arrêté, le temps qui reste pour prévenir</td><td>V4, <a href="#p3">P3</a></td></tr>
+            <tr><td>Un bouton « Prévenir le client » : appeler ou écrire, puis confirmer que le client est prévenu</td><td>V4 ; décision d'Alexis</td></tr>
+            <tr><td>« Délai dépassé depuis … » en rouge quand l'heure est passée</td><td>V4 ; demande d'Alexis</td></tr>
+            <tr><td>Un bouton pour contacter le client d'un train en retard ou annulé</td><td>Demande d'Alexis</td></tr>
+            <tr><td>Les incidents du plus grave au moins grave, la gravité écrite en toutes lettres</td><td><a href="#p5">P5</a>, <a href="#p9">P9</a></td></tr>
+            <tr><td>Chaque incident nomme les trains qu'il touche</td><td><a href="#p3">P3</a></td></tr>
+            <tr><td>Sur tablette, de gros boutons et un texte plus grand, pour les gants et le soleil</td><td>V3, <a href="#p1">P1</a></td></tr>
+            <tr><td>Une page qui se parcourt au clavier</td><td><a href="#p9">P9</a></td></tr>
+            <tr><td>L'identité SNCF : logo, couleurs et police tirés du design system public de la marque</td><td><a href="#p11">P11</a></td></tr>
+            <tr><td>Tout en français, heures et nombres au format français</td><td><a href="#p10">P10</a></td></tr>
+            <tr><td>Quand tout va bien, la page le dit (« Aucun train arrêté »), et seulement si c'est vrai</td><td><a href="#p2">P2</a></td></tr>
+            <tr><td>Une entrée de menu sans page le dit quand on appuie dessus</td><td><a href="#p8">P8</a></td></tr>
             <tr><td>Mention « exercice fictif, non affilié à SNCF »</td><td>Règle du projet</td></tr>
           </tbody>
         </table>
@@ -312,11 +319,11 @@
           <caption>Conservé</caption>
           <thead><tr><th scope="col">Élément</th><th scope="col">Ce qu'il devient</th></tr></thead>
           <tbody>
-            <tr><td>« Trains en circulation »</td><td>Gardé à la demande d'Alexis, recalculé à partir des données</td></tr>
+            <tr><td>« Trains en circulation »</td><td>Gardé à la demande d'Alexis ; le chiffre correspond maintenant aux trains listés</td></tr>
             <tr><td>« Retard cumulé »</td><td>Repris à la place de la ponctualité, à la demande d'Alexis ; comparé à la veille</td></tr>
-            <tr><td>Un menu</td><td>Réduit à six entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau</td></tr>
-            <tr><td>Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart</td><td>Gardés tels quels dans le scénario ; les écarts sont exacts</td></tr>
-            <tr><td>Locomotive, wagons, tonnage, conducteur</td><td>Dans le détail dépliable de chaque train</td></tr>
+            <tr><td>Un menu</td><td>Réduit à six entrées, en haut de page : Accueil, Trains, Incidents, Clients, Planning, Carte réseau</td></tr>
+            <tr><td>Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart</td><td>Gardés tels quels ; les écarts sont exacts</td></tr>
+            <tr><td>Locomotive, wagons, tonnage, conducteur</td><td>Dans le détail de chaque train, qu'on déplie</td></tr>
             <tr><td>Les incidents : titre, lieu, heure, gravité, statut</td><td>Affichés, triés ; les résolus sont repliés</td></tr>
             <tr><td>Statuts en toutes lettres</td><td>Gardés et agrandis</td></tr>
             <tr><td>Types « Automobiles » et « Chimie », absents de la liste du brief</td><td>Gardés : la liste du brief est lue comme des exemples</td></tr>
@@ -327,14 +334,14 @@
           <caption>Données modifiées, à signaler</caption>
           <thead><tr><th scope="col">Modification</th><th scope="col">Nature</th></tr></thead>
           <tbody>
-            <tr><td>La date du 11/08/2026 disparaît : il ne reste que des heures, la page suit l'horloge réelle</td><td>Format</td></tr>
-            <tr><td>Une heure d'arrivée pour chaque train ; des trains sur le reste de la journée (une cinquantaine sur 24 heures)</td><td>Inventé</td></tr>
-            <tr><td>Un client par train, avec téléphone et courriel</td><td>Inventé : noms fictifs, numéros réservés à la fiction, domaine réservé aux exemples</td></tr>
-            <tr><td>Arrêts décrits à part, avec heure, lieu, reprise ; « Bloqué » devient « Arrêté »</td><td>Renommé et complété</td></tr>
-            <tr><td>Incidents : identifiant, heure de résolution, trains touchés ; incidents sur le reste de la journée</td><td>Complété et inventé</td></tr>
-            <tr><td>Une série de la veille, distincte de celle du jour</td><td>Inventé</td></tr>
-            <tr><td>Train annulé : écart « 0 min » vide ; statut à l'heure ou en retard calculé (seuil de 5 min)</td><td>Corrigé, règle ajoutée</td></tr>
-            <tr><td>Incident « Lorem ipsum » ; données des anciens indicateurs et graphiques</td><td>Supprimé</td></tr>
+            <tr><td>La date du 11/08/2026 disparaît : la page suit l'heure de l'appareil</td><td>Format</td></tr>
+            <tr><td>Des trains sur toute la journée (une cinquantaine), chacun avec son heure d'arrivée</td><td>Inventé</td></tr>
+            <tr><td>Un client par train, avec téléphone et courriel</td><td>Inventé : noms, numéros et adresses fictifs</td></tr>
+            <tr><td>« Bloqué » devient « Arrêté », avec l'heure, le lieu et la reprise</td><td>Renommé et complété</td></tr>
+            <tr><td>Incidents : heure de résolution, trains touchés ; incidents sur toute la journée</td><td>Complété et inventé</td></tr>
+            <tr><td>Les chiffres de la veille, pour comparer</td><td>Inventé</td></tr>
+            <tr><td>Train annulé : plus de retard de « 0 min » ; un train est en retard à partir de 5 min</td><td>Corrigé, règle ajoutée</td></tr>
+            <tr><td>Incident « Lorem ipsum », données des anciens graphiques</td><td>Supprimé</td></tr>
           </tbody>
         </table>
       </div>

@@ -177,7 +177,10 @@ try {
   await pause(300);
   await cliquer(cle('contactConfirmer-LO-40330'));
   verifier('train annulé : « Client contacté » s\'écrit dans la ligne', /Client contacté à 11 h 48 par mail/.test(await ligne('LO-40330')), await ligne('LO-40330'));
-  await js(`document.querySelector('#titre-trains').scrollIntoView({ block: 'start' })`);
+  await aller(url('11:48'));
+  verifier('train annulé : après rechargement, le contact reste noté', /Client contacté à 11 h 48 par mail/.test(await ligne('LO-40330')), await ligne('LO-40330'));
+  await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+  await js(`document.querySelector('#titre-trains').scrollIntoView({ block: 'center' })`);
   await photo('essai-10-train-annule-client-contacte');
   await cliquer(cle('contacter-LO-40330'));
   await cliquer(cle('contactAnnuler-LO-40330'));

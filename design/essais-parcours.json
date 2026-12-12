@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 17:03:42",
+  "date": "12/12/2026 17:07:29",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -131,9 +131,29 @@
       "constat": "LO-40334 Saint-Nazaire → Rennes · AcierAciéries de l'Estuaire · parti à 8 h 58 au lieu de 8 h 10 warningRetard 48 min expand_less call LocomotiveBB 75027 Wagons16 Tonnage1 104,3 t ConducteurC. Lebrun"
     },
     {
-      "essai": "train annulé : pas de bouton de contact",
+      "essai": "train annulé : bouton de contact avec un nom accessible",
       "resultat": "réussi",
-      "constat": null
+      "constat": "LO-40330 Angers → Saumur · CéréalesCoopérative du Val d'Authion · départ prévu 7 h 40 cancelAnnulé expand_more call LocomotiveBB 75019 Wagons20 Tonnage1 320 t Conducteurnon affecté"
+    },
+    {
+      "essai": "train annulé : le mail dit « annulé », pas « en retard »",
+      "resultat": "réussi",
+      "constat": "mailto:regulation@cva.example?subject=Train LO-40330 annulé&body=Bonjour,\n\nVotre train LO-40330 (Angers → Saumur, céréales) est annulé : il devait partir à 7 h 40.\nNous vous tiendrons informé de la suite.\n\nLa régulation"
+    },
+    {
+      "essai": "train annulé : « Client contacté » s'écrit dans la ligne",
+      "resultat": "réussi",
+      "constat": "LO-40330 Angers → Saumur · CéréalesCoopérative du Val d'Authion · départ prévu 7 h 40checkClient contacté à 11 h 48 par mail cancelAnnulé expand_more call LocomotiveBB 75019 Wagons20 Tonnage1 320 t Conducteurnon affecté"
+    },
+    {
+      "essai": "train annulé : après rechargement, le contact reste noté",
+      "resultat": "réussi",
+      "constat": "LO-40330 Angers → Saumur · CéréalesCoopérative du Val d'Authion · départ prévu 7 h 40checkClient contacté à 11 h 48 par mail cancelAnnulé expand_more call LocomotiveBB 75019 Wagons20 Tonnage1 320 t Conducteurnon affecté"
+    },
+    {
+      "essai": "train annulé : « Pas contacté » retire la mention",
+      "resultat": "réussi",
+      "constat": "LO-40330 Angers → Saumur · CéréalesCoopérative du Val d'Authion · départ prévu 7 h 40 cancelAnnulé expand_more call LocomotiveBB 75019 Wagons20 Tonnage1 320 t Conducteurnon affecté"
     },
     {
       "essai": "« Contacter » ouvre téléphone et mail",
@@ -156,7 +176,7 @@
     {
       "essai": "« Téléphone » : la ligne note l'appel et demande la confirmation",
       "resultat": "réussi",
-      "constat": "LO-40334 Saint-Nazaire → Rennes · AcierAciéries de l'Estuaire · parti à 8 h 58 au lieu de 8 h 10 warningRetard 48 min expand_less call Appel lancé à 11 h 48 · Aciéries de l'Estuaire Client contacté Pas joint, réessayer LocomotiveBB 75027 Wagons16 Tonnage1 104,3 t ConducteurC. Lebrun"
+      "constat": "LO-40334 Saint-Nazaire → Rennes · AcierAciéries de l'Estuaire · parti à 8 h 58 au lieu de 8 h 10 warningRetard 48 min expand_more call Appel lancé à 11 h 48 · Aciéries de l'Estuaire Client contacté Pas joint, réessayer LocomotiveBB 75027 Wagons16 Tonnage1 104,3 t ConducteurC. Lebrun"
     },
     {
       "essai": "« Pas joint, réessayer » rouvre les deux choix",
@@ -166,7 +186,7 @@
     {
       "essai": "« Client contacté » : la ligne le dit, avec l'heure et le moyen",
       "resultat": "réussi",
-      "constat": "LO-40334 Saint-Nazaire → Rennes · AcierAciéries de l'Estuaire · parti à 8 h 58 au lieu de 8 h 10checkClient contacté à 11 h 48 par mail warningRetard 48 min expand_less call LocomotiveBB 75027 Wagons16 Tonnage1 104,3 t ConducteurC. Lebrun"
+      "constat": "LO-40334 Saint-Nazaire → Rennes · AcierAciéries de l'Estuaire · parti à 8 h 58 au lieu de 8 h 10checkClient contacté à 11 h 48 par mail warningRetard 48 min expand_more call LocomotiveBB 75027 Wagons16 Tonnage1 104,3 t ConducteurC. Lebrun"
     },
     {
       "essai": "le titre des trains arrêtés ne compte pas ce contact",
@@ -237,7 +257,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "17 h 03"
+      "constat": "17 h 07"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -258,8 +278,8 @@
         "prevenir-LO-40346",
         "annuler-LO-40339",
         "deplier-LO-40330",
-        "deplier-LO-40334",
-        "contacter-LO-40334"
+        "contacter-LO-40330",
+        "deplier-LO-40334"
       ]
     },
     {
@@ -617,37 +637,47 @@
       "constat": "Délai dépassé depuis 18 min callTéléphone02 61 91 00 25 mailMailmessage déjà rédigé Retour"
     },
     {
-      "essai": "états : Bouton rouge du délai dépassé (ici « Téléphone ») — texte lisible dans tous les états (4,5:1 au moins)",
+      "essai": "délai dépassé : le bouton reste le bouton bleu ordinaire, la mention est rouge",
+      "resultat": "réussi",
+      "constat": {
+        "bouton": "rgb(0, 56, 101)",
+        "bouton_ordinaire": "rgb(0, 56, 101)",
+        "mention": "rgb(200, 14, 14)",
+        "etiquette_rouge": "rgb(200, 14, 14)"
+      }
+    },
+    {
+      "essai": "états : Bouton du délai dépassé, bleu comme les autres (ici « Téléphone ») — texte lisible dans tous les états (4,5:1 au moins)",
       "resultat": "réussi",
       "constat": {
         "repos": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
           "largeur": 272
         },
         "survol": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 14.05,
           "contour": null,
           "hauteur": 48,
           "largeur": 272
         },
         "appui": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 17.16,
           "contour": null,
           "hauteur": 48,
           "largeur": 272
         },
         "focus": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
           "largeur": 272
@@ -655,7 +685,7 @@
       }
     },
     {
-      "essai": "états : Bouton rouge du délai dépassé (ici « Téléphone ») — contour de focus visible",
+      "essai": "états : Bouton du délai dépassé, bleu comme les autres (ici « Téléphone ») — contour de focus visible",
       "resultat": "réussi",
       "constat": "2px dashed rgb(0, 45, 81)"
     },
@@ -670,11 +700,11 @@
       "constat": null
     },
     {
-      "essai": "autres trains : chevrons et étiquettes alignés, avec ou sans bouton téléphone",
+      "essai": "autres trains : chaque ligne a son bouton téléphone, chevrons et étiquettes alignés",
       "resultat": "réussi",
       "constat": {
         "lignes": 5,
-        "sans_bouton": 1,
+        "sans_bouton": 0,
         "chevrons": [
           605
         ],
@@ -695,7 +725,7 @@
       "essai": "cibles au doigt, tablette paysage : 16 px au moins entre deux cibles voisines de la page (replis et contact ouverts)",
       "resultat": "réussi",
       "constat": {
-        "cibles": 37,
+        "cibles": 38,
         "replis_ouverts": 3,
         "replis_fermes": 0,
         "panneau_contact": true,
@@ -714,7 +744,7 @@
       "essai": "cibles au doigt, tablette portrait : 16 px au moins entre deux cibles voisines de la page (replis et contact ouverts)",
       "resultat": "réussi",
       "constat": {
-        "cibles": 37,
+        "cibles": 38,
         "replis_ouverts": 3,
         "replis_fermes": 0,
         "panneau_contact": true,
@@ -766,6 +796,11 @@
         ],
         "fenetre": 834
       }
+    },
+    {
+      "essai": "12 h 32 : « Délai dépassé depuis 12 min » sous le bouton",
+      "resultat": "réussi",
+      "constat": "Prévenir le clientDélai dépassé depuis 12 min"
     },
     {
       "essai": "écran 24 pouces à 11 h 48 : pas de bande blanche sous le pied",
@@ -1094,36 +1129,36 @@
       }
     },
     {
-      "element": "Bouton rouge du délai dépassé (ici « Téléphone »)",
+      "element": "Bouton du délai dépassé, bleu comme les autres (ici « Téléphone »)",
       "etats": {
         "repos": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
           "contour": null,
           "hauteur": 48,
           "largeur": 272
         },
         "survol": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 14.05,
           "contour": null,
           "hauteur": 48,
           "largeur": 272
         },
         "appui": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 17.16,
           "contour": null,
           "hauteur": 48,
           "largeur": 272
         },
         "focus": {
           "texte": "rgb(255, 255, 255)",
-          "fond": "rgb(200, 14, 14)",
-          "contraste": 5.96,
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
           "largeur": 272
@@ -1185,6 +1220,12 @@
       "parcours": false,
       "h": 55,
       "l": 604
+    },
+    {
+      "texte": "call",
+      "parcours": false,
+      "h": 48,
+      "l": 48
     },
     {
       "texte": "LO-40334\n      Saint-Nazaire",
@@ -1325,6 +1366,12 @@
       "parcours": false,
       "h": 82,
       "l": 588
+    },
+    {
+      "texte": "call",
+      "parcours": false,
+      "h": 56,
+      "l": 56
     },
     {
       "texte": "LO-40334\n      Saint-Nazaire",

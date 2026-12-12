@@ -235,9 +235,15 @@
   --couleur-bandeau-titre: var(--ref-couleur-neutral-800);       /* --wcs-header-title-color : text.primary (graisse medium, label-1 16px) */
   --couleur-bandeau-texte: var(--ref-couleur-neutral-800);       /* wcs-header ne colore que le titre ; le reste hérite. Aligné sur le titre. */
   --couleur-bandeau-bordure: var(--ref-couleur-neutral-300);     /* --wcs-header-border-bottom : 1px border.secondary */
-  --couleur-pied-fond: var(--ref-couleur-neutral-100);           /* surface.secondary */
-  --couleur-pied-texte: var(--ref-couleur-neutral-700);          /* text.secondary */
-  --couleur-pied-titre: var(--ref-couleur-neutral-800);          /* text.primary */
+  /* Pied de page, aligné sur wcs-footer (src/components/footer/footer.scss), décision d'Alexis
+     du 12/12/2026 (transmise par le Pilote). Avant : fond gris clair et texte gris, choix de mise
+     en page de la page d'essai de l'agent 2a, pas une valeur d'usage de la marque. Noms gardés.
+     La page refondue n'utilise plus ces rôles : son pied clair ne se réclame pas du composant. */
+  --couleur-pied-fond: var(--ref-couleur-neutral-800);           /* --wcs-footer-background-color : surface.inverse */
+  --couleur-pied-texte: var(--ref-couleur-neutral-0);            /* --wcs-footer-text-color : text.inverse — 12,63:1 */
+  --couleur-pied-titre: var(--ref-couleur-neutral-0);            /* wcs-footer ne colore pas de titre : aligné sur le texte */
+  --couleur-pied-lien: var(--ref-couleur-neutral-0);             /* --wcs-footer-link-text-color : text.inverse (14px, medium, sans soulignement) */
+  --couleur-pied-lien-survol: var(--ref-couleur-neutral-0);      /* --wcs-footer-link-text-color-hover : text.inverse — identique au repos */
   /* wcs-button (src/components/button/button.scss) */
   --couleur-bouton-principal-fond: var(--ref-couleur-bleu-700);        /* action.primary.default */
   --couleur-bouton-principal-fond-survol: var(--ref-couleur-bleu-800); /* action.primary.hover */

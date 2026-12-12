@@ -24,7 +24,8 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 ### Règles
 
 - **Un statut n'est jamais une couleur seule.** Il porte toujours un mot et une icône.
-- **Le rouge plein est rare** : train arrêté, délai dépassé, incident critique. La version claire sert aux incidents de gravité haute. La comparaison à hier (« Dégradation », « Amélioration », « Stable ») est une information, pas une alerte : un point d'exclamation (dégradation) ou une coche (amélioration), sans cercle ni fond, à côté de l'écart en mots (`--metier-sens-*`). Le mot n'est gardé que pour les lecteurs d'écran.
+- **Contraste** : Le seuil de 7:1 vise le numéro du train, l'échéance « Reste … » et le libellé des boutons (12,63:1 et 11,98:1). Les étiquettes de statut gardent les couleurs de la marque, sous ce seuil et au-dessus du minimum AA — mesures du Contrôleur (rapport 1, M2) : « Arrêté depuis … » et « Critique », blanc sur rouge, 5,96:1 ; « Haute », rouge sur rouge clair, 5,46:1 ; coches vertes de « Client prévenu » et de la comparaison à hier, 4,62:1 (icônes, seuil de 3:1). Décision d'Alexis du 12/12 sur M2, option A. La mention « Délai dépassé depuis … », en rouge sur blanc à la demande d'Alexis, est à 5,96:1 elle aussi : elle prend la place de l'échéance sans atteindre 7:1.
+- **Le rouge plein est rare** : train arrêté, incident critique. Le délai dépassé se dit en texte rouge sous le bouton, qui reste bleu (décisions d'Alexis du 12/12). La version claire sert aux incidents de gravité haute. La comparaison à hier (« Dégradation », « Amélioration », « Stable ») est une information, pas une alerte : un point d'exclamation (dégradation) ou une coche (amélioration), sans cercle ni fond, à côté de l'écart en mots (`--metier-sens-*`). Le mot n'est gardé que pour les lecteurs d'écran.
 - **Pas d'aplat ambre.** C'est le couple qui s'efface le premier au reflet. Le retard est en étiquette claire, texte foncé.
 - **Pas de vert pour « à l'heure ».** Le vert n'apparaît que comme icône : client prévenu, amélioration.
 - **Deux valeurs de la marque ne sont jamais employées en texte ni en icône** : le vert `--couleur-succes` et l'ambre `--couleur-avertissement`, qui échouent au contraste sur blanc.
@@ -45,7 +46,7 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 - **Deux colonnes** dès que le conteneur de la page atteint le seuil « tablette paysage » de WCS ; une colonne en dessous. Les requêtes portent sur le conteneur, pas sur la fenêtre.
 - **Premier écran de la tablette en paysage** : bandeau, compteurs, trains arrêtés et incidents ouverts. Jusqu'à trois trains arrêtés tiennent sans défiler.
 - **Deux densités, selon le pointeur et non selon la largeur** : à la souris, lignes et boutons à `--hauteur-composant-l` ; au doigt, lignes à `--hauteur-composant-xl` et actions du parcours « Prévenir le client » à `--metier-cible-parcours`. Au doigt, deux cibles voisines sont toujours séparées par `--metier-ecart-cibles` : boutons du parcours, lignes de trains, lignes repliées (le filet reste, au milieu de l'écart), chevron et bouton téléphone d'une même ligne. Le menu fait exception : ses entrées n'ont pas de page.
-- **Colonnes des lignes de trains** : dans « Autres trains à surveiller », la place du bouton téléphone est réservée sur chaque ligne, qu'elle en porte un ou non ; chevrons et étiquettes restent alignés.
+- **Colonnes des lignes de trains** : dans « Autres trains à surveiller », chaque ligne porte le bouton téléphone, dans une colonne de largeur fixe ; chevrons et étiquettes restent alignés.
 - **Texte immobile** : dans une ligne de train arrêté, le texte reste en haut ; l'action se centre à côté tant qu'elle est plus courte, et s'ouvre vers le bas sans le déplacer.
 - **Pied** : il touche le bas de la fenêtre quand la page est plus courte qu'elle.
 - **Interlignes** : `--interligne-moyen` pour les titres de ligne, `--interligne-large` (texte courant) pour les détails, qui passent sur deux lignes en tablette.
@@ -72,8 +73,9 @@ Chaque composant reprend un composant WCS, lu dans son code. L'étiquette de sta
 | Menu | `wcs-tabs` | Trait sous la page courante ; une entrée sans page répond par un message |
 | Compteur | `wcs-card`, mode plat | Nom, chiffre, glyphe de sens, écart avec hier en mots. Quatre compteurs : trains arrêtés, trains en retard, retard cumulé, trains en circulation |
 | Bouton principal, secondaire, discret | `wcs-button`, modes plein, contour, sans fond | Le bouton discret sert aux retours en arrière, « Pas prévenu » et « Pas contacté » |
-| Bouton rouge du délai dépassé | aucun (ajout) | Le bouton principal du parcours quand l'heure est passée : `--metier-bouton-critique-*`, liseré clair au survol et à l'appui, mention « Délai dépassé depuis … » dessous |
-| Bouton à icône | `wcs-button`, mode contour, carré | « Contacter le client » d'un train en retard ; ouvre sous la ligne les deux choix puis la confirmation |
+| Mention du délai dépassé | aucun (ajout) | « Délai dépassé depuis … », en petit et en rouge (`--metier-critique-clair-texte`) sous le bouton principal, qui ne change pas ; elle prend la place de « Reste … » |
+| Pied de page | aucun : `wcs-footer` est gris foncé à texte blanc, la page ne le reprend pas | Pied clair, choisi pour l'outil : `--couleur-surface-secondaire`, `--couleur-texte-secondaire` |
+| Bouton à icône | `wcs-button`, mode contour, carré | « Contacter le client » d'un train en retard ou annulé, sur chaque ligne de « Autres trains à surveiller » ; ouvre sous la ligne les deux choix puis la confirmation |
 | Ligne de train, ligne d'incident | `wcs-list-item` | La ligne de train se déplie ; celle d'un train en retard porte le bouton de contact, puis la mention « Client contacté à … » |
 | Étiquette de statut | aucun (ajout) | Recette de couleur de `wcs-alert`, forme de `wcs-badge` ; cinq formes : critique pleine, critique claire, avertissement, neutre, succès |
 | Focus | `focus-outline.scss` | Contour en tirets, décalé |

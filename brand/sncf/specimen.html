@@ -214,8 +214,15 @@
   .manques p { margin: var(--espace-xs) 0 0; color: var(--couleur-texte-secondaire); }
 
   /* Pied */
-  .pied { background: var(--couleur-pied-fond); color: var(--couleur-pied-texte); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); }
+  /* Pied — wcs-footer (src/components/footer/footer.scss) : fond surface.inverse, texte et liens blancs,
+     liens en label-2, graisse medium, sans soulignement ; marge intérieure 3 × 8 = 24px.
+     Survol du lien : même couleur qu'au repos dans WCS (aucun retour visuel, voir « Manques »). */
+  .pied { background: var(--couleur-pied-fond); color: var(--couleur-pied-texte); padding-block: var(--espace-xl); font-size: var(--taille-etiquette-petite); }
   .pied strong { color: var(--couleur-pied-titre); }
+  .pied a { color: var(--couleur-pied-lien); font-weight: var(--graisse-moyenne); text-decoration: none; }
+  .pied a:hover { color: var(--couleur-pied-lien-survol); }
+  .pied a:focus-visible { outline-color: var(--couleur-pied-lien); } /* WCS : border.focus.base-on-secondary, blanc ; sans rôle (voir « Manques ») */
+  .pied .liens { display: flex; flex-wrap: wrap; column-gap: var(--espace-2xl); margin: var(--espace-l) 0 0; }
   .pied p { margin: 0 0 var(--espace-s); max-width: 90ch; }
 </style>
 </head>
@@ -544,6 +551,7 @@
         <li><strong>Contraste en plein soleil</strong><p>Aucune règle. L'engagement publié de SNCF est le niveau AA des WCAG 2.0 (pacte RGAA de 2016), sans disposition pour l'extérieur.</p></li>
         <li><strong>Cibles tactiles avec des gants</strong><p>La plus grande taille de composant est 56 px (xl) ; les boutons s'arrêtent à 48 px (l). Aucune règle pour un usage ganté.</p></li>
         <li><strong>Graphiques</strong><p>Ni palette de données ni composant de graphique parmi les 74 composants de WCS 7.8.0.</p></li>
+        <li><strong>Survol et focus sur fond sombre</strong><p>Dans le pied de page de WCS, le lien garde la même couleur au survol : aucun retour visuel. Le contour de focus blanc prévu sur fond sombre n'a pas de rôle dans <code>tokens.css</code>.</p></li>
         <li><strong>Thème sombre, ton de voix, règles d'usage du logo</strong><p>Non trouvés dans les sources publiques. Les chartes sont réservées aux employés SNCF.</p></li>
       </ul>
     </div>
@@ -554,6 +562,7 @@
   <div class="conteneur">
     <p><strong>Exercice fictif, non affilié à SNCF.</strong> Spécimen réalisé pour un case de design.</p>
     <p>Valeurs : design system public WCS (github.com/SNCFdevelopers/wcs, licence MIT), déclinaison « SNCF Groupe », v7.8.0. Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis. Icônes : Material Icons, Apache 2.0.</p>
+    <p class="liens"><a href="#couleurs">Lien de pied de page</a><a href="#manques">Second lien</a></p>
   </div>
 </footer>
 

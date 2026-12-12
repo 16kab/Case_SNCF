@@ -19,7 +19,7 @@ Non retenu : le relevé du site de Rail Logistics Europe (`rle-non-retenu.css`, 
 | Rôle | Valeur | Usage dans WCS | Contraste |
 |---|---|---|---|
 | `--couleur-fond`, `--couleur-surface` | `#ffffff` | fond de page, cartes | — |
-| `--couleur-surface-secondaire` | `#f4f5f6` | surface secondaire, pied de page | — |
+| `--couleur-surface-secondaire` | `#f4f5f6` | surface secondaire | — |
 | `--couleur-surface-tertiaire` | `#d7d7d7` | surface tertiaire | — |
 | `--couleur-surface-marque` | `#003865` | badge ; dans WCS, aussi le fond de la navigation latérale (`wcs-nav`) et du menu général (`wcs-galactic-menu`) | blanc dessus 11,98:1 |
 | `--couleur-surface-accent-legere` | `#eaf2f9` | surface d'accent, badge clair | — |
@@ -94,6 +94,12 @@ Material Icons, style plein, police locale (`polices/material-icons/`, Apache 2.
 - Fond **blanc** (`surface.primary`), filet bas de 1 px `#d7d7d7` (`border.secondary`). Hauteur 64 px (8 × 8), marges horizontales 16 px, écart 16 px.
 - Logo de 32 px de haut. Titre `#333333`, graisse moyenne, 16 px. Le composant ne colore que le titre.
 - Rôles : `--couleur-bandeau-fond`, `--couleur-bandeau-titre`, `--couleur-bandeau-texte`, `--couleur-bandeau-bordure` (décision d'Alexis du 12/12/2026, point Z-8). Le bandeau bleu des premières pages d'essai était un choix de mise en page de l'agent 2a, pas une règle de la marque.
+
+### Pied de page — `src/components/footer/footer.scss`
+
+- Fond **sombre** `#333333` (`surface.inverse`), texte blanc (`text.inverse`), 12,63:1. Marge intérieure 24 px (3 × 8), écart 16 px.
+- Liens blancs, 14 px, graisse moyenne, sans soulignement, écart de 32 px entre liens. **Au survol, même couleur qu'au repos** : le composant ne donne aucun retour visuel.
+- Rôles : `--couleur-pied-fond`, `--couleur-pied-texte`, `--couleur-pied-titre` (le composant n'a pas de titre : aligné sur le texte), `--couleur-pied-lien`, `--couleur-pied-lien-survol` (décision d'Alexis du 12/12/2026). Le pied gris clair des premières pages d'essai était un choix de mise en page de l'agent 2a, pas une règle de la marque. La page refondue garde un pied clair qui ne se réclame pas du composant.
 
 ### Bouton — `src/components/button/button.scss`
 
@@ -179,7 +185,7 @@ Ce que la marque ne fournit pas pour un outil de régulation. Constats, sans pro
 4. **Contraste en plein soleil.** Aucune règle. L'engagement publié est le AA des WCAG 2.0, sans disposition pour l'extérieur.
 5. **Cibles tactiles avec des gants.** Boutons jusqu'à 48 px (l), composants jusqu'à 56 px (xl). Aucune règle pour un usage ganté.
 6. **Graphiques.** Ni palette de données ni composant de graphique.
-7. **Focus sur fond sombre ou de marque.** WCS prévoit un contour de focus blanc dans ce cas (`border.focus.base-on-secondary` et `border.focus.alt-on-secondary` = `#ffffff`). Aucun rôle dans `tokens.css` : sans usage tant que l'en-tête reste blanc (D-059).
+7. **Focus sur fond sombre ou de marque.** WCS prévoit un contour de focus blanc dans ce cas (`border.focus.base-on-secondary` et `border.focus.alt-on-secondary` = `#ffffff`). Aucun rôle dans `tokens.css` : sans usage tant que l'en-tête reste blanc (D-059). Dans le pied de page sombre de WCS, le lien ne change pas non plus au survol.
 8. **Thème sombre, ton de voix, règles d'usage du logo.** Absents des sources publiques ; les chartes sont réservées aux employés SNCF.
 
 Le détail et les options de chaque zone sont dans `zones-grises.md`.

@@ -187,7 +187,7 @@ Ce que la page ne peut pas savoir, dans les deux cas : si l'appel a abouti et si
 
 Non vérifié : le comportement d'un lien d'appel sur une tablette sans téléphonie, et l'ouverture de la messagerie, dépendent de l'appareil ; rien n'est essayé sur une vraie tablette.
 
-Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle que des trains arrêtés ; la page s'en tient là.
+Un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle que des trains arrêtés. Tranché par Alexis le 12/12 : « le bouton aussi sur le train annulé ». La ligne d'un train annulé porte donc le même bouton de contact que celle d'un train en retard (même déroulé, sans délai ; le mail dit « annulé »), et la même mention « Client contacté à … » ensuite.
 
 ## 4. Bilan : supprimé, ajouté, conservé — T-3 (validé)
 
@@ -219,8 +219,8 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Tri par urgence, gravité en mots | P5, P9 |
 | Lien entre un incident et les trains qu'il touche | P3 |
 | ~~Définition de chaque compteur et seuil du retard écrits en légende~~ — retirée de l'écran à la demande d'Alexis (D-070). Les définitions ne sont plus affichées ; elles restent dans ce document (§ 2) et dans `DESIGN.md`. Le problème 6 de l'audit (chiffres ambigus) n'a donc plus de réponse à l'écran sur ce point | P6 |
-| Bouton pour contacter le client d'un train en retard (téléphone ou mail, puis confirmation), et mention « Client contacté à … » sur la ligne **[D-071]** | Demande d'Alexis, 12/12 à 16 h 53 ; même déroulé que V4, sans délai |
-| Bouton rouge et mention « Délai dépassé depuis … » quand l'heure est passée **[D-070]** | V4, V1 ; demande d'Alexis |
+| Bouton pour contacter le client d'un train en retard ou annulé (téléphone ou mail, puis confirmation), et mention « Client contacté à … » sur la ligne **[D-071]** | Demande d'Alexis, 12/12 à 16 h 53 ; même déroulé que V4, sans délai |
+| Mention rouge « Délai dépassé depuis … » sous le bouton quand l'heure est passée ; le bouton reste bleu **[D-070, repris le 12/12 vers 17 h 05]** | V4, V1 ; demandes d'Alexis |
 | États vides calculés (« Aucun train arrêté ») | P2 |
 | Réponse écrite quand on appuie sur une entrée de menu sans page **[v3]** | P8 : aucun appui sans réponse, aucun faux lien |
 | Mention « exercice fictif, non affilié à SNCF » | `CLAUDE.md` |
@@ -346,8 +346,8 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 | Questions du § 7 | Cinq questions préparées | Tranchées : points Z-1 à Z-8, validés par Alexis (D-058) | Détail et options écartées dans `RAPPORT.md`, § 3 ; rôles dans `design/extensions.css` |
 | Bandeau | Bandeau avec menu, 77 px en paysage | Bandeau blanc de `wcs-header`, 65 px, logo SNCF Groupe, menu sur le modèle de `wcs-tabs` | Z-8 |
 | Légende des compteurs | Sous les compteurs | En bas de page, puis retirée de l'écran (D-070) | Alexis, 16 h 51 : « retire Hier : vendredi 11 décembre, à la même heure. […] » |
-| Délai dépassé | Étiquette rouge « Délai dépassé » au-dessus du bouton | Bouton rouge, et dessous, en petit, « Délai dépassé depuis 12 min » ; « Reste … » disparaît dans cet état | Alexis, D-070 : « quand le délai est dépassé, le bouton devient rouge avec une mention délai dépassé en dessosu en petit » |
-| Trains en retard | Ligne dépliable, sans action | Bouton à icône pour contacter le client ; après contact, « Client contacté à 11 h 48 par mail » sur la ligne | Alexis, D-071 : « rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté » |
+| Délai dépassé | Étiquette rouge « Délai dépassé » au-dessus du bouton | Sous le bouton, en petit et en rouge, « Délai dépassé depuis 12 min » ; « Reste … » disparaît dans cet état. Le bouton, passé au rouge à 16 h 55, est redevenu bleu vers 17 h 05 | Alexis, D-070 : « quand le délai est dépassé, le bouton devient rouge avec une mention délai dépassé en dessosu en petit » ; puis : « ok remet le bouton en bleu mais laisse le texte en rouge en dessous » |
+| Trains en retard | Ligne dépliable, sans action | Bouton à icône pour contacter le client, sur les trains en retard et sur le train annulé ; après contact, « Client contacté à 11 h 48 par mail » sur la ligne | Alexis, « le bouton aussi sur le train annulé », et D-071 : « rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté » |
 | Échéance | « À prévenir avant 12 h 20 · Reste 32 min » | « Reste 32 min », puis « avant 12 h 20 » sur la même ligne | Le temps qui reste se lit d'abord |
 | Texte d'un train arrêté | Train, marchandise, client, arrêt, cause sur cinq à six lignes | Quatre lignes : train et parcours ; étiquette « Arrêté depuis… » et lieu ; client et marchandise ; cause | Faire tenir trois trains arrêtés dans le premier écran de la tablette |
 | Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |
@@ -361,6 +361,10 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 | Troisième compteur | Ponctualité au départ | Retard cumulé : « 4 h 03 sur 24 départs », « 28 min de plus qu'hier » | Alexis, D-066 : « La kpi de retard cumulés est intéressante a avoir à mettre a la place de ponctualité au départ » |
 | « Reste 32 min » | Même taille que le reste | À la taille et à la graisse du numéro de train (24 px au doigt entre 16 h 34 et 16 h 48) | Alexis, D-066 : « le "reste 32mn" est tjrs très gros » |
 | Menu | Bandeau blanc | Inchangé : un menu en bleu a été demandé (D-066) puis annulé (D-068), le logo y tombant à 1,35:1 | Alexis, D-068 : « ok annule le choix du menu en bleu alors » |
+
+Contraste, après le rapport 1 du Contrôleur. Le seuil de 7:1 vise le numéro du train, l'échéance « Reste … » et le libellé des boutons (12,63:1 et 11,98:1). Les étiquettes de statut gardent les couleurs de la marque, sous ce seuil et au-dessus du minimum AA — mesures du Contrôleur (rapport 1, M2) : « Arrêté depuis … » et « Critique », blanc sur rouge, 5,96:1 ; « Haute », rouge sur rouge clair, 5,46:1 ; coches vertes de « Client prévenu » et de la comparaison à hier, 4,62:1 (icônes, seuil de 3:1). Décision d'Alexis du 12/12 sur M2, option A. La mention « Délai dépassé depuis … », en rouge sur blanc à la demande d'Alexis, est à 5,96:1 elle aussi : elle prend la place de l'échéance sans atteindre 7:1.
+
+Pied de page : clair, par choix de l'outil (décision d'Alexis du 12/12, option A). Il ne se réclame pas de `wcs-footer`, qui est gris foncé à texte blanc ; il prend les rôles ordinaires de surface secondaire et de texte secondaire.
 
 Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 

@@ -394,7 +394,8 @@ button { font: inherit; color: inherit; }
 /* L'échéance n'est pas une cible : elle se colle au bouton qu'elle explique. */
 .arret-action > p { margin-block-end: calc(var(--espace-s) - var(--metier-ecart-cibles)); line-height: var(--interligne-moyen); }
 
-/* « Délai dépassé depuis … » : en petit, sous le bouton rouge (D-070). Au-dessus des boutons quand le
+/* « Délai dépassé depuis … » : en petit et en rouge, sous le bouton, qui reste bleu (D-070, repris par Alexis
+   le 12/12 : « remet le bouton en bleu mais laisse le texte en rouge en dessous »). Au-dessus des boutons quand le
    parcours est ouvert, à la place de « Reste … ». */
 .mention-depasse { font-size: var(--metier-texte-secondaire); font-weight: var(--graisse-moyenne); color: var(--metier-critique-clair-texte); }
 .arret-action > .mention-dessous { margin-block: calc(var(--espace-s) - var(--metier-ecart-cibles)) 0; }
@@ -550,11 +551,11 @@ button { font: inherit; color: inherit; }
 .detail dt { color: var(--couleur-texte-secondaire); }
 .detail dd { font-weight: var(--graisse-forte); }
 
-/* Train en retard : contacter le client (décision d'Alexis, D-071).
+/* Train en retard ou annulé : contacter le client (décisions d'Alexis, D-071, puis « le bouton aussi sur le train annulé »).
    Le bouton à icône est un wcs-button en mode contour, carré, à la taille des cibles (D-058, Z-4).
    Pas de décompte, pas de rouge.
-   La colonne du bouton est réservée sur toutes les lignes de la liste, y compris celles qui n'en ont pas
-   (train annulé) : chevrons et étiquettes restent alignés d'une ligne à l'autre (rapport 2 du Contrôleur, N1).
+   La colonne du bouton a une largeur fixe sur toutes les lignes de la liste : chevrons et étiquettes
+   restent alignés d'une ligne à l'autre (rapport 2 du Contrôleur, N1).
    Deux cibles sur la même ligne : l'écart entre cibles les sépare, 16 px au doigt (D-058 ;
    rapports 1 et 2 du Contrôleur, M1 et N4). La ligne rend à droite ce que l'écart lui prend. */
 .lignes-contact > .ligne {
