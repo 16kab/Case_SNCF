@@ -364,3 +364,10 @@ Ce que ça a changé : fin des retouches de la page (D-077, D-079) ; le travail 
 > j'avais pas vu qu'en format tablette vertical le texte était l'un en dessosu l'autre. met l'alerte "arrete depuis x mn" sur la droite a la meme ligne que le train , avec la station en dessous
 
 Ce que ça a changé : la page validée est rouverte sur le portrait (D-080) ; le tableau des temps ne présente plus une durée étalée comme un temps de travail.
+
+### 37. 17 h 32 — l'accord pour la mise en ligne
+
+> pour le pied de page, on laisse tel quel. t'as mon accord pour tout mettre en ligne.
+> c'est déjà co sur vercel à casesncf.vercel.app. mais y'a une grande barre blanche en bas et il me faut une possibilité de switch rapidement entre l'audit et l'app que je propose
+
+Ce que ça a changé : le site était déjà en ligne par GitHub, sans les polices ; le déploiement passe par le poste (D-081).

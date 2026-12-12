@@ -664,7 +664,15 @@ button { font: inherit; color: inherit; }
   font-size: var(--metier-texte-secondaire);
 }
 
+/* Les liens du pied appartiennent à l'exercice, pas à l'outil : audit, process, remise à zéro.
+   Séparés par l'écart entre cibles (16 px au doigt). */
+.pied-liens { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-s) var(--metier-ecart-cibles); }
+
 .lien-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--metier-cible);
   min-block-size: var(--metier-cible);
   padding-inline: var(--espace-s);
   border: 0;

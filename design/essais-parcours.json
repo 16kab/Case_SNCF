@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 17:11:22",
+  "date": "12/12/2026 17:31:03",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -257,7 +257,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "17 h 11"
+      "constat": "17 h 30"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -818,6 +818,264 @@
         "bas_du_pied": 1080,
         "fenetre": 1080,
         "page": 1080
+      }
+    },
+    {
+      "essai": "tablette portrait : « Arrêté depuis … » à droite sur la rangée du train, le lieu dessous, l'action dessous",
+      "resultat": "réussi",
+      "constat": [
+        {
+          "train": {
+            "g": 42,
+            "d": 566,
+            "h": 449,
+            "b": 473
+          },
+          "lignes_du_train": 1,
+          "hauteur_train": 24,
+          "etiquette": {
+            "g": 582,
+            "d": 792,
+            "h": 449,
+            "b": 479
+          },
+          "lieu": {
+            "g": 685,
+            "d": 792,
+            "h": 481,
+            "b": 500
+          },
+          "client": {
+            "g": 42,
+            "d": 566,
+            "h": 477,
+            "b": 497
+          },
+          "texte": {
+            "g": 42,
+            "d": 792,
+            "h": 449,
+            "b": 520
+          },
+          "action": {
+            "g": 42,
+            "d": 792,
+            "h": 528,
+            "b": 641
+          },
+          "ordre": [
+            "arret-train",
+            "arret-etat",
+            "arret-detail",
+            "arret-detail"
+          ]
+        },
+        {
+          "train": {
+            "g": 42,
+            "d": 575,
+            "h": 666,
+            "b": 690
+          },
+          "lignes_du_train": 1,
+          "hauteur_train": 24,
+          "etiquette": {
+            "g": 591,
+            "d": 792,
+            "h": 666,
+            "b": 696
+          },
+          "lieu": {
+            "g": 736,
+            "d": 792,
+            "h": 698,
+            "b": 717
+          },
+          "client": {
+            "g": 42,
+            "d": 575,
+            "h": 694,
+            "b": 714
+          },
+          "texte": {
+            "g": 42,
+            "d": 792,
+            "h": 666,
+            "b": 737
+          },
+          "action": {
+            "g": 42,
+            "d": 792,
+            "h": 745,
+            "b": 864
+          },
+          "ordre": [
+            "arret-train",
+            "arret-etat",
+            "arret-detail",
+            "arret-detail"
+          ]
+        }
+      ]
+    },
+    {
+      "essai": "tablette portrait : ordre du document inchangé (train, état, client, cause)",
+      "resultat": "réussi",
+      "constat": [
+        "arret-train",
+        "arret-etat",
+        "arret-detail",
+        "arret-detail"
+      ]
+    },
+    {
+      "essai": "tablette portrait, parcours long « Saint-Nazaire → Le Mans » : le train et l'étiquette tiennent sur une rangée",
+      "resultat": "réussi",
+      "constat": {
+        "train": {
+          "g": 42,
+          "d": 566,
+          "h": 449,
+          "b": 473
+        },
+        "lignes_du_train": 1,
+        "hauteur_train": 24,
+        "etiquette": {
+          "g": 582,
+          "d": 792,
+          "h": 449,
+          "b": 479
+        },
+        "lieu": {
+          "g": 685,
+          "d": 792,
+          "h": 481,
+          "b": 500
+        },
+        "client": {
+          "g": 42,
+          "d": 566,
+          "h": 477,
+          "b": 497
+        },
+        "texte": {
+          "g": 42,
+          "d": 792,
+          "h": 449,
+          "b": 520
+        },
+        "action": {
+          "g": 42,
+          "d": 792,
+          "h": 528,
+          "b": 641
+        },
+        "ordre": [
+          "arret-train",
+          "arret-etat",
+          "arret-detail",
+          "arret-detail"
+        ]
+      }
+    },
+    {
+      "essai": "téléphone 390 px : tout reste empilé",
+      "resultat": "réussi",
+      "constat": {
+        "train": {
+          "g": 42,
+          "d": 348,
+          "h": 647,
+          "b": 695
+        },
+        "lignes_du_train": 1,
+        "hauteur_train": 48,
+        "etiquette": {
+          "g": 42,
+          "d": 252,
+          "h": 699,
+          "b": 729
+        },
+        "lieu": {
+          "g": 42,
+          "d": 149,
+          "h": 731,
+          "b": 750
+        },
+        "client": {
+          "g": 42,
+          "d": 348,
+          "h": 754,
+          "b": 774
+        },
+        "texte": {
+          "g": 42,
+          "d": 348,
+          "h": 647,
+          "b": 797
+        },
+        "action": {
+          "g": 42,
+          "d": 348,
+          "h": 805,
+          "b": 918
+        },
+        "ordre": [
+          "arret-train",
+          "arret-etat",
+          "arret-detail",
+          "arret-detail"
+        ]
+      }
+    },
+    {
+      "essai": "tablette paysage : disposition inchangée (étiquette sous le train)",
+      "resultat": "réussi",
+      "constat": {
+        "train": {
+          "g": 42,
+          "d": 396,
+          "h": 277,
+          "b": 301
+        },
+        "lignes_du_train": 1,
+        "hauteur_train": 24,
+        "etiquette": {
+          "g": 42,
+          "d": 252,
+          "h": 305,
+          "b": 335
+        },
+        "lieu": {
+          "g": 260,
+          "d": 367,
+          "h": 311,
+          "b": 330
+        },
+        "client": {
+          "g": 42,
+          "d": 396,
+          "h": 339,
+          "b": 360
+        },
+        "texte": {
+          "g": 42,
+          "d": 396,
+          "h": 277,
+          "b": 383
+        },
+        "action": {
+          "g": 412,
+          "d": 684,
+          "h": 277,
+          "b": 390
+        },
+        "ordre": [
+          "arret-train",
+          "arret-etat",
+          "arret-detail",
+          "arret-detail"
+        ]
       }
     },
     {

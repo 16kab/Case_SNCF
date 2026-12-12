@@ -23,3 +23,6 @@ EULA-PangramPangram*
 # Divers
 node_modules/
 *.log
+
+.vercel
+.env*

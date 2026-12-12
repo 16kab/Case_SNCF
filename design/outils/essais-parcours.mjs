@@ -458,6 +458,19 @@ try {
   await js('localStorage.clear()');
   await aller(url('11:48'));
 
+  // Liens de l'exercice dans le pied (demande d'Alexis du 12/12).
+  const liensPied = () => js(`(() => { const c = [...document.querySelectorAll('.pied a[href], .pied button')].map((el) => ({ texte: el.textContent.trim(), href: el.getAttribute('href'), cible: el.getAttribute('target'), r: el.getBoundingClientRect() })); const ecarts = c.slice(1).map((x, i) => Math.round(Math.max(x.r.left - c[i].r.right, x.r.top - c[i].r.bottom))); return { liens: c.map((x) => ({ texte: x.texte, href: x.href, cible: x.cible, l: Math.round(x.r.width), h: Math.round(x.r.height) })), ecarts }; })()`);
+  const pied24 = await liensPied();
+  verifier('pied : liens « Audit » et « Process » vers les rendus, dans le même onglet', pied24.liens[0]?.href === '../rendus/audit.html' && pied24.liens[1]?.href === '../rendus/process.html' && pied24.liens.every((l) => !l.cible), pied24.liens);
+  await tactile(true);
+  for (const [l, h, nom] of [[1194, 834, 'paysage'], [834, 1194, 'portrait']]) {
+    await aller(url('11:48'), l, h);
+    const p = await liensPied();
+    verifier(`pied, tablette ${nom} au doigt : cibles de 56 px au moins, 16 px entre deux liens`, p.liens.length === 3 && p.liens.every((x) => x.l >= 56 && x.h >= 56) && p.ecarts.every((e) => e >= 16), p);
+  }
+  await tactile(false);
+  await aller(url('11:48'));
+
   verifier('logo : texte de remplacement « SNCF Groupe »', (await js('document.querySelector(".bandeau-logo").alt')) === 'SNCF Groupe', null);
 
   verifier('aucune erreur dans la console pendant les essais', erreursDePage.length === 0, erreursDePage);

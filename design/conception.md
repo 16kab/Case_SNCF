@@ -69,6 +69,7 @@ Le reste, replié : trains à l'heure en circulation, trains arrivés aujourd'hu
 - **Aucune animation**, ni à l'ouverture ni à la mise à jour de chaque minute (P7).
 - **Pas de défilement horizontal**, à aucun des trois formats (P1).
 - **Aucun filet d'accent épais sur le côté** d'un bandeau, d'une carte ou d'une alerte (décision D-045).
+- **Liens de l'exercice, hors de l'outil** : le pied, qui porte déjà « Exercice fictif, non affilié à SNCF », reçoit deux liens, « Audit » et « Process », vers le site de rendus, dans le même onglet (demande d'Alexis du 12/12 : « il me faut une possibilité de switch rapidement entre l'audit et l'app que je propose »). Rien dans le bandeau ni dans le menu, qui restent ceux de l'outil.
 - **Les incidents se lisent, ils ne se saisissent pas ici** (décision d'Alexis du 12/12 : « incidents : page de lecture »). Le brief ne dit pas qui saisit les incidents ni par quel outil ; la page d'accueil les lit dans les données, comme le prototype. Hypothèse : ils sont saisis ailleurs (page « Incidents » ou outil de signalement). Pas de bouton « Signaler un incident » : il ne mènerait nulle part, ce que l'audit reproche au prototype (P8).
 
 ### Les compteurs — T-9 (validé : quatre compteurs) [v2]
@@ -372,5 +373,5 @@ Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 | Format | Entièrement visible à l'ouverture, à 11 h 48 |
 |---|---|
 | Tablette paysage 1194 × 834 | Bandeau, compteurs (199 px), trains arrêtés (548 px), incidents ouverts (596 px), les trois replis (832 px). Avec trois trains arrêtés : 685 px (834 avant les reprises). « Autres trains à surveiller » commence à 612 px : une ligne entière et les trois quarts de la suivante (deux lignes et deux tiers avant les 16 px entre lignes, demandés au doigt par Alexis : « M1 : B ») |
-| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (946 px) |
+| Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (878 px), incidents ouverts (1185 px). En portrait, l'étiquette « Arrêté depuis … » est à droite, sur la rangée du train, le lieu dessous (demande d'Alexis du 12/12 ; 946 px avant) |
 | Écran 24″ 1920 × 1080 | Toute la page : le contenu finit à 854 px, le pied touche le bas de la fenêtre (1080 px) |

@@ -25,5 +25,8 @@
       "destination": "/rendus/",
       "permanent": false
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
