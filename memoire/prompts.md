@@ -218,3 +218,9 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > Gardons les valeurs WCS alors, cloturons le point.
 
 *Ce que ça a changé :* décisions D-052 et D-053. La marque SNCF a demandé cinq allers-retours : choix de WCS « groupe », page d'essai, doute né du site du groupe, piste du site de l'entité fret, puis retour à WCS une fois son auteur prouvé. Le référentiel final est le même que celui de 14 h 57 ; ce qui a changé, c'est le niveau de preuve.
+
+### Prompt 21 — les fichiers bruts méritent une interface
+
+> ah, les docs de l'audit, quand je clique sur memoire/ce-qui-na-pas-marche.md, je veux une vraie interface, pas juste une ouverture d'un .md tout moche
+
+*Ce que ça a changé :* décision D-054. Le plan initial servait les fichiers du process tels quels ; ils sont maintenant lus par une page du site, qui garde un lien vers le fichier brut.

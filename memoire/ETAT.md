@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 52, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 53, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -33,6 +33,7 @@ En cours :
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
 | O-28 | **6 attend** (`rendus/RAPPORT.md`, rubrique 3 ; `rendus/audit.html`). R-0 plan du site ; R-1 liste numérotée ou tableau ; R-2 gravité par étiquette sans couleur ; R-3 colonne de lecture ; R-4 espace entre sections ; R-5 traits ; R-6 impression (papier blanc, corps 9 pt) ; R-7 verbatims en italique gris ; R-8 signature en Neue Montreal ; R-9 **textes condensés à relire par Alexis** ; R-10 une ligne sur ce que le prototype fait correctement. | Suivre l'agent 6 sur R-0 à R-8 et R-10. R-9 : relecture par Alexis. Réserve : 9 pt à l'impression est petit, à revoir une fois la page 2 remplie. |
+| O-29 | Rendus : page de lecture des fichiers `.md` à la DA (D-054), demandée à l'agent 6 après la page 2 de l'audit. | À contrôler sur `ce-qui-na-pas-marche.md` et `decisions.md`, ordinateur et téléphone |
 | O-26 | Structure validée (D-049), T-8a tranché (D-052). À venir : le point 5 de l'agent 4 (statuts du métier, contraste en plein soleil, cibles avec des gants, extensions `--metier-`). | À voir à la remise |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |

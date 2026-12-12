@@ -12,7 +12,7 @@ Opus 5.5 · 12/12/2026
   - Device de référence.
   - Supprimé, ajouté, conservé : dans les mots de l'agent 4, sans les marques [v2] [v3].
   - Données modifiées, condensées (voir R-13).
-  - T-8a affiché « à trancher ».
+  - T-8a : affiché « à trancher », puis remplacé par la décision d'Alexis (option B).
   - Chaque raison renvoie au problème de la page 1 (`#p1` à `#p12`). Les verbatims de la page 1 portent leur repère, V1 à V4.
 - **Export PDF : 2 pages A4, corps à 9 pt** (`--taille-legende`, 12 px), sur les deux pages.
 - Logo : le tracé de `logo.svg` est inséré dans chaque page par un script (`rendus/outils/inserer-logo.mjs`, recopie exacte). Il s'affiche en ligne comme en ouverture locale.
@@ -144,7 +144,10 @@ Reçues par le Pilote avant ce point d'arrêt :
 - 12/12 : animations limitées aux survols ; réglage « réduire les animations » respecté partout.
 - 12/12 : PP Neue Montreal et Salted servies depuis `brand/artefact3000/polices/`, sans copie ni encodage (D-035).
 
-Décisions sur R-0 à R-11 : en attente.
+- 12/12, via le Pilote : T-8a, option B. Le client est considéré comme prévenu après confirmation, et le décompte continue d'ici là. En page 2, la mention « à trancher » est remplacée par une ligne de décision. La raison reprise est celle de `conception.md` § 3. Export retesté : 2 pages.
+- 12/12, via le Pilote : marque de la page refondue, WCS déclinaison « SNCF Groupe » (bleu), validée. Une comparaison avec le site de Rail Logistics Europe a été faite puis écartée. À citer en ces termes si la page Process en parle (détail : `brand/sncf/RAPPORT.md`). Rien d'ajouté pour l'instant.
+
+Décisions sur R-0 à R-14 : en attente.
 
 ## 5. Ce qui n'a pas marché
 

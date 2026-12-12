@@ -124,11 +124,12 @@
 }
 .bilan td + td { color: var(--couleur-texte-secondaire); width: 45%; padding-right: 0; }
 
-.a-trancher {
+.decision {
   margin-top: var(--espace-6);
-  padding: var(--espace-3) var(--espace-4);
-  border: var(--rendu-trait) solid var(--couleur-bordure-forte);
-  border-radius: var(--rayon-petit);
+  padding-top: var(--espace-3);
+  border-top: var(--rendu-trait) solid var(--couleur-bordure-forte);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
 }
 
 .en-attente {
@@ -175,5 +176,5 @@
   .bilan td + td { width: auto; }
   .bilan td + td::before { content: " — "; }
   .bilan a { text-decoration: none; }
-  .a-trancher { margin-top: var(--espace-3); padding: var(--espace-2) var(--espace-3); }
+  .decision { margin-top: var(--espace-3); padding-top: var(--espace-2); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
 }
