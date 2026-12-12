@@ -71,7 +71,7 @@ Toutes sont de l'**observation** (rle-group.com/fr, CSS servi le 12/12/2026 ; d�
 - Je mesure, je ne dérive pas de couleur. Recommandation : b. Le vert foncé reste celui de RLE et passe le contraste AAA, et il se distingue du statut.
 
 1. **Valider le référentiel**, après avoir regardé `page-test.html`.
-2. **Icônes**, avec `comparatif-icones.html` :
+2. ~~**Icônes**~~, tranché le 12/12/2026 : Material Icons (D-051). Pour mémoire, les options présentées avec `comparatif-icones.html` :
    - a. Material Icons. Licence Apache 2.0, dessin régulier aux petites tailles, cinq styles. Mais pas d'icône « retard » ni « perturbation ».
    - b. Police d'icônes SNCF. Elle a les pictos ferroviaires (`circle-delay`, `circle-disruption`, `circle-cancelled`), mais pas de licence trouvée, un téléphone et un camion seulement en version « large », et rien pour le fret.
    - Recommandation : a. Les états du train se disent par le libellé et la couleur.
@@ -98,6 +98,7 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 | 12/12/2026 | Logo : (b), le fichier du dépôt WCS avec la mention « exercice fictif » | Transmis par le Pilote |
 | 12/12/2026 | Icônes : pas tranché ; « montre moi un comparatif des deux types d'icones » | Transmis par le Pilote |
 | 12/12/2026 | Convention des variables : cinq ajouts, valables pour les deux marques (D-039) | Proposés par l'agent 2b |
+| 12/12/2026 | Icônes : Material Icons, en local, licence Apache 2.0 ; la police d'icônes SNCF n'est pas retenue (D-051) | « pour les icones on prend material icons » |
 | 12/12/2026 | Pas de bordure latérale épaisse sur les alertes (D-045) | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » |
 | 12/12/2026 | Le site de RLE devient la référence de DA : D-032 (« RLE documentée, pas appliquée ») est renversé ; valeurs observées à valider une par une | « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr » |
 

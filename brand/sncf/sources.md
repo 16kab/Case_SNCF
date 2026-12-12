@@ -108,6 +108,18 @@ Limites :
 - la fin du fichier sémantique a été résumée par l'outil, pas recopiée : les rôles de texte et les espacements sont à relire sur le fichier brut ;
 - les pages de documentation (fondations, typographie, accessibilité) n'ont pas pu être lues.
 
+#### S4 bis. Qui publie WCS : preuve par le domaine
+
+| | |
+|---|---|
+| URL | https://rdap.iana.org/domain/sncf et https://www.iana.org/domains/root/db/sncf.html |
+| Consultée | 12/12/2026 |
+| Éditeur | IANA, l'autorité qui gère les extensions de premier niveau |
+| Type | officielle (registre mondial des domaines) |
+| Ce qu'elle établit | L'extension `.sncf` est une extension de marque. Titulaire (« registrant ») : **« Société Nationale SNCF »** ; contact administratif : « Domain Name MANAGER », SNCF ; contact technique : AFNIC. Enregistrée le 08/05/2015. Seule SNCF peut donc créer un nom en `.sncf` : la documentation `wcs.dev.sncf` est servie sous un domaine que SNCF contrôle. |
+
+Cette preuve est plus forte que les champs déclaratifs du code, que n'importe qui peut écrire : « Copyright (c) 2023 SNCF » (`LICENSE`), `"author": "SNCF"` (`package.json`), dépôt `gitlab.com/SNCF/wcs`.
+
 ### S5. Bootstrap SNCF Métier (kit pour les outils métier, abandonné)
 
 | | |

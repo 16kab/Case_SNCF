@@ -194,6 +194,7 @@ Les états désactivés sont sous 3:1. Les WCAG exemptent les composants inactif
 | Icônes SNCF | une police d'icônes « SNCF » (`icons.woff`, `.woff2`, `.ttf`, `.svg`, `.eot`) dans `example/angular/public/fonts/icons`. Le guide WCS : « Download the **SNCF** icons from the Angular example project » | confirmé (S4) |
 | Icônes génériques | le composant `wcs-mat-icon` utilise les familles « Material Icons » (Filled, Outlined, Two Tone, Round, Sharp) (`src/components/mat-icon/mat-icon-google-stylesheets.scss`) | confirmé (S4) |
 | Licence de la police d'icônes SNCF | **non trouvé** | — |
+| **Décision** | **Material Icons** (décision d'Alexis du 12/12/2026, D-051 : « pour les icones on prend material icons »). Police `MaterialIcons-Regular.ttf` et sa table de noms, copiées en local depuis github.com/google/material-design-icons (`brand/sncf/polices/material-icons/`, avec son `LICENSE`). Licence **Apache License 2.0**. Rien n'est chargé depuis un serveur extérieur. La police d'icônes SNCF n'est pas utilisée ; elle ne sert plus qu'au comparatif (`comparatif-icones.html`). | validé |
 
 ## 6. Composants
 

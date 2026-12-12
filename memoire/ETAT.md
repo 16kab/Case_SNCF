@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 47, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 48, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -11,7 +11,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 En cours :
 - 2a a remis la version Rail Logistics Europe à 15 h 46 et attend Alexis : huit valeurs à valider une par une, la couleur principale, les icônes (O-20).
 - 2b a terminé (design system Artefact 3000 validé, D-046).
-- 6 a reçu le départ à 15 h 42 : plan du site, propositions sur les manques, gabarits.
+- 6 a passé son point d'arrêt 1 à 15 h 48 (page 1 de l'audit montée) et continue sur la page 2 ; onze points de forme attendent Alexis (O-28).
 - 3 a terminé : audit validé par Alexis (D-036).
 - 4 a écrit `conception.md` version 3 (15 h 46) et construit la page hors marque. Alexis doit passer l'effort à high dans sa session.
 
@@ -32,6 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
+| O-28 | **6 attend** (`rendus/RAPPORT.md`, rubrique 3 ; `rendus/audit.html`). R-0 plan du site ; R-1 liste numérotée ou tableau ; R-2 gravité par étiquette sans couleur ; R-3 colonne de lecture ; R-4 espace entre sections ; R-5 traits ; R-6 impression (papier blanc, corps 9 pt) ; R-7 verbatims en italique gris ; R-8 signature en Neue Montreal ; R-9 **textes condensés à relire par Alexis** ; R-10 une ligne sur ce que le prototype fait correctement. | Suivre l'agent 6 sur R-0 à R-8 et R-10. R-9 : relecture par Alexis. Réserve : 9 pt à l'impression est petit, à revoir une fois la page 2 remplie. |
 | O-26 | Structure validée (D-049). **T-8a à trancher** : le client est considéré comme prévenu (A) dès le choix « Téléphone » ou « Mail », deux appuis, ou (B) après confirmation (« Client prévenu » ou « Pas joint, réessayer »), trois appuis. Capture : `design/captures/fil-de-fer-etats-tablette-11p-paysage-1194x834-page-entiere.png`. | (B) : un décompte arrêté à tort est l'oubli que le verbatim 4 veut éviter |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
@@ -46,7 +47,7 @@ En cours :
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | **Structure validée ; construction hors marque depuis 15 h 44** (effort high à régler par Alexis) |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
-| 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | **Départ donné à 15 h 42** : plan du site, manques, gabarits |
+| 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Point d'arrêt 1 passé à 15 h 48 ; monte la page 2 de l'audit ; attend Alexis sur la forme |
 
 ## Points d'arrêt prévus
 
