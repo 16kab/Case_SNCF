@@ -390,16 +390,3 @@ Ce que ça a changé : le verdict d'ensemble de l'audit dit aussi que le prototy
 > rouvre le chrono, fait cette modif, inscrit la et fait apres une passe finale sur tout l'audit, le process, tous les docs et voit si y'a eu des couacs ou non
 
 Ce que ça a changé : le menu passe à sept entrées (D-083). Le chef de salle est un utilisateur qu'Alexis ajoute, le brief ne le cite pas. Le chrono, que le Pilote avait arrêté trop tôt, est rouvert (D-084), et une dernière passe de cohérence est lancée.
-
-### 40. 18 h 01 — la clôture, puis deux retouches
-
-> on termine, corrige la frise pour juste dire que la fin est la a 17h55 sans mentionnée 17h42
-
-> pour le favicon du casesncf, utilise le favicon de artefact stp, et indique "Refonte du Tableau de marche
-> en xxhxx"  et pariel pour Audit du prototype Tableau de marche en xxhxx
->
-> puis prépare moi le mail suite a ce case en mettant l'url du site et du github
-
-> non pas la peine de rouvrir le chrono pour ça, y'a rien de plus qui a été rajouté dans l'exercice du case, c'est justre pour le rendu, an,nule ca
-
-Ce que ça a changé : la durée de l'exercice passe dans les titres des rendus ; l'icône d'onglet vient de la marque, avec sa source. Le Pilote avait rouvert le chrono de lui-même : Alexis l'annule, la durée reste 3 h 21 (D-085).

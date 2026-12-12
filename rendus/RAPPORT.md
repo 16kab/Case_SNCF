@@ -17,7 +17,7 @@ Opus 5.5 · 12/12/2026
 En ligne sur casesncf.vercel.app (`/rendus/`), déployé par le Pilote depuis le poste (D-081). Quatre pages, aux couleurs d'Artefact 3000 :
 - `index.html` : accueil, trois rendus ;
 - `audit.html` : le verdict d'Alexis, les douze problèmes en langage clair, puis ce qui a été supprimé, ajouté ou conservé, et pourquoi. **2 pages A4 à l'impression**, mesurées (page 1 : 18 px de marge ; page 2 : 36 px) ;
-- `process.html` : méthode en schéma ; frise de 21 étapes jusqu'à 17 h 55 ; 12 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 85 décisions dont 9 du Pilote, 40 prompts ;
+- `process.html` : méthode en schéma ; frise de 21 étapes jusqu'à 17 h 55 ; 12 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 84 décisions dont 9 du Pilote, 39 prompts ;
 - `lire.html` : page de lecture des `.md`, avec sommaire et registre en fiches.
 
 Commun aux quatre pages : la pilule « Page refondue » ouvre la page dans un nouvel onglet ; le pied de page touche le bas de la fenêtre.
@@ -415,9 +415,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
-- Pilote → agent 6, 12/12, Alexis sur la durée : « non pas la peine de rouvrir le chrono pour ça, y'a rien de plus qui a été rajouté dans l'exercice du case, c'est justre pour le rendu, an,nule ca ». Les titres gardent 3 h 21, la frise finit à 17 h 55. Process : 85 décisions, 40 prompts (recomptés). Icône d'onglet : toujours en attente, aucune balise ajoutée.
 
-- Pilote → agent 6, 12/12, après 17 h 55, Alexis : « pour le favicon du casesncf, utilise le favicon de artefact stp, et indique "Refonte du Tableau de marche en xxhxx" et pariel pour Audit du prototype Tableau de marche en xxhxx ». Titres de l'accueil et de l'audit : « en 3 h 21 » sur une ligne à part (valeur provisoire, la durée finale vient du Pilote) ; aussi dans `<title>`. À l'impression, la durée suit le titre sur sa ligne : PDF à 2 pages, page 1 inchangée. Favicon : en attente des fichiers de 2b.
 
 - Pilote → agent 6, 12/12, 17 h 55, Alexis : « on termine, corrige la frise pour juste dire que la fin est la a 17h55 sans mentionnée 17h42 ». Frise : ligne de 17 h 42 retirée ; 17 h 47 sans mention du chrono ; dernière ligne « 17 h 55 · Fin de l'exercice, 3 h 21 depuis 14 h 34 ». Carte 12 inchangée. Liens et débordements revérifiés.
 

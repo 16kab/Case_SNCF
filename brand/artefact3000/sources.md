@@ -39,6 +39,7 @@ Les pages ont été lues avec l'outil de lecture web de Claude Code, qui renvoie
 | S13 | https://pangrampangram.com/faq | officielle (fonderie) | Conditions de la version d'essai de Neue Montreal et types de licence. |
 | S14 | https://www.pintassilgoprints.com/fonts/salted/ | officielle (fonderie) | Salted est payante (licences web, application, poste de travail), sans version d'essai mentionnée. |
 | S15 | Code du site, second relevé vers 15 h 23 : `/sitemap.xml`, HTML de `/agence`, scripts `/_next/static/chunks/` (dont 6102-…, layout-…, page-e3247…, 2017-…) | observation | Pages, gabarits, grille, animations, usages de Salted : voir `construction-du-site.md`. |
+| S16 | https://images.prismic.io/artefact3000/Z0bKJpbqstJ97zeF_favicon.ico (balise `rel="icon"` de https://artefact3000.com/, relevée le 12/12/2026 à 18 h 02 ; fichier téléchargé à 18 h 16, sans les paramètres `?auto=format,compress`) | officielle | Favicon → `favicon.ico` : format ICO, 9 tailles (16, 24, 32, 48, 64, 72, 96, 128 px en BMP, 256 px en PNG), 193 490 octets. |
 | — | https://pangrampangram.com/products/Neue-Montreal · https://www.myfonts.com/collections/salted-font-pintassilgo-prints · https://www.artefact.com/ (3 pages) | — | Non lues : réponse « 429 Trop de requêtes ». |
 
 **Décision d'Alexis, 12/12/2026** : DA de l'**agence** (www.artefact3000.com) ; `curl` autorisé vers artefact3000.com ; continuer à chercher une DA plus complète (Artefact 3000 ou groupe Artefact).

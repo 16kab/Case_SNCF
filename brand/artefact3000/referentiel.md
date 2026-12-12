@@ -86,6 +86,7 @@ Toutes ces classes sont en graisse 400. Très grands titres ponctuels : 120 px e
 
 - Logotype « Artefact 3000 » en SVG intégré à l'en-tête, 181 × 12,19 px, une seule couleur (`fill="white"`), lien « Artefact 3000 – accueil » (HTML de l'accueil).
 - Règles d'usage (zone de protection, versions, interdits) : **non trouvées**. Aucun logo à télécharger sur `/presse`.
+- Favicon : `favicon.ico`, fichier d'origine du site (https://images.prismic.io/artefact3000/Z0bKJpbqstJ97zeF_favicon.ico, consulté le 12/12/2026 à 18 h 16), format ICO, 9 tailles de 16 à 256 px. Source S16.
 
 ## Composants relevés
 

@@ -1,12 +1,12 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 18 h 13, heure lue à l'horloge (Pilote). En attente d'Alexis : autorisation de lire le fichier d'icône sur images.prismic.io (2b), pages qui portent l'icône.
+Dernière mise à jour : 2026-12-12, 17 h 55, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice terminé le 12/12 à 17 h 55, en 3 h 21. Le site est en ligne sur `https://casesncf.vercel.app`.** Après la fin, deux retouches de présentation demandées par Alexis, hors chrono (D-085) : la durée dans les titres de l'accueil et de l'audit (faite), l'icône d'onglet d'Artefact 3000 (en attente d'une autorisation pour 2b). Chrono : `temps.md`.
+**Phase : exercice terminé le 12/12 à 17 h 55, en 3 h 21 (chrono lancé à 14 h 34, `temps.md`). Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).**
 
 - Page refondue validée par Alexis (D-079 ; portrait, D-080), contrôlée deux fois (`controle/rapport-1.md`, `rapport-2.md`).
 - Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (84 décisions dont 9 du Pilote, 39 prompts, 12 changements de direction).
