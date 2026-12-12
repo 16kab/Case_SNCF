@@ -4,13 +4,13 @@
 
 ## 1. Résultat
 
-- `design/conception.md`, version 2 : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario de données sur 24 heures, choix techniques.
-- `design/fil-de-fer.html`, version 2 : fil de fer basse fidélité, sans couleur ni police de marque. Page figée à 11 h 48 ; les quatre compteurs portent des chiffres d'illustration.
+- `design/conception.md`, version 3, validée par Alexis sauf T-8a : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario de données sur 24 heures, choix techniques.
+- `design/fil-de-fer.html`, version 3 (menu à six entrées, définitions en légende) : fil de fer basse fidélité, sans couleur ni police de marque. Page figée à 11 h 48 ; les quatre compteurs portent des chiffres d'illustration.
 - `design/fil-de-fer-etats.html` : la ligne d'un train arrêté à chaque étape de « Prévenir le client » (téléphone ou mail), avec les deux options de fin.
 - `design/captures/fil-de-fer-*.png` : six captures du fil de fer, trois formats × premier écran et page entière, et une capture de la planche d'états.
 - `design/fil-de-fer-mesures.json` : position des blocs, taille des boutons, débordements.
 - `design/outils/captures.mjs` : script de capture, repris de celui de l'audit avec une mesure générique.
-- `design/v1/` : la version 1 (conception, fil de fer, captures, mesures), gardée comme trace.
+- `design/v1/` : les versions 1 et 2 (conception, fil de fer, captures de la v1), gardées comme trace.
 
 Non fait, par consigne : le point 5 (zones grises de la marque) et tout rendu visuel, qui attendent le design system SNCF validé. Le scénario sur 24 heures n'est pas écrit : sa taille est à trancher. Aucun fichier dans `refonte/`.
 
@@ -18,7 +18,7 @@ Non fait, par consigne : le point 5 (zones grises de la marque) et tout rendu vi
 
 - **Lu** : `CLAUDE.md`, la fiche 4, `case/brief.md`, `PRODUCT.md`, `audit/audit.md`, `audit/annexes.md`, `audit/RAPPORT.md`, `case/prototype/index.html` et `data.js`, `brand/sncf/zones-grises.md` (pour préparer les questions, sans rien en retenir), `memoire/ETAT.md`.
 - **Chaque bloc de la page** renvoie à un verbatim ou à un problème numéroté de l'audit (`conception.md`, § 2 et 4).
-- **Fil de fer v2 mesuré** aux trois formats validés, Chromium 1248 du poste : aucun débordement horizontal. Tablette paysage : bandeau et menu, compteurs, trains arrêtés (bas à 772 px) et incidents ouverts (644 px) tiennent dans la fenêtre de 834 px. Portrait : compteurs et trains arrêtés tiennent (1037 px sur 1194), les incidents ouverts sont coupés. Écran 24″ : toute la page tient (1065 px sur 1080). Les trois captures de premier écran ont été regardées.
+- **Fil de fer v3 mesuré** aux trois formats validés, Chromium 1248 du poste : aucun débordement horizontal. Tablette paysage : bandeau et menu, compteurs, trains arrêtés (bas à 750 px) et incidents ouverts (623 px) tiennent dans la fenêtre de 834 px. Portrait : compteurs et trains arrêtés tiennent (1016 px sur 1194), les incidents ouverts sont coupés ; les six entrées du menu tiennent sur un rang. Écran 24″ : toute la page tient (1043 px sur 1080). Les trois captures de premier écran ont été regardées.
 - **Version 1** : totaux recalculés sur les dix trains de `data.js` (165 min de retard cumulé, identique à l'audit).
 - **Coordonnées fictives vérifiées** le 12/12/2026 avant d'être écrites : racine `02 61 91` réservée par l'Arcep aux œuvres audiovisuelles (décision n° 2018-0881, section 2.5.12, fiche Légifrance) ; domaine `.example` réservé par la RFC 2606. Limite : la version consolidée de la décision Arcep n'a pas été relue.
 - **Non vérifié** :
@@ -30,37 +30,18 @@ Non fait, par consigne : le point 5 (zones grises de la marque) et tout rendu vi
 
 ## 3. À trancher
 
-Recommandation en premier. Détail dans `conception.md`. Déjà tranchés par Alexis : il y a un menu (ancien T-2b) ; l'heure est entièrement dynamique (ancien T-4c) ; « Prévenir le client » ouvre deux choix, mail ou téléphone (T-8) ; la veille est une seconde série inventée (T-4f).
-
-**Nouveaux points, issus des retours sur la version 1**
+Tous les points T-1 à T-10 sont tranchés (section 4 et tableau en tête de `conception.md`), sauf un.
 
 | N° | Question | Options | Recommandation |
 |---|---|---|---|
-| T-7 | Formulation de la comparaison à hier | A. Étiquette de sens + écart en mots : « Dégradation · 2 de plus qu'hier » · B. Valeur d'hier + étiquette : « Hier : 0 · Dégradation » · C. Écart court + étiquette : « +2 · Dégradation » | **A** : se lit sans calcul, le sens ne dépend ni du signe ni de la couleur. Mots de l'étiquette à votre main (« Dégradation / Amélioration / Stable » ou « Moins bien / Mieux / Comme hier »). |
-| T-8a | Après « Prévenir le client » puis « Téléphone » ou « Mail », à quel moment le client est-il considéré comme prévenu ? | A. Dès le choix du moyen (2 appuis) · B. Après confirmation : « Client prévenu » ou « Pas joint, réessayer » (3 appuis) | **B** : un décompte arrêté à tort est plus grave qu'un appui de plus. « Annuler » reste dans les deux cas. |
-| T-9 | Compteurs | A. Quatre : trains arrêtés, trains en retard, ponctualité au départ, trains en circulation · B. Cinq, avec le retard cumulé | **A** : ponctualité et trains en retard disent déjà si les retards augmentent ; quatre tiennent sur un rang en paysage et deux en portrait. |
-| T-6 | Menu : entrées et disposition | Entrées : Accueil, Trains, Incidents, Clients ; les trois sans page portent « à venir » et ne sont ni liens ni boutons. Disposition A. dans le bandeau du haut · B. colonne à gauche, barre en bas en portrait | **A** : aucune largeur prise ; B coûte 15 % de la largeur en paysage. |
-| T-4a | Taille du scénario sur 24 heures | A. Une cinquantaine de trains · B. Vingt à vingt-cinq · C. Les dix du prototype seulement | **A** : chiffre du brief, compteurs plausibles ; une quarantaine de trains inventés à signaler. Dans tous les cas, un arrêt toutes les trois heures environ pour qu'un décompte soit visible à toute heure. |
-| T-4f | Forme de la série de la veille (le principe est tranché) | A. Relevé heure par heure, 24 lignes · B. Second scénario complet | **A** : seuls les totaux d'hier sont affichés. Le Pilote fait confirmer. |
-| T-10 | Forcer l'heure pour les captures et la restitution | A. Paramètre dans l'adresse (`?heure=11:48`), signalé en pied de page · B. Champ dans le pied de page · C. Rien | **A** |
+| T-8a | Après « Prévenir le client » puis « Téléphone » ou « Mail », à quel moment le client est-il considéré comme prévenu ? | A. Dès le choix du moyen (2 appuis) · B. Après confirmation : « Client prévenu » ou « Pas joint, réessayer » (3 appuis) | **B** : un décompte arrêté à tort est plus grave qu'un appui de plus. « Annuler » reste dans les deux cas. En attendant, je construis B de façon que passer à A soit une ligne à changer. |
 
-**Points de la version 1 toujours ouverts**
+Deux choix de conception que j'ai faits pour appliquer ses décisions, et sur lesquels il peut revenir :
 
-| N° | Question | Options | Recommandation |
-|---|---|---|---|
-| T-1 | Device de référence | A. Tablette 11″ paysage · B. Écran 24″ · C. Tablette portrait | **A** |
-| T-2 | Ordre des blocs : bandeau et menu, compteurs, trains arrêtés, incidents ouverts, autres trains ; le reste replié | Valider, ou changer | Valider |
-| T-2a | Place de la comparaison à hier | A. Dans les compteurs · B. Bloc à part · C. Phrase de synthèse | **A** |
-| T-3 | Bilan supprimé / ajouté / conservé, mis à jour (`conception.md`, § 4) | Valider, ou reprendre un élément | Valider |
-| T-4 | Modifications de données, mises à jour (`conception.md`, § 5) | Valider, ou en retirer | Valider |
-| T-4b | Noms des clients | A. Noms fictifs plausibles, signalés · B. « Client A », « Client B » | **A** |
-| T-4d | Seuil du retard | 5 min, affiché, à faire confirmer par les régulateurs | Valider comme valeur de travail |
-| T-4e | « Arrêté » à la place de « Bloqué » | A. Arrêté · B. Bloqué | **A** |
-| T-5 | Choix techniques, mis à jour : quatre fichiers, aucune bibliothèque, aucun graphique, une fonction « état à telle heure », mise à jour chaque minute, « client prévenu » effacé à 00 h 00 | Valider, ou modifier | Valider |
+- **Menu** : un appui sur une entrée sans page affiche « La page … n'est pas réalisée dans cet exercice », plutôt que des entrées inertes et grisées.
+- **Compteurs** : définitions sorties des cartes, réunies dans une ligne de légende.
 
-L'ancien T-5a (appeler le client) est tranché avec T-8 : oui, téléphone ou mail. L'ancien T-4a (un ou deux trains arrêtés) n'a plus d'objet.
-
-Pas à trancher maintenant : les cinq questions sur les seuils (`conception.md`, § 7).
+Pas encore à trancher : les cinq questions sur les seuils (`conception.md`, § 7), qui attendent le design system SNCF.
 
 ## 4. Décisions d'Alexis
 
@@ -75,6 +56,7 @@ Pas à trancher maintenant : les cinq questions sur les seuils (`conception.md`,
 | 12/12/2026 | « Satisfaction client » est retirée. | « la satisfaction client n'est pas nécessaire dans un train de marchandises. » |
 | 12/12/2026 | T-8 : le bouton est une action « Prévenir le client », qui ouvre deux choix. | « apres avoir appuyé sur prévenir client, y'a deux choix : mail ou téléphone. » |
 | 12/12/2026 | T-4f : une seconde série, inventée, pour la veille. | « Alors invente une seconde série pour avoirdes chiffres différent pour les stats de la veille » |
+| 12/12/2026 | D-049 : toutes mes recommandations sont suivies (T-1, T-2, T-2a, T-3, T-4, T-4a, T-4b, T-4d, T-4e, T-5, T-7, T-9, T-10) ; le menu reçoit deux entrées de plus, Planning et Carte réseau. | « un onglet planning et carte réseau serait intéressant a avoir je pense dans le menu. Je suis tes recommandations sur tous les T. » |
 | 12/12/2026 | D-045 : aucun bandeau, carte ou alerte avec un filet d'accent épais sur le côté. | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » (dit sur la page d'essai de la marque) |
 
 ## 5. Ce qui n'a pas marché

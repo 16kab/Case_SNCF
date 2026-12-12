@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 46, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 47, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -13,7 +13,7 @@ En cours :
 - 2b a terminé (design system Artefact 3000 validé, D-046).
 - 6 a reçu le départ à 15 h 42 : plan du site, propositions sur les manques, gabarits.
 - 3 a terminé : audit validé par Alexis (D-036).
-- 4 écrit `conception.md` version 3, puis construit données, logique, HTML et mise en page (depuis 15 h 44, D-050). Alexis doit passer l'effort à high dans sa session.
+- 4 a écrit `conception.md` version 3 (15 h 46) et construit la page hors marque. Alexis doit passer l'effort à high dans sa session.
 
 ## Prochaine action
 
@@ -25,7 +25,7 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | **2a attend** (`brand/sncf/RAPPORT.md`, « À trancher » ; `brand/sncf/page-test.html`). Huit valeurs observées sur rle-group.com à valider une par une. Couleur principale : (a) `#00894f`, sous le seuil AA avec du blanc et confondu avec le vert « succès » ; (b) `#005b35`, 8,24:1, distinct du statut ; (c) bleu WCS, RLE seulement en logo et pied de page. Logo : RLE en en-tête, RLE et SNCF Groupe en pied de page, comme le site. Icônes : pas tranché. | (b). Valider les valeurs 2, 3, 4, 5, 7 et 8 ; ne pas retenir `#00894f` pour les actions ; focus à revoir par l'agent 4 pour le plein soleil. Icônes : Material Icons. |
+| O-20 | **2a attend** (`brand/sncf/RAPPORT.md`, « À trancher » ; `brand/sncf/page-test.html`). Huit valeurs observées sur rle-group.com à valider une par une. Couleur principale : (a) `#00894f`, sous le seuil AA avec du blanc et confondu avec le vert « succès » ; (b) `#005b35`, 8,24:1, distinct du statut ; (c) bleu WCS, RLE seulement en logo et pied de page. Logo : RLE en en-tête, RLE et SNCF Groupe en pied de page, comme le site. Icônes : Material Icons (D-051). | (b). Valider les valeurs 2, 3, 4, 5, 7 et 8 ; ne pas retenir `#00894f` pour les actions ; focus à revoir par l'agent 4 pour le plein soleil. |
 | O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. | — |

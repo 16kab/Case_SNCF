@@ -17,6 +17,8 @@
   color: var(--couleur-texte-secondaire);
 }
 
+.legende-paire { display: inline-flex; align-items: center; gap: var(--espace-2); }
+
 .problemes { list-style: none; padding: 0; }
 
 .probleme {

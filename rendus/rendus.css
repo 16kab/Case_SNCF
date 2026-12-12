@@ -67,7 +67,7 @@ a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underlin
  * ------------------------------------------------------------------ */
 .entete {
   min-height: var(--hauteur-entete);
-  padding-inline: var(--espace-4);
+  padding: var(--espace-3) var(--espace-4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

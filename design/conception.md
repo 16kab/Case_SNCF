@@ -1,8 +1,30 @@
-# Conception de la page refondue — structure, version 2
+# Conception de la page refondue — structure, version 3
 
-Agent 4 (Concepteur-intégrateur) · 12/12/2026 · phase A, points 1 à 4 et 6 · **proposition, rien n'est validé sauf ce qui est marqué « tranché »**
+Agent 4 (Concepteur-intégrateur) · 12/12/2026, 15 h 46 · phase A, points 1 à 4 et 6 · **validée par Alexis le 12/12/2026 (D-049), sauf T-8a**
 
-Version 2 : elle reprend les cinq retours d'Alexis sur la version 1 (conservée dans `design/v1/`), signalés par **[v2]**. Mise à jour de 15 h 44, signalée par **[v3]** : « Prévenir le client » par mail ou téléphone, série de la veille, « Satisfaction client ».
+Trois versions : la 1 et la 2 sont conservées dans `design/v1/`. Les changements sont signalés par **[v2]** (cinq retours d'Alexis sur le fil de fer), **[v3]** (mail ou téléphone, série de la veille, puis validation : six entrées de menu, définitions sorties des compteurs).
+
+## Où en sont les décisions
+
+« Je suis tes recommandations sur tous les T. » — Alexis, 12/12/2026.
+
+| Point | Décision | Par |
+|---|---|---|
+| T-1 | Device de référence : tablette 11″ en paysage ; page livrée aux trois formats | Alexis, sur recommandation |
+| T-2, T-2a | Ordre des blocs ; comparaison à hier dans les compteurs | Alexis, sur recommandation |
+| T-3 | Bilan supprimé / ajouté / conservé | Alexis, sur recommandation |
+| T-4, T-4b, T-4d, T-4e | Modifications de données ; noms de clients fictifs ; seuil du retard à 5 min ; « Arrêté » | Alexis, sur recommandation |
+| T-4a | Scénario d'une cinquantaine de trains sur 24 heures | Alexis, sur recommandation |
+| T-4c | Heure entièrement dynamique | Alexis, contre ma recommandation (heure figée) |
+| T-4f | Relevé de la veille, distinct du scénario du jour | Alexis |
+| T-5 | HTML, CSS et JavaScript sans bibliothèque | Alexis, sur recommandation |
+| T-6 | Menu dans le bandeau du haut ; six entrées, dont Planning et Carte réseau ajoutées par lui | Alexis |
+| T-7 | « Dégradation · 2 de plus qu'hier » : étiquette de sens, puis écart en mots | Alexis, sur recommandation |
+| T-8 | « Prévenir le client », puis mail ou téléphone | Alexis, contre mes trois options |
+| T-9 | Quatre compteurs, sans le retard cumulé | Alexis, sur recommandation |
+| T-10 | Heure forcée par un paramètre dans l'adresse, signalée en pied de page | Alexis, sur recommandation |
+| **T-8a** | **Ouvert** : à quel moment le client est considéré comme prévenu (§ 3) | — |
+| Point 5 | Zones grises de la marque : en attente du design system SNCF | — |
 
 Ce document ne contient aucune couleur, aucune police, aucune valeur de marque : le design system SNCF n'est pas encore validé. Le point 5 de la phase A (zones grises) viendra après ; les questions à y poser sont au § 7.
 
@@ -10,7 +32,7 @@ Fil de fer : `design/fil-de-fer.html` (noir, blanc, gris, police par défaut du 
 
 Chaque choix ouvert porte un numéro **T-n**, repris dans « À trancher » de `design/RAPPORT.md`.
 
-## 1. Device de référence — T-1 (ouvert, inchangé)
+## 1. Device de référence — T-1 (validé : option A)
 
 Le brief laisse le choix, « à justifier ». Il ne dit pas quelle part des 30 à 40 ouvertures se fait sur tablette ; je ne la suppose pas.
 
@@ -22,7 +44,7 @@ Le brief laisse le choix, « à justifier ». Il ne dit pas quelle part des 30 �
 
 Recommandation : **A**. La tablette est au rang 1 de l'audit par votre décision ; c'est le support où la page échoue complètement et le plus exigeant. La page reste livrée aux trois formats. Je n'ai aucun élément pour choisir entre paysage et portrait sur le quai : je propose le paysage comme référence et le portrait comme format vérifié.
 
-## 2. Hiérarchie — T-2
+## 2. Hiérarchie — T-2 (validé)
 
 ### Ce que l'on voit dans les cinq premières secondes
 
@@ -30,8 +52,8 @@ Chaque bloc renvoie à un verbatim (V) ou à un problème de l'audit (P).
 
 | Ordre | Bloc | Ce qu'il dit | Fondé sur |
 |---|---|---|---|
-| 0 | **Bandeau** **[v2]** | Nom de l'outil, menu de quatre entrées, date du jour et heure réelle. | P6 (rien n'est daté) ; menu : décision d'Alexis |
-| 1 | **Quatre compteurs comparés à hier** **[v2]** | Trains arrêtés, trains en retard, ponctualité au départ, trains en circulation. Sous chaque nombre : sa définition, puis l'écart avec hier à la même heure et son sens. | V1, V2, P4, P6 |
+| 0 | **Bandeau** **[v2]** | Nom de l'outil, menu de six entrées, date du jour et heure réelle. | P6 (rien n'est daté) ; menu : décision d'Alexis |
+| 1 | **Quatre compteurs comparés à hier** **[v2]** | Trains arrêtés, trains en retard, ponctualité au départ, trains en circulation. Sous chaque nombre : l'écart avec hier à la même heure et son sens. Les définitions sont dans une ligne de légende sous les compteurs. | V1, V2, P4, P6 |
 | 2 | **Trains arrêtés · clients à prévenir** | Un train par ligne : numéro, parcours, marchandise, client, heure et lieu d'arrêt, cause. À droite : « À prévenir avant 12 h 20 · reste 32 min » et le bouton « Prévenir le client » (§ 3). | V4, V1, P3 |
 | 3 | **Incidents ouverts** | Du plus grave au moins grave, gravité en toutes lettres, lieu, heure, trains touchés. | V1, P5 |
 | 4 | **Autres trains à surveiller** | Trains annulés, puis trains en retard du plus fort au plus faible retard. | V1, P5 |
@@ -48,16 +70,18 @@ Le reste, replié : trains à l'heure en circulation, trains arrivés aujourd'hu
 - **Pas de défilement horizontal**, à aucun des trois formats (P1).
 - **Aucun filet d'accent épais sur le côté** d'un bandeau, d'une carte ou d'une alerte (décision D-045).
 
-### Les compteurs — T-9 [v2]
+### Les compteurs — T-9 (validé : quatre compteurs) [v2]
 
 Retours d'Alexis : ajouter le taux de ponctualité et le nombre de trains en circulation ; retirer « Incidents ouverts », qui double le bloc de droite.
 
-| Compteur | Définition affichée sous le nombre | Plus, c'est… |
+| Compteur | Définition, en légende sous les compteurs | Plus, c'est… |
 |---|---|---|
 | Trains arrêtés | en ligne, à l'arrêt | une dégradation |
 | Trains en retard | en circulation, partis avec 5 min de retard ou plus | une dégradation |
 | Ponctualité au départ | « 20 départs à l'heure sur 28 prévus depuis minuit » : part des départs prévus jusqu'à maintenant qui ont eu lieu avec moins de 5 min de retard ; un train annulé compte comme non ponctuel | une amélioration |
 | Trains en circulation | partis, pas encore arrivés, trains arrêtés compris ; suivi du nombre prévu dans la journée | ni l'un ni l'autre |
+
+**[v3] Les définitions sortent des cartes.** Dans la version 2, chaque compteur tenait sur quatre lignes ; le Pilote l'a signalé à Alexis, qui n'a pas contredit. Chaque carte tient maintenant sur trois : le libellé, le nombre (suivi, pour la ponctualité et la circulation, de « 20 sur 28 » et « sur 48 prévus »), l'écart avec hier. Les définitions sont réunies dans une ligne de légende sous les compteurs. Gain mesuré : 22 px en paysage. Alexis peut revenir dessus.
 
 Les deux nouveaux compteurs sont calculés et leur définition est écrite sur la page : l'audit reprochait au prototype un taux de 94,2 % et 47 trains que la liste contredisait (P6). La ponctualité est mesurée **au départ** parce que les données n'ont que les écarts au départ ; je l'écris dans le libellé pour ne pas la faire passer pour une ponctualité à l'arrivée.
 
@@ -65,7 +89,7 @@ Les deux nouveaux compteurs sont calculés et leur définition est écrite sur l
 - A. Quatre compteurs (recommandé). Ponctualité et trains en retard disent déjà si les retards augmentent. Mesuré : les quatre tiennent sur un rang en paysage, sur deux rangs en portrait.
 - B. Cinq compteurs, avec le retard cumulé. En paysage, chaque compteur passe de 277 à 219 px de large (calculé, non capturé), donc des définitions sur plus de lignes ; en portrait, il faut trois rangs (un compteur seul sur le dernier).
 
-### La comparaison à hier — T-7 [v2]
+### La comparaison à hier — T-7 (validé : formulation A) [v2]
 
 Retour d'Alexis : la formulation « Pire qu'hier : +2 » est refusée ; le traitement doit dépendre du sens.
 
@@ -79,45 +103,46 @@ Principe proposé : **l'écart est dit avec les mots du régulateur, et le sens 
 
 Trois états : **Dégradation** (étiquette pleine), **Amélioration** (étiquette à contour), **Stable** (étiquette en pointillé, « comme hier »). Pour « Trains en circulation », l'écart est dit sans étiquette de sens. Les mots eux-mêmes sont à votre main : « En hausse / En baisse » ne conviennent pas (ils disent la direction, pas le sens) ; « Moins bien / Mieux » sont une variante possible de « Dégradation / Amélioration ».
 
-**T-2a (ouvert, inchangé) — place de la comparaison** : A. dans les compteurs du haut (recommandé) ; B. dans un bloc à part ; C. une phrase de synthèse, déconseillée (la règle d'addition serait inventée).
+**T-2a (validé : A) — place de la comparaison** : A. dans les compteurs du haut (recommandé) ; B. dans un bloc à part ; C. une phrase de synthèse, déconseillée (la règle d'addition serait inventée).
 
-### Le menu — T-6 [v2]
+### Le menu — T-6 (validé) [v2] [v3]
 
-**Tranché par Alexis : il y a un menu, même sans pages derrière.**
+**Décidé par Alexis** : il y a un menu, même sans pages derrière ; il est dans le bandeau du haut ; il a six entrées, dont Planning et Carte réseau, qu'il a ajoutées (« un onglet planning et carte réseau serait intéressant a avoir je pense dans le menu »).
 
-Entrées proposées, quatre, chacune liée au travail décrit par les verbatims :
+Ordre proposé, du plus consulté en cours de service au plus ponctuel :
 
-| Entrée | Pourquoi |
+| Entrée | Pourquoi là |
 |---|---|
 | **Accueil** (page courante) | La page refondue |
 | Trains | La liste complète de la cinquantaine de trains du jour |
 | Incidents | Tous les incidents, résolus compris |
 | Clients | Qui prévenir, et qui l'a déjà été (V4) |
+| Planning | Ce qui est prévu ; ajouté par Alexis |
+| Carte réseau | Où sont les trains et les incidents ; ajouté par Alexis |
 
-Écartées : Carte réseau, Wagons, Personnel, Planning, Analytics, RSE, Rapports, Notifications, Settings, Help Center. Aucun verbatim ne les appelle sur cet écran ; elles reviendraient dans un outil complet.
+Écartées : Wagons, Personnel, Analytics, RSE, Rapports, Notifications, Settings, Help Center. Aucun verbatim ne les appelle sur cet écran.
 
-**Les entrées sans page ne se font pas passer pour des liens** : ce ne sont ni des liens ni des boutons, elles ne prennent pas le focus, elles sont déclarées indisponibles aux lecteurs d'écran, et chacune porte la mention « à venir ». L'audit comptait 42 éléments d'apparence cliquable qui ne font rien : ici, ce qui ne marche pas le dit. La page courante est marquée par sa forme (fond plein) et déclarée comme telle.
+**Les entrées sans page [v3].** Dans la version 2, elles étaient encadrées en pointillé avec la mention « à venir » : elles se lisaient comme des emplacements vides, pas comme un menu. Dans la version 3 :
 
-Deux dispositions :
+- elles ont l'aspect d'entrées de menu ordinaires, un cran moins appuyées que la page courante, qui est marquée par un fond plein ;
+- un appui ne reste pas sans réponse : une ligne s'affiche sous le menu, « La page « Trains » n'est pas réalisée dans cet exercice », et elle est annoncée aux lecteurs d'écran ;
+- elles ne mènent nulle part et ne changent pas d'adresse.
 
-| Disposition | En paysage et sur 24″ | En portrait | Coût en place |
-|---|---|---|---|
-| **A. Dans le bandeau du haut** — recommandée | Nom de l'outil, menu, date et heure sur une ligne | Le menu passe sur un second rang, quatre entrées égales sur toute la largeur | Aucune largeur. Hauteur du bandeau : 77 px (56 px sans menu dans la v1) ; 141 px en portrait. |
-| B. Colonne à gauche, barre en bas en portrait | Colonne de 180 px environ, entrées empilées | Barre de quatre entrées en bas de l'écran, sous le pouce | 15 % de la largeur en paysage (le menu du prototype en prenait 24 %) : la colonne des incidents se resserre ou passe sous les trains arrêtés. 64 px de hauteur fixe en portrait. |
+L'audit comptait 42 éléments d'apparence cliquable qui ne font rien : ici, l'entrée répond et dit la vérité. C'est mon choix de conception ; l'autre possibilité est de les rendre inertes et grisées, ce qui est plus discret mais laisse un appui sans réponse.
 
-Recommandation : **A**. En paysage, la largeur est ce qui manque le plus (deux colonnes). La disposition B se défend si le menu sert souvent avec des gants, tablette tenue à deux mains ; rien dans le brief ne le dit. Entrées de 56 px de haut et 104 px de large au minimum dans le fil de fer (hypothèse de travail).
+Mesuré : les six entrées tiennent sur une ligne dans le bandeau en paysage (bandeau de 77 px) et sur un rang de six entrées égales en portrait (bandeau de 141 px). Entrées de 56 px de haut (hypothèse de travail).
 
-### Ce que disent les mesures du fil de fer v2
+### Ce que disent les mesures du fil de fer v3
 
-Tailles de travail (texte de 18 px, 16 px au plus petit hors mention « à venir », bouton de 64 px, lignes de 56 px), qui ne sont pas des seuils validés :
+Tailles de travail (texte de 18 px, 16 px au plus petit, bouton de 64 px, lignes de 56 px), qui ne sont pas des seuils validés :
 
 | Format | Entièrement visibles sans défiler | Sous le premier écran |
 |---|---|---|
-| Tablette paysage 1194 × 834 | Bandeau et menu, compteurs (jusqu'à 302 px), trains arrêtés (772 px), incidents ouverts (644 px) | Autres trains à surveiller, replis |
-| Écran 24″ 1920 × 1080 | Toute la page (1065 px) | Rien |
-| Tablette portrait 834 × 1194 | Bandeau et menu, compteurs (463 px), trains arrêtés (1037 px) | Incidents ouverts (à partir de 1053 px, coupés), autres trains |
+| Tablette paysage 1194 × 834 | Bandeau et menu, compteurs et légende (jusqu'à 280 px), trains arrêtés (750 px), incidents ouverts (623 px) | Autres trains à surveiller (à partir de 766 px), replis |
+| Écran 24″ 1920 × 1080 | Toute la page (1043 px) | Rien |
+| Tablette portrait 834 × 1194 | Bandeau et menu, compteurs (441 px), trains arrêtés (1016 px) | Incidents ouverts (à partir de 1032 px, coupés), autres trains |
 
-Aucun débordement horizontal. Par rapport à la v1, le menu, les définitions des compteurs et le texte plus long de l'état « prévenu » coûtent 174 px en paysage : les trains arrêtés et les incidents tiennent encore au premier écran, les autres trains n'y commencent plus qu'à peine. En portrait, les incidents ouverts ne tiennent plus entièrement. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur.
+Aucun débordement horizontal. En portrait, les incidents ouverts ne tiennent pas entièrement au premier écran. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur ; les chiffres des compteurs sont des illustrations.
 
 ## 3. « Prévenir le client » — T-8 tranché, T-8a ouvert [v3]
 
@@ -164,14 +189,14 @@ Non vérifié : le comportement d'un lien d'appel sur une tablette sans téléph
 
 Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle que des trains arrêtés ; la page s'en tient là.
 
-## 4. Bilan : supprimé, ajouté, conservé — T-3
+## 4. Bilan : supprimé, ajouté, conservé — T-3 (validé)
 
 ### Supprimé
 
 | Élément du prototype | Raison |
 |---|---|
 | Bandeau « Welcome back, Admin! », « Tout roule ! », boutons « Exporter le rapport » et « insights IA » | Message faux écrit en dur, 228 px au premier écran (P2, P8) |
-| Dix entrées de menu sur quatorze, recherche, cloche « 99+ », bascule de thème, portrait, encart « Upgrade to Pro » **[v2]** | Sans lien avec les quatre verbatims, ou fonctions inexistantes (P8) |
+| Huit entrées de menu sur quatorze, recherche, cloche « 99+ », bascule de thème, portrait, encart « Upgrade to Pro » **[v2]** | Sans lien avec les quatre verbatims, ou fonctions inexistantes (P8) |
 | Indicateurs « Retard cumulé », « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité » **[v2]** | Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (P5, P6) |
 | Indicateur « Satisfaction client » **[v3]** | Alexis, 12/12 : « la satisfaction client n'est pas nécessaire dans un train de marchandises » |
 | Variations en pourcentage, toutes en vert avec une flèche vers le haut | Sans référence et de sens faux (P4) |
@@ -192,9 +217,9 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Action « Prévenir le client », puis téléphone ou mail, avec annulation **[v3]** | V4, V3 ; décision d'Alexis |
 | Tri par urgence, gravité en mots | P5, P10 |
 | Lien entre un incident et les trains qu'il touche | P3 |
-| Définition écrite sous chaque compteur, seuil du retard affiché | P6 |
+| Définition de chaque compteur et seuil du retard écrits en légende | P6 |
 | États vides calculés (« Aucun train arrêté ») | P2 |
-| Mention « à venir » sur les entrées de menu sans page **[v2]** | P8 : ne pas faire passer pour cliquable ce qui ne l'est pas |
+| Réponse écrite quand on appuie sur une entrée de menu sans page **[v3]** | P8 : aucun appui sans réponse, aucun faux lien |
 | Mention « exercice fictif, non affilié à SNCF » | `CLAUDE.md` |
 
 ### Conservé
@@ -202,14 +227,14 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Élément | Ce qu'il devient |
 |---|---|
 | « Taux de ponctualité » et « Trains en circulation » **[v2]** | Gardés à la demande d'Alexis, recalculés à partir des données, définition visible |
-| Un menu **[v2]** | Réduit à quatre entrées, dans le bandeau |
+| Un menu **[v2]** | Réduit à six entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau |
 | Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart | Gardés tels quels dans le scénario ; les écarts sont exacts |
 | Locomotive, wagons, tonnage, conducteur | Dans le détail dépliable de chaque train |
 | Les incidents : titre, lieu, heure, gravité, statut | Affichés, triés ; les résolus sont repliés |
 | Statuts en toutes lettres | Gardés et agrandis |
 | Types « Automobiles » et « Chimie », absents de la liste du brief | Gardés : je lis la liste du brief comme des exemples |
 
-## 5. Données : un scénario sur 24 heures — T-4 [v2]
+## 5. Données : un scénario sur 24 heures — T-4 (validé) [v2]
 
 **Tranché par Alexis : l'heure est entièrement dynamique.** La page suit l'horloge réelle ; la journée démarre à 00 h 01 et se remet à zéro à 00 h 00 ; à la même heure, on voit les mêmes chiffres quel que soit le jour.
 
@@ -244,15 +269,15 @@ Les dix trains du prototype restent tels quels, à leurs heures, avec leurs éca
 
 **Sous-choix :**
 
-- **T-4a — Taille du scénario.**
+- **T-4a — Taille du scénario (validé : A, une cinquantaine de trains).**
   - A. Une cinquantaine de trains sur 24 heures (recommandé). C'est le chiffre du brief ; les compteurs deviennent plausibles (le défaut P6 venait de dix trains pour « 47 en circulation ») et la page est éprouvée à sa vraie charge. Coût : une quarantaine de trains inventés, à signaler.
   - B. Vingt à vingt-cinq trains. Moitié moins de données inventées ; la page écrit le nombre réel.
   - C. Les dix trains seulement. Rien d'inventé de plus, mais la page est vide avant 5 h 40 et après le début d'après-midi : si la restitution a lieu à 17 h, il n'y a rien à montrer.
   - Dans les trois cas, je propose **un arrêt toutes les trois heures environ**, pour qu'un décompte soit visible à toute heure, y compris tôt le matin et le soir. C'est un scénario de démonstration, pas une journée réaliste : à dire.
-- **T-4f — La référence « hier » : tranché par Alexis [v3].** « Alors invente une seconde série pour avoir des chiffres différent pour les stats de la veille ». Si chaque jour rejouait le seul scénario du jour, hier à la même heure vaudrait exactement aujourd'hui. Il y a donc une seconde série, inventée et signalée comme telle. Forme proposée, que le Pilote fait confirmer : un relevé de la veille heure par heure (24 lignes, une valeur par compteur), puisque seuls les totaux d'hier sont affichés ; la page prend la ligne de l'heure en cours. L'autre forme possible est un second scénario complet, exact à la minute mais qui double les données inventées.
-- **T-4b — Noms des clients** (ouvert, inchangé). A. Noms fictifs plausibles, signalés comme inventés (recommandé ; je ne peux pas garantir qu'aucun ne ressemble à une entreprise réelle). B. « Client A », « Client B ».
-- **T-4d — Seuil du retard : 5 min** (ouvert, inchangé). Il reproduit les statuts du prototype (4 min : à l'heure ; 11 min : en retard). Valeur de travail, pas une règle SNCF : à faire confirmer par les régulateurs.
-- **T-4e — « Arrêté » à la place de « Bloqué »** (ouvert, inchangé). Mot du verbatim 4 ; à faire confirmer.
+- **T-4f — La référence « hier » : tranché par Alexis [v3].** « Alors invente une seconde série pour avoir des chiffres différent pour les stats de la veille ». Si chaque jour rejouait le seul scénario du jour, hier à la même heure vaudrait exactement aujourd'hui. Il y a donc une seconde série, inventée et signalée comme telle. Forme retenue : un relevé de la veille heure par heure (24 lignes, une valeur par compteur), puisque seuls les totaux d'hier sont affichés ; la page prend la ligne de l'heure en cours. L'autre forme possible est un second scénario complet, exact à la minute mais qui double les données inventées.
+- **T-4b — Noms des clients** (validé : A). A. Noms fictifs plausibles, signalés comme inventés (recommandé ; je ne peux pas garantir qu'aucun ne ressemble à une entreprise réelle). B. « Client A », « Client B ».
+- **T-4d — Seuil du retard : 5 min** (validé comme valeur de travail). Il reproduit les statuts du prototype (4 min : à l'heure ; 11 min : en retard). Valeur de travail, pas une règle SNCF : à faire confirmer par les régulateurs.
+- **T-4e — « Arrêté » à la place de « Bloqué »** (validé). Mot du verbatim 4 ; à faire confirmer.
 
 L'ancien T-4a (un ou deux trains arrêtés à 11 h 48) n'a plus d'objet : le scénario en contient plusieurs dans la journée. L'ancien T-4c (heure figée ou non) est tranché.
 
@@ -267,9 +292,9 @@ Hypothèses de vraisemblance, sans source : les lieux et heures d'arrêt, les he
 
 Limite : j'ai lu la liste des racines dans le résumé de la recherche et sur la fiche Légifrance de 2018 ; la décision a été modifiée depuis et je n'ai pas relu la version consolidée.
 
-Dans le fil de fer, les quatre compteurs portent des **chiffres d'illustration** : le scénario n'est pas écrit tant que sa taille n'est pas tranchée. Les listes reprennent les dix trains du prototype à 11 h 48.
+Dans le fil de fer, les quatre compteurs portent des **chiffres d'illustration** : le scénario s'écrit en phase B, dans `refonte/data.js`, avec la liste des modifications en tête de fichier. Les listes reprennent les dix trains du prototype à 11 h 48.
 
-## 6. Choix techniques — T-5 [v2]
+## 6. Choix techniques — T-5 (validé) [v2]
 
 | Sujet | Proposition | Raison |
 |---|---|---|
@@ -287,7 +312,7 @@ Dans le fil de fer, les quatre compteurs portent des **chiffres d'illustration**
 | États interactifs **[v2]** | Repos, survol, appui, focus, désactivé : chacun contrôlé par capture en phase B | Consigne relayée par le Pilote |
 | Nombres et heures | Formats français (« 1 452 », « 11 h 48 ») | P9 |
 
-**T-10 — Forcer l'heure [v2].** Les captures du Contrôleur et la restitution ont besoin d'une heure reproductible.
+**T-10 — Forcer l'heure (validé : A) [v2].** Les captures du Contrôleur et la restitution ont besoin d'une heure reproductible.
 - A. Un paramètre dans l'adresse, par exemple `?heure=11:48` (recommandé). Rien à l'écran pour l'utilisateur ; quand l'heure est forcée, le pied de page le dit (« Heure forcée pour la démonstration »).
 - B. Un champ « heure » dans le pied de page. Plus simple à montrer au jury, mais c'est un réglage de démonstration visible dans un outil métier.
 - C. Rien : la page ne montre que l'heure réelle. Les captures ne sont plus reproductibles.
@@ -298,7 +323,7 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 
 1. **Taille des cibles avec des gants.** Le fil de fer prend 64 px pour l'action et 56 px pour une ligne ou une entrée de menu, comme hypothèse de travail.
 2. **Contraste au soleil.** Niveau renforcé (7:1) pour ce qui est critique, ou niveau courant (4,5:1) avec des textes plus gros et plus gras ?
-3. **Taille minimale du texte.** Le fil de fer ne descend pas sous 16 px, sauf la mention « à venir » du menu (14 px), à revoir.
+3. **Taille minimale du texte.** Le fil de fer ne descend pas sous 16 px.
 4. **Couleurs de statut et de sens.** Arrêté, délai dépassé, en retard, annulé, à l'heure ; dégradation, amélioration, stable : quelles teintes de la marque, sachant que deux d'entre elles échouent au contraste (`brand/sncf/zones-grises.md`, point 2) ?
 5. **Densité sur 24″.** Mêmes tailles que sur tablette, ou une version plus dense en salle ?
 
@@ -306,4 +331,4 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 
 - Skill : impeccable `shape`, mode Operate. Sa phase d'entretien est remplacée par les points « À trancher » transmis au Pilote ; sa phase de direction visuelle attend le design system SNCF.
 - Le fil de fer est écrit à la main, sans recherche modern-web-guidance : il sera jeté.
-- Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures n'est pas écrit.
+- Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures s'écrit en phase B.
