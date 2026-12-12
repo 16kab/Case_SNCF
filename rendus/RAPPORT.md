@@ -396,6 +396,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
+- Pilote → agent 6, 12/12, vers 17 h 40, Alexis : « fait ouvrir la page refondue dans un nouvel onglet, mais audit et process reste sur l'onglet ». Tous les liens vers `../refonte/` et vers ses captures (audit) ont `target="_blank" rel="noopener"`, et « (nouvel onglet) » est donné aux lecteurs d'écran par la classe `visuellement-masque` déjà en place. Liens, PDF (2 pages) et débordements revérifiés.
+
 - Pilote → agent 6, 12/12, vers 17 h 33, retouches d'Alexis vues sur le site en ligne (« y'a une grande barre blanche en bas et il me faut une possibilité de switch rapidement entre l'audit et l'app que je propose ») :
   - pied collé au bas de la fenêtre : page en colonne flexible, rétablie en bloc à l'impression ;
   - pilule « Page refondue » (`../refonte/`) avant « Audit » et « Process », sur les quatre pages ;
