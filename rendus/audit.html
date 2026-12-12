@@ -32,6 +32,80 @@
         <h1 class="titre-page" id="titre-problemes">Audit du prototype Tableau de marche</h1>
         <p class="chapeau">Douze problèmes, classés par impact sur les régulateurs et régulatrices. Les quatre premiers répondent chacun à un verbatim du brief ; les suivants en sont des causes ou des aggravations. Preuves et mesures : <a href="../audit/audit.md">audit complet</a>.</p>
       </div>
+      <!-- EN UN COUP D'ŒIL (demande d'Alexis, 12/12) : tout vient de audit/audit.md et de audit/mesures.json, rien d'autre.
+           À l'écran seulement, sauf la bande de gravité, qui tient aussi à l'impression. -->
+      <div class="apercu">
+        <div class="apercu-verbatims">
+          <h2 class="apercu-titre">Quatre plaintes, quatre problèmes</h2>
+          <ol class="verbatims">
+            <li class="verbatim">
+              <p class="verbatim-texte">« Quand j'ouvre l'outil, je veux savoir en cinq secondes ce qui ne va pas. » <span class="code">V1</span></p>
+              <p class="verbatim-reponse"><a href="#p2"><span class="verbatim-numero">2</span> « Tout roule ! », et aucun problème au premier écran</a> <span class="etiquette" data-gravite="bloquant">Bloquant</span></p>
+            </li>
+            <li class="verbatim">
+              <p class="verbatim-texte">« Je veux savoir si c'est pire qu'hier. » <span class="code">V2</span></p>
+              <p class="verbatim-reponse"><a href="#p4"><span class="verbatim-numero">4</span> Impossible de savoir si c'est pire qu'hier</a> <span class="etiquette" data-gravite="majeur">Majeur</span></p>
+            </li>
+            <li class="verbatim">
+              <p class="verbatim-texte">« Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. » <span class="code">V3</span></p>
+              <p class="verbatim-reponse"><a href="#p1"><span class="verbatim-numero">1</span> Sur tablette, l'essentiel sort de l'écran</a> <span class="etiquette" data-gravite="bloquant">Bloquant</span></p>
+            </li>
+            <li class="verbatim">
+              <p class="verbatim-texte">« Quand un train est arrêté, il faut que je prévienne le client dans l'heure. » <span class="code">V4</span></p>
+              <p class="verbatim-reponse"><a href="#p3"><span class="verbatim-numero">3</span> Rien n'aide à prévenir le client</a> <span class="etiquette" data-gravite="bloquant">Bloquant</span></p>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="capture">
+          <div class="capture-cadre">
+            <img src="../audit/captures/ecran-24p-1920x1080-page-entiere.png" width="1920" height="2130"
+                 alt="Le prototype en entier sur un écran 24 pouces : bandeau d'accueil violet « Welcome back, Admin! », huit cartes d'indicateurs, une courbe et un camembert ; le tableau des trains et la liste des incidents ne commencent que sous le bas du premier écran.">
+            <span class="capture-pli" style="--y: 50.70%"><span>Bas du premier écran · 1 080 px</span></span>
+            <span class="capture-repere" style="--x: 50%; --y: 9.4%" aria-hidden="true">a</span>
+            <span class="capture-repere" style="--x: 17%; --y: 65.4%" aria-hidden="true">b</span>
+            <span class="capture-repere" style="--x: 73%; --y: 68.5%" aria-hidden="true">c</span>
+            <span class="capture-repere" style="--x: 62.5%; --y: 85.4%" aria-hidden="true">d</span>
+          </div>
+          <figcaption>
+            <p class="capture-titre">Le prototype sur un écran 24″ (1 920 × 1 080), page entière</p>
+            <ol class="capture-legende">
+              <li><span class="capture-lettre">a</span> « Tout roule ! », écrit en dur</li>
+              <li><span class="capture-lettre">b</span> Premier train, à 1 394 px du haut</li>
+              <li><span class="capture-lettre">c</span> Incident critique ouvert, à 1 458 px</li>
+              <li><span class="capture-lettre">d</span> Train bloqué, 9<sup>e</sup> ligne sur 10, à 1 819 px</li>
+            </ol>
+          </figcaption>
+        </figure>
+
+        <ul class="chiffres">
+          <li class="chiffre"><span class="chiffre-valeur">1 394 px</span> <span class="chiffre-texte">entre le haut de la page et le premier train, sur un écran haut de 1 080</span> <a class="chiffre-lien" href="#p2">P2</a></li>
+          <li class="chiffre"><span class="chiffre-valeur">0 sur 11</span> <span class="chiffre-texte">colonnes du tableau qui disent pour quel client roule le train</span> <a class="chiffre-lien" href="#p3">P3</a></li>
+          <li class="chiffre"><span class="chiffre-valeur">1,7 s</span> <span class="chiffre-texte">d'animation avant de pouvoir lire les compteurs, à chaque ouverture</span> <a class="chiffre-lien" href="#p7">P7</a></li>
+          <li class="chiffre"><span class="chiffre-valeur">42</span> <span class="chiffre-texte">éléments qui ont l'air cliquables ; aucun ne fait rien</span> <a class="chiffre-lien" href="#p1">P1</a></li>
+        </ul>
+
+        <!-- Avant / après : en attente des captures de la page refondue (refonte/, en construction) -->
+      </div>
+
+      <div class="bande-gravite" aria-label="Les douze problèmes, par rang et par gravité">
+        <ol class="bande">
+          <li><a href="#p1" class="etiquette" data-gravite="bloquant" aria-label="Problème 1, bloquant">1</a></li>
+          <li><a href="#p2" class="etiquette" data-gravite="bloquant" aria-label="Problème 2, bloquant">2</a></li>
+          <li><a href="#p3" class="etiquette" data-gravite="bloquant" aria-label="Problème 3, bloquant">3</a></li>
+          <li><a href="#p4" class="etiquette" data-gravite="majeur" aria-label="Problème 4, majeur">4</a></li>
+          <li><a href="#p5" class="etiquette" data-gravite="majeur" aria-label="Problème 5, majeur">5</a></li>
+          <li><a href="#p6" class="etiquette" data-gravite="majeur" aria-label="Problème 6, majeur">6</a></li>
+          <li><a href="#p7" class="etiquette" data-gravite="majeur" aria-label="Problème 7, majeur">7</a></li>
+          <li><a href="#p8" class="etiquette" data-gravite="majeur" aria-label="Problème 8, majeur">8</a></li>
+          <li><a href="#p9" class="etiquette" data-gravite="mineur" aria-label="Problème 9, mineur">9</a></li>
+          <li><a href="#p10" class="etiquette" data-gravite="majeur" aria-label="Problème 10, majeur">10</a></li>
+          <li><a href="#p11" class="etiquette" data-gravite="constat" aria-label="Problème 11, constat">11</a></li>
+          <li><a href="#p12" class="etiquette" data-gravite="mineur" aria-label="Problème 12, mineur">12</a></li>
+        </ol>
+        <p class="bande-total">3 bloquants · 6 majeurs · 2 mineurs · 1 constat</p>
+      </div>
+
       <p class="legende-gravite">
         <span>Gravité :</span>
         <span class="legende-paire"><span class="etiquette" data-gravite="bloquant">Bloquant</span> tâche impossible</span>
@@ -235,6 +309,7 @@
       </div>
 
       <p class="decision lecture"><strong>Client prévenu</strong> : seulement après confirmation par la régulatrice (« Client prévenu » ou « Pas joint, réessayer ») ; le décompte continue d'ici là. Un décompte arrêté à tort est l'oubli que V4 veut éviter. Décision d'Alexis (T-8a).</p>
+      <p class="correct lecture"><strong>Ce que le prototype fait correctement</strong> : des données de la bonne matière (lignes de l'ouest, marchandises, incidents plausibles), des statuts écrits en toutes lettres, un texte de tableau bien contrasté (7,56:1), des écarts exacts.</p>
     </section>
   </main>
 

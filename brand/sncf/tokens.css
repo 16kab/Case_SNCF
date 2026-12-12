@@ -113,6 +113,11 @@
   --ref-taille-label-2: 14px;
   --ref-taille-label-3: 12px;
 
+  /* Tailles des champs de saisie — semantic.font.size.s / m / l (wcs-input) */
+  --ref-taille-s: 15px;
+  --ref-taille-m: 16px;
+  --ref-taille-l: 17px;
+
   /* Interlignages — semantic.font.line-height.* */
   --ref-interligne-base: 1;
   --ref-interligne-medium: 1.2;
@@ -146,6 +151,15 @@
   --ref-bordure-default: 1px;
   --ref-bordure-large: 2px;
   --ref-bordure-larger: 4px;
+
+  /* Style du contour de focus — semantic.border.style.focus.* */
+  --ref-bordure-style-focus-base: dashed;    /* focus.base : bouton, liste, compteur, interrupteur */
+  --ref-bordure-style-focus-control: solid;  /* focus.control : champ, liste déroulante, zone de texte */
+
+  /* Durées — semantic.motion.duration.feedback.* (pas de courbe dans les tokens) */
+  --ref-duree-feedback-fast: 50ms;
+  --ref-duree-feedback-base: 150ms;
+  --ref-duree-feedback-slow: 200ms;
 
   /* ======================================================================
      2. RÔLES (les seuls que les pages utilisent)
@@ -228,6 +242,26 @@
   --couleur-bouton-secondaire-fond-appui: var(--ref-couleur-bleu-200); /* background.action.secondary.press */
   --couleur-bouton-secondaire-texte-appui: var(--ref-couleur-bleu-900);
   --couleur-bouton-secondaire-bordure-appui: var(--ref-couleur-bleu-900);
+  /* wcs-input (src/components/input/input.scss) : fond transparent, contour 1px
+     border.primary, focus 2px plein border.control.focus, erreur border.critical. */
+  --couleur-champ-bordure: var(--ref-couleur-neutral-600);             /* border.primary */
+  --couleur-champ-bordure-focus: var(--ref-couleur-bleu-700);          /* border.control.focus */
+  --couleur-champ-bordure-erreur: var(--ref-couleur-critical-500);     /* border.critical */
+  --couleur-champ-bordure-desactivee: var(--ref-couleur-neutral-400);  /* border.disabled */
+  --couleur-champ-fond-lecture-seule: var(--ref-couleur-neutral-100);  /* background.control.readonly (sans contour) */
+  --couleur-champ-texte: var(--ref-couleur-neutral-800);               /* text.primary, graisse medium */
+  --couleur-champ-indication: var(--ref-couleur-neutral-600);          /* text.tertiary, graisse roman (placeholder) */
+  --couleur-champ-affixe-fond: var(--ref-couleur-bleu-200);            /* surface.accent.lighter */
+  --couleur-champ-affixe-texte: var(--ref-couleur-bleu-700);           /* foreground.on-accent */
+  /* wcs-grid (src/components/grid/grid.scss) : pas de trait entre les lignes,
+     une ligne sur deux teintée, en-tête transparent souligné de 1px border.secondary. */
+  --couleur-tableau-entete-texte: var(--ref-couleur-neutral-800);      /* text.primary, graisse heavy, label-1 */
+  --couleur-tableau-entete-survol: var(--ref-couleur-bleu-100);        /* background.action.secondary.hover */
+  --couleur-tableau-entete-appui: var(--ref-couleur-bleu-200);         /* background.action.secondary.press */
+  --couleur-tableau-cellule-texte: var(--ref-couleur-neutral-700);     /* text.secondary */
+  --couleur-tableau-ligne: var(--ref-couleur-neutral-0);               /* surface.primary (lignes impaires) */
+  --couleur-tableau-ligne-paire: var(--ref-couleur-bleu-100);          /* surface.accent.lightest */
+  --couleur-tableau-ligne-selectionnee: var(--ref-couleur-bleu-200);   /* surface.accent.lighter */
 
   /* Police */
   --police-texte: var(--ref-police-avenir);
@@ -253,6 +287,9 @@
   --taille-etiquette: var(--ref-taille-label-1);
   --taille-etiquette-petite: var(--ref-taille-label-2);
   --taille-etiquette-mini: var(--ref-taille-label-3);
+  --taille-champ-petit: var(--ref-taille-s);   /* wcs-input taille s */
+  --taille-champ: var(--ref-taille-m);         /* wcs-input taille m (défaut) */
+  --taille-champ-grand: var(--ref-taille-l);   /* wcs-input taille l */
 
   /* Interlignages */
   --interligne-serre: var(--ref-interligne-base);
@@ -287,6 +324,16 @@
   --bordure-fine: var(--ref-bordure-default);
   --bordure-moyenne: var(--ref-bordure-large);
   --bordure-epaisse: var(--ref-bordure-larger);
+  /* Style du contour de focus : tirets pour les actions (wcs-button, mixin focus-outline :
+     2px, décalé de spacing.small = 4px), plein et intérieur pour les champs (wcs-input). */
+  --bordure-style-focus: var(--ref-bordure-style-focus-base);
+  --bordure-style-focus-champ: var(--ref-bordure-style-focus-control);
+
+  /* Durées (D-046 : survols seulement, et jamais si « réduire les animations »).
+     Note : wcs-button écrit en dur « 175ms ease-in-out » (button.scss, l. 283), hors tokens. */
+  --duree-rapide: var(--ref-duree-feedback-fast);
+  --duree-base: var(--ref-duree-feedback-base);
+  --duree-lente: var(--ref-duree-feedback-slow);
 
   /* Ombres : aucune. « Elevation is deprecated in the new design system »
      (src/style/elevation.scss). */

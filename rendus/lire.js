@@ -214,6 +214,11 @@ function rendre(texte, base) {
 // ---------------------------------------------------------------------------
 async function ouvrir() {
   const demande = new URLSearchParams(location.search).get('f');
+  if (location.protocol === 'file:') {
+    cheminAffiche.textContent = demande || '—';
+    refuser('La page de lecture ne fonctionne pas en ouvrant le fichier directement : passez par le serveur local (node rendus/outils/serveur.mjs), ou par le site en ligne.');
+    return;
+  }
   const url = cibleAutorisee(demande);
   if (!url) {
     refuser('Ce fichier ne peut pas être affiché : seuls les fichiers .md de ce site s’ouvrent ici.');

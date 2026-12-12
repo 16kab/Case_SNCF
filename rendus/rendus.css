@@ -246,5 +246,6 @@ a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underlin
   .etiquette[data-gravite="bloquant"] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .pied { background: none; color: var(--couleur-texte); padding: var(--espace-3) 0 0; border-top: var(--rendu-trait) solid var(--couleur-bordure); }
   .pied-interieur { max-width: none; }
+  .pied-interieur > div { display: flex; flex-wrap: wrap; gap: 0 var(--espace-3); } /* signature et mention sur une ligne */
   a { text-decoration: none; }
 }

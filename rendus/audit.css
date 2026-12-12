@@ -17,6 +17,163 @@
   color: var(--couleur-texte-secondaire);
 }
 
+/* ------------------------------------------------------------------
+ * En un coup d'œil (écran) : verbatims → problèmes, capture annotée, chiffres.
+ * Tout vient de audit/audit.md et audit/mesures.json. Aucune couleur ajoutée.
+ * ------------------------------------------------------------------ */
+.apercu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-7) var(--espace-6);
+  margin-block: var(--espace-8);
+}
+@media (min-width: 870px) {
+  .apercu { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .chiffres { grid-column: 1 / -1; }
+}
+
+.apercu-titre {
+  font-size: var(--taille-action);
+  line-height: var(--interligne-action);
+  margin-bottom: var(--espace-3);
+}
+
+.verbatims { list-style: none; padding: 0; }
+.verbatim { padding-block: var(--espace-3); border-top: var(--rendu-trait) solid var(--couleur-bordure); }
+.verbatim:last-child { border-bottom: var(--rendu-trait) solid var(--couleur-bordure); }
+.verbatim-texte {
+  font-size: var(--taille-carte);
+  line-height: var(--interligne-action);
+}
+.verbatim-reponse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-3);
+  margin-top: var(--espace-2);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.verbatim-reponse a { text-decoration: none; }
+.verbatim-reponse a:hover { text-decoration: underline; text-decoration-thickness: var(--rendu-trait); }
+.verbatim-numero { font-weight: var(--graisse-moyenne); margin-right: var(--espace-2); }
+
+/* Capture annotée : le pli du premier écran et quatre repères, placés d'après audit/mesures.json (y / 2 130 px) */
+.capture { margin: 0; }
+.capture-cadre {
+  position: relative;
+  border: var(--rendu-trait) solid var(--couleur-bordure);
+  border-radius: var(--rayon-petit);
+  overflow: hidden;
+}
+.capture-cadre img { display: block; width: 100%; height: auto; }
+.capture-pli {
+  position: absolute;
+  inset: var(--y) 0 0 0;
+  border-top: var(--rendu-trait-focus) solid var(--couleur-texte);
+  background: color-mix(in srgb, var(--couleur-fond) 55%, transparent); /* voile dérivé du fond : sous le premier écran */
+}
+.capture-pli > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: var(--espace-1) var(--espace-2);
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+}
+.capture-repere,
+.capture-lettre {
+  display: inline-grid;
+  place-items: center;
+  width: var(--espace-5);
+  height: var(--espace-5);
+  border-radius: var(--rayon-rond);
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+  font-size: var(--taille-legende);
+  line-height: 1;
+}
+.capture-repere {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  outline: var(--rendu-trait-focus) solid var(--couleur-fond);
+}
+.capture-titre {
+  margin-top: var(--espace-2);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
+.capture-legende {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--espace-2);
+  display: grid;
+  gap: var(--espace-1);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.capture-legende li { display: flex; align-items: center; gap: var(--espace-2); }
+
+/* Chiffres tirés de l'audit */
+.chiffres {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espace-8) * 4)), 1fr));
+  gap: var(--espace-5) var(--espace-6);
+}
+.chiffre {
+  display: grid;
+  align-content: start;
+  gap: var(--espace-1);
+  padding-top: var(--espace-3);
+  border-top: var(--rendu-trait) solid var(--couleur-bordure-forte);
+}
+.chiffre-valeur {
+  font-size: var(--taille-titre-3);
+  line-height: var(--interligne-titre-3);
+  font-weight: var(--graisse-legere);
+}
+.chiffre-texte { font-size: var(--taille-texte-petit); line-height: var(--interligne-texte-petit); }
+.chiffre-lien {
+  justify-self: start;
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Bande des douze problèmes, par rang et par gravité (écran et impression) */
+.bande-gravite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2) var(--espace-5);
+}
+.bande { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espace-1); }
+.bande .etiquette {
+  justify-content: center;
+  min-width: calc(var(--espace-7) - var(--espace-2));
+  text-decoration: none;
+}
+.bande .etiquette:not([data-gravite="bloquant"]) { color: var(--couleur-texte); }
+.bande .etiquette[data-gravite="mineur"],
+.bande .etiquette[data-gravite="constat"] { color: var(--couleur-texte-secondaire); }
+.bande-total { font-size: var(--taille-texte-petit); line-height: var(--interligne-texte-petit); }
+
+.correct {
+  margin-top: var(--espace-3);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
+.correct strong { color: var(--couleur-texte); font-weight: var(--graisse-moyenne); }
+
 .legende-paire { display: inline-flex; align-items: center; gap: var(--espace-2); }
 
 .problemes { list-style: none; padding: 0; }
@@ -145,6 +302,12 @@
 }
 
 @media print {
+  /* Le coup d'œil vit à l'écran ; à l'impression, seule la bande de gravité reste (une ligne). */
+  .apercu { display: none; }
+  .bande-gravite { margin-top: var(--espace-2); gap: var(--espace-1) var(--espace-3); }
+  .bande .etiquette { min-height: 0; min-width: var(--espace-5); padding-block: 0; font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .bande-total { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .correct { margin-top: var(--espace-1); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
   .legende-gravite { margin-top: var(--espace-2); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
   .probleme {
     grid-template-columns: var(--espace-5) minmax(0, 1fr);

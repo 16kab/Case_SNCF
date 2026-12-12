@@ -34,7 +34,7 @@
   /* Liens */
   a { color: var(--couleur-lien); text-underline-offset: var(--espace-2xs); }
   a:hover { color: var(--couleur-lien-survol); }
-  a:focus-visible, .bouton:focus-visible { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
+  a:focus-visible, .bouton:focus-visible { outline: var(--bordure-moyenne) var(--bordure-style-focus) var(--couleur-focus); outline-offset: var(--espace-xs); }
   .entete nav a { color: var(--couleur-texte); text-decoration: none; }
   .entete nav a:hover { color: var(--couleur-accent); text-decoration: underline; }
 
@@ -76,7 +76,7 @@
   .bouton:disabled { background: var(--couleur-action-desactivee); border-color: var(--couleur-action-desactivee); color: var(--couleur-texte-desactive); cursor: not-allowed; }
   .bouton-secondaire:disabled, .bouton-sans-fond:disabled { background: transparent; border-color: var(--couleur-bordure); } /* border.action.secondary.disabled = #d7d7d7 */
   .bouton-sans-fond:disabled { border-color: transparent; }
-  .bouton.force-focus { outline: var(--bordure-moyenne) solid var(--couleur-focus); outline-offset: var(--espace-2xs); }
+  .bouton.force-focus { outline: var(--bordure-moyenne) var(--bordure-style-focus) var(--couleur-focus); outline-offset: var(--espace-xs); }
   .etat { display: grid; gap: var(--espace-xs); justify-items: start; }
   .etat span { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
   .bouton.grand { min-height: var(--hauteur-composant-l); padding-inline: var(--espace-xl); } /* taille l : size.l 48px, 3 × spacing.base */
