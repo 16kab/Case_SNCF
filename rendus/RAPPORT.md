@@ -9,6 +9,19 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
+**Point d'arrêt 7 : Process repris pour être lu d'un coup** (D-065, demande d'Alexis de 16 h 27)
+
+- `rendus/process.html` + `process.css`, version 3, de haut en bas :
+  1. quatre chiffres recomptés à 16 h 35 : 7 sessions ; 65 décisions, dont 7 du Pilote par délégation ; 27 prompts ; 8 changements de direction ;
+  2. **la méthode en schéma** : Alexis (aplat noir) → Pilote → six agents, avec modèle, dossier, fiche et rapport ; ce qui descend et ce qui remonte entre les niveaux ; quatre règles condensées de `CLAUDE.md` ;
+  3. **la séance, heure par heure** : neuf étapes datées par `memoire/journal.md`, chacune avec sa décision ;
+  4. **huit changements de direction** en cartes : titre, heure, décision, mots d'Alexis ;
+  5. **trois consignes citées en entier** (prompts 15, 17, 26) avec leur « Ce que ça a changé » ;
+  6. **les fichiers** : six principaux décrits en une ligne, les autres repliés par groupe (`details` natif, d'après le guide « search-hidden-content » de Modern Web Guidance). Aucun fichier retiré.
+- `rendus/lire.js` + `lire.css` :
+  - **sommaire** en tête des fichiers qui ont au moins trois intertitres du même niveau ; ancres sur chaque intertitre ;
+  - **tableaux de cinq colonnes ou plus en fiches**, une par ligne (le registre des décisions n'a plus de défilement horizontal).
+
 **Avant / après** (12/12, 16 h 20, sur les captures remises par le Pilote à 16 h 14)
 
 - En tête de `rendus/audit.html`, sous les quatre chiffres, à l'écran seulement : « Le premier écran sur tablette, avant et après ». Tablette 11″ paysage, device de référence (D-049) :
@@ -92,6 +105,13 @@ Opus 5.5 · 12/12/2026
 
 ## 2. Preuves
 
+**Point d'arrêt 7**
+
+- `rendus/verification/rendus-process-1440.png`, `rendus-process-390.png` : pas de débordement. Défauts vus sur la première capture et corrigés : heures de la frise sur deux lignes, règles en 3 + 1, modèles cassés dans les boîtes.
+- `lire-decisions-1440.png`, `lire-decisions-390.png` : registre en fiches, pas de débordement. `lire-prompts-1440.png` : sommaire des 27 prompts sur deux colonnes.
+- Liens des quatre pages : tous résolus. Carte 8 alignée sur 16 h 05, comme la frise et `memoire/ce-qui-na-pas-marche.md`.
+- Non vérifié : le saut vers une ancre passée dans l'adresse (`lire.html?f=…#…`), écrit mais pas essayé.
+
 **Avant / après**
 
 - `rendus/verification/rendus-audit-1440.png` (page entière) : les deux captures sont chargées, côte à côte. `rendus-audit-telephone.png` : l'une sous l'autre, pas de débordement à 390 px.
@@ -139,6 +159,8 @@ Opus 5.5 · 12/12/2026
 
 ## 3. À trancher
 
+**R-19. Deux citations du Process** (soumis à Alexis par le Pilote, qui recommande la ligne de décision). Carte 1 : « non non, tu vas la mettre sur le site… », propos rapportés par 2b (journal, 15 h 08). Carte 8 : « ok pour tous les Z », validation des huit zones grises dont le bandeau (journal, 16 h 05). Rien ne change avant sa réponse.
+
 **R-18. Salted sur le bouton de la page courante.** Dans l'en-tête, le bouton de la page où l'on est (« Audit » sur l'audit, « Process » sur le Process) est en Salted, sans survol. C'est voulu : `construction-du-site.md` § 4.5 relève la « rubrique active du menu » en Salted sur le site d'Artefact, et `design-system.md` liste « l'état actif » parmi les quatre usages de Salted. Ce n'est pas un survol resté dans la capture, qui est prise sans pointeur. La page d'entrée n'a pas de bouton courant, d'où la différence. Le Pilote fait remarquer que D-046 ne parle que du survol.
 - (A) Garder : c'est l'usage du site, et la page courante se lit sans dépendre de la couleur.
 - (B) Retirer : la page courante n'est plus marquée que pour les lecteurs d'écran (`aria-current`).
@@ -162,6 +184,7 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
 - tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture, textes des quatre chiffres, total de la bande ;
 - page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
 - avant / après : titre, légendes et textes alternatifs des deux captures ;
+- Process version 3 : chapeau, textes des chiffres, introductions des blocs, boîtes et liaisons du schéma, quatre règles, neuf libellés de la frise, note « reste non vérifié », descriptions des six fichiers principaux ; libellé « Dans ce fichier » du sommaire de la page de lecture ;
 - page Process : chapeau ; textes des quatre chiffres ; introductions des trois blocs ; rôles des agents 2a, 2b et 6, adaptés de `CLAUDE.md` (« Idem pour la DA des rendus », « Site de rendus à la DA Artefact 3000 ») ; seconde ligne de « ce qui reste non vérifié », qui renvoie à « qui a fait quoi » au lieu d'énumérer les dossiers ; libellés des quatre captures.
 
 **R-0. Plan du site et découpage du contenu.**
@@ -293,6 +316,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - Alexis, via le Pilote, 12/12 : « go pour b mais le poste c'est UX/AI Designer ».
 - Alexis, via le Pilote, 12/12 : « je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit ».
 - Alexis, via le Pilote, 12/12 : « ah, les docs de l'audit, quand je clique sur memoire/ce-qui-na-pas-marche.md, je veux une vraie interface, pas juste une ouverture d'un .md tout moche ».
+- Alexis, via le Pilote, 12/12, 16 h 27 : « en parralèle, retravaille tout l'onglet process pour qu'il soit plus digeste à lire, et meme les .md à l'intérieur des fois disent des choses qui se contredisent dans un autre .md. Donc fait une passe sur l'ensemble ».
 - Alexis, via le Pilote, 12/12, 16 h : « tries les plaintes par ordre (1 2 3 4 ) » ; « sur la capture, mets plutot 1 2 3 4 plutot que abcd et retire les notation abcd e ndessous. » ; « ajoute aussi plus d'espaces en dessous de gravité bloquant mmajeur mineur. Et classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup ».
 
 **Échanges qui ont changé le travail**

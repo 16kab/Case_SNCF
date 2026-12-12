@@ -1,6 +1,6 @@
 # Registre des décisions
 
-Une ligne par décision. Rien n'y entre sans l'accord d'Alexis ; ce qui n'est que proposé reste dans `ETAT.md`, rubrique « Points ouverts ».
+Une ligne par décision. La dernière colonne dit qui a tranché : Alexis, ou le Pilote sur un point de méthode réversible, par délégation (D-025) et en le signalant. Ce qui n'est que proposé reste dans `ETAT.md`, rubrique « Points ouverts ». Une décision renversée garde sa ligne ; celle qui la renverse le dit.
 
 | N° | Date | Décision | Options écartées | Raison | Tranché par |
 |---|---|---|---|---|---|

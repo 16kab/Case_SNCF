@@ -84,6 +84,56 @@
 }
 .document pre code { border: 0; padding: 0; font-size: inherit; }
 
+/* Sommaire (fichiers à trois intertitres ou plus) : en tête, dans un cadre, en deux colonnes quand la place le permet */
+.document .sommaire {
+  padding: var(--espace-4);
+  border: var(--rendu-trait) solid var(--couleur-bordure);
+  border-radius: var(--rayon-petit);
+  margin-bottom: var(--espace-7);
+}
+.sommaire-titre {
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+  margin-bottom: var(--espace-2);
+}
+.document .sommaire ol {
+  columns: 2 calc(var(--espace-8) * 6);
+  column-gap: var(--espace-6);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.document .sommaire li { break-inside: avoid; }
+.document .sommaire li::marker { color: var(--couleur-texte-secondaire); }
+.document [data-niveau] { scroll-margin-top: var(--espace-5); }
+
+/* Tableaux larges rendus en fiches : une ligne du fichier par fiche */
+.document .fiches {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--espace-3);
+}
+.document .fiche {
+  margin: 0;
+  padding: var(--espace-3) var(--espace-4);
+  border: var(--rendu-trait) solid var(--couleur-bordure);
+  border-radius: var(--rayon-petit);
+}
+.fiche-titre { font-size: var(--taille-texte); line-height: var(--interligne-texte); }
+.fiche dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--espace-2);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+@media (min-width: 640px) {
+  .fiche dl { grid-template-columns: calc(var(--espace-8) * 3) minmax(0, 1fr); column-gap: var(--espace-4); }
+}
+.fiche dt { color: var(--couleur-texte-secondaire); }
+.fiche dd { margin: 0 0 var(--espace-2); }
+
 /* Tableaux : le tableau défile seul, la page jamais. Le tableau peut sortir de la colonne de lecture jusqu'à la largeur du bloc. */
 .tableau-defilant {
   overflow-x: auto;

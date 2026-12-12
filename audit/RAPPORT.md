@@ -86,7 +86,7 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 | 12/12/2026 | `PRODUCT.md` validé sans correction. | « je valide » |
 | 12/12/2026, 16 h 00 | Les problèmes 9 et 10 échangent leur rang : « Clavier et lecteurs d'écran » (majeur) devient le 9, « Langues et formats mélangés » (mineur) devient le 10. Décision prise dans la session du Pilote, qui me l'a transmise ; le contenu des deux problèmes ne change pas. | « classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup » |
 
-Lecture de l'auditeur : ma question groupait l'ordre, les dimensions et `PRODUCT.md`, et je recommandais de laisser l'animation en 7. Je lis « on garde la reco » comme l'accord sur cette recommandation, et « je valide » comme la validation des trois points. Corrigé le 12/12 à 16 h 40 : j'avais d'abord rattaché « on garde la reco » aux seules dimensions.
+Lecture de l'auditeur : ma question groupait l'ordre, les dimensions et `PRODUCT.md`, et je recommandais de laisser l'animation en 7. Je lis « on garde la reco » comme l'accord sur cette recommandation, et « je valide » comme la validation des trois points. Corrigé le 12/12 à 16 h 36 : j'avais d'abord rattaché « on garde la reco » aux seules dimensions.
 
 Précision de l'auditeur sur la première décision, pour que le rendu reste exact : le brief donne 30 à 40 ouvertures par jour pour la page d'accueil, sans dire quelle part se fait sur tablette.
 
