@@ -27,7 +27,7 @@ Limites, à connaître avant de lire les preuves :
 - Les captures montrent toute la hauteur de la fenêtre, sans barre de navigateur. Sur un poste réel, on voit moins haut : les constats « sous le premier écran » sont donc plutôt favorables au prototype.
 - Rendu fait avec un Chromium de bureau, piloté en ligne de commande (`audit/outils/captures-et-mesures.mjs`). Le toucher, les gants et le plein soleil ne sont pas simulés : sur ces points je mesure des tailles et des contrastes, je n'observe pas l'usage.
 - Les contrastes sont calculés sur fond blanc, cas le plus favorable. Les fonds réels sont translucides sur un dégradé : le contraste réel est un peu plus bas.
-- Repères de mesure utilisés : 4,5:1 pour le texte et 24 px (minimum) ou 44 px (confort) pour une cible, qui sont les seuils des WCAG. Le brief ne fixe aucune norme ; le seuil à viser pour le plein soleil et les gants reste un arbitrage.
+- Repères de mesure utilisés : 4,5:1 pour le texte et 24 px (minimum) ou 44 px (confort) pour une cible, qui sont les seuils des WCAG. Le brief ne fixe aucune norme ; le seuil à viser pour le plein soleil et les gants était un arbitrage, tranché depuis à la conception (D-058).
 
 ## Classement
 
@@ -43,7 +43,7 @@ Limites, à connaître avant de lire les preuves :
 - **Qui, quand.** Le régulateur en gare de triage, tablette en main, gants, soleil.
 - **Verbatim 3.** « Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. »
 - **Preuves.** Aucun préfixe adaptatif dans `index.html` (0 occurrence de `sm:`, `md:`, `lg:`, `xl:`) ; largeurs fixes `index.html:24`, `52`, `83`, `86`, `101`. Captures `tablette-11p-*-page-entiere.png`. `mesures.json` : `tableau`, `indicateurs_debordants`, `textes`, `cibles`, `clavier`.
-- **Piste.** Concevoir pour la tablette et non réduire le bureau : moins de choses, plus grandes, plus contrastées. Les seuils (taille de cible avec gants, contraste au soleil) sont un arbitrage à poser.
+- **Piste.** Concevoir pour la tablette et non réduire le bureau : moins de choses, plus grandes, plus contrastées. Les seuils (taille de cible avec gants, contraste au soleil) étaient un arbitrage à poser ; il l'a été à la conception (D-058).
 - **Pourquoi ce rang.** Décision d'Alexis du 12/12, contre ma proposition initiale (rang 3) : un outil ouvert 30 à 40 fois par jour qui ne fonctionne pas sur l'un de ses deux supports, c'est le défaut le plus critique. Précision de l'auditeur : le brief donne ce chiffre pour la page, sans le répartir entre la salle et le quai.
 
 ### 2. La page annonce « Tout roule ! » et ne montre aucun problème au premier écran — bloquant
@@ -125,7 +125,7 @@ Limites, à connaître avant de lire les preuves :
 
 ### 11. Aucune trace de l'identité SNCF — constat
 
-- **Ce qui se passe.** Le prototype affiche une marque inventée (« RailFlow AI », émoji locomotive sur tuile en dégradé), des dégradés indigo, violet et rose, du verre dépoli, la police Inter, des coins très arrondis. Je ne juge pas la conformité : le référentiel est en cours (agent 2a). Ce que la page montre à la place est inventorié dans l'annexe (tics d'IA).
+- **Ce qui se passe.** Le prototype affiche une marque inventée (« RailFlow AI », émoji locomotive sur tuile en dégradé), des dégradés indigo, violet et rose, du verre dépoli, la police Inter, des coins très arrondis. Je ne juge pas la conformité : au moment de l'audit, le référentiel était en cours (agent 2a) ; il a été validé depuis (D-053). Ce que la page montre à la place est inventorié dans l'annexe (tics d'IA).
 - **Fait du brief.** Le prototype « ignore complètement l'identité SNCF ».
 - **Preuves.** `index.html:9`, `11`, `13`, `18`, `21`, `24-27`, `70` ; `audit/detecteur-impeccable.json` (9 signalements).
 - **Pourquoi ce rang.** Classé par impact sur l'utilisateur, ce point passe après ce qui empêche de travailler. Il est de toute façon traité par la refonte : c'est la deuxième mission du brief.

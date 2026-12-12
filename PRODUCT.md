@@ -54,11 +54,13 @@ Le brief ne donne pas de mesure de succès chiffrée autre que les « cinq secon
 - La page doit être refondue dans l'identité SNCF. Le brief ne fournit aucune charte : le référentiel est constitué et sourcé dans `brand/sncf/`.
 - Exercice fictif : il ne correspond à aucun projet réel mené avec SNCF.
 
-Non décidé à ce jour :
+Non décidé au moment de la rédaction (12/12/2026, 14 h 35) :
 
 - le device cible de la refonte (le brief laisse le choix, à justifier) : décision d'Alexis ;
 - le modèle et la résolution de l'écran 24″ et de la tablette 11″ : le brief ne les précise pas ;
 - la technique de la page refondue.
+
+Décidé depuis, pour mémoire (registre `memoire/decisions.md`) : device de référence tablette 11″ en paysage, page livrée aux trois formats, en HTML, CSS et JavaScript sans bibliothèque (D-049). Les dimensions de capture restent des hypothèses, validées comme telles (D-036). Note ajoutée par l'Auditeur le 12/12/2026 à 16 h 40, lors de la passe de cohérence (D-065).
 
 ## Evidence on Hand
 

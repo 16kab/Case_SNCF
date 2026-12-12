@@ -19,7 +19,7 @@
 - **Vérifié par mesure dans la page** : position de chaque bloc, hauteur des pages, tailles de texte, contrastes (calculés sur fond blanc, cas favorable), tailles des cibles, largeur visible du tableau, cartes qui débordent, éléments atteignables au clavier.
 - **Vérifié par lecture du code** : chaque ligne citée dans `audit.md` a été relue dans `index.html` ou `data.js` ; les comptages (0 préfixe adaptatif, 14 entrées de menu, 0 attribut d'accessibilité, 4 domaines extérieurs) viennent d'une recherche dans le fichier.
 - **Vérifié par capture** : état à 1 s (animation en cours) et à 5 s ; page entière aux trois formats.
-- **Second regard.** Une revue de design a été confiée à un sous-agent isolé, sans accès aux mesures ni au détecteur. Elle confirme les quatre premiers problèmes et leur ordre ; elle classe plus haut l'animation d'entrée et les chiffres contradictoires. Trois de ses constats ont été recalculés puis repris (tonnage, absence d'heure de mise à jour, écarts exacts) ; un a été écarté faute de fondement. Détail dans `annexes.md`, section B bis.
+- **Second regard.** Une revue de design a été confiée à un sous-agent isolé, sans accès aux mesures ni au détecteur. Elle retient en tête les quatre mêmes problèmes, dans l'ordre de ma proposition initiale (Alexis a ensuite placé la tablette en 1) ; elle classe plus haut l'animation d'entrée et les chiffres contradictoires. Trois de ses constats ont été recalculés puis repris (tonnage, absence d'heure de mise à jour, écarts exacts) ; un a été écarté faute de fondement. Détail dans `annexes.md`, section B bis.
 - **Non fait, à dire tel quel :**
   - aucun essai sur une vraie tablette, ni au soleil, ni avec des gants, ni au toucher ;
   - aucun essai avec un lecteur d'écran ; le parcours au clavier est déduit du code et du comptage, pas joué ;
@@ -29,7 +29,7 @@
 
 ## 3. À trancher
 
-**État au 12/12/2026.** Les points 3.1, 3.2 et 3.3 sont tranchés (section 4) et 3.6 est réglé. Restent ouverts 3.4 et 3.5, qui ne relèvent pas de ma mission : ils se décideront à la conception (agent 4).
+**État au 12/12/2026.** Les points 3.1, 3.2 et 3.3 sont tranchés (section 4) et 3.6 est réglé. Les points 3.4 et 3.5 ne relevaient pas de ma mission ; ils ont été tranchés depuis à la conception, chez l'agent 4 : données ajoutées et client du train (D-047, D-049), seuils pour la tablette (D-058).
 
 **3.1 — Le classement.** Dix premiers problèmes, dans l'ordre validé :
 
@@ -80,17 +80,17 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 |---|---|---|
 | 12/12/2026 | La tablette passe en 1 du classement (je proposais le rang 3). | « si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » |
 | 12/12/2026 | Le problème 7 est reformulé : il ne s'agit pas de chiffres faux mais d'une animation en cours, qui fait perdre du temps. | « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » |
-| 12/12/2026 | L'animation d'entrée reste au rang 7. | « on laisse en 7 » |
+| 12/12/2026 | L'animation d'entrée reste au rang 7, ce qui était ma recommandation au moment de la question. | « on laisse en 7, on garde la reco » |
 | 12/12/2026 | Le reste de l'ordre est validé tel quel (rangs 5, 6, 8 à 12). | « je valide » |
-| 12/12/2026 | Dimensions de capture validées, conformément à ma recommandation : 1920 × 1080, 1194 × 834, 834 × 1194. Elles valent pour les agents 4 et 5. | « on garde la reco » |
+| 12/12/2026 | Dimensions de capture validées, conformément à ma recommandation : 1920 × 1080, 1194 × 834, 834 × 1194. Elles valent pour les agents 4 et 5. | « je valide » |
 | 12/12/2026 | `PRODUCT.md` validé sans correction. | « je valide » |
 | 12/12/2026, 16 h 00 | Les problèmes 9 et 10 échangent leur rang : « Clavier et lecteurs d'écran » (majeur) devient le 9, « Langues et formats mélangés » (mineur) devient le 10. Décision prise dans la session du Pilote, qui me l'a transmise ; le contenu des deux problèmes ne change pas. | « classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup » |
 
-Lecture de l'auditeur : « on garde la reco » et « je valide » répondaient à une question qui groupait l'ordre, les dimensions et `PRODUCT.md` ; je les applique aux trois.
+Lecture de l'auditeur : ma question groupait l'ordre, les dimensions et `PRODUCT.md`, et je recommandais de laisser l'animation en 7. Je lis « on garde la reco » comme l'accord sur cette recommandation, et « je valide » comme la validation des trois points. Corrigé le 12/12 à 16 h 40 : j'avais d'abord rattaché « on garde la reco » aux seules dimensions.
 
 Précision de l'auditeur sur la première décision, pour que le rendu reste exact : le brief donne 30 à 40 ouvertures par jour pour la page d'accueil, sans dire quelle part se fait sur tablette.
 
-Plus rien d'ouvert dans ma mission. Les deux sujets à venir (données à ajouter, seuils pour le soleil et les gants) sont décrits en 3.4 et 3.5.
+Plus rien d'ouvert dans ma mission. Les deux sujets que l'audit laissait à la conception (3.4 et 3.5) ont été tranchés depuis chez l'agent 4.
 
 ## 5. Ce qui n'a pas marché
 

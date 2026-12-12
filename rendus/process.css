@@ -1,7 +1,8 @@
 /*
- * Page Process : chiffres, ce qui n'a pas marché, qui a fait quoi, index des fichiers bruts.
+ * Page Process, version 3 : méthode en schéma, frise de la séance, changements de direction avec les mots d'Alexis,
+ * trois consignes citées, fichiers (principaux décrits, secondaires repliés).
  * Agent 6, 12/12/2026. Rôles de tokens.css et extensions --rendu- de rendus.css uniquement.
- * Aucune couleur ajoutée : filets, tailles et gris secondaire du design system.
+ * Aucune couleur ajoutée : filets, aplat noir du site (--couleur-surface) et gris secondaire.
  */
 
 .section .chiffres { margin-top: var(--espace-8); }
@@ -13,68 +14,186 @@
   margin-bottom: var(--espace-6);
   color: var(--couleur-texte-secondaire);
 }
+.note-bloc {
+  margin-top: var(--espace-5);
+  max-width: var(--largeur-lecture);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
 
-/* ---------- Ce qui n'a pas marché : deux listes numérotées, préparation puis exercice ---------- */
-.echecs, .groupes {
+code { font-family: var(--police-texte); }
+
+/* ---------- 1. Schéma de la méthode ---------- */
+.schema { display: grid; justify-items: center; }
+.schema-niveau { width: min(100%, var(--largeur-courte)); }
+
+.schema-boite {
+  display: grid;
+  gap: var(--espace-1);
+  padding: var(--espace-3) var(--espace-4);
+  border: var(--rendu-trait) solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-petit);
+  background: var(--couleur-fond);
+}
+/* Alexis : l'aplat noir du site, pour la seule personne qui tranche */
+.schema-boite--alexis {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+  border-color: var(--couleur-surface);
+  text-align: center;
+}
+.schema-nom { font-size: var(--taille-action); line-height: var(--interligne-action); }
+.schema-modele, .schema-texte, .schema-liens {
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+}
+.schema-modele { display: block; color: var(--couleur-texte-secondaire); }
+.schema-texte { color: var(--couleur-texte-secondaire); }
+.schema-boite--alexis .schema-texte { color: inherit; }
+.schema-liens { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); }
+
+/* Liaison entre deux niveaux : un trait vertical, ce qui descend à gauche, ce qui remonte à droite */
+.schema-lien {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--espace-5);
+  width: min(100%, var(--largeur-courte));
+  padding-block: var(--espace-3);
+  background: linear-gradient(var(--couleur-bordure-forte), var(--couleur-bordure-forte)) center / var(--rendu-trait) 100% no-repeat;
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+.schema-lien span:first-child { text-align: right; }
+.schema-lien span:first-child::after { content: " ↓"; }
+.schema-lien span:last-child::before { content: "↑ "; }
+
+.schema-agents {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espace-8) * 6)), 1fr));
+  gap: var(--espace-3);
+}
+
+.regles {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--espace-8);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espace-8) * 4)), 1fr));
+  gap: var(--espace-5) var(--espace-6);
+}
+.regle { padding-top: var(--espace-3); border-top: var(--rendu-trait) solid var(--couleur-bordure-forte); }
+.regle-titre { font-size: var(--taille-texte); line-height: var(--interligne-texte); }
+.regle-texte {
+  margin-top: var(--espace-1);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* ---------- 2. Frise de la séance : une ligne verticale, un point par étape ---------- */
+.frise { list-style: none; padding: 0; max-width: var(--largeur-lecture); }
+.frise-etape {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--espace-8) * 2) minmax(0, 1fr) auto;
+  column-gap: var(--espace-5);
+  align-items: baseline;
+  padding-block: var(--espace-2);
+  padding-left: var(--espace-5);
+  border-left: var(--rendu-trait) solid var(--couleur-bordure-forte);
+}
+.frise-etape::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--espace-2);
+  height: var(--espace-2);
+  translate: -50% -50%;
+  border-radius: var(--rayon-rond);
+  background: var(--couleur-surface);
+}
+.frise-heure { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.frise-ref {
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+@media (max-width: 639px) {
+  .frise-etape { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- 3. Changements de direction : une carte par entrée, numéro natif ---------- */
+.virages {
+  padding: 0;
+  list-style: none;
+  counter-reset: virage;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--espace-7) var(--espace-6);
+  gap: var(--espace-3);
 }
-/* Deux colonnes dès 870 px (point de rupture déjà utilisé par l'audit) : deux largeurs courtes ne tiennent pas dans le bloc */
 @media (min-width: 870px) {
-  .echecs, .groupes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .virages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.echecs-titre {
-  font-size: var(--taille-texte-petit);
-  line-height: var(--interligne-texte-petit);
-  color: var(--couleur-texte-secondaire);
-  padding-bottom: var(--espace-2);
-  border-bottom: var(--rendu-trait) solid var(--couleur-bordure-forte);
-}
-/* Numéros natifs de la liste (attribut start : ceux du fichier source), en gris secondaire */
-.echecs-liste { padding: 0 0 0 var(--espace-7); list-style: decimal; }
-.echecs-liste li {
-  padding-block: var(--espace-3);
-  border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
-}
-.echecs-liste li::marker { color: var(--couleur-texte-secondaire); }
-.echecs-liste--simple { list-style: none; padding-left: 0; }
-.echecs-liste--simple li { color: var(--couleur-texte-secondaire); }
-.echec-heure {
-  display: block;
-  font-size: var(--taille-texte-petit);
-  line-height: var(--interligne-texte-petit);
-  color: var(--couleur-texte-secondaire);
-}
-
-/* ---------- Qui a fait quoi : une ligne par agent ---------- */
-.agents { list-style: none; padding: 0; border-top: var(--rendu-trait) solid var(--couleur-bordure-forte); }
-.agent {
+.virage {
+  counter-increment: virage;
   display: grid;
-  grid-template-columns: var(--rendu-marge-numero) minmax(0, 1fr) auto auto;
-  align-items: baseline;
-  column-gap: var(--espace-5);
-  padding-block: var(--espace-4);
-  border-bottom: var(--rendu-trait) solid var(--couleur-bordure);
+  align-content: start;
+  gap: var(--espace-1);
+  padding: var(--espace-4);
+  border: var(--rendu-trait) solid var(--couleur-bordure);
+  border-radius: var(--rayon-petit);
 }
-.agent-numero { color: var(--couleur-texte-secondaire); }
-.agent-nom { font-size: var(--taille-action); line-height: var(--interligne-action); }
-.agent-role, .agent-modele, .agent-liens {
+.virage-titre { font-size: var(--taille-texte); line-height: var(--interligne-texte); }
+.virage-titre::before { content: counter(virage) "  "; color: var(--couleur-texte-secondaire); }
+.virage-heure {
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+.virage-mots {
+  margin: var(--espace-2) 0 0;
+  padding-left: var(--espace-3);
+  border-left: var(--rendu-trait) solid var(--couleur-bordure-forte);
   font-size: var(--taille-texte-petit);
   line-height: var(--interligne-texte-petit);
 }
-.agent-role, .agent-modele { color: var(--couleur-texte-secondaire); }
-.agent-liens { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-3); }
+.virage-mots::before { content: "Alexis : "; color: var(--couleur-texte-secondaire); }
+.virage-mots p { display: inline; }
+.virage-mots p::before { content: "« "; }
+.virage-mots p::after { content: " »"; }
 
-@media (max-width: 869px) {
-  .agent { grid-template-columns: var(--espace-7) minmax(0, 1fr); row-gap: var(--espace-1); }
-  .agent-modele, .agent-liens { grid-column: 2; }
+/* ---------- 4. Consignes citées en entier ---------- */
+.consignes { display: grid; gap: var(--espace-7); max-width: var(--largeur-lecture); }
+.consigne { padding-top: var(--espace-4); border-top: var(--rendu-trait) solid var(--couleur-bordure-forte); }
+.consigne-titre { font-size: var(--taille-action); line-height: var(--interligne-action); }
+.consigne-ref {
+  display: block;
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
 }
+.consigne-texte {
+  margin: var(--espace-3) 0 0;
+  padding-left: var(--espace-4);
+  border-left: var(--rendu-trait) solid var(--couleur-bordure-forte);
+  display: grid;
+  gap: var(--espace-2);
+}
+.consigne-effet {
+  margin-top: var(--espace-3);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
+.consigne-effet span { display: block; color: var(--couleur-texte); }
 
-/* ---------- Tous les fichiers, par groupe ---------- */
-.groupes { row-gap: var(--espace-8); }
-
+/* ---------- 5. Fichiers ---------- */
 .groupe-titre {
   font-size: var(--taille-action);
   line-height: var(--interligne-action);
@@ -90,16 +209,55 @@
   line-height: var(--interligne-texte-petit);
   overflow-wrap: anywhere;
 }
-.fichiers a, .agent-liens a, .chiffre-lien { text-decoration-color: var(--couleur-bordure); }
-@media (hover: hover) {
-  .fichiers a:hover, .agent-liens a:hover, .chiffre-lien:hover { text-decoration-color: var(--couleur-bordure-forte); }
+.fichiers--decrits li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--espace-5);
 }
+.fichiers--decrits span { color: var(--couleur-texte-secondaire); }
+@media (max-width: 639px) {
+  .fichiers--decrits li { grid-template-columns: minmax(0, 1fr); }
+}
+
+.fichiers a, .schema-liens a, .chiffre-lien, .intro-bloc a, .note-bloc a { text-decoration-color: var(--couleur-bordure); }
+@media (hover: hover) {
+  .fichiers a:hover, .schema-liens a:hover, .chiffre-lien:hover, .intro-bloc a:hover, .note-bloc a:hover {
+    text-decoration-color: var(--couleur-bordure-forte);
+  }
+}
+
+/* Fichiers secondaires repliés (details natif : lisible au clavier, trouvé par la recherche du navigateur) */
+.replis {
+  margin-top: var(--espace-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0 var(--espace-6);
+  border-top: var(--rendu-trait) solid var(--couleur-bordure-forte);
+}
+@media (min-width: 870px) {
+  .replis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.repli { border-bottom: var(--rendu-trait) solid var(--couleur-bordure); }
+/* summary garde son affichage natif (list-item) : sinon le triangle disparaît */
+.repli summary {
+  padding-block: var(--espace-3);
+  cursor: pointer;
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-texte);
+}
+.repli summary::marker { color: var(--couleur-texte-secondaire); }
+.repli-nombre {
+  margin-left: var(--espace-3);
+  font-size: var(--taille-legende);
+  line-height: var(--interligne-legende);
+  color: var(--couleur-texte-secondaire);
+}
+.repli .fichiers { padding-bottom: var(--espace-3); }
 
 .a-verifier {
   color: var(--couleur-texte-secondaire);
   font-size: var(--taille-texte-petit);
   line-height: var(--interligne-texte-petit);
 }
-.groupe > .a-verifier { padding-top: var(--espace-2); }
-
-code { font-family: var(--police-texte); }
+.repli > .a-verifier { padding-bottom: var(--espace-3); }

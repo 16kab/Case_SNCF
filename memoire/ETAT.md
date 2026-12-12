@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 34, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 37, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -32,7 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-28 | Rendus : audit, entrée, lecture et Process montés. **En reprise (D-065)** : la page Process et la page de lecture, à rendre plus digestes (agent 6). Restent ensuite : mention « version en cours » à retirer, rapports du Contrôleur, captures des échanges, recomptage des chiffres, relecture par Alexis des textes reformulés. Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
+| O-28 | Rendus : nouveau Process monté (D-065) : chiffres, méthode en schéma, frise, changements de direction en cartes, trois prompts, fichiers repliés. **À trancher, R-19** : garder ou non deux citations d'Alexis sur les cartes 1 (police, propos rapportés par 2b) et 8 (« ok pour tous les Z »). En cours : sommaire sur la page de lecture. Restent : mention « version en cours », rapports du Contrôleur, captures des échanges, recomptage final, relecture par Alexis des textes reformulés. | R-19 : remplacer les deux citations par la ligne de décision |
 | O-30 | **Passe de cohérence sur les `.md`** (D-065), confiée à l'Auditeur : relevé dans `audit/coherence-dossier.md`, puis corrections par chaque propriétaire ; `memoire/`, `agents/` et `CLAUDE.md` sont au Pilote. | Corriger les fichiers d'état ; ne pas réécrire le journal ni les prompts |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
 | O-26 | **À voir par Alexis : la reprise de la page** (D-064), avant / après dans `design/captures/reprise-1624-avant-apres-tablette-paysage.png`. Trois choix de l'agent 4 à confirmer : heure d'arrêt plutôt que durée dans l'étiquette rouge ; « pour prévenir le client » retiré ; rôles `--metier-` modifiés. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur en attente. | Valider la reprise ; garder l'heure d'arrêt ; relancer le Contrôleur aussitôt |

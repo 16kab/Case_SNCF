@@ -102,10 +102,36 @@ function cellules(ligne) {
   return resultat;
 }
 
+// Tableaux larges (cinq colonnes ou plus, comme le registre des décisions) : une fiche par ligne,
+// la première cellule en titre, les autres en paires « intitulé de colonne : valeur ». Plus de défilement horizontal.
+const COLONNES_FICHES = 5;
+function creerFiches(entete, corps, base) {
+  const liste = document.createElement('ul');
+  liste.className = 'fiches';
+  for (const r of corps) {
+    const li = document.createElement('li');
+    li.className = 'fiche';
+    const titre = document.createElement('p');
+    titre.className = 'fiche-titre';
+    titre.append(enLigne(r[0] ?? '', base));
+    const dl = document.createElement('dl');
+    for (let i = 1; i < entete.length; i++) {
+      if (!(r[i] ?? '').trim()) continue;
+      const dt = document.createElement('dt'); dt.append(enLigne(entete[i], base));
+      const dd = document.createElement('dd'); dd.append(enLigne(r[i], base));
+      dl.append(dt, dd);
+    }
+    li.append(titre, dl);
+    liste.append(li);
+  }
+  return liste;
+}
+
 let compteurTableaux = 0;
 function creerTableau(lignes, base) {
   const entete = cellules(lignes[0]);
   const corps = lignes.slice(2).map(cellules);
+  if (entete.length >= COLONNES_FICHES) return creerFiches(entete, corps, base);
   const enveloppe = document.createElement('div');
   enveloppe.className = 'tableau-defilant';
   enveloppe.tabIndex = 0;
@@ -213,6 +239,46 @@ function rendre(texte, base) {
 }
 
 // ---------------------------------------------------------------------------
+// Sommaire : pour les fichiers longs, la liste des intertitres en tête de page.
+// On prend le niveau d'intertitre le plus haut qui en compte au moins trois (## dans la plupart des fichiers,
+// ### dans memoire/prompts.md). En dessous de trois, pas de sommaire.
+// ---------------------------------------------------------------------------
+function ancre(texte, prises) {
+  let base = texte.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+  let id = base, n = 2;
+  while (prises.has(id)) id = `${base}-${n++}`;
+  prises.add(id);
+  return id;
+}
+
+function creerSommaire(contenu) {
+  const titres = [...contenu.querySelectorAll('[data-niveau]')].filter((h) => h.dataset.niveau !== '1');
+  let niveau = null;
+  for (const n of ['2', '3']) {
+    if (titres.filter((h) => h.dataset.niveau === n).length >= 3) { niveau = n; break; }
+  }
+  if (!niveau) return null;
+  const prises = new Set();
+  const nav = document.createElement('nav');
+  nav.className = 'sommaire';
+  nav.setAttribute('aria-labelledby', 'titre-sommaire');
+  const t = document.createElement('p');
+  t.className = 'sommaire-titre'; t.id = 'titre-sommaire'; t.textContent = 'Dans ce fichier';
+  const ol = document.createElement('ol');
+  for (const h of titres) {
+    h.id = ancre(h.textContent, prises);
+    if (h.dataset.niveau !== niveau) continue;
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `#${h.id}`; a.textContent = h.textContent;
+    li.append(a); ol.append(li);
+  }
+  nav.append(t, ol);
+  return nav;
+}
+
+// ---------------------------------------------------------------------------
 async function ouvrir() {
   const demande = new URLSearchParams(location.search).get('f');
   if (location.protocol === 'file:') {
@@ -243,7 +309,11 @@ async function ouvrir() {
       document.getElementById('titre-fichier').replaceChildren(...premier.childNodes);
       premier.remove();
     }
+    const sommaire = creerSommaire(contenu);
+    if (sommaire) contenu.prepend(sommaire);
     zone.replaceChildren(contenu);
+    // Une ancre dans l'adresse (#…) vise un intertitre qui n'existait pas au chargement : on y va une fois le fichier affiché.
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   } catch {
     refuser(location.protocol === 'file:'
       ? 'La page de lecture ne fonctionne pas en ouvrant le fichier directement : passez par le serveur local (node rendus/outils/serveur.mjs).'

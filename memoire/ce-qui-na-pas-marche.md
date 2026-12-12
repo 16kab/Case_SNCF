@@ -53,7 +53,7 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - Ce qu'Alexis a vu : la bande de gravité de la page d'audit affichait les rangs côte à côte, et l'anomalie sautait aux yeux. « classe la 10 en 9 pour la regrouper avec les autres majeur » (D-057).
 - Ce qu'on en retient : ni l'auditeur ni le Pilote ne l'avaient relevé dans le texte. C'est la mise en forme qui l'a fait apparaître.
 
-**8. Un bandeau bleu qui ne venait pas de la marque** (16 h 04).
+**8. Un bandeau bleu qui ne venait pas de la marque** (16 h 05).
 - Ce qui était en place : le fichier de variables de la marque SNCF donnait au bandeau de la page un fond bleu.
 - Ce que le concepteur a trouvé en lisant le code du design system : l'en-tête de SNCF est blanc. Sur du bleu, le logo du groupe tombe à 1,35:1 de contraste. Le bleu venait de la page d'essai du référent, pas d'un composant.
 - Ce qu'Alexis a décidé : bandeau blanc (D-058). Les variables ont été corrigées (D-059).
