@@ -330,3 +330,11 @@ Ce que ça a changé : Alexis prend l'option du Contrôleur contre celle du Pilo
 > 5. on ne l'enregistre pas
 
 Ce que ça a changé : le bouton rouge demandé à 16 h 51 est retiré une fois vu à l'écran (D-074) ; l'audit reçoit un verdict d'ensemble écrit par Alexis (D-075).
+
+### 33. 17 h 06 — l'audit dans un langage compréhensible
+
+> dans l'audit, y'a des lignes un peu inutiles et je pense qu'il en manque, ca par exemple inutile : Date et heure réelles, mises à jour chaque minute, ca veut pas dire grand chose ca : tout message d'état est calculé à partir des données.
+>
+> faut parler dans un langage qui peut etre comprehensible
+
+Ce que ça a changé : la page d'audit était écrite par des agents pour des agents ; elle est réécrite pour le jury (D-076).

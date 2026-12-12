@@ -229,8 +229,8 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 
 | Élément | Ce qu'il devient |
 |---|---|
-| « Trains en circulation » **[v2]** | Gardé à la demande d'Alexis, recalculé à partir des données, définition visible |
-| « Retard cumulé » **[D-066]** | Repris à la demande d'Alexis, à la place de la ponctualité ; recalculé (minutes de retard au départ des trains partis depuis minuit), comparé à la veille, définition visible |
+| « Trains en circulation » **[v2]** | Gardé à la demande d'Alexis, recalculé à partir des données ; définition retirée de l'écran (D-070) |
+| « Retard cumulé » **[D-066]** | Repris à la demande d'Alexis, à la place de la ponctualité ; recalculé (minutes de retard au départ des trains partis depuis minuit), comparé à la veille ; définition retirée de l'écran (D-070) |
 | Un menu **[v2]** | Réduit à six entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau |
 | Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart | Gardés tels quels dans le scénario ; les écarts sont exacts |
 | Locomotive, wagons, tonnage, conducteur | Dans le détail dépliable de chaque train, hors trains arrêtés |
@@ -366,6 +366,6 @@ Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 
 | Format | Entièrement visible à l'ouverture, à 11 h 48 |
 |---|---|
-| Tablette paysage 1194 × 834 | Bandeau, compteurs (199 px), trains arrêtés (548 px), incidents ouverts (571 px). Avec trois trains arrêtés : 685 px (834 avant les reprises) |
+| Tablette paysage 1194 × 834 | Bandeau, compteurs (199 px), trains arrêtés (548 px), incidents ouverts (596 px), les trois replis (832 px). Avec trois trains arrêtés : 685 px (834 avant les reprises). « Autres trains à surveiller » commence à 612 px : une ligne entière et les trois quarts de la suivante (deux lignes et deux tiers avant les 16 px entre lignes, demandés au doigt par Alexis : « M1 : B ») |
 | Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (371 px), trains arrêtés (946 px) |
-| Écran 24″ 1920 × 1080 | Toute la page (936 px) |
+| Écran 24″ 1920 × 1080 | Toute la page : le contenu finit à 854 px, le pied touche le bas de la fenêtre (1080 px) |

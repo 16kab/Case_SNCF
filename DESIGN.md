@@ -44,7 +44,11 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 - **Ordre** : bandeau ; quatre compteurs comparés à hier ; trains arrêtés ; incidents ouverts ; autres trains à surveiller ; le reste, replié ; pied de page. Les définitions des compteurs ne sont pas affichées (décision d'Alexis) : trains en retard, 5 min de retard ou plus au départ, train ni arrivé ni arrêté ; retard cumulé, minutes de retard au départ additionnées pour tous les trains partis depuis minuit ; en circulation, parti, pas encore arrivé ; hier, la veille à la même heure.
 - **Deux colonnes** dès que le conteneur de la page atteint le seuil « tablette paysage » de WCS ; une colonne en dessous. Les requêtes portent sur le conteneur, pas sur la fenêtre.
 - **Premier écran de la tablette en paysage** : bandeau, compteurs, trains arrêtés et incidents ouverts. Jusqu'à trois trains arrêtés tiennent sans défiler.
-- **Deux densités, selon le pointeur et non selon la largeur** : à la souris, lignes et boutons à `--hauteur-composant-l` ; au doigt, lignes à `--hauteur-composant-xl` et actions du parcours « Prévenir le client » à `--metier-cible-parcours`, séparées par `--metier-ecart-cibles`.
+- **Deux densités, selon le pointeur et non selon la largeur** : à la souris, lignes et boutons à `--hauteur-composant-l` ; au doigt, lignes à `--hauteur-composant-xl` et actions du parcours « Prévenir le client » à `--metier-cible-parcours`. Au doigt, deux cibles voisines sont toujours séparées par `--metier-ecart-cibles` : boutons du parcours, lignes de trains, lignes repliées (le filet reste, au milieu de l'écart), chevron et bouton téléphone d'une même ligne. Le menu fait exception : ses entrées n'ont pas de page.
+- **Colonnes des lignes de trains** : dans « Autres trains à surveiller », la place du bouton téléphone est réservée sur chaque ligne, qu'elle en porte un ou non ; chevrons et étiquettes restent alignés.
+- **Texte immobile** : dans une ligne de train arrêté, le texte reste en haut ; l'action se centre à côté tant qu'elle est plus courte, et s'ouvre vers le bas sans le déplacer.
+- **Pied** : il touche le bas de la fenêtre quand la page est plus courte qu'elle.
+- **Interlignes** : `--interligne-moyen` pour les titres de ligne, `--interligne-large` (texte courant) pour les détails, qui passent sur deux lignes en tablette.
 - Espacements : uniquement les rôles `--espace-*` de la marque.
 
 ## Profondeur

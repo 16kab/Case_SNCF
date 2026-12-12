@@ -2,6 +2,12 @@
 
 Agent 3 (Auditeur) · 12/12/2026 · **classement validé par Alexis le 12/12/2026** (tablette placée en 1 par sa décision ; clavier et lecteurs d'écran remonté en 9 à 16 h 00 ; reste de l'ordre validé tel quel)
 
+## Verdict d'Alexis
+
+> « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. »
+
+Alexis, 12/12/2026, transmis par le Pilote à 17 h 00. Renvoi de l'auditeur : le détail est aux problèmes 2, 5 et 8.
+
 Objet : `case/prototype/index.html` et `case/prototype/data.js`, tels que livrés. Rien n'y a été modifié.
 
 ## Comment lire ce document
@@ -64,11 +70,21 @@ Limites, à connaître avant de lire les preuves :
 
 ### 4. Impossible de savoir si c'est pire qu'hier : les variations sont toutes vertes, sans référence — majeur
 
-- **Ce qui se passe.** Chaque indicateur affiche une variation avec une flèche vers le haut, en vert, quelle que soit la donnée. « Retard cumulé +12 % » est donc présenté comme une bonne nouvelle, et « Incidents ouverts » affiche « ↑ -3 ». Aucune variation ne dit à quoi elle se compare. Les données ne contiennent aucune valeur de la veille. Un tiers de la largeur est donné à un camembert de sept parts sans valeurs. Le graphique « Activité » trace deux courbes sans légende ni unité.
+- **Ce qui se passe.** Chaque indicateur affiche une variation avec une flèche vers le haut, en vert, quelle que soit la donnée. « Retard cumulé +12 % » est donc présenté comme une bonne nouvelle, et « Incidents ouverts » affiche « ↑ -3 ». Aucune variation ne dit à quoi elle se compare. Les données ne contiennent aucune valeur de la veille. Un tiers de la largeur est donné à un camembert de sept parts sans valeurs.
+- **Le graphique « Activité » est illisible : on ne sait pas de quoi il s'agit.** Constat détaillé à la demande d'Alexis, le 12/12 à 17 h 00 (« le graph était illisible, on sait pas de quoi cva s'agit, ca manque d'info »). Il occupe les deux tiers de la largeur, au-dessus du tableau des trains, et ne dit pas ce qu'il montre :
+  - **Titre** : « Activité », suivi d'un émoji. Activité de quoi, le titre ne le dit pas.
+  - **Deux courbes sans nom.** La légende est désactivée et aucune des deux séries n'a de libellé dans le code. Dans les données, elles s'appellent `data` et `data2`.
+  - **Aucune unité, aucun titre d'axe.** L'axe vertical n'a que des nombres : trains, minutes ou incidents, rien ne le dit. La première courbe finit à 47, la valeur de l'indicateur « Trains en circulation » ; rien n'indique que c'est la même mesure. La seconde finit à 21, qui ne correspond à aucun indicateur de la page.
+  - **Une plage sans repère.** Neuf points, de « 06h » à « 14h ». Rien ne marque l'heure qu'il est ni si le dernier point est complet.
+  - **Aucune comparaison.** Pas de série de la veille : le graphique ne répond pas à « c'est pire qu'hier ».
+  - **Un sélecteur qui ne fait rien.** « Aujourd'hui » ou « 7 jours » : aucun code n'est attaché au choix.
+  - **Des couleurs de décor.** Violet et rose, celles du reste de la page ; elles ne portent aucun sens.
+  - **Pas d'équivalent en texte.** Le graphique est une image sans description : un lecteur d'écran n'en dit rien.
+  - **Pour un régulateur** : il ne dit ni ce qui ne va pas, ni si c'est pire qu'hier, et il repousse le tableau des trains sous le premier écran (graphique de 816 à 1362 px, tableau à 1394 px, sur un écran de 1080 px de haut).
 - **Qui, quand.** Le chef de salle, qui veut une tendance et lit un signal faux.
 - **Verbatim 2.** « Les camemberts, je ne les lis jamais. Je veux savoir si c'est pire qu'hier. »
-- **Preuves.** `index.html:138` (flèche et vert en dur) ; `data.js:5-6` (« +12% », « -3 ») ; `index.html:204` (légende désactivée) ; `index.html:207-213` (camembert) ; `data.js:13-17` (aucune série « hier »).
-- **Piste.** Une comparaison à la veille, nommée, dont le sens (mieux ou pire) vient de la donnée. Demande des valeurs de la veille dans les données.
+- **Preuves.** `index.html:138` (flèche et vert en dur) ; `data.js:5-6` (« +12% », « -3 ») ; `index.html:207-213` (camembert) ; `data.js:13-17` (aucune série « hier »). Pour le graphique : `index.html:89` (titre), `index.html:90` (sélecteur, sans code attaché), `index.html:92` (image sans description), `index.html:86-87` (deux colonnes sur trois), `index.html:195-205` (deux séries sans libellé, légende désactivée ligne 204, aucun titre d'axe) ; `data.js:13-17` (`data`, `data2`, neuf heures) ; `data.js:4` (« Trains en circulation », 47) ; `audit/mesures.json` (positions à 1920 × 1080).
+- **Piste.** Une comparaison à la veille, nommée, dont le sens (mieux ou pire) vient de la donnée. Demande des valeurs de la veille dans les données. Un graphique ne reste que s'il nomme ce qu'il mesure, son unité et sa référence.
 
 ### 5. Rien n'est trié ni hiérarchisé : le grave et l'anodin ont le même poids — majeur
 
