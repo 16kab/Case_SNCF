@@ -6,10 +6,18 @@
 .vercel/
 .impeccable/config.local.json
 
-# Police PP Neue Montreal : jamais dans le dépôt, qui est public (D-033, maintenu par D-035).
-# Le site de rendus la sert quand même : voir .vercelignore et brand/artefact3000/zones-grises.md.
+# Polices sous licence (PP Neue Montreal, Salted, Avenir) : jamais dans le dépôt, qui est public
+# (D-033, D-035, D-040). Le site les sert quand même : voir .vercelignore.
+brand/artefact3000/polices/
+brand/sncf/polices/
 *Neue*Montreal*
 *NeueMontreal*
+[Ss]alted*.ttf
+[Ss]alted*.otf
+[Ss]alted*.woff*
+[Aa]venir*.woff*
+[Aa]venir*.ttf
+[Aa]venir*.otf
 EULA-PangramPangram*
 
 # Divers

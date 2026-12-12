@@ -151,3 +151,16 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation
 
 *Ce que ça a changé :* décision D-038. Les agents n'interrogent plus Alexis dans leur session ; le Pilote regroupe les points à trancher et relaie les réponses. `CLAUDE.md` modifié.
+
+### Prompt 14 — vérifier la charte à l'œil, et aller au bout de la DA d'Artefact 3000
+
+> concernant les valeurs du wcs, fait moi très rapidement une landing page en utilisant cette charte pour etre sur que c'est al bonne et qu'on part pas sur du faux
+> 2.  (a)
+> 3. (b)
+> 4. montre moi un comparatif des deux types d'icones
+> 5. de quand date l'ancien kit métier ? s'il est trop daté, on va récupérer les bonnes valeurs du DS dans les sites de la sncf
+> 6. je t'ai finalement mis salted parce que j'ai vu que dans les boutons c'est la police en hover. "C:\Users\LAURENT\Downloads\salted.ttf". Je veux aussi que t'analyses la construction du site, des pages, des animations, pour fournir un document à l'identique de leur DA
+> 7. ok
+> 8. go pour b mais le poste c'est UX/AI Designer
+
+*Ce que ça a changé :* décisions D-039 à D-043. Le référentiel SNCF n'est plus validé sur pièces mais sur une page d'essai, et recoupé par un relevé des sites en ligne. La DA des rendus passe d'un jeu de variables à une reproduction de la construction et des animations du site de l'agence.
