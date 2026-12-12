@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 47, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 50, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -9,7 +9,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 **Phase : exercice rouvert à 17 h 47 par Alexis (D-084), après un arrêt du chrono à 17 h 42. En cours : entrée « Analyse » au menu (D-083) et passe finale de cohérence. Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).** Chrono lancé à 14 h 34 (`temps.md`).
 
 - Page refondue validée par Alexis (D-079 ; portrait, D-080), contrôlée deux fois (`controle/rapport-1.md`, `rapport-2.md`).
-- Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (82 décisions dont 9 du Pilote, 38 prompts, 11 changements de direction).
+- Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (compteurs refaits à la clôture).
 - Mise en ligne (D-081) : projet Vercel `case_sncf` (avec un tiret bas ; l'adresse, elle, s'écrit `casesncf`). Les déploiements par GitHub sont coupés dans `vercel.json` : le dépôt ne contient pas les polices. Toute mise à jour du site se fait par `vercel deploy --prod` depuis ce poste, dossier lié au projet `case_sncf`.
 - Non vérifié par personne : vraie tablette, soleil, gants, lecteur d'écran, ouverture réelle du téléphone et du mail, trois trains arrêtés au premier écran.
 
@@ -44,20 +44,20 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | Agent | Modèle · effort | Fiche | Statut |
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
-| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Terminé à 16 h 06 : design system validé (D-060), bandeau aligné sur `wcs-header` (D-059). Disponible pour les questions de fait |
-| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 ; disponible pour les questions de fait de l'agent 6 |
-| 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Audit validé à 15 h 10 (D-036). Depuis 16 h 33 : passe de cohérence sur les `.md` (D-065) |
-| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Second tour fait à 16 h 49 (D-066, D-068, D-069) ; met à jour ses textes (cohérence, D-065) |
-| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rapport 1 remis à 16 h 54 : aucun bloquant, 2 majeurs, 4 mineurs. Passage 2 au signal « page stable » |
-| 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Audit, entrée, lecture et Process montés ; attend le bilan mis à jour (D-066) et les rapports du Contrôleur |
+| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Terminé : design system validé (D-060), bandeau et pied alignés sur les composants (D-059, D-074), rôle de surface inverse ajouté (D-072) |
+| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | Terminé à 15 h 42 (D-046) |
+| 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit (D-036, D-057), verdict d'Alexis et langage clair (D-075, D-076, D-082), deux passes de cohérence (D-065, puis la passe finale, `audit/coherence-finale.md`) |
+| 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Terminé : page validée à 17 h 17 (D-079), portrait (D-080), entrée « Analyse » (D-083) |
+| 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Terminé : rapports 1 et 2 (page), rapport 3 (passe finale sur les rendus et le site en ligne) |
+| 6. Intégrateur des rendus | Opus 5.5 · high | `agents/6-integrateur-rendus.md` | Terminé : audit, entrée, lecture et Process en ligne ; dernier recomptage à la clôture |
 
 ## Points d'arrêt prévus
 
 1. Référentiels de marque, puis design systems (2a, 2b) — Artefact 3000 validé à 15 h 42 (D-046) ; SNCF : référentiel à 15 h 52 (D-053), design system à 16 h 06 (D-060)
 2. Classement de l'audit (3) — validé à 15 h 10 (D-036), rangs 9 et 10 échangés à 16 h 00 (D-057)
 3. Conception : device, hiérarchie, supprimé / ajouté (4, phase A) — structure validée à 15 h 44 (D-049) ; zones grises validées à 16 h 05 (D-058)
-4. Page construite, après contrôle (4 et 5) — page livrée à 16 h 12, vue par Alexis, deux tours de retouches (D-064, D-066) ; contrôle pas encore fait
-5. Rendus finaux et déploiements (6, Pilote) — non atteint
+4. Page construite, après contrôle (4 et 5) — page livrée à 16 h 12, deux tours de retouches (D-064, D-066), contrôlée à 16 h 53 et 17 h 15, validée à 17 h 17 (D-079), rouverte pour le portrait (D-080) et l'entrée « Analyse » (D-083)
+5. Rendus finaux et déploiements (6, Pilote) — rendus relus par Alexis, en ligne à 17 h 35 (D-081) ; passe finale demandée à 17 h 47 (D-084)
 
 ## Repères
 

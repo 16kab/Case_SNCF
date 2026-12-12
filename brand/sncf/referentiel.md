@@ -211,7 +211,7 @@ Composants WCS de la version 7.8.0 (`src/components/`), utiles pour un outil mé
 
 Confirmé (S4).
 
-Sept composants ont été relus dans leur code (`.scss`) : bouton, champ de saisie, tableau (`grid`), alerte, badge, carte, puis en-tête (`header`, à la demande du Pilote, après le point Z-8). Leurs valeurs et leurs états sont dans `design-system.md` et `specimen.html`. Les autres n'ont pas été lus. Bootstrap Métier (S5) liste aussi des tableaux, badges et graphiques, mais il est abandonné depuis 2019 et ne donne aucune valeur.
+Huit composants ont été relus dans leur code (`.scss`) : bouton, champ de saisie, tableau (`grid`), alerte, badge, carte, puis en-tête (`header`, après le point Z-8) et pied de page (`footer`, en vérifiant `surface.inverse`). Leurs valeurs et leurs états sont dans `design-system.md` et `specimen.html`. Les autres n'ont pas été lus. Bootstrap Métier (S5) liste aussi des tableaux, badges et graphiques, mais il est abandonné depuis 2019 et ne donne aucune valeur.
 
 Fait relevé à cette lecture : le focus des actions (bouton, lien, cellule de tableau) est un contour de 2 px **en tirets** (`semantic.border.style.focus.base` = `dashed`, mixin `src/style/focus-outline.scss`, décalé de `spacing.small`, 4 px) ; celui des champs est **plein** (`focus.control` = `solid`). Confirmé (S4).
 

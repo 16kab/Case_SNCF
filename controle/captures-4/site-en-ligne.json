@@ -1,0 +1,417 @@
+{
+ "racine": {
+  "adresse": "https://casesncf.vercel.app/rendus/",
+  "titre": "Refonte du Tableau de marche — rendus",
+  "h1": "Refonte du Tableau de marche",
+  "polices": [
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal Repli normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Case de recrutement, document non officiel Page refondue (nouvel onglet) Audit Process Refonte du Tableau de marche Audit d'un prototype généré par IA et refonte de sa page d'accueil dans l'identité SNCF, pour les régulateurs et régulatrices du fret. Trois rendus. 01 Page refondue La page d'accueil ",
+  "liens_pied": [
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "02 Audit & recos Douze problèmes classés",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "03 Configuration IA et process Comment l",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Page refondue (nouvel onglet)",
+    "href": "../refonte/",
+    "cible": "_blank"
+   },
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 6,
+  "erreurs": [
+   {
+    "url": "https://casesncf.vercel.app/favicon.ico",
+    "statut": 404,
+    "type": "Other"
+   }
+  ]
+ },
+ "sommaire": {
+  "adresse": "https://casesncf.vercel.app/rendus/",
+  "titre": "Refonte du Tableau de marche — rendus",
+  "h1": "Refonte du Tableau de marche",
+  "polices": [
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal Repli normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Case de recrutement, document non officiel Page refondue (nouvel onglet) Audit Process Refonte du Tableau de marche Audit d'un prototype généré par IA et refonte de sa page d'accueil dans l'identité SNCF, pour les régulateurs et régulatrices du fret. Trois rendus. 01 Page refondue La page d'accueil ",
+  "liens_pied": [
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "02 Audit & recos Douze problèmes classés",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "03 Configuration IA et process Comment l",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Page refondue (nouvel onglet)",
+    "href": "../refonte/",
+    "cible": "_blank"
+   },
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 5,
+  "erreurs": []
+ },
+ "audit": {
+  "adresse": "https://casesncf.vercel.app/rendus/audit.html",
+  "titre": "Audit & recos — Tableau de marche",
+  "h1": "Audit du prototype Tableau de marche",
+  "polices": [
+   "Artefact Neue Montreal 300",
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal 600",
+   "Artefact Neue Montreal 800",
+   "Artefact Salted 400",
+   "Artefact Salted Repli normal",
+   "Artefact Neue Montreal Repli normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Case de recrutement, document non officiel Page refondue (nouvel onglet) Audit Process Audit du prototype Tableau de marche « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. En plus, i",
+  "liens_pied": [
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "audit complet",
+    "href": "lire.html?f=audit/audit.md",
+    "cible": ""
+   },
+   {
+    "texte": "Voir le process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Page refondue (nouvel onglet)",
+    "href": "../refonte/",
+    "cible": "_blank"
+   },
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 13,
+  "erreurs": []
+ },
+ "process": {
+  "adresse": "https://casesncf.vercel.app/rendus/process.html",
+  "titre": "Process — Tableau de marche",
+  "h1": "Configuration IA et process",
+  "polices": [
+   "Artefact Neue Montreal 300",
+   "Artefact Neue Montreal 400",
+   "Artefact Salted 400",
+   "Artefact Salted Repli normal",
+   "Artefact Neue Montreal Repli normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Case de recrutement, document non officiel Page refondue (nouvel onglet) Audit Process Configuration IA et process Comment l'outil a été dirigé pendant la séance du 12/12 : qui fait quoi, ce qu'Alexis a décidé, ce qui a changé en route. Chaque bloc renvoie au fichier d'où il vient ; tous les fichier",
+  "liens_pied": [
+   {
+    "texte": "audit/audit.md",
+    "href": "lire.html?f=audit/audit.md",
+    "cible": ""
+   },
+   {
+    "texte": "audit/annexes.md",
+    "href": "lire.html?f=audit/annexes.md",
+    "cible": ""
+   },
+   {
+    "texte": "Audit, premier état du site de rendus",
+    "href": "../memoire/verifications/rendus-audit-1440px-point-1.png",
+    "cible": ""
+   },
+   {
+    "texte": "Voir l'audit",
+    "href": "audit.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Page refondue (nouvel onglet)",
+    "href": "../refonte/",
+    "cible": "_blank"
+   },
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 7,
+  "erreurs": []
+ },
+ "lire-decisions": {
+  "adresse": "https://casesncf.vercel.app/rendus/lire.html?f=memoire/decisions.md",
+  "titre": "memoire/decisions.md — Process",
+  "h1": "Registre des décisions",
+  "polices": [
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal Repli normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Case de recrutement, document non officiel Page refondue (nouvel onglet) Audit Process Process / memoire/decisions.md Registre des décisions Voir le fichier brut Une ligne par décision. La dernière colonne dit qui a tranché : Alexis, ou le Pilote sur un point de méthode réversible, par délégation (D",
+  "liens_pied": [
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "Retour au process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Page refondue (nouvel onglet)",
+    "href": "../refonte/",
+    "cible": "_blank"
+   },
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 8,
+  "erreurs": []
+ },
+ "lire-audit": {
+  "adresse": "https://casesncf.vercel.app/rendus/lire.html?f=audit/audit.md",
+  "titre": "audit/audit.md — Process",
+  "h1": "Audit du prototype « Tableau de marche »",
+  "polices": [
+   "Artefact Neue Montreal 400",
+   "Artefact Neue Montreal 600",
+   "Artefact Neue Montreal Repli normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Case de recrutement, document non officiel Page refondue (nouvel onglet) Audit Process Process / audit/audit.md Audit du prototype « Tableau de marche » Voir le fichier brut Dans ce fichier Verdict d'Alexis Comment lire ce document Conditions d'observation Classement Ce que le prototype fait correct",
+  "liens_pied": [
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   },
+   {
+    "texte": "Voir le fichier brut",
+    "href": "https://casesncf.vercel.app/audit/audit.md",
+    "cible": ""
+   },
+   {
+    "texte": "Retour au process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Page refondue (nouvel onglet)",
+    "href": "../refonte/",
+    "cible": "_blank"
+   },
+   {
+    "texte": "Audit",
+    "href": "audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 8,
+  "erreurs": []
+ },
+ "refonte-1148": {
+  "adresse": "https://casesncf.vercel.app/refonte/?heure=11:48",
+  "titre": "Accueil | Tableau de marche",
+  "h1": "Tableau de marche",
+  "polices": [
+   "Avenir 400",
+   "Avenir 500",
+   "Avenir 800",
+   "Material Icons normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Aller au contenu Tableau de marche Accueil Trains Incidents Clients Planning Carte réseau Analyse Samedi 12 décembre 2026 11 h 48 Situation, comparée à hier à la même heure Trains arrêtés 2 priority_high Dégradation : 2 de plus qu'hier Trains en retard 4 check Amélioration : 1 de moins qu'hier Retar",
+  "liens_pied": [
+   {
+    "texte": "Audit",
+    "href": "../rendus/audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "../rendus/process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Audit",
+    "href": "../rendus/audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "../rendus/process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 11,
+  "erreurs": []
+ },
+ "refonte-1232": {
+  "adresse": "https://casesncf.vercel.app/refonte/?heure=12:32",
+  "titre": "Accueil | Tableau de marche",
+  "h1": "Tableau de marche",
+  "polices": [
+   "Avenir 400",
+   "Avenir 500",
+   "Avenir 800",
+   "Material Icons normal"
+  ],
+  "polices_en_echec": [],
+  "images_cassees": [],
+  "texte_debut": "Aller au contenu Tableau de marche Accueil Trains Incidents Clients Planning Carte réseau Analyse Samedi 12 décembre 2026 12 h 32 Situation, comparée à hier à la même heure Trains arrêtés 1 Stable : comme hier Trains en retard 2 check Amélioration : 1 de moins qu'hier Retard cumulé 4 h 03 sur 25 dép",
+  "liens_pied": [
+   {
+    "texte": "Audit",
+    "href": "../rendus/audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "../rendus/process.html",
+    "cible": ""
+   }
+  ],
+  "pilules": [
+   {
+    "texte": "Audit",
+    "href": "../rendus/audit.html",
+    "cible": ""
+   },
+   {
+    "texte": "Process",
+    "href": "../rendus/process.html",
+    "cible": ""
+   }
+  ],
+  "requetes": 11,
+  "erreurs": []
+ }
+}

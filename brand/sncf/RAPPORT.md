@@ -19,7 +19,7 @@
 - `reflexes-vs-verifie.md` : sur 8 codes couleur « connus » du modèle, un seul est en usage (dans un autre rôle), un a été abandonné à WCS 5.0.0 (02/05/2024, `CHANGELOG.md` ; « 2019 » écrit d'abord, sans source, corrigé le 12/12/2026), six n'existent pas.
 - `zones-grises.md` : 9 zones où la marque ne dit rien pour un outil métier, avec leurs options, et l'écart de droits sur Avenir.
 - `tokens.css` : **validé**. Valeurs `--ref-` et rôles, selon la convention de CLAUDE.md (ajouts D-039 et D-046). Une seule déclinaison active, WCS « SNCF Groupe ».
-- `design-system.md` : fondations, sept composants relus dans le code WCS (bouton, champ, tableau, alerte, badge, carte, puis en-tête après le point Z-8) avec leurs états et leurs contrastes, règles d'usage, rubrique « Manques ».
+- `design-system.md` : fondations, huit composants relus dans le code WCS (bouton, champ, tableau, alerte, badge, carte, puis en-tête après le point Z-8 et pied de page) avec leurs états et leurs contrastes, règles d'usage, rubrique « Manques ».
 - `specimen.html` : chaque rôle et chaque composant, avec ses états ; n'utilise que les rôles.
 - `page-test.html` : page générique à la charte « SNCF Groupe » ; n'utilise que les rôles.
 - `comparatif-icones.html` : 14 pictos dans la police d'icônes SNCF et dans Material Icons, à 16, 24 et 32 px, tout en local.
@@ -39,13 +39,13 @@
 - **Material Icons** : police, table des noms et licence (Apache 2.0) téléchargées depuis google/material-design-icons. Chaque nom utilisé a été vérifié dans la table.
 - **Police d'icônes SNCF** : 192 glyphes, noms et points de code lus dans le fichier SVG de la police.
 
-- **Composants** : `button.scss`, `button-interface.ts`, `input.scss`, `grid.scss`, `alert.scss`, `badge.scss`, `card.scss`, `card-body.scss`, `header.scss` et `style/focus-outline.scss` lus dans la copie du dépôt. Contrastes des nouveaux couples (champs, tableau) calculés par script.
+- **Composants** : `button.scss`, `button-interface.ts`, `input.scss`, `grid.scss`, `alert.scss`, `badge.scss`, `card.scss`, `card-body.scss`, `header.scss`, `footer.scss` et `style/focus-outline.scss` lus dans la copie du dépôt. Contrastes des nouveaux couples (champs, tableau) calculés par script.
 - **Spécimen et page de test** : contrôle par script (Node) : aucune variable non définie, aucune valeur `--ref-`, aucune couleur ni taille en dur dans les styles. Survols vérifiés en Chromium piloté par `playwright-core` sur la page locale : les 19 éléments réels changent d'état au survol, le texte garde au moins 13,28:1 sur son fond ; focus clavier en tirets 2 px décalé de 4 px ; focus de champ plein 2 px. Avenir et Material Icons chargées. Captures relues.
 - **modern-web-guidance** consultée avant le spécimen (requêtes génériques) : tableau avec `caption`, `th scope`, cadre défilant `role="region"` et `tabindex="0"` ; focus par `:focus-visible` ; transitions de couleur seulement si le poste n'a pas demandé de réduire les animations ; `aria-invalid` et `aria-describedby` sur le champ en erreur.
 
 Non vérifié :
 - les pages de documentation Storybook de WCS (elles ne s'affichent pas sans navigateur ; leur source `.mdx` a été lue à la place) ;
-- le code des composants WCS autres que les sept relus ;
+- le code des composants WCS autres que les huit relus ;
 - la licence de la police Avenir et de la police d'icônes SNCF ;
 - les couleurs de WCS sur un site SNCF en ligne : les sites principaux du groupe refusent la lecture (403) ; le seul site à la marque SNCF hors WCS qui a pu être lu, SNCF Open Data, ne sert pas le bleu `#003865`. Le bleu retenu n'a été vu en usage sur aucun des huit sites lus : il repose sur WCS seul, source officielle (S4, S4 bis).
 - `modern-web-guidance` n'a pas été consultée avant d'écrire les deux pages de test (urgence de dix minutes). Elle l'a été avant le spécimen.

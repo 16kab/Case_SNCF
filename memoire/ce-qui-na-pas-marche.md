@@ -41,7 +41,7 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - Ce qui était en place : le fichier de variables de la marque SNCF donnait au bandeau de la page un fond bleu.
 - Ce que le concepteur a trouvé en lisant le code du design system : l'en-tête de SNCF est blanc. Sur du bleu, le logo du groupe tombe à 1,35:1 de contraste. Le bleu venait de la page d'essai du référent, pas d'un composant.
 - Ce qu'Alexis a décidé : bandeau blanc (D-058). Les variables ont été corrigées (D-059).
-- La suite : à 16 h 41, en voyant la page, Alexis demande le menu en bleu (D-066). Le Pilote lui redit les deux mesures qui avaient fondé le blanc : le logo du groupe et le focus clavier disparaissent sur ce bleu. Cinq minutes plus tard, il annule (D-068). Le bandeau reste blanc.
+- La suite : à 16 h 43, en voyant la page, Alexis demande le menu en bleu (D-066). Le Pilote lui redit les deux mesures qui avaient fondé le blanc : le logo du groupe et le focus clavier disparaissent sur ce bleu. Trois minutes plus tard, il annule (D-068). Le bandeau reste blanc.
 - Ce qu'on en retient : un choix de mise en page s'était glissé dans le fichier censé ne contenir que la marque. La règle « ce que la marque fournit d'un côté, nos arbitrages de l'autre » a tenu parce qu'un second agent a relu le code d'origine.
 
 **7. La première page mise en forme : présentée comme conforme, reprise en deux tours** (16 h 26 à 16 h 51).
@@ -73,6 +73,12 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - La question d'Alexis : « les incidents, comment ils sont remontés ? parce qu'ils ont des noms mais j'ai pas moyen de rentrer ca ».
 - La réponse : la page les lit dans le fichier de données, comme le prototype. Le brief ne dit pas qui les saisit. Quatre agents avaient travaillé avec cette hypothèse sans la formuler.
 - Ce qu'Alexis a décidé : l'accueil reste une page de lecture, et l'hypothèse est écrite (D-077).
+
+**12. La mise en ligne et la fin : deux erreurs du Pilote** (17 h 31 à 17 h 47).
+- Le site était déjà en ligne, relié au dépôt par Alexis, mais sans la police des rendus : le dépôt ne contient pas les polices. Le Pilote devait donc envoyer le dossier depuis le poste.
+- Première erreur : il a relié le dossier au nom `casesncf`, alors que le projet d'Alexis s'appelle `case_sncf`. La commande a créé un second site, en ligne quelques minutes. Vu aux polices, toujours absentes de la bonne adresse ; doublon supprimé sur l'accord d'Alexis.
+- Seconde erreur : il a arrêté le chrono à 17 h 42 sur un « go pour le recomptage » qui ne disait pas « terminé ». Alexis a demandé une entrée de menu deux minutes plus tard, puis : « rouvre le chrono » (D-084).
+- Ce qu'on en retient : lire le nom du projet avant de s'y relier, et ne pas clore à la place d'Alexis.
 
 ## Ce qui reste non vérifié
 

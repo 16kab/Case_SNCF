@@ -18,7 +18,7 @@ Trois versions : la 1 et la 2 sont conservées dans `design/v1/`. Les changement
 | T-4c | Heure entièrement dynamique | Alexis, contre ma recommandation (heure figée) |
 | T-4f | Relevé de la veille, distinct du scénario du jour | Alexis |
 | T-5 | HTML, CSS et JavaScript sans bibliothèque | Alexis, sur recommandation |
-| T-6 | Menu dans le bandeau du haut ; six entrées, dont Planning et Carte réseau ajoutées par lui ; une septième, « Analyse », ajoutée par lui le 12/12 après la fin du chrono | Alexis |
+| T-6 | Menu dans le bandeau du haut ; six entrées, dont Planning et Carte réseau ajoutées par lui ; une septième, « Analyse », ajoutée par lui le 12/12 (D-083) | Alexis |
 | T-7 | « Dégradation · 2 de plus qu'hier » : étiquette de sens, puis écart en mots. Remplacé sur la page par un glyphe nu et l'écart (D-064, D-069, § 8) | Alexis, sur recommandation |
 | T-8 | « Prévenir le client », puis mail ou téléphone | Alexis, contre mes trois options |
 | T-9 | Quatre compteurs, sans le retard cumulé. Depuis D-066, le retard cumulé remplace la ponctualité au départ (§ 8) | Alexis, sur recommandation, puis D-066 |

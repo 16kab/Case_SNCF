@@ -155,7 +155,7 @@ Material Icons, style plein, police locale (`polices/material-icons/`, Apache 2.
 
 ### Autres composants disponibles, non relus
 
-74 composants dans WCS 7.8.0, dont `tabs`, `select`, `checkbox`, `switch`, `modal`, `tooltip`, `progress-bar`, `skeleton`, `grid-pagination`, `message`, `alert-drawer`, `footer`. Leur code n'a pas été lu (l'en-tête, `header`, l'a été : voir plus haut). Avant d'en reproduire un, lire son `.scss` dans le dépôt.
+74 composants dans WCS 7.8.0, dont `tabs`, `select`, `checkbox`, `switch`, `modal`, `tooltip`, `progress-bar`, `skeleton`, `grid-pagination`, `message`, `alert-drawer`. Leur code n'a pas été lu. Huit l'ont été, décrits plus haut : bouton, champ, tableau, alerte, badge, carte, en-tête (`header`) et pied de page (`footer`). Avant d'en reproduire un, lire son `.scss` dans le dépôt.
 
 ---
 

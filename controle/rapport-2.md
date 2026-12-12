@@ -1,6 +1,9 @@
 # Contrôle de la page refondue — passage 2
 
-Agent 5, Contrôleur, sur Opus 5.5. Samedi 12 décembre 2026, à partir de 17 h 25 environ.
+Agent 5, Contrôleur, sur Opus 5.5. Samedi 12 décembre 2026.
+- Parties A et B : captures à 16 h 59, envoyées au Pilote à 17 h 01 (`memoire/journal.md`).
+- Partie C bis : mesures sur la page stable de 17 h 12 à 17 h 14, fichier terminé à 17 h 15. Ce sont les heures des fichiers.
+- Une première version disait « à partir de 17 h 25 environ » : heure écrite sans lire l'horloge, corrigée.
 
 Demande d'Alexis, transmise par le Pilote : « qu'il fasse La checklist d'unslop et l'audit d'impeccable ». Lecture seule.
 
@@ -136,7 +139,7 @@ Il n'y a ni P0 ni nouveau P1. Les P1 déjà connus restent M1 (en correction) et
 6. m1 (texte du train qui ne descend plus) et m4 (« SNCF Groupe »).
 7. Trois trains arrêtés dans le premier écran de la tablette. **Aucune heure du scénario ne les montre** : `data.js:97-105` ne superpose jamais plus de deux arrêts (09 h 12 à 12 h 30 avec 11 h 20 à 13 h 10, puis 20 h 00 à 22 h 20 avec 21 h 30 à 22 h 30). Pour le vérifier, il faut ajouter un arrêt dans la copie de la page chargée en mémoire, sans toucher aux fichiers, et le dire comme tel. Sinon, le point reste « non vérifié ».
 
-## C bis. Mesures sur la page stable (signal du Pilote, vers 17 h 50)
+## C bis. Mesures sur la page stable (captures de 17 h 12 à 17 h 14)
 
 Pièces :
 - [`captures-3/1148/`](captures-3/1148/) et [`captures-3/1232/`](captures-3/1232/) : trois formats, tablette en tactile émulé, `mesures.json` ;

@@ -59,17 +59,23 @@ Chaque ligne renvoie au registre (`decisions.md`).
 
 ## Le fond du case : ce qui a été décidé
 
-Mis à jour le 12/12 à 16 h 45. Le détail et les mots d'Alexis sont dans `decisions.md`.
+Mis à jour le 12/12 à 17 h 50, à la passe finale. Le détail et les mots d'Alexis sont dans `decisions.md`.
 
 | Sujet | Décision | Réf. |
 |---|---|---|
 | Sources de marque SNCF | Design system WCS, déclinaison « SNCF Groupe », bleu `#003865` ; valeurs du site de Rail Logistics Europe documentées, non retenues | D-053, D-060 |
-| Là où la marque ne dit rien | Statuts par un mot et une icône, vert et ambre jamais en texte, 7:1 et 18 px sur tablette, cibles de 80 px pour prévenir le client, deux densités | D-058 |
+| Là où la marque ne dit rien | Statuts par un mot et une icône, vert et ambre jamais en texte ; sur tablette, 7:1 pour le train, l'échéance et le bouton, 80 px pour prévenir le client, 16 px entre deux cibles voisines, lignes comprises ; deux densités | D-058, D-073, D-074 |
 | Classement de l'audit | Douze problèmes ; la tablette en 1 ; rangs 9 et 10 échangés | D-034, D-036, D-057 |
 | Device de référence | Tablette 11 pouces en paysage ; page livrée aux trois formats | D-049 |
 | Supprimé, ajouté, conservé | Bilan dans `design/conception.md` ; compteurs et bandeau repris après ouverture de la page par Alexis | D-044, D-049, D-064, D-066 |
-| Délai client | Le client est celui de la marchandise ; « Prévenir le client » ouvre téléphone ou mail ; prévenu après confirmation | D-047, D-052 |
+| Compteurs | Trains arrêtés, trains en retard, retard cumulé, trains en circulation ; écart avec hier par une coche ou un point d'exclamation ; légende retirée de l'écran | D-066, D-069, D-070 |
+| Délai client | Le client est celui de la marchandise ; « Prévenir le client » ouvre téléphone ou mail ; prévenu après confirmation. Délai dépassé : le bouton reste bleu, une mention rouge dessous | D-047, D-052, D-070, D-074 |
+| Autres trains | Un bouton pour contacter le client d'un train en retard ou annulé, puis « Client contacté à … » | D-071, D-074 |
+| Incidents | L'accueil les lit et ne permet pas d'en saisir ; hypothèse écrite : ils sont saisis ailleurs | D-077 |
+| Menu | Sept entrées, dont « Analyse » pour le chef de salle, un utilisateur qu'Alexis ajoute au brief | D-044, D-083 |
+| Contrôle | Deux rapports d'une session qui n'avait rien lu de la conception ; corrections retenues appliquées | D-063, D-073, D-074 |
+| Mise en ligne | `casesncf.vercel.app`, déployé par la CLI depuis le poste ; les polices ne sont pas dans le dépôt | D-035, D-081 |
 | Modifications de données | Scénario d'une cinquantaine de trains sur 24 heures, veille inventée, clients fictifs ; signalées en tête de `refonte/data.js` et dans l'audit | D-047, D-049 |
 | Technique | HTML, CSS et JavaScript sans bibliothèque ; heure réelle, forçable par l'adresse | D-044, D-049 |
 
-Reste ouvert à cette heure : le contrôle de la page par un regard neuf, la mise en ligne, la restitution.
+Reste à faire : la restitution, qu'Alexis prépare avant l'entretien. Non vérifié par personne : une vraie tablette, le soleil, les gants, un lecteur d'écran.

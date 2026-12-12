@@ -6,7 +6,7 @@ Agent 3 (Auditeur) · 12/12/2026 · **classement validé par Alexis le 12/12/202
 
 > « L'interface actuelle n'est pas adaptée pour une cible qui utilise rapidement cet outil interne : il y a un manque de hiérarchisation du contenu, tout se ressemble. En plus, il y a très peu d'informations à l'écran pour un outil technique et utilitaire, alors que ce devrait être sa fonction première. »
 
-Alexis, 12/12/2026, dans ses mots : première phrase transmise par le Pilote à 17 h 00, seconde ajoutée à 17 h 39 et mise en forme par le Pilote à partir de sa demande. Renvoi de l'auditeur : la hiérarchie est aux problèmes 5 et 8 ; le peu d'informations à l'écran, aux problèmes 2 (aucun train ni incident au premier écran) et 3 (rien sur le client ni sur l'arrêt).
+Alexis, 12/12/2026, dans ses mots : première phrase transmise par le Pilote à 17 h 04, seconde ajoutée à 17 h 39 et mise en forme par le Pilote à partir de sa demande. Renvoi de l'auditeur : la hiérarchie est aux problèmes 5 et 8 ; le peu d'informations à l'écran, aux problèmes 2 (aucun train ni incident au premier écran) et 3 (rien sur le client ni sur l'arrêt).
 
 Les rubriques « Ce qui se passe » et « Piste » ont été réécrites le 12/12 à 17 h 08, à la demande d'Alexis, pour être lues sans connaître le code (« faut parler dans un langage qui peut etre comprehensible »). Aucun fait, aucune gravité, aucun rang n'a changé ; les preuves gardent leurs renvois au code.
 
@@ -73,7 +73,7 @@ Limites, à connaître avant de lire les preuves :
 ### 4. Impossible de savoir si c'est pire qu'hier : les variations sont toutes vertes, sans référence — majeur
 
 - **Ce qui se passe.** Chaque indicateur affiche une variation avec une flèche vers le haut, en vert, que le chiffre s'améliore ou se dégrade. « Retard cumulé +12 % » est donc présenté comme une bonne nouvelle, et « Incidents ouverts » affiche « ↑ -3 ». Aucune variation ne dit à quoi elle se compare. Les données ne contiennent aucune valeur de la veille. Un tiers de la largeur est donné à un camembert de sept parts sans valeurs.
-- **Le graphique « Activité » est illisible : on ne sait pas de quoi il s'agit.** Constat détaillé à la demande d'Alexis, le 12/12 à 17 h 00 (« le graph était illisible, on sait pas de quoi cva s'agit, ca manque d'info »). Il occupe les deux tiers de la largeur, au-dessus du tableau des trains, et ne dit pas ce qu'il montre :
+- **Le graphique « Activité » est illisible : on ne sait pas de quoi il s'agit.** Constat détaillé à la demande d'Alexis, le 12/12 à 17 h 04 (« le graph était illisible, on sait pas de quoi cva s'agit, ca manque d'info »). Il occupe les deux tiers de la largeur, au-dessus du tableau des trains, et ne dit pas ce qu'il montre :
   - **Titre** : « Activité », suivi d'un émoji. Activité de quoi, le titre ne le dit pas.
   - **Deux courbes sans nom.** Aucune légende, et aucune des deux courbes n'a de nom, même dans les fichiers du prototype, où elles s'appellent `data` et `data2`.
   - **Aucune unité.** L'échelle verticale n'affiche que des nombres, de 0 à 50 : trains, minutes ou incidents, rien ne le dit. La première courbe finit à 47, la valeur de l'indicateur « Trains en circulation » ; rien n'indique que c'est la même mesure. La seconde finit à 21, qui ne correspond à aucun indicateur de la page.

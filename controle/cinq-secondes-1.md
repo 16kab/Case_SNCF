@@ -1,6 +1,6 @@
 # Test des cinq secondes — passage 1
 
-Samedi 12 décembre 2026, vers 16 h 55. Écrit avant toute lecture de `design/`, de `refonte/` (code), du registre ou des rapports.
+Samedi 12 décembre 2026. Captures de 16 h 49, fichier écrit à 16 h 50 (heures des fichiers ; une première version disait « vers 16 h 55 », écrit sans lire l'horloge). Écrit avant toute lecture de `design/`, de `refonte/` (code), du registre ou des rapports.
 
 Captures : headless Chromium 1248 (cache Playwright), facteur d'échelle 1, page `refonte/index.html?heure=11:48`.
 

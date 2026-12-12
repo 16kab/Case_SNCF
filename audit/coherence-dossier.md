@@ -2,6 +2,8 @@
 
 Agent 3 (Auditeur) · 12/12/2026, de 16 h 33 à 16 h 48 · demandée par Alexis à 16 h 27 (D-065) · lecture seule hors de `audit/` et de `PRODUCT.md`
 
+État au 12/12 à 16 h 48. Les écarts ont été corrigés depuis par chaque propriétaire ; ce qui a bougé ensuite (D-066 à D-084) est dans `audit/coherence-finale.md`.
+
 Ce relevé liste les endroits où deux fichiers disent au présent des choses incompatibles. Il ne corrige rien hors de mes fichiers : chaque ligne nomme le propriétaire du fichier à reprendre.
 
 **En bref.** 80 écarts : 18 graves, 37 moyens, 25 légers. L'état final du projet est cohérent là où il compte : le registre, `brand/sncf/tokens.css`, `refonte/` et les pages de rendus disent la même chose sur la marque, le bandeau, les compteurs, le classement de l'audit et le parcours « prévenir le client ». Les écarts viennent presque tous de textes écrits tôt et jamais repris après une décision : `memoire/ETAT.md`, `brand/sncf/sources.md`, le haut de `design/conception.md`, les fiches d'agents.
