@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 16:51:37",
+  "date": "12/12/2026 16:53:59",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -93,7 +93,7 @@
     {
       "essai": "« Pas prévenu » sur un client prévenu par le scénario : délai dépassé affiché",
       "resultat": "réussi",
-      "constat": "errorDélai dépassé depuis 1 h 36, limite 10 h 12Prévenir le client"
+      "constat": "Prévenir le clientDélai dépassé depuis 1 h 36"
     },
     {
       "essai": "le titre compte deux clients à prévenir",
@@ -138,7 +138,7 @@
     {
       "essai": "12:32 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40346 · Rennes → Saint-Nazaire errorArrêté depuis 11 h 20 Messac-Guipry Client : Carrières du Couesnon · Granulats Signalisation HS - PN 214, à Savenay error"
+      "constat": "LO-40346 · Rennes → Saint-Nazaire errorArrêté depuis 11 h 20 Messac-Guipry Client : Carrières du Couesnon · Granulats Signalisation HS - PN 214, à Savenay Préve"
     },
     {
       "essai": "12:32 : pas de débordement horizontal",
@@ -148,7 +148,7 @@
     {
       "essai": "21:48 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40456 · Tours → Le Mans errorArrêté depuis 20 h 00 Château-du-Loir Client : Logistique Auto Maine · Automobiles Rail cassé, à Château-du-Loir errorDélai dépa"
+      "constat": "LO-40456 · Tours → Le Mans errorArrêté depuis 20 h 00 Château-du-Loir Client : Logistique Auto Maine · Automobiles Rail cassé, à Château-du-Loir Prévenir le cli"
     },
     {
       "essai": "21:48 : pas de débordement horizontal",
@@ -174,7 +174,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "16 h 51"
+      "constat": "16 h 53"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -549,6 +549,54 @@
       "constat": "2px dashed rgb(0, 45, 81)"
     },
     {
+      "essai": "délai dépassé : la mention le dit, sans « Reste »",
+      "resultat": "réussi",
+      "constat": "Délai dépassé depuis 18 min callTéléphone02 61 91 00 25 mailMailmessage déjà rédigé Retour"
+    },
+    {
+      "essai": "états : Bouton rouge du délai dépassé (ici « Téléphone ») — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 272
+        },
+        "survol": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 272
+        },
+        "appui": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 272
+        },
+        "focus": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 48,
+          "largeur": 272
+        }
+      }
+    },
+    {
+      "essai": "états : Bouton rouge du délai dépassé (ici « Téléphone ») — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
       "essai": "cibles à la souris : 48 px au moins dans les deux sens",
       "resultat": "réussi",
       "constat": []
@@ -904,6 +952,43 @@
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
           "largeur": 198
+        }
+      }
+    },
+    {
+      "element": "Bouton rouge du délai dépassé (ici « Téléphone »)",
+      "etats": {
+        "repos": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 272
+        },
+        "survol": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 272
+        },
+        "appui": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 272
+        },
+        "focus": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(200, 14, 14)",
+          "contraste": 5.96,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 48,
+          "largeur": 272
         }
       }
     }

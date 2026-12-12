@@ -171,6 +171,54 @@ Tenu (`design/conception.md` § 2 et § 8, comparés aux captures) :
 - Trois trains arrêtés dans le premier écran.
 - La comparaison ligne à ligne avec `brand/sncf/referentiel.md`.
 
+## Complément, fait pendant l'attente du signal « page stable »
+
+Deux contrôles déclarés non faits plus haut, qui ne dépendent pas des retouches. Pendant ces mesures, la page était en cours de retouche : la légende avait déjà disparu, et les boutons de contact (D-071) n'étaient pas encore là.
+
+### Comparaison avec `brand/sncf/referentiel.md` — faite
+
+- **Couleurs** : chaque contraste mesuré dans la page retombe sur une valeur du référentiel :
+
+  | Couleur | Contraste dans la page | Valeur du référentiel |
+  |---|---|---|
+  | critique `#c80e0e` sur blanc | 5,96:1 | idem |
+  | critique sur `#fcf3f3` | 5,46:1 | idem |
+  | blanc sur succès `#008566` | 4,62:1 | idem |
+  | texte primaire | 12,63:1 | idem |
+  | texte secondaire | 8,21:1 | idem |
+  | bouton principal (blanc sur `#003865`) | — | 11,98:1 |
+
+  Les deux couleurs insuffisantes, vert `#00b388` en texte et ambre `#daaa00` seul, ne sont jamais utilisées pour porter une information.
+- **Focus** : contour en tirets de 2 px, `#002d51`, décalé de 4 px. Conforme au référentiel (§ 6) et vérifié au clavier sur chaque élément atteint (voir plus bas).
+- **Police** : Avenir, graisses 400, 500, 800 et 900, toutes dans la liste fournie par WCS.
+- **Icônes** : Material Icons en local (D-051). Pour l'alerte, `error` et `warning` sont celles de `wcs-alert` ; `error_outline` (pour « Haute ») ne vient pas de `wcs-alert`, mais de la même famille Material.
+
+**m5 (nouveau, mineur — documentation, pas la page).** Le gris foncé de l'en-tête « Trains arrêtés » est déclaré comme un arbitrage de l'outil. Or il existe dans la marque.
+- *Preuve* : `extensions.css:73` dit « La marque n'a pas de rôle de surface foncée neutre : c'est un arbitrage de l'outil ». Mais `referentiel.md:72` liste `background.surface.inverse` = `#333333`, confirmé (S4), et c'est exactement la valeur utilisée (`--couleur-texte` = `neutral-800` = `#333333`).
+- *Manque* : `tokens.css` n'expose aucun rôle `--couleur-surface-inverse`.
+- *Effet* : rien à l'écran. Mais devant le jury, c'est une valeur de marque sourcée qui est présentée comme une invention, et le rôle « texte » sert de fond.
+- *Piste* : 2a ajoute le rôle dans `tokens.css`, l'agent 4 y fait pointer `--metier-entete-action-fond` et corrige le commentaire. Cela touche deux propriétaires et un fichier de marque : à décider par Alexis.
+
+### Clavier sur le premier écran — fait
+
+Outil : [`outils/clavier.mjs`](outils/clavier.mjs), à l'écran 24″. Résultats : [`captures-1/clavier.json`](captures-1/clavier.json).
+
+- **Ordre de tabulation**, qui suit l'ordre du code :
+  1. Aller au contenu ;
+  2. Accueil ;
+  3. les cinq entrées du menu (`aria-disabled="true"`, annoncées comme indisponibles) ;
+  4. Prévenir le client (8ᵉ tabulation) ;
+  5. Pas prévenu ;
+  6. les cinq trains à surveiller ;
+  7. les trois lignes repliées ;
+  8. Réinitialiser la démonstration.
+
+  L'ordre est logique, et aucun piège n'a été trouvé. Les incidents ne se focalisent pas ; c'est normal, ils n'ont pas d'action.
+- **Focus visible** sur les 18 éléments atteints, avec le contour de la marque. Dans le menu et les lignes, il est décalé vers l'intérieur pour ne pas être coupé par le bloc (`styles.css:510`).
+- **Parcours au clavier** : Entrée sur « Prévenir le client » ouvre le choix du moyen et **place le focus sur « Téléphone »** (lien `tel:`). Échap ne referme pas le choix ; « Retour » le fait. Échap n'est promis nulle part : c'est un constat, pas un défaut.
+- **Noms accessibles** : les icônes portent `aria-hidden="true"` (`app.js:179`). « Prévenir le client de LO-40346 » et « Pas prévenu : le client de LO-40339 n'a pas été prévenu » ont un nom explicite (`app.js:236`, `:250`).
+- **Non fait** : l'écoute avec un vrai lecteur d'écran, et le contrôle des annonces `aria-live`.
+
 ## À trancher (par Alexis, via le Pilote)
 
 1. **M1, l'écart entre cibles.**
@@ -182,3 +230,13 @@ Tenu (`design/conception.md` § 2 et § 8, comparés aux captures) :
    - (b) Les étiquettes de statut doivent l'atteindre aussi : il faut un rouge plus foncé, qui n'est pas dans la marque, donc un arbitrage.
    - **Recommandation : (a)**. Les étiquettes dépassent déjà le minimum AA, et (b) ferait sortir de la marque.
 3. **m1, le texte du train qui descend** : correction en une ligne, à renvoyer à l'agent 4 si vous la retenez.
+4. **m5, rôle de surface foncée.**
+   - (a) 2a ajoute `--couleur-surface-inverse` dans `tokens.css`, et l'agent 4 s'y branche.
+   - (b) Corriger seulement le commentaire de `extensions.css`.
+   - **Recommandation : (a)**. C'est un argument de plus devant le jury : la couleur vient de la marque.
+
+## Ce qui n'a pas marché
+
+- **Première capture tablette avec un pointeur souris** : elle montrait la densité de bureau. Je m'en suis rendu compte à la lecture de `extensions.css` ; les mesures ont été refaites en tactile émulé.
+- **Premier essai au clavier faussé par mon outil** : l'appui sur Entrée simulé n'envoyait pas de caractère, et le bouton ne s'est pas ouvert. J'ai failli conclure que « Prévenir le client » ne s'ouvrait pas au clavier. Corrigé (`clavier.mjs`, touche Entrée avec `text: "\r"`) et refait : le bouton s'ouvre.
+- **Vingt minutes demandées, vingt-cinq environ prises** pour le premier envoi ; l'étape 5 a été déclarée non faite plutôt que survolée.

@@ -1,0 +1,59 @@
+{
+ "ordre": [
+  {
+   "n": 1,
+   "nom": "Aller au contenu",
+   "balise": "a",
+   "aria_expanded": null,
+   "aria_disabled": null,
+   "focus_visible": true,
+   "contour": "dashed 2px rgb(0, 45, 81) décalage 4px",
+   "y": 8,
+   "dans_la_fenetre": true
+  },
+  {
+   "n": 2,
+   "nom": "Accueil",
+   "balise": "a",
+   "aria_expanded": null,
+   "aria_disabled": null,
+   "focus_visible": true,
+   "contour": "dashed 2px rgb(0, 45, 81) décalage -4px",
+   "y": 0,
+   "dans_la_fenetre": true
+  }
+ ],
+ "parcours": {
+  "tabulations": 8,
+  "avant": {
+   "nom": "Prévenir le client de LO-40346",
+   "balise": "button",
+   "aria_expanded": null,
+   "aria_disabled": null,
+   "focus_visible": true,
+   "contour": "dashed 2px rgb(0, 45, 81) décalage 4px",
+   "y": 310,
+   "dans_la_fenetre": true
+  },
+  "apres_entree": {
+   "nom": "callTéléphone02 61 91 00 25",
+   "balise": "a",
+   "aria_expanded": null,
+   "aria_disabled": null,
+   "focus_visible": true,
+   "contour": "dashed 2px rgb(0, 45, 81) décalage 4px",
+   "y": 302,
+   "dans_la_fenetre": true
+  },
+  "apres_echap": {
+   "nom": "callTéléphone02 61 91 00 25",
+   "balise": "a",
+   "aria_expanded": null,
+   "aria_disabled": null,
+   "focus_visible": true,
+   "contour": "dashed 2px rgb(0, 45, 81) décalage 4px",
+   "y": 302,
+   "dans_la_fenetre": true
+  }
+ }
+}
