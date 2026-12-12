@@ -415,6 +415,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
+- Pilote → agent 6, 12/12, après 17 h 55, Alexis : « pour le favicon du casesncf, utilise le favicon de artefact stp, et indique "Refonte du Tableau de marche en xxhxx" et pariel pour Audit du prototype Tableau de marche en xxhxx ». Titres de l'accueil et de l'audit : « en 3 h 21 » sur une ligne à part (valeur provisoire, la durée finale vient du Pilote) ; aussi dans `<title>`. À l'impression, la durée suit le titre sur sa ligne : PDF à 2 pages, page 1 inchangée. Favicon : en attente des fichiers de 2b.
+
 - Pilote → agent 6, 12/12, 17 h 55, Alexis : « on termine, corrige la frise pour juste dire que la fin est la a 17h55 sans mentionnée 17h42 ». Frise : ligne de 17 h 42 retirée ; 17 h 47 sans mention du chrono ; dernière ligne « 17 h 55 · Fin de l'exercice, 3 h 21 depuis 14 h 34 ». Carte 12 inchangée. Liens et débordements revérifiés.
 
 - Pilote → agent 6, 12/12, vers 17 h 50, passe finale (Contrôleur `controle/rapport-3.md`, Auditeur `audit/coherence-finale.md`) :

@@ -175,6 +175,13 @@ a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underlin
 @media (min-width: 1024px) {
   .titre-page { font-size: var(--taille-titre-1); line-height: var(--interligne-titre-1); }
 }
+/* Durée de l'exercice sous le titre (Alexis, 12/12) : ligne à part, plus petite, en texte secondaire */
+.titre-duree {
+  display: block;
+  font-size: var(--taille-citation);
+  line-height: var(--interligne-titre-3);
+  color: var(--couleur-texte-secondaire);
+}
 
 .titre-section {
   font-size: var(--taille-citation);
@@ -278,6 +285,7 @@ a { color: inherit; text-decoration-thickness: var(--rendu-trait); text-underlin
   .lecture { max-width: none; }
   .section + .section { margin-top: 0; break-before: page; }
   .titre-page { font-size: var(--taille-action); line-height: var(--interligne-action); }
+  .titre-duree { display: inline; font-size: inherit; line-height: inherit; } /* à l'impression, sur la ligne du titre : aucune hauteur ajoutée */
   .titre-section { font-size: var(--taille-carte); line-height: var(--interligne-action); margin-bottom: var(--espace-3); }
   .chapeau { margin-top: var(--espace-2); }
   .etiquette { min-height: 0; padding-block: 0; }

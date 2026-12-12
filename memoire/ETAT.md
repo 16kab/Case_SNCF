@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 18 h 01, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 18 h 05, heure lue à l'horloge (Pilote). En attente d'Alexis : autorisation de lire le fichier d'icône sur images.prismic.io (2b), durée à afficher dans les titres, pages qui portent l'icône.
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
