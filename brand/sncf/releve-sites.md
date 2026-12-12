@@ -213,3 +213,43 @@ Question posée après qu'Alexis a vu du vert en couleur principale sur groupe-s
 | Le paquet npm `wcs-core` 7.8.1 (22/09/2026) et le site wcs.dev.sncf servent exactement les valeurs lues dans le dépôt. | section « Double vérification » ci-dessus |
 
 **Ce que cela ne dit pas.** WCS est le design system des produits numériques SNCF ; il ne dit pas ce que le site institutionnel groupe-sncf.com affiche. Le vert vu par Alexis n'est pas une valeur de WCS « groupe ». Ce peut être la couleur du site, d'une rubrique ou d'une autre identité : c'est **non établi** tant que la page n'a pas été lue.
+
+---
+
+## Synthèse des constantes (agent 2a, 12/12/2026, vers 15 h 50)
+
+Sources : ce fichier, et `releve-sites-elargi.md` pour les filiales. **Tout ce qui suit est de l'observation** : rien n'entre dans le référentiel sans validation d'Alexis, une valeur à la fois.
+
+**Sites lus : 8**
+- RLE ;
+- SNCF Open Data ;
+- OUIGO, TGV Lyria (voyageurs) ;
+- AREP ;
+- Captrain, Forwardis, Naviland Cargo (fret, dans RLE).
+
+**Sites refusés ou injoignables : 18**, dont **tous les sites principaux à la marque SNCF** : Groupe, Voyageurs, Connect, Réseau, Gares & Connexions, Transilien, TER (sncf.com y redirige), Hexafret. Aucune protection n'a été contournée.
+
+WCS (dépôt, paquet npm 7.8.1, wcs.dev.sncf) est compté à part : il publie un système, il ne montre pas un site.
+
+| Constante | Ce qui est observé | Sites lus qui le montrent (sur 8) |
+|---|---|---|
+| Police Avenir | RLE (titres, textes), Open Data (`'Avenir', Helvetica, Arial`) | **2** ; les 6 autres ont chacun la leur : Inter, Lato, Open Sans, Roboto, Montserrat… |
+| Couleur principale | **change selon l'entité**. Fret (RLE et ses sociétés) : **vert** dans les 4 sites lus, `#00894f` (RLE, Naviland), `#005b35` (RLE), `#007C42` (Captrain), `#007a47` (Forwardis). Voyageurs : rouge ou rose, différent sur chaque site (`#b50254` OUIGO, `#eb0a28` Lyria). AREP : `#D71B1B`. Open Data : bleu `#0088CE`. | vert : 4 sur 4 sites fret ; aucune valeur commune à tous |
+| Bleu WCS groupe `#003865` | absent partout | **0** |
+| Statuts WCS (`#c80e0e`, `#daaa00`, `#00b388`) | absents partout. RLE utilise les statuts par défaut de Bootstrap. | **0** |
+| Texte `#333333` | Open Data, comme couleur de texte ; usage marginal chez AREP et Lyria | 1 net, 2 marginaux |
+| Texte `#4d4f53` | Naviland (`--text-color` sur `body`) | 1 |
+| Bleu marine de texte | Captrain `#00215F`, Forwardis `#00205B` | 2 (fret) |
+| Rayon 10 px | dominant sur RLE (`.625rem`) ; marginal chez Captrain et Forwardis ; Open Data 7 px | 1 net |
+| Logo | logo SNCF Voyageurs en pied de page chez OUIGO et Lyria ; RLE et ses sociétés ont leurs propres logos | 2 |
+
+**Ce qui est établi.**
+1. Il n'existe **pas de constante visuelle commune** aux sites SNCF lus, hormis l'usage ponctuel d'Avenir et de gris neutres. Chaque entité a sa couleur principale. C'est ce que dit la page « Identités de marque » du groupe : une identité par société.
+2. **Le fret (RLE et ses sociétés) est vert** sur les 4 sites lus. Les nuances diffèrent d'un site à l'autre ; aucune n'est dans WCS.
+3. **WCS « groupe » (bleu) n'est servi sur aucun site lu.** Il est publié et maintenu par SNCF pour ses produits numériques, mais aucun site à la marque SNCF n'a pu être lu pour le confirmer en usage.
+4. Le vert vu par Alexis sur groupe-sncf.com : **non établi**. La page n'a pas pu être lue, et ce vert n'est pas dans WCS.
+
+**Niveau de preuve, pour une page d'outil interne de fret.**
+- **WCS**, en particulier sa structure (gris, statuts, typographie, rayons, composants) : source **officielle**, publiée et versionnée par SNCF pour ses produits numériques, y compris les outils internes. Preuve forte de ce que SNCF prescrit ; preuve nulle de ce que ses sites affichent.
+- **Couleur principale verte du fret** : **observation seule**, sur 4 sites de sociétés de RLE, sans valeur commune et sans design system. Elle n'entre qu'avec la validation d'Alexis, valeur par valeur.
+- **Le vert du site du groupe** : à établir. La seule voie qui reste est la copie de la page enregistrée par Alexis.

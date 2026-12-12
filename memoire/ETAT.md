@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 35, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 39, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -9,7 +9,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 **Phase : exercice en cours, fin de l'étape 1 (marques) et début de l'étape 2 (conception).** Chrono lancé à 14 h 34 le 12/12 (`temps.md`). Audit validé à 15 h 10.
 
 En cours :
-- 2a a corrigé la page d'essai (trois ajouts de son cru retirés) et relève les constantes des sites SNCF qui répondent. Le bleu de « SNCF Groupe » est contredit par le site du groupe, vu en vert par Alexis.
+- 2a a fini le relevé des constantes (15 h 39) et attend Alexis sur la couleur principale, les icônes et la validation du référentiel (O-20).
 - 2b est à son point d'arrêt 3 bis depuis 15 h 27 (Salted, construction du site, design system mis à jour) et attend Alexis (O-27).
 - 3 a terminé : audit validé par Alexis (D-036).
 - 4 a remis la version 2 de la structure à 15 h 33 et attend Alexis : sept nouveaux points et neuf anciens (O-26).
@@ -24,7 +24,7 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | **Référentiel SNCF remis en question** : Alexis voit du vert en couleur principale sur le site du groupe, WCS « SNCF Groupe » donne du bleu (D-032). 2a relève les constantes des sites qui répondent à une requête simple. Les sites protégés ne se lisent que depuis le navigateur d'Alexis (pages enregistrées dans `C:\Users\LAURENT\Downloads\sncf-sites\`). Icônes : comparatif prêt, pas tranché. | Attendre le tableau des constantes de 2a, puis retrancher la déclinaison. Ne pas valider le bleu en l'état. |
+| O-20 | **2a attend.** Couleur principale : (a) bleu WCS « groupe » `#003865`, officiel, vu sur aucun site ; (b) un vert du fret, observé seulement, quatre nuances ; (c) attendre la page du groupe enregistrée par Alexis dans `C:\Users\LAURENT\Downloads\sncf-sites\`. Structure : WCS dans tous les cas. Puis validation du référentiel et icônes (comparatif prêt). | (a) pour un outil de régulation : WCS est le système que SNCF publie pour ses applications, et un accent vert se confondrait avec le statut « succès ». (c) reste possible en deux minutes s'il veut connaître le vert du groupe. Icônes : Material Icons. |
 | O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. | — |
@@ -40,7 +40,7 @@ En cours :
 | Agent | Modèle · effort | Fiche | Statut |
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
-| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | Corrige la page d'essai, puis relevé élargi des sites et des constantes (depuis 15 h 33) |
+| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Relevé des constantes remis à 15 h 39, attend Alexis** (couleur principale, icônes, référentiel) |
 | 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | **Point d'arrêt 3 bis atteint à 15 h 27, attend Alexis** |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | Terminé : audit validé à 15 h 10 (D-036) |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | **Version 2 remise à 15 h 33, attend Alexis** ; attend aussi le design system SNCF |
