@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 15 h 44, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 15 h 45, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -32,7 +32,7 @@ En cours :
 | O-23 | **À venir chez l'agent 4** : données à ajouter (client, heure d'arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Proposés par l'agent 4 en phase A |
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
-| O-26 | Structure validée (D-049). Reste un détail de T-8 : à quel moment le client est considéré comme prévenu (deux options attendues de l'agent 4). | À voir à la remise |
+| O-26 | Structure validée (D-049). **T-8a à trancher** : le client est considéré comme prévenu (A) dès le choix « Téléphone » ou « Mail », deux appuis, ou (B) après confirmation (« Client prévenu » ou « Pas joint, réessayer »), trois appuis. Capture : `design/captures/fil-de-fer-etats-tablette-11p-paysage-1194x834-page-entiere.png`. | (B) : un décompte arrêté à tort est l'oubli que le verbatim 4 veut éviter |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 

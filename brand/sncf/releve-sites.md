@@ -253,3 +253,62 @@ WCS (dépôt, paquet npm 7.8.1, wcs.dev.sncf) est compté à part : il publie un
 - **WCS**, en particulier sa structure (gris, statuts, typographie, rayons, composants) : source **officielle**, publiée et versionnée par SNCF pour ses produits numériques, y compris les outils internes. Preuve forte de ce que SNCF prescrit ; preuve nulle de ce que ses sites affichent.
 - **Couleur principale verte du fret** : **observation seule**, sur 4 sites de sociétés de RLE, sans valeur commune et sans design system. Elle n'entre qu'avec la validation d'Alexis, valeur par valeur.
 - **Le vert du site du groupe** : à établir. La seule voie qui reste est la copie de la page enregistrée par Alexis.
+
+---
+
+## Relevé complet de rle-group.com/fr (agent 2a, 12/12/2026, vers 16 h)
+
+Demande d'Alexis, transmise par le Pilote : « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr ».
+
+**Source.** Une seule feuille CSS agrégée (207 Ko, thème Drupal « prothis » sur une base Bootstrap 5), la page d'accueil et le sprite des logos (`/sites/all/assets/prothis/images/css_sprites.6544b5be.png`). Les pages intérieures n'ont pas été relues : elles chargent la même feuille agrégée. Le décompte porte sur les déclarations CSS, pas sur les styles calculés. **Niveau 3 : observation.**
+
+### Couleurs et rôle réel
+
+| Valeur | Rôle sur le site (sélecteurs) | Déclarations |
+|---|---|---|
+| `#00894f` vert | fond de `.btn-primary` (texte blanc) ; fonds pleins `.home-text-background`, `.bloc-quotes__wrapper`, `.home-join-us__text` ; une carte sur deux (`.home-cards__card:nth-child(odd)`) ; champs de formulaire : bordure 1 px, **focus 2 px** ; flèches de pagination, fil d'Ariane | 30 |
+| `#005b35` vert foncé | **survol et appui** de `.btn-primary` et `.btn-secondary` ; fond de `.footer` (texte blanc) ; couleur des titres `.banner__title`, `.actus__title`, `.presse__title`, `.press__item-title` ; menu actif de l'en-tête | 44 |
+| `#09492e` vert très foncé | chiffres clés (`.home-key-figures__number`, `__text`) | 5 |
+| `#e0f1ed` vert très clair | fond de `.banner` (en-tête de page), `.home-cards`, `.bloc-cards` | 3 |
+| `#ccf7d0` vert clair | en-têtes `.actus__header`, `.presse__header`, score éco-index | 5 |
+| `#97d0c3` vert d'eau | `.bloc-key-figures`, `.bloc-picto`, `.bloc-color-text--light_green` | 4 |
+| `#f4f7f3` | fond `.alternative-header`, page d'erreur | 3 |
+| `#04f891` vert vif | survol des pastilles fléchées des cartes | 2 |
+| `#00a0e6` bleu | une carte sur deux (`:nth-child(2n)`), `.bloc-color-text--blue` ; bleu du logo | 4 |
+| `#000000` noir | texte et bordure de `.btn-secondary`, liens du texte (`.wysiwyg a`), liens de l'en-tête | 43 |
+| `#ffffff` | fonds, texte du pied de page et du bouton principal | 97 |
+| `#212529`, `#dc3545`, `#ffc107`, `#198754`, `#0dcaf0`, `#0d6efd` | **valeurs d'usine de Bootstrap 5** (`--bs-body-color`, `--bs-danger`, `--bs-warning`, `--bs-success`, `--bs-info`, `--bs-primary`), non personnalisées | — |
+| `red` | astérisques et erreurs du formulaire | 4 |
+
+### Typographie
+
+- **Avenir**, servie par le site en trois graisses : 400 (Roman), 800 (Heavy), 900 (Black), en `woff2` (`/sites/all/assets/prothis/fonts/`).
+- Elle est appliquée à `a, h1…h6, li, p`, **sans police de repli**. Le `body` reste sur la pile système de Bootstrap.
+- Titres : graisse 500 déclarée (non servie, donc synthétisée par le navigateur) ; 800 sur `.banner__title` et les boutons.
+- Tailles des titres sur grand écran, puis sous 1 200 px : h1 60 / 45 px, h2 35 / 40 px, h3 28 / 32 px, h4 22 / 30 px, h5 18 / 28 px. Corps : 16 px, interlignage 1,5 (Bootstrap).
+
+### Rayons
+
+`.625rem` (10 px) sur 15 déclarations : boutons, menus déroulants. `1.25rem` (20 px) sur 12 : images, blocs, citations. `.75rem` (12 px) : vidéos. `0` sur les boutons natifs. **Le rayon des boutons, 10 px, est celui de WCS.**
+
+### Boutons
+
+| Bouton | Repos | Survol / appui |
+|---|---|---|
+| `.btn-primary` | fond `#00894f`, texte blanc, 18 px, graisse 800, marges 15 px 60 px 15 px 30 px, rayon 10 px, flèche d'icône à droite | fond `#005b35`, la flèche tourne de -90° |
+| `.btn-secondary` | transparent, bordure 1 px `#000`, texte `#000` | fond `#005b35`, bordure `#005b35`, texte blanc |
+| `.btn-ternary`, `.btn-footer` (sur fond foncé) | bordure 1 px blanche, texte blanc | fond blanc, texte `#005b35` |
+
+Pas de style de focus propre aux boutons (Bootstrap par défaut). Focus des champs : bordure 2 px `#00894f`.
+
+### Logos
+
+- **En-tête** : logo Rail Logistics Europe en couleurs (vert et bleu), `.bg-logo_header`.
+- **Pied de page**, sur `#005b35` : logo RLE en blanc (`.bg-logo_rle`) **et** logo SNCF Groupe en blanc (`.bg-logo_sncf_groupe`), qui renvoie vers https://www.groupe-sncf.com/.
+- Le site affiche donc **les deux** logos.
+
+### Ce que RLE ne fournit pas, ou seulement par défaut
+
+- **Statuts** (danger, avertissement, succès, info) : valeurs d'usine de Bootstrap.
+- **Gris de texte** : `#212529` de Bootstrap, plus `#000` dans les règles du site.
+- Pas d'échelle d'espacements propre, pas de composants d'outil (tableau, alerte, badge), pas de taille de bouton compacte.

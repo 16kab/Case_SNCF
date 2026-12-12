@@ -1,0 +1,101 @@
+/*
+ * Page Audit & recos : liste des problèmes classés.
+ * Agent 6, 12/12/2026. Rôles de tokens.css et extensions --rendu- de rendus.css uniquement.
+ *
+ * R-1 Pas de tableau : une liste numérotée, numéro en marge (le site n'a aucun tableau).
+ * Problèmes 1 à 6 développés, 7 à 12 sur une ligne (consigne de coupe de audit/audit.md).
+ */
+
+.legende-gravite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2) var(--espace-3);
+  margin-top: var(--espace-5);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+.problemes { list-style: none; padding: 0; }
+
+.probleme {
+  display: grid;
+  grid-template-columns: var(--rendu-marge-numero) minmax(0, var(--largeur-lecture));
+  column-gap: var(--espace-5);
+  padding-block: var(--espace-5);
+  border-top: var(--rendu-trait) solid var(--couleur-bordure);
+}
+.probleme:last-child { border-bottom: var(--rendu-trait) solid var(--couleur-bordure); }
+
+.probleme-numero {
+  font-size: var(--taille-titre-3);
+  line-height: var(--interligne-titre-3);
+  font-weight: var(--graisse-legere);
+}
+
+.probleme-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espace-2) var(--espace-3);
+}
+
+.probleme-titre {
+  font-size: var(--taille-action);
+  line-height: var(--interligne-action);
+  flex: 1 1 20ch;
+}
+
+.probleme-verbatim {
+  margin-top: var(--espace-2);
+  font-style: italic;
+  color: var(--couleur-texte-secondaire);
+}
+
+.probleme-constat { margin-top: var(--espace-2); }
+
+.probleme-piste { margin-top: var(--espace-2); }
+.probleme-piste strong,
+.probleme-constat strong { font-weight: var(--graisse-moyenne); }
+
+/* Problèmes 7 à 12 : une ligne chacun */
+.probleme--court { padding-block: var(--espace-3); }
+.probleme--court .probleme-numero,
+.probleme--court .probleme-titre {
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-texte);
+}
+.probleme--court .probleme-numero { font-weight: var(--graisse-normale); }
+
+.en-attente {
+  padding: var(--espace-5);
+  border: var(--rendu-trait) solid var(--couleur-bordure);
+  border-radius: var(--rayon-petit);
+  color: var(--couleur-texte-secondaire);
+}
+
+@media (max-width: 639px) {
+  .probleme { grid-template-columns: minmax(0, 1fr); }
+  .probleme-numero { font-size: var(--taille-action); line-height: var(--interligne-action); }
+}
+
+@media print {
+  .legende-gravite { margin-top: var(--espace-2); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .probleme {
+    grid-template-columns: var(--espace-5) minmax(0, 1fr);
+    column-gap: var(--espace-2);
+    padding-block: var(--espace-2);
+    break-inside: avoid;
+  }
+  .probleme-numero,
+  .probleme-titre,
+  .probleme--court .probleme-numero,
+  .probleme--court .probleme-titre {
+    font-size: var(--taille-texte-petit);
+    line-height: var(--interligne-legende);
+  }
+  .probleme-numero { font-weight: var(--graisse-moyenne); }
+  .probleme-verbatim, .probleme-constat, .probleme-piste { margin-top: 0; }
+  .probleme--court { padding-block: var(--espace-1); }
+}

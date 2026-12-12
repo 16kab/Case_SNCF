@@ -2,7 +2,7 @@
 
 Agent 4 (Concepteur-intégrateur) · 12/12/2026 · phase A, points 1 à 4 et 6 · **proposition, rien n'est validé sauf ce qui est marqué « tranché »**
 
-Version 2 : elle reprend les cinq retours d'Alexis sur la version 1 (conservée dans `design/v1/`), signalés par **[v2]**. Mise à jour de 15 h 45, signalée par **[v3]** : « Prévenir le client » par mail ou téléphone, série de la veille, « Satisfaction client ».
+Version 2 : elle reprend les cinq retours d'Alexis sur la version 1 (conservée dans `design/v1/`), signalés par **[v2]**. Mise à jour de 15 h 44, signalée par **[v3]** : « Prévenir le client » par mail ou téléphone, série de la veille, « Satisfaction client ».
 
 Ce document ne contient aucune couleur, aucune police, aucune valeur de marque : le design system SNCF n'est pas encore validé. Le point 5 de la phase A (zones grises) viendra après ; les questions à y poser sont au § 7.
 
@@ -117,7 +117,7 @@ Tailles de travail (texte de 18 px, 16 px au plus petit hors mention « à venir
 | Écran 24″ 1920 × 1080 | Toute la page (1065 px) | Rien |
 | Tablette portrait 834 × 1194 | Bandeau et menu, compteurs (463 px), trains arrêtés (1037 px) | Incidents ouverts (à partir de 1053 px, coupés), autres trains |
 
-Aucun débordement horizontal. Par rapport à la v1, le menu et les définitions des compteurs coûtent 174 px en paysage : les trains arrêtés et les incidents tiennent encore au premier écran, les autres trains n'y commencent plus qu'à peine. En portrait, les incidents ouverts ne tiennent plus entièrement. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur.
+Aucun débordement horizontal. Par rapport à la v1, le menu, les définitions des compteurs et le texte plus long de l'état « prévenu » coûtent 174 px en paysage : les trains arrêtés et les incidents tiennent encore au premier écran, les autres trains n'y commencent plus qu'à peine. En portrait, les incidents ouverts ne tiennent plus entièrement. Limites : mesuré avec deux trains arrêtés et quatre incidents ; sans barre de navigateur.
 
 ## 3. « Prévenir le client » — T-8 tranché, T-8a ouvert [v3]
 
