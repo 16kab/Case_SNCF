@@ -219,17 +219,21 @@ function lienMail(s) {
   return `mailto:${client.courriel}?subject=${encodeURIComponent(simple(objet))}&body=${encodeURIComponent(simple(corps))}`;
 }
 
-// Courriel pour un train en retard (D-071) : même principe que pour un train arrêté, autre objet.
+// Courriel pour un train en retard (D-071) ou annulé (décision d'Alexis du 12/12 : « le bouton aussi sur le
+// train annulé ») : même principe que pour un train arrêté, autre objet.
 function lienMailRetard(s) {
   const { train, client, statut, retard } = s;
-  const objet = `Train ${train.id} en retard de ${duree(retard)}`;
-  const fait = statut === 'attendu'
+  const annule = statut === 'annule';
+  const objet = annule ? `Train ${train.id} annulé` : `Train ${train.id} en retard de ${duree(retard)}`;
+  const fait = annule
+    ? `est annulé : il devait partir à ${heure(minutes(train.depPrevu))}.`
+    : statut === 'attendu'
     ? `n'est pas encore parti : il était prévu à ${heure(minutes(train.depPrevu))}.`
     : `est parti à ${heure(minutes(train.depReel))} au lieu de ${heure(minutes(train.depPrevu))}, soit ${duree(retard)} de retard.`;
   const corps = [
     'Bonjour,', '',
     `Votre train ${train.id} (${train.de} → ${train.vers}, ${train.marchandise.toLowerCase()}) ${fait}`,
-    'Nous vous tiendrons informé de son avancement.', '',
+    annule ? 'Nous vous tiendrons informé de la suite.' : 'Nous vous tiendrons informé de son avancement.', '',
     'La régulation',
   ].join('\n');
   const simple = (texte) => texte.replace(/\u00a0/g, ' ');
@@ -242,10 +246,11 @@ function gabaritAction(s) {
   const id = e(train.id);
   const bouton = (action, texte, classe, extra = '') =>
     `<button type="button" class="bouton ${classe}" data-action="${action}" data-train="${id}" data-cle="${action}-${id}"${extra}>${texte}</button>`;
-  // Délai dépassé (décision d'Alexis, D-070) : le bouton passe au rouge et une mention le dit dessous, en petit.
-  // Elle remplace « Reste … » : le temps qui reste et le dépassement ne s'affichent jamais ensemble.
+  // Délai dépassé (décisions d'Alexis du 12/12) : une mention rouge le dit sous le bouton, en petit ; le bouton
+  // reste le bouton bleu ordinaire (« remet le bouton en bleu mais laisse le texte en rouge en dessous »).
+  // La mention remplace « Reste … » : le temps qui reste et le dépassement ne s'affichent jamais ensemble.
   const depasse = info.reste <= 0;
-  const principal = depasse ? 'bouton-principal bouton-critique' : 'bouton-principal';
+  const principal = 'bouton-principal';
   const mention = (place) => `<p class="mention-depasse mention-${place}">Délai dépassé depuis ${duree(-info.reste)}</p>`;
   const echeance = depasse
     ? mention('dessus')
@@ -320,8 +325,9 @@ function gabaritTrain(s) {
     : statut === 'attendu' ? `prévu à ${heure(minutes(train.depPrevu))}, pas encore parti`
     : retard > 0 ? `parti à ${heure(minutes(train.depReel))} au lieu de ${heure(minutes(train.depPrevu))}`
     : `parti à ${heure(minutes(train.depReel))}`;
-  // Train en retard, pas encore arrivé : un bouton pour contacter le client, et la mention du contact (D-071).
-  const aContacter = s.enRetard && (statut === 'attendu' || statut === 'en-circulation');
+  // Train en retard et pas encore arrivé (D-071), ou train annulé (décision d'Alexis du 12/12) :
+  // un bouton pour contacter le client, et la mention du contact.
+  const aContacter = statut === 'annule' || (s.enRetard && (statut === 'attendu' || statut === 'en-circulation'));
   const contact = aContacter ? vue.declarations[cleContact(train.id)] : null;
   const contactOuvert = aContacter && vue.contactOuvert === train.id;
   const contacte = contact?.etat === 'prevenu'

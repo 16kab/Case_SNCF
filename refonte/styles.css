@@ -441,13 +441,6 @@ button { font: inherit; color: inherit; }
 }
 .bouton-principal:active { background: var(--couleur-bouton-principal-fond-appui); }
 
-/* Délai dépassé (décision d'Alexis, D-070) : le bouton du parcours passe au rouge. WCS n'a pas de bouton
-   critique : extension de l'outil. La marque n'a pas de rôle pour un rouge plus foncé ; le survol et
-   l'appui se marquent donc par un liseré clair à l'intérieur, le fond ne change pas. */
-.bouton-principal.bouton-critique,
-.bouton-principal.bouton-critique:active { background: var(--metier-bouton-critique-fond); color: var(--metier-bouton-critique-texte); }
-.bouton-principal.bouton-critique:active { box-shadow: inset 0 0 0 var(--bordure-epaisse) var(--metier-bouton-critique-texte); }
-
 .bouton-secondaire {
   background: transparent;
   color: var(--couleur-bouton-secondaire-texte);
@@ -473,7 +466,6 @@ button { font: inherit; color: inherit; }
 /* Le survol ne vaut que pour un pointeur qui survole : pas d'état collé après un appui au doigt. */
 @media (hover: hover) {
   .bouton-principal:hover:not(:active) { background: var(--couleur-bouton-principal-fond-survol); }
-  .bouton-principal.bouton-critique:hover:not(:active) { background: var(--metier-bouton-critique-fond); box-shadow: inset 0 0 0 var(--bordure-moyenne) var(--metier-bouton-critique-texte); }
   .bouton-secondaire:hover:not(:active) {
     background: var(--couleur-bouton-secondaire-fond-survol);
     color: var(--couleur-bouton-secondaire-texte-survol);
@@ -651,8 +643,10 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: var(--espace-s) var(--espace-xl);
   padding: var(--espace-m) var(--espace-xl);
-  background: var(--couleur-pied-fond);
-  color: var(--couleur-pied-texte);
+  /* Pied clair, choisi pour l'outil (décision d'Alexis du 12/12) : il ne se réclame pas de wcs-footer,
+     qui est gris foncé à texte blanc. Rôles ordinaires de surface et de texte. */
+  background: var(--couleur-surface-secondaire);
+  color: var(--couleur-texte-secondaire);
   font-size: var(--metier-texte-secondaire);
 }
 

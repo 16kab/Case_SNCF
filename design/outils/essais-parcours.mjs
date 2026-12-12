@@ -168,7 +168,20 @@ try {
   // ------------------------------------------------------------------ 4 bis. Train en retard : contacter le client (D-071)
   const ligne = (train) => js(`document.querySelector('${cle(`contacter-${train}`)}')?.closest('li').textContent.replace(/\\s+/g, ' ').trim() ?? null`);
   verifier('train en retard : bouton de contact avec un nom accessible', (await js(`document.querySelector('${cle('contacter-LO-40334')}')?.getAttribute('aria-label')`)) === 'Contacter le client de LO-40334', await ligne('LO-40334'));
-  verifier('train annulé : pas de bouton de contact', (await js(`!document.querySelector('${cle('contacter-LO-40330')}')`)) === true, null);
+  // Train annulé : le bouton aussi (décision d'Alexis du 12/12), même déroulé, objet du mail adapté.
+  verifier('train annulé : bouton de contact avec un nom accessible', (await js(`document.querySelector('${cle('contacter-LO-40330')}')?.getAttribute('aria-label')`)) === 'Contacter le client de LO-40330', await ligne('LO-40330'));
+  await cliquer(cle('contacter-LO-40330'));
+  const mailAnnule = decodeURIComponent(await js(`document.querySelector('${cle('contactMail-LO-40330')}').getAttribute('href')`));
+  verifier('train annulé : le mail dit « annulé », pas « en retard »', /subject=Train LO-40330 annulé/.test(mailAnnule) && /est annulé : il devait partir à 7 h 40/.test(mailAnnule) && !/retard/.test(mailAnnule), mailAnnule);
+  await cliquer(cle('contactMail-LO-40330'));
+  await pause(300);
+  await cliquer(cle('contactConfirmer-LO-40330'));
+  verifier('train annulé : « Client contacté » s\'écrit dans la ligne', /Client contacté à 11 h 48 par mail/.test(await ligne('LO-40330')), await ligne('LO-40330'));
+  await js(`document.querySelector('#titre-trains').scrollIntoView({ block: 'start' })`);
+  await photo('essai-10-train-annule-client-contacte');
+  await cliquer(cle('contacter-LO-40330'));
+  await cliquer(cle('contactAnnuler-LO-40330'));
+  verifier('train annulé : « Pas contacté » retire la mention', !/Client contacté/.test(await ligne('LO-40330')), await ligne('LO-40330'));
   await js(`document.querySelector('${cle('contacter-LO-40334')}').scrollIntoView({ block: 'center' })`);
   await photo('essai-8-retard-avant-contact');
   await cliquer(cle('contacter-LO-40334'));
@@ -294,11 +307,13 @@ try {
     verifier(`états : ${nom} — contour de focus visible`, !!ligne.etats.focus.contour && !ligne.etats.repos.contour, ligne.etats.focus.contour);
   };
   for (const element of elements) await mesurerEtats(element);
-  // Délai dépassé (D-070) : le bouton du parcours passe au rouge. L'arrêt est avancé ICI, dans la page
+  // Délai dépassé : mention rouge, bouton bleu ordinaire (D-070, repris par Alexis le 12/12). L'arrêt est avancé ICI, dans la page
   // ouverte par l'essai, le temps de la mesure, puis remis à son heure.
   await js(`arrets.find((a) => a.train === 'LO-40346').debut = '10:30'; afficher(); document.activeElement?.blur();`);
   verifier('délai dépassé : la mention le dit, sans « Reste »', /Délai dépassé depuis 18 min/.test(await texte('#arretes')) && !/Reste/.test(await action('LO-40346')), await action('LO-40346'));
-  await mesurerEtats(['Bouton rouge du délai dépassé (ici « Téléphone »)', cle('telephone-LO-40346'), null]);
+  const couleurs = await js(`(() => { const temoin = document.createElement('button'); temoin.className = 'bouton bouton-principal'; document.body.append(temoin); const r = { bouton: getComputedStyle(document.querySelector('${cle('telephone-LO-40346')}')).backgroundColor, bouton_ordinaire: getComputedStyle(temoin).backgroundColor, mention: getComputedStyle(document.querySelector('.mention-depasse')).color, etiquette_rouge: getComputedStyle(document.querySelector('#arretes .etiquette')).backgroundColor }; temoin.remove(); return r; })()`);
+  verifier('délai dépassé : le bouton reste le bouton bleu ordinaire, la mention est rouge', couleurs.bouton === couleurs.bouton_ordinaire && couleurs.mention === couleurs.etiquette_rouge && couleurs.mention !== couleurs.bouton, couleurs);
+  await mesurerEtats(['Bouton du délai dépassé, bleu comme les autres (ici « Téléphone »)', cle('telephone-LO-40346'), null]);
   await js(`arrets.find((a) => a.train === 'LO-40346').debut = '11:20'; afficher(); document.activeElement?.blur();`);
   // Planche des états : une ligne par élément, une colonne par état.
   const html = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><body style="margin:16px;font:14px sans-serif;background:#fff;color:#000">
@@ -336,7 +351,7 @@ try {
   })()`);
   const ouvrirTout = () => js(`for (let i = 0; i < 12; i++) { const b = document.querySelector('.repli-bouton[aria-expanded="false"]'); if (!b) break; b.click(); } document.querySelector('.bouton-icone')?.click();`);
   const colonnes = await js(`(() => { const x = (s) => [...new Set([...document.querySelectorAll('#trains ' + s)].map((el) => Math.round(el.getBoundingClientRect().right)))]; return { lignes: document.querySelectorAll('#trains > .ligne').length, sans_bouton: document.querySelectorAll('#trains > .ligne:not(:has(.bouton-icone))').length, chevrons: x('.ligne-bouton > .icone'), statuts: x('.ligne-statut') }; })()`);
-  verifier('autres trains : chevrons et étiquettes alignés, avec ou sans bouton téléphone', colonnes.sans_bouton >= 1 && colonnes.chevrons.length === 1 && colonnes.statuts.length === 1, colonnes);
+  verifier('autres trains : chaque ligne a son bouton téléphone, chevrons et étiquettes alignés', colonnes.lignes === 5 && colonnes.sans_bouton === 0 && colonnes.chevrons.length === 1 && colonnes.statuts.length === 1, colonnes);
   const hautTexte = () => js(`Math.round([...document.querySelectorAll('#arretes .arret')].find((el) => el.textContent.includes('LO-40346')).querySelector('.arret-train').getBoundingClientRect().top + scrollY)`);
   const hautAvant = await hautTexte();
   await cliquerTactile(cle('prevenir-LO-40346'));
@@ -369,6 +384,10 @@ try {
   const trois = await js('(() => { const r = document.querySelector(".bloc-arretes").getBoundingClientRect(); const lignes = [...document.querySelectorAll("#arretes .arret")].map((el) => Math.round(el.getBoundingClientRect().bottom)); return { trains: lignes.length, bas_du_bloc: Math.round(r.bottom), bas_de_chaque_train: lignes, fenetre: innerHeight }; })()');
   verifier('trois trains arrêtés, tablette en paysage : le bloc tient dans le premier écran', trois.trains === 3 && trois.bas_du_bloc <= trois.fenetre, trois);
   await photo('essai-7-trois-trains-arretes-tablette-paysage');
+  // Délai dépassé à 12 h 32, tablette en paysage, au doigt : la capture montrée à Alexis.
+  await aller(url('12:32'));
+  verifier('12 h 32 : « Délai dépassé depuis 12 min » sous le bouton', /Prévenir le client\s*Délai dépassé depuis 12 min/.test(await action('LO-40346')), await action('LO-40346'));
+  await photo('refonte-1232-delai-depasse-tablette-11p-paysage-premier-ecran');
   await tactile(false);
 
   // Rapport 2 du Contrôleur, N2 : à l'écran 24 pouces, le pied touche le bas de la fenêtre.

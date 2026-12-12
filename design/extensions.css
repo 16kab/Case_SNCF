@@ -69,13 +69,10 @@
   --metier-sens-degradation-icone: var(--couleur-critique-icone);     /* D-069 : point d'exclamation rouge, 5,96:1 */
   --metier-sens-amelioration-icone: var(--couleur-succes-icone);      /* D-069 : coche verte, 4,62:1 */
 
-  /* ----- Bouton du parcours quand le délai est dépassé. D-070, Alexis : « quand le délai est dépassé, le bouton
-     devient rouge avec une mention délai dépassé en dessous en petit ». WCS n'a pas de bouton critique :
-     extension de l'outil. Blanc sur le rouge de la marque : 5,96:1, au repos, au survol et à l'appui (le fond
-     ne change pas, un liseré blanc paraît à l'intérieur). Focus de la marque, hors du bouton, sur blanc : 14,05:1.
-     La mention dessous reprend --metier-critique-clair-texte (rouge sur blanc, 5,96:1). ----- */
-  --metier-bouton-critique-fond: var(--couleur-critique);             /* D-070 */
-  --metier-bouton-critique-texte: var(--couleur-texte-inverse);       /* D-070 */
+  /* ----- Délai dépassé. D-070 demandait un bouton rouge ; Alexis l'a repris le 12/12 : « ok remet le bouton
+     en bleu mais laisse le texte en rouge en dessous ». Il n'y a donc plus de rôle de bouton critique : le bouton
+     est le bouton principal de la marque, et la mention dessous reprend --metier-critique-clair-texte
+     (rouge sur blanc, 5,96:1). ----- */
 
   /* ----- En-tête du bloc des trains arrêtés. D-064, Alexis : « pour la rubrique trains arrêtés, je veux un
      bandeau plus foncé, pour vraiment différencier ». D-066, Alexis : « trains arrêtés tu peux le mettre
