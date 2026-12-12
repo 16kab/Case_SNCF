@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 49, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 50, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -35,7 +35,7 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 | O-25 | Tranché (D-043) : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne « Case de recrutement, document non officiel ». | — |
 | O-27 | Tranché (D-046) : design system Artefact 3000 validé, survols seulement. | — |
 | O-28 | Rendus : nouveau Process, page de lecture avec sommaire et fiches. R-19 et filtre tranchés (D-067). À suivre : bilan de l'audit à mettre à jour après D-066 (retard cumulé, ponctualité), texte alternatif de l'image « après », mention « version en cours », rapports du Contrôleur, captures des échanges, recomptage final, relecture par Alexis des textes reformulés. | — |
-| O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur (`audit/coherence-dossier.md`). Fichiers du Pilote corrigés. En cours chez 2a, 2b et l'agent 6 ; chez l'agent 4 après son second tour. Question pour Alexis : « Product Designer » (nom du case) et « UX/AI Designer » (signature), préciser ou non en tête de `CLAUDE.md`. Écart à dire à Alexis : le libellé doublé au survol, prévu par D-046, n'est pas monté dans les rendus. | Préciser dans `CLAUDE.md` : case Product Designer, poste visé UX/AI Designer |
+| O-30 | **Passe de cohérence** (D-065) : 80 écarts relevés par l'Auditeur (`audit/coherence-dossier.md`). Fichiers du Pilote corrigés. Corrigés aussi par 2a et l'agent 6 ; en cours chez 2b et l'agent 4. Question pour Alexis : « Product Designer » (nom du case) et « UX/AI Designer » (signature), préciser ou non en tête de `CLAUDE.md`. Écart à dire à Alexis : le libellé doublé au survol, prévu par D-046, n'est pas monté dans les rendus. | Préciser dans `CLAUDE.md` : case Product Designer, poste visé UX/AI Designer |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
 | O-26 | **À voir par Alexis : le second tour** (D-066, D-068, D-069), avant / après dans `design/captures/reprise-1641-avant-apres-tablette-paysage.png`. À confirmer : en-tête du bloc « Trains arrêtés » en gris foncé (arbitrage : la marque n'a pas de surface foncée neutre) ; définition du retard cumulé. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur relancé à 16 h 49. | Valider ; pas de troisième tour avant le rapport du Contrôleur |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025). Pas de confirmation explicite d'Alexis ; il a depuis validé le plan du site (D-055) et la page de lecture (D-054), qui en dépendent. La question lui sera reposée avec la demande de mise en ligne. | Oui |

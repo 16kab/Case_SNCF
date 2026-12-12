@@ -38,7 +38,7 @@ Contrastes calculés avec la formule de luminance relative de WCAG 2.
   - l'état actif (menu, langue) ;
   - une variante de carte (`saltedFont`), dont l'usage n'a pas été localisé.
 
-  Dans les rendus, Alexis a retenu le survol des boutons et la page courante du menu (D-043, D-046, D-062). Le libellé doublé, cité par D-046, n'est pas monté à ce jour : voir § 3 bis.
+  Dans les rendus, Alexis a retenu le survol des boutons et la page courante du menu (D-043, D-046, D-062). Le libellé doublé, relevé sur le site et cité par D-046, n'est pas monté dans les rendus : voir § 3 bis.
   
   Jamais pour du texte courant ni pour un titre.
 - **Graisse** : les classes de texte nommées du site sont toutes en 400 ; seule exception relevée, le bouton principal en graisse moyenne (500, prise à 600 ici : voir § 3). Le gras n'est pas un moyen de hiérarchie : la hiérarchie se fait **par la taille**.
@@ -120,11 +120,14 @@ Détail et sources dans `construction-du-site.md`. Ce qui fait qu'une page « se
 
 ### Mouvement dans les rendus (décisions d'Alexis, A3 et A4, 12/12)
 
-| Élément | Repris dans les rendus ? |
+État vérifié dans `rendus/rendus.css` le 12/12 : Salted au survol et sur la page courante, repris ; libellé doublé et contour des étiquettes, relevés sur le site, non montés dans les rendus. D-046 prévoyait le libellé doublé : le Pilote le signale à Alexis ; s'il le veut, l'agent 6 le montera.
+
+| Élément | Dans les rendus |
 |---|---|
-| Survol des boutons en Salted | **Oui** (`--duree-survol`, `--duree-bouton`, `--courbe-standard`) |
-| Libellé doublé au survol | **Oui** (`--duree-libelle`, `--courbe-franche`) |
-| Contour des étiquettes au survol | **Oui** (`--duree-survol`) |
+| Survol des boutons en Salted | **Repris** (`--duree-bouton`, `--courbe-standard`) |
+| Page courante du menu en Salted | **Repris** (D-062) |
+| Libellé doublé au survol | **Non monté** : relevé sur le site, prévu par D-046 (`--duree-libelle`, `--courbe-franche` restent disponibles) |
+| Contour des étiquettes au survol | **Non monté** : relevé sur le site |
 | Rideau d'introduction | **Non, ne pas le monter** |
 | Transitions entre pages | **Non, ne pas les monter** |
 | Défilement amorti (Lenis) | **Non, ne pas le monter** |

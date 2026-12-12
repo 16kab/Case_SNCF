@@ -84,6 +84,7 @@ Points déjà tranchés : convention (cinq premiers ajouts), mise en ligne des p
 - **Spécimen** : le logo chargé par `<img>` n'hérite pas de `currentColor`. Je l'ai corrigé avec `filter: invert(1)` en pied de page.
 - **Écart à la règle « pas de valeur en dur »** : les dimensions de composants (bouton de 260 × 52 px, étiquette de 30 px de haut, épaisseur de bordure de 1 px) et la mise en page du spécimen sont en px. Ce ne sont ni des couleurs, ni des polices, ni des rayons, ni des espacements.
 - **Écarts au site** : graisse 450 remplacée par 400 et 500 par 600 (absentes des fichiers d'essai). Au premier tour, sans Salted (D-031), le survol en Salted avait été remplacé par l'inversion des couleurs ; depuis D-043, le survol passe bien en Salted (`specimen.html`).
+- **Phrases d'état laissées périmées** (relevé de l'Auditeur, `audit/coherence-dossier.md`, D-065) : après chaque décision, j'avais ajouté la nouvelle règle sans réécrire l'ancienne. « Une seule police, Salted écartée » restait donc en tête de `tokens.css` et de `zones-grises.md`. De même, des ajouts déjà acceptés restaient « à valider », des points tranchés « à trancher », et l'heure du téléchargement était fausse (« vers 15 h 15 », en réalité entre 14 h 39 et 14 h 41). Le tableau du mouvement annonçait aussi comme repris le libellé doublé et le contour des étiquettes, qui ne sont pas montés dans les rendus. Corrigé le 12/12, à la demande du Pilote ; aucune valeur de `tokens.css` n'a changé.
 
 ## 6. Prompts clés
 
