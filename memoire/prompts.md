@@ -187,3 +187,20 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > Tu sais quoi, navigue sur tous les sites de la sncf, et vérifie les constantes
 
 *Ce que ça a changé :* le référentiel SNCF, construit sur la déclinaison « SNCF Groupe » de WCS (bleu), n'est plus tenu pour acquis. 2a élargit le relevé à tous les sites officiels qui répondent et cherche ce qui est constant d'un site à l'autre.
+
+### Prompt 18 — le client, la veille, et la bonne référence de marque
+
+> pour referent artefact 3000 : A1 : valider
+> A2 : valider
+> A3 : b
+> A4 : oui
+> A5 : ok pour la reco
+>
+> pour le concepteur : tu as bien raison, le client est le client de marchandises du train, donc c'est important.
+> Info importante du coup : la satisfaction client n'est pas nécessaire dans un train de marchandises.
+> apres avoir appuyé sur prévenir client, y'a deux choix : mail ou téléphone.
+>
+> Alors invente une seconde série pour avoirdes chiffres différent pour les stats de la veille
+> pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr
+
+*Ce que ça a changé :* décisions D-046 à D-048. La référence de marque quitte la déclinaison « groupe » de WCS, officielle mais vue sur aucun site, pour le site de l'entité fret, que 2a avait lu dès le premier relevé sans que personne n'en tire la conclusion. L'agent 6 démarre.

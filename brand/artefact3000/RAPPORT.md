@@ -36,6 +36,8 @@
 
 ## 3. À trancher
 
+**Tous les points ci-dessous ont été tranchés le 12/12 (A1 à A5, voir section 4). Il ne reste aucun point ouvert.**
+
 1. **Validation du design system et du spécimen**, après le second tour. L'agent 6 ne démarre qu'après cette validation.
 2. **Nouveaux ajouts à la convention** : `--police-accent`, `--largeur-*`, `--hauteur-entete`, `--duree-*`, `--courbe-*`. Recommandation : les accepter, sans eux l'agent 6 ne peut pas reproduire le mouvement ni les largeurs.
 3. **Animations dans le site de rendus** : rideau d'introduction, transitions entre pages en 1 s, défilement amorti. Options :
@@ -64,6 +66,11 @@ Points déjà tranchés : convention (cinq premiers ajouts), mise en ligne des p
 | 12/12 (via le Pilote) | Design system pas encore validé : réintroduire Salted, analyser la construction du site | « je t'ai finalement mis salted parce que j'ai vu que dans les boutons c'est la police en hover. […] Je veux aussi que t'analyses la construction du site, des pages, des animations, pour fournir un document à l'identique de leur DA ». Salted fournie par Alexis, origine non vérifiée ; écart de licence consigné. |
 | 12/12 (via le Pilote) | Cinq ajouts à la convention acceptés, pour les deux marques | « ok » |
 | 12/12 (via le Pilote) | Posture des rendus : option b | « go pour b mais le poste c'est UX/AI Designer » |
+| 12/12 (via le Pilote, D-046) | A1 : design system validé | « A1 : valider » |
+| 12/12 (via le Pilote) | A2 : `--police-accent`, `--largeur-<nom>`, `--hauteur-entete`, `--duree-<nom>`, `--courbe-<nom>` acceptés, reportés dans `CLAUDE.md` par le Pilote | « A2 : valider » |
+| 12/12 (via le Pilote) | A3 : survols seulement (Salted, libellé doublé) ; ni rideau, ni transitions entre pages, ni défilement amorti. Durées et courbes inutiles retirées de `tokens.css` | « A3 : b » |
+| 12/12 (via le Pilote) | A4 : préférence « réduire les animations » respectée partout (durées à 0 dans `tokens.css`) | « A4 : oui » |
+| 12/12 (via le Pilote) | A5 : les manques sont proposés par l'agent 6 à partir de l'audit, puis soumis à Alexis | « A5 : ok pour la reco » |
 | 12/12, 15 h 12 (via le Pilote) | Les décisions à trancher passent désormais par la session du Pilote | « demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation » |
 
 ## 5. Ce qui n'a pas marché

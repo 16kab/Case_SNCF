@@ -111,6 +111,7 @@ La même pour les deux marques, pour que ceux qui construisent n'aient qu'une lo
 - **Valeurs de la marque**, telles que relevées : `--ref-<famille>-<nom>`, par exemple `--ref-couleur-<nom dans la source>`, `--ref-police-<nom>`. Chaque ligne porte en commentaire sa source et sa date.
 - **Rôles**, qui pointent vers une valeur de la marque : `--couleur-fond`, `--couleur-surface`, `--couleur-texte`, `--couleur-texte-secondaire`, `--couleur-accent`, `--couleur-bordure`, `--police-texte`, `--police-titre`, `--taille-<échelon>`, `--espace-<échelon>`, `--rayon-<échelon>`, `--ombre-<échelon>`.
 - **Ajouts validés par Alexis le 12/12** (D-039), pour les deux marques : `--couleur-texte-inverse` (texte sur surface sombre), `--couleur-bordure-forte`, `--graisse-<nom>`, `--interligne-<nom>`, et des tailles nommées par usage (`--taille-titre-1`, `--taille-texte`…) quand la marque en fournit.
+- **Seconde série d'ajouts, validée le 12/12** (D-046) : `--police-accent`, `--largeur-<nom>`, `--hauteur-entete`, `--duree-<nom>`, `--courbe-<nom>`. Les durées et les courbes ne servent qu'aux survols ; toute animation respecte le réglage « réduire les animations » du poste.
 
 Les pages n'utilisent que les rôles, jamais une valeur `--ref-` ni une valeur en dur. Les rôles propres à l'outil métier (statuts, alertes, densité) sont des extensions : fichier `design/extensions.css`, préfixe `--metier-`, chaque ligne commentée avec la décision d'Alexis qui la fonde.
 

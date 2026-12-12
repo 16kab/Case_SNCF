@@ -105,14 +105,29 @@ Détail et sources dans `construction-du-site.md`. Ce qui fait qu'une page « se
   - images en 16:9 ou 16:10, écart de 2 px dans la mosaïque.
 - **Largeurs de texte** : `--largeur-bloc` (1 042 px), `--largeur-lecture` (781 px), `--largeur-courte` (514 px).
 - **Fin de page** : un bandeau noir avec la signature en Salted, puis le pied de page noir.
-- **Mouvement** :
+- **Mouvement sur le site du studio** :
   - défilement amorti (Lenis) ;
   - rideau noir à l'arrivée (0,45 s) ;
-  - transition entre pages en 1 s (`--duree-page`, `--courbe-franche`) ;
-  - menu en plein écran qui glisse depuis la droite (`--duree-menu`) ;
+  - transition entre pages en 1 s ;
+  - menu en plein écran qui glisse depuis la droite (0,9 s) ;
   - aperçu d'image qui suit le curseur dans la liste des campagnes.
   
   Il n'y a ni curseur personnalisé, ni apparition au défilement propre au site.
+
+### Mouvement dans les rendus (décisions d'Alexis, A3 et A4, 12/12)
+
+| Élément | Repris dans les rendus ? |
+|---|---|
+| Survol des boutons en Salted | **Oui** (`--duree-survol`, `--duree-bouton`, `--courbe-standard`) |
+| Libellé doublé au survol | **Oui** (`--duree-libelle`, `--courbe-franche`) |
+| Contour des étiquettes au survol | **Oui** (`--duree-survol`) |
+| Rideau d'introduction | **Non, ne pas le monter** |
+| Transitions entre pages | **Non, ne pas les monter** |
+| Défilement amorti (Lenis) | **Non, ne pas le monter** |
+| Animation du menu plein écran | **Non** : pas de survol, donc hors de l'option b |
+| Aperçu d'image au curseur, pastille de filtre en ressort | **Non** : pas de survol de bouton ni de libellé, donc hors de l'option b |
+
+La préférence « réduire les animations » est respectée **partout** : `tokens.css` passe alors toutes les durées à 0 (A4).
 
 ## 4. Ajouts au jeu de rôles de `CLAUDE.md`
 
@@ -147,5 +162,7 @@ Ce dont un document d'audit a besoin et que le site ne montre pas. Chaque manque
 | **Lien dans le texte** | Seul un filet de soulignement est relevé (`--ombre-filet`) ; style de lien du texte courant non vérifié |
 | **États de focus** | `focus-visible:outline-artefactBlack` relevé ; épaisseur et décalage non relevés |
 | **Mention d'auteur** | Tranché le 12/12 : « Alexis, UX/AI Designer — Artefact 3000 », logo en en-tête, ligne visible « Case de recrutement, document non officiel » |
-| **Réduction des animations** | Le site ne respecte la préférence « réduire les animations » que sur la liste des campagnes ; rien pour le rideau, le menu ni les transitions entre pages |
-| **Animations sur un document de deux pages A4** | Le rideau, les transitions entre pages et le défilement amorti sont pensés pour un site vitrine ; leur usage dans le site de rendus est à trancher |
+| **Réduction des animations** | Tranché (A4) : respectée partout |
+| **Animations sur un document de deux pages A4** | Tranché (A3, option b) : survols seulement |
+
+**A5** : les manques restants (tableau, niveaux de gravité, listes, impression, colonne de lecture) sont proposés par l'agent 6 à partir de l'audit, puis soumis à Alexis.

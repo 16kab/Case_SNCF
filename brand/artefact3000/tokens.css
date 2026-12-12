@@ -184,16 +184,24 @@
   --largeur-courte: 514px;    /* max-w-[514px] : textes courts [H] */
   --hauteur-entete: 80px;     /* h-20 : en-tête fixe [H] */
 
-  /* Mouvement (familles ajoutées) : construction-du-site.md § 3. Fichiers : J1 = 6102-…js, J2 = layout-…js, A = d61339…css */
+  /* Mouvement (familles ajoutées, validées par Alexis, A2) : construction-du-site.md § 3. Fichiers : J1 = 6102-…js, A = d61339…css
+   * Décision d'Alexis (A3, option b) : les rendus ne reprennent QUE les survols. Rideau d'introduction, transitions entre pages,
+   * défilement amorti (Lenis) et animation du menu ne sont pas repris : leurs durées et courbes (menu 0,9 s, page 1 s,
+   * courbe [.16,1,.3,1]) ont été retirées. Elles restent documentées dans construction-du-site.md. */
   --duree-survol: 0.15s;      /* [A] .transition-colors : durée Tailwind par défaut */
   --duree-bouton: 0.3s;       /* [A] .duration-300 : bouton pilule */
   --duree-libelle: 0.5s;      /* [J1] libellé doublé en Salted, duration-500 */
-  --duree-menu: 0.9s;         /* [J1 @18274] ouverture du menu */
-  --duree-page: 1s;           /* [J2 @3264] transition entre pages */
   --courbe-standard: cubic-bezier(0.4, 0, 0.2, 1);   /* [A] courbe Tailwind par défaut, survols */
-  --courbe-franche: cubic-bezier(0.76, 0, 0.2, 1);   /* [J1 @18274], [J2 @3264] : menu, pages, libellé doublé */
-  --courbe-douce: cubic-bezier(0.16, 1, 0.3, 1);     /* [J1 @18274] : entrées du menu */
+  --courbe-franche: cubic-bezier(0.76, 0, 0.2, 1);   /* [J1 @18274] : libellé doublé (même courbe que le menu et les pages du site) */
 }
 
-/* Préférence « réduire les animations » : respectée seulement sur la liste des campagnes et ses filtres
- * (reducedMotion:"user", page-e324784888c1a918.js @14042 et @15310). Rien dans le CSS [A]. Voir design-system.md, « Manques ». */
+/* Préférence « réduire les animations » : respectée partout dans les rendus (décision d'Alexis, A4).
+ * Le site ne la respecte que sur la liste des campagnes (reducedMotion:"user", page-e324784888c1a918.js @14042 et @15310).
+ * Toutes les durées passent à 0 : les survols changent d'état sans mouvement. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-survol: 0s;
+    --duree-bouton: 0s;
+    --duree-libelle: 0s;
+  }
+}
