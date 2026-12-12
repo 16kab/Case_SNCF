@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 16:05:45",
+  "date": "12/12/2026 16:11:23",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -21,11 +21,11 @@
       "resultat": "réussi",
       "constat": [
         {
-          "texte": "Téléphone02 61 91 00 25",
+          "texte": "callTéléphone02 61 91 00 25",
           "href": "tel:+33261910025"
         },
         {
-          "texte": "Mailmessage déjà rédigé",
+          "texte": "mailMailmessage déjà rédigé",
           "href": "mailto:regulation@cdc.example?subject=Train%20LO-40346%20arr"
         }
       ]
@@ -43,7 +43,7 @@
     {
       "essai": "« Téléphone » : la page reste ouverte et note l'appel",
       "resultat": "réussi",
-      "constat": "À prévenir avant 12 h 20Reste 32 min Appel lancé à 11 h 48 Client prévenu Pas joint, réessayer"
+      "constat": "Reste 32 minpour prévenir le client, avant 12 h 20 Appel lancé à 11 h 48 Client prévenu Pas joint, réessayer"
     },
     {
       "essai": "le décompte continue pendant l'appel",
@@ -63,12 +63,12 @@
     {
       "essai": "« Mail » : la page note le mail ouvert",
       "resultat": "réussi",
-      "constat": "À prévenir avant 12 h 20Reste 32 min Mail ouvert à 11 h 48 Client prévenu Pas joint, réessayer"
+      "constat": "Reste 32 minpour prévenir le client, avant 12 h 20 Mail ouvert à 11 h 48 Client prévenu Pas joint, réessayer"
     },
     {
       "essai": "« Client prévenu » : la ligne le dit, avec le moyen et l'heure",
-      "resultat": "RATÉ",
-      "constat": "Client prévenu par téléphone à 9 h 40 28 min après l'arrêt Annuler"
+      "resultat": "réussi",
+      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Annuler"
     },
     {
       "essai": "le titre passe à « clients prévenus »",
@@ -82,18 +82,18 @@
     },
     {
       "essai": "après rechargement, le client reste prévenu",
-      "resultat": "RATÉ",
-      "constat": "Client prévenu par téléphone à 9 h 40 28 min après l'arrêt Annuler"
+      "resultat": "réussi",
+      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Annuler"
     },
     {
       "essai": "si le jour a changé, la mémoire est effacée",
       "resultat": "réussi",
-      "constat": "À prévenir avant 12 h 20Reste 32 minPrévenir le client"
+      "constat": "Reste 32 minpour prévenir le client, avant 12 h 20Prévenir le client"
     },
     {
       "essai": "« Annuler » sur un client prévenu par le scénario : délai dépassé affiché",
       "resultat": "réussi",
-      "constat": "Délai dépassé depuis 1 h 36Limite : 10 h 12Prévenir le client"
+      "constat": "errorDélai dépassé depuis 1 h 36Limite : 10 h 12Prévenir le client"
     },
     {
       "essai": "le titre compte deux clients à prévenir",
@@ -138,7 +138,7 @@
     {
       "essai": "12:32 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40346 · Rennes → Saint-Nazaire · Granulats Client : Carrières du Couesnon Arrêté depuis 11 h 20 à Messac-Guipry, soit 1 h 12 Cause : Signalisation HS - PN 21"
+      "constat": "LO-40346 · Rennes → Saint-Nazaire Granulats · client : Carrières du Couesnon errorArrêté depuis 1 h 12 à Messac-Guipry, depuis 11 h 20 Signalisation HS - PN 214"
     },
     {
       "essai": "12:32 : pas de débordement horizontal",
@@ -148,7 +148,7 @@
     {
       "essai": "21:48 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40456 · Tours → Le Mans · Automobiles Client : Logistique Auto Maine Arrêté depuis 20 h 00 à Château-du-Loir, soit 1 h 48 Cause : Rail cassé, à Château-du-Lo"
+      "constat": "LO-40456 · Tours → Le Mans Automobiles · client : Logistique Auto Maine errorArrêté depuis 1 h 48 à Château-du-Loir, depuis 20 h 00 Rail cassé, à Château-du-Loi"
     },
     {
       "essai": "21:48 : pas de débordement horizontal",
@@ -158,7 +158,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "16 h 05"
+      "constat": "16 h 11"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -196,24 +196,24 @@
           "texte": "rgb(255, 255, 255)",
           "fond": "rgb(0, 56, 101)",
           "contraste": 11.98,
-          "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "contour": null,
+          "hauteur": 48,
           "largeur": 288
         },
         "survol": {
           "texte": "rgb(255, 255, 255)",
           "fond": "rgb(0, 45, 81)",
           "contraste": 14.05,
-          "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "contour": null,
+          "hauteur": 48,
           "largeur": 288
         },
         "appui": {
           "texte": "rgb(255, 255, 255)",
           "fond": "rgb(0, 29, 51)",
           "contraste": 17.16,
-          "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "contour": null,
+          "hauteur": 48,
           "largeur": 288
         },
         "focus": {
@@ -221,14 +221,14 @@
           "fond": "rgb(0, 56, 101)",
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         }
       }
     },
     {
       "essai": "états : Bouton principal (ici « Téléphone », lien natif) — contour de focus visible",
-      "resultat": "RATÉ",
+      "resultat": "réussi",
       "constat": "2px dashed rgb(0, 45, 81)"
     },
     {
@@ -240,7 +240,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 11.98,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         },
         "survol": {
@@ -248,7 +248,7 @@
           "fond": "rgb(245, 249, 252)",
           "contraste": 13.28,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         },
         "appui": {
@@ -256,7 +256,7 @@
           "fond": "rgb(234, 242, 249)",
           "contraste": 15.17,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         },
         "focus": {
@@ -264,7 +264,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         }
       }
@@ -276,89 +276,89 @@
     },
     {
       "essai": "états : Menu : page courante — texte lisible dans tous les états (4,5:1 au moins)",
-      "resultat": "RATÉ",
+      "resultat": "réussi",
       "constat": {
         "repos": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
+          "contraste": 11.98,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 92
+          "hauteur": 64,
+          "largeur": 86
         },
         "survol": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 45, 81)",
-          "contraste": 1.11,
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 92
+          "hauteur": 64,
+          "largeur": 86
         },
         "appui": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 29, 51)",
-          "contraste": 1.36,
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 92
+          "hauteur": 64,
+          "largeur": 86
         },
         "focus": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
-          "contour": "2px dashed rgb(51, 51, 51)",
-          "hauteur": 56,
-          "largeur": 92
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 64,
+          "largeur": 86
         }
       }
     },
     {
       "essai": "états : Menu : page courante — contour de focus visible",
       "resultat": "réussi",
-      "constat": "2px dashed rgb(51, 51, 51)"
+      "constat": "2px dashed rgb(0, 45, 81)"
     },
     {
       "essai": "états : Menu : entrée sans page — texte lisible dans tous les états (4,5:1 au moins)",
-      "resultat": "RATÉ",
+      "resultat": "réussi",
       "constat": {
         "repos": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
+          "contraste": 11.98,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 79
+          "hauteur": 64,
+          "largeur": 74
         },
         "survol": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 45, 81)",
-          "contraste": 1.11,
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 79
+          "hauteur": 64,
+          "largeur": 74
         },
         "appui": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 29, 51)",
-          "contraste": 1.36,
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 79
+          "hauteur": 64,
+          "largeur": 74
         },
         "focus": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
-          "contour": "2px dashed rgb(51, 51, 51)",
-          "hauteur": 56,
-          "largeur": 79
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 64,
+          "largeur": 74
         }
       }
     },
     {
       "essai": "états : Menu : entrée sans page — contour de focus visible",
       "resultat": "réussi",
-      "constat": "2px dashed rgb(51, 51, 51)"
+      "constat": "2px dashed rgb(0, 45, 81)"
     },
     {
       "essai": "états : Ligne de train dépliable — texte lisible dans tous les états (4,5:1 au moins)",
@@ -369,7 +369,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": null,
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         },
         "survol": {
@@ -377,7 +377,7 @@
           "fond": "rgb(245, 249, 252)",
           "contraste": 11.94,
           "contour": null,
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         },
         "appui": {
@@ -385,7 +385,7 @@
           "fond": "rgb(234, 242, 249)",
           "contraste": 11.17,
           "contour": null,
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         },
         "focus": {
@@ -393,7 +393,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         }
       }
@@ -412,7 +412,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         },
         "survol": {
@@ -420,7 +420,7 @@
           "fond": "rgb(245, 249, 252)",
           "contraste": 11.94,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         },
         "appui": {
@@ -428,7 +428,7 @@
           "fond": "rgb(234, 242, 249)",
           "contraste": 11.17,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         },
         "focus": {
@@ -436,7 +436,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         }
       }
@@ -456,7 +456,7 @@
           "contraste": 10.97,
           "contour": null,
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         },
         "survol": {
           "texte": "rgb(0, 45, 81)",
@@ -464,7 +464,7 @@
           "contraste": 12.88,
           "contour": null,
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         },
         "appui": {
           "texte": "rgb(0, 45, 81)",
@@ -472,7 +472,7 @@
           "contraste": 12.88,
           "contour": null,
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         },
         "focus": {
           "texte": "rgb(0, 56, 101)",
@@ -480,7 +480,7 @@
           "contraste": 10.97,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         }
       }
     },
@@ -490,15 +490,60 @@
       "constat": "2px dashed rgb(0, 45, 81)"
     },
     {
-      "essai": "cibles : toutes à 48 px au moins dans les deux sens (hors lien d'évitement)",
+      "essai": "cibles à la souris : 48 px au moins dans les deux sens",
+      "resultat": "réussi",
+      "constat": []
+    },
+    {
+      "essai": "tactile simulé : la page voit un pointeur grossier",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "cibles au doigt : 80 px au moins pour le parcours « Prévenir le client »",
       "resultat": "réussi",
       "constat": [
         {
-          "texte": "Aller au contenu",
-          "h": 41,
-          "l": 165
+          "texte": "callTéléphone02 61 91 00 25",
+          "parcours": true,
+          "h": 80,
+          "l": 288
+        },
+        {
+          "texte": "mailMailmessage déjà rédigé",
+          "parcours": true,
+          "h": 80,
+          "l": 288
         }
       ]
+    },
+    {
+      "essai": "cibles au doigt : 56 px au moins pour tout le reste",
+      "resultat": "réussi",
+      "constat": []
+    },
+    {
+      "essai": "cibles au doigt : 16 px au moins entre deux boutons du parcours",
+      "resultat": "réussi",
+      "constat": [
+        16,
+        16,
+        130
+      ]
+    },
+    {
+      "essai": "trois trains arrêtés, tablette en paysage : le bloc tient dans le premier écran",
+      "resultat": "réussi",
+      "constat": {
+        "trains": 3,
+        "bas_du_bloc": 834,
+        "bas_de_chaque_train": [
+          471,
+          640,
+          832
+        ],
+        "fenetre": 834
+      }
     },
     {
       "essai": "aucune erreur dans la console pendant les essais",
@@ -514,24 +559,24 @@
           "texte": "rgb(255, 255, 255)",
           "fond": "rgb(0, 56, 101)",
           "contraste": 11.98,
-          "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "contour": null,
+          "hauteur": 48,
           "largeur": 288
         },
         "survol": {
           "texte": "rgb(255, 255, 255)",
           "fond": "rgb(0, 45, 81)",
           "contraste": 14.05,
-          "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "contour": null,
+          "hauteur": 48,
           "largeur": 288
         },
         "appui": {
           "texte": "rgb(255, 255, 255)",
           "fond": "rgb(0, 29, 51)",
           "contraste": 17.16,
-          "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "contour": null,
+          "hauteur": 48,
           "largeur": 288
         },
         "focus": {
@@ -539,7 +584,7 @@
           "fond": "rgb(0, 56, 101)",
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         }
       }
@@ -552,7 +597,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 11.98,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         },
         "survol": {
@@ -560,7 +605,7 @@
           "fond": "rgb(245, 249, 252)",
           "contraste": 13.28,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         },
         "appui": {
@@ -568,7 +613,7 @@
           "fond": "rgb(234, 242, 249)",
           "contraste": 15.17,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         },
         "focus": {
@@ -576,7 +621,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 11.98,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 288
         }
       }
@@ -585,36 +630,36 @@
       "element": "Menu : page courante",
       "etats": {
         "repos": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
+          "contraste": 11.98,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 92
+          "hauteur": 64,
+          "largeur": 86
         },
         "survol": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 45, 81)",
-          "contraste": 1.11,
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 92
+          "hauteur": 64,
+          "largeur": 86
         },
         "appui": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 29, 51)",
-          "contraste": 1.36,
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 92
+          "hauteur": 64,
+          "largeur": 86
         },
         "focus": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
-          "contour": "2px dashed rgb(51, 51, 51)",
-          "hauteur": 56,
-          "largeur": 92
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 64,
+          "largeur": 86
         }
       }
     },
@@ -622,36 +667,36 @@
       "element": "Menu : entrée sans page",
       "etats": {
         "repos": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
+          "contraste": 11.98,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 79
+          "hauteur": 64,
+          "largeur": 74
         },
         "survol": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 45, 81)",
-          "contraste": 1.11,
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 79
+          "hauteur": 64,
+          "largeur": 74
         },
         "appui": {
-          "texte": "rgb(51, 51, 51)",
-          "fond": "rgb(0, 29, 51)",
-          "contraste": 1.36,
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
           "contour": null,
-          "hauteur": 56,
-          "largeur": 79
+          "hauteur": 64,
+          "largeur": 74
         },
         "focus": {
-          "texte": "rgb(51, 51, 51)",
+          "texte": "rgb(0, 56, 101)",
           "fond": "rgb(255, 255, 255)",
-          "contraste": 12.63,
-          "contour": "2px dashed rgb(51, 51, 51)",
-          "hauteur": 56,
-          "largeur": 79
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 64,
+          "largeur": 74
         }
       }
     },
@@ -663,7 +708,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": null,
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         },
         "survol": {
@@ -671,7 +716,7 @@
           "fond": "rgb(245, 249, 252)",
           "contraste": 11.94,
           "contour": null,
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         },
         "appui": {
@@ -679,7 +724,7 @@
           "fond": "rgb(234, 242, 249)",
           "contraste": 11.17,
           "contour": null,
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         },
         "focus": {
@@ -687,7 +732,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 76,
+          "hauteur": 52,
           "largeur": 676
         }
       }
@@ -700,7 +745,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         },
         "survol": {
@@ -708,7 +753,7 @@
           "fond": "rgb(245, 249, 252)",
           "contraste": 11.94,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         },
         "appui": {
@@ -716,7 +761,7 @@
           "fond": "rgb(234, 242, 249)",
           "contraste": 11.17,
           "contour": null,
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         },
         "focus": {
@@ -724,7 +769,7 @@
           "fond": "rgb(255, 255, 255)",
           "contraste": 12.63,
           "contour": "2px dashed rgb(0, 45, 81)",
-          "hauteur": 56,
+          "hauteur": 48,
           "largeur": 450
         }
       }
@@ -738,7 +783,7 @@
           "contraste": 10.97,
           "contour": null,
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         },
         "survol": {
           "texte": "rgb(0, 45, 81)",
@@ -746,7 +791,7 @@
           "contraste": 12.88,
           "contour": null,
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         },
         "appui": {
           "texte": "rgb(0, 45, 81)",
@@ -754,7 +799,7 @@
           "contraste": 12.88,
           "contour": null,
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         },
         "focus": {
           "texte": "rgb(0, 56, 101)",
@@ -762,101 +807,239 @@
           "contraste": 10.97,
           "contour": "2px dashed rgb(0, 45, 81)",
           "hauteur": 48,
-          "largeur": 224
+          "largeur": 198
         }
       }
     }
   ],
-  "cibles": [
-    {
-      "texte": "Aller au contenu",
-      "h": 41,
-      "l": 165
-    },
+  "ciblesSouris": [
     {
       "texte": "Accueil",
-      "h": 56,
+      "parcours": false,
+      "h": 64,
+      "l": 86
+    },
+    {
+      "texte": "Trains",
+      "parcours": false,
+      "h": 64,
+      "l": 74
+    },
+    {
+      "texte": "Incidents",
+      "parcours": false,
+      "h": 64,
+      "l": 98
+    },
+    {
+      "texte": "Clients",
+      "parcours": false,
+      "h": 64,
+      "l": 82
+    },
+    {
+      "texte": "Planning",
+      "parcours": false,
+      "h": 64,
+      "l": 94
+    },
+    {
+      "texte": "Carte réseau",
+      "parcours": false,
+      "h": 64,
+      "l": 124
+    },
+    {
+      "texte": "Prévenir le client",
+      "parcours": true,
+      "h": 48,
+      "l": 288
+    },
+    {
+      "texte": "Annuler",
+      "parcours": false,
+      "h": 48,
+      "l": 288
+    },
+    {
+      "texte": "LO-40330\n      Angers → Saum",
+      "parcours": false,
+      "h": 52,
+      "l": 676
+    },
+    {
+      "texte": "LO-40334\n      Saint-Nazaire",
+      "parcours": false,
+      "h": 52,
+      "l": 676
+    },
+    {
+      "texte": "LO-40350\n      Angers → Nant",
+      "parcours": false,
+      "h": 52,
+      "l": 676
+    },
+    {
+      "texte": "LO-40341\n      Tours → Le Ma",
+      "parcours": false,
+      "h": 52,
+      "l": 676
+    },
+    {
+      "texte": "LO-40343\n      Nantes → Le M",
+      "parcours": false,
+      "h": 52,
+      "l": 676
+    },
+    {
+      "texte": "Trains à l'heure en circulat",
+      "parcours": false,
+      "h": 48,
+      "l": 450
+    },
+    {
+      "texte": "Trains arrivés aujourd'hui ·",
+      "parcours": false,
+      "h": 48,
+      "l": 450
+    },
+    {
+      "texte": "Incidents résolus aujourd'hu",
+      "parcours": false,
+      "h": 48,
+      "l": 450
+    },
+    {
+      "texte": "Réinitialiser la démonstrati",
+      "parcours": false,
+      "h": 48,
+      "l": 198
+    }
+  ],
+  "ciblesDoigt": [
+    {
+      "texte": "Accueil",
+      "parcours": false,
+      "h": 64,
       "l": 92
     },
     {
       "texte": "Trains",
-      "h": 56,
+      "parcours": false,
+      "h": 64,
       "l": 79
     },
     {
       "texte": "Incidents",
-      "h": 56,
+      "parcours": false,
+      "h": 64,
       "l": 106
     },
     {
       "texte": "Clients",
-      "h": 56,
+      "parcours": false,
+      "h": 64,
       "l": 88
     },
     {
       "texte": "Planning",
-      "h": 56,
+      "parcours": false,
+      "h": 64,
       "l": 102
     },
     {
       "texte": "Carte réseau",
-      "h": 56,
+      "parcours": false,
+      "h": 64,
       "l": 136
     },
     {
-      "texte": "Prévenir le client",
+      "texte": "callTéléphone02 61 91 00 25",
+      "parcours": true,
+      "h": 80,
+      "l": 288
+    },
+    {
+      "texte": "mailMailmessage déjà rédigé",
+      "parcours": true,
+      "h": 80,
+      "l": 288
+    },
+    {
+      "texte": "Retour",
+      "parcours": false,
       "h": 56,
       "l": 288
     },
     {
       "texte": "Annuler",
+      "parcours": false,
       "h": 56,
       "l": 288
     },
     {
       "texte": "LO-40330\n      Angers → Saum",
+      "parcours": false,
       "h": 57,
       "l": 676
     },
     {
       "texte": "LO-40334\n      Saint-Nazaire",
+      "parcours": false,
       "h": 76,
       "l": 676
     },
     {
       "texte": "LO-40350\n      Angers → Nant",
+      "parcours": false,
       "h": 76,
       "l": 676
     },
     {
       "texte": "LO-40341\n      Tours → Le Ma",
+      "parcours": false,
       "h": 76,
       "l": 676
     },
     {
       "texte": "LO-40343\n      Nantes → Le M",
+      "parcours": false,
       "h": 76,
       "l": 676
     },
     {
       "texte": "Trains à l'heure en circulat",
+      "parcours": false,
       "h": 56,
       "l": 450
     },
     {
       "texte": "Trains arrivés aujourd'hui ·",
+      "parcours": false,
       "h": 56,
       "l": 450
     },
     {
       "texte": "Incidents résolus aujourd'hu",
+      "parcours": false,
       "h": 56,
       "l": 450
     },
     {
       "texte": "Réinitialiser la démonstrati",
-      "h": 48,
+      "parcours": false,
+      "h": 56,
       "l": 224
     }
-  ]
+  ],
+  "troisTrainsArretes": {
+    "trains": 3,
+    "bas_du_bloc": 834,
+    "bas_de_chaque_train": [
+      471,
+      640,
+      832
+    ],
+    "fenetre": 834
+  }
 }

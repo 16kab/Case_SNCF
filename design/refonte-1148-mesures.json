@@ -21,47 +21,47 @@
       {
         "nom": "Situation, comparée à hier à la même heure",
         "haut": 81,
-        "bas": 231,
+        "bas": 204,
         "largeur": 1872,
-        "hauteur": 150,
+        "hauteur": 123,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 247,
-        "bas": 589,
+        "haut": 220,
+        "bas": 538,
         "largeur": 1114,
-        "hauteur": 342,
+        "hauteur": 318,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 247,
-        "bas": 507,
+        "haut": 220,
+        "bas": 479,
         "largeur": 742,
         "hauteur": 260,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 605,
-        "bas": 918,
+        "haut": 554,
+        "bas": 866,
         "largeur": 1114,
         "hauteur": 313,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Le reste",
-        "haut": 605,
-        "bas": 753,
+        "haut": 554,
+        "bas": 702,
         "largeur": 742,
         "hauteur": 148,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "FOOTER",
-        "haut": 942,
-        "bas": 1014,
+        "haut": 926,
+        "bas": 998,
         "largeur": 1920,
         "hauteur": 72,
         "entier_au_premier_ecran": true
@@ -119,57 +119,57 @@
       },
       {
         "texte": "Prévenir le client",
-        "haut": 369,
-        "bas": 417,
+        "haut": 337,
+        "bas": 385,
         "largeur": 288,
         "hauteur": 48
       },
       {
         "texte": "Annuler",
-        "haut": 527,
-        "bas": 575,
+        "haut": 476,
+        "bas": 524,
         "largeur": 288,
         "hauteur": 48
       },
       {
         "texte": "LO-40330\n      Angers → Saumur · Céréale",
-        "haut": 653,
-        "bas": 705,
+        "haut": 601,
+        "bas": 653,
         "largeur": 1112,
         "hauteur": 52
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
-        "haut": 706,
-        "bas": 758,
+        "haut": 654,
+        "bas": 706,
         "largeur": 1112,
         "hauteur": 52
       },
       {
         "texte": "LO-40350\n      Angers → Nantes · ChimieC",
-        "haut": 759,
-        "bas": 811,
+        "haut": 707,
+        "bas": 759,
         "largeur": 1112,
         "hauteur": 52
       },
       {
         "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
-        "haut": 812,
-        "bas": 864,
+        "haut": 760,
+        "bas": 812,
         "largeur": 1112,
         "hauteur": 52
       },
       {
         "texte": "LO-40343\n      Nantes → Le Mans · AcierA",
-        "haut": 865,
-        "bas": 917,
+        "haut": 813,
+        "bas": 865,
         "largeur": 1112,
         "hauteur": 52
       },
       {
         "texte": "Trains à l'heure en circulation · 4expan",
-        "haut": 606,
-        "bas": 654,
+        "haut": 555,
+        "bas": 603,
         "largeur": 740,
         "hauteur": 48
       },
@@ -203,8 +203,8 @@
       },
       {
         "texte": "Trains arrivés aujourd'hui · 14expand_mo",
-        "haut": 655,
-        "bas": 703,
+        "haut": 604,
+        "bas": 652,
         "largeur": 740,
         "hauteur": 48
       },
@@ -308,15 +308,15 @@
       },
       {
         "texte": "Incidents résolus aujourd'hui · 4expand_",
-        "haut": 704,
-        "bas": 752,
+        "haut": 653,
+        "bas": 701,
         "largeur": 740,
         "hauteur": 48
       },
       {
         "texte": "Réinitialiser la démonstration",
-        "haut": 954,
-        "bas": 1002,
+        "haut": 938,
+        "bas": 986,
         "largeur": 198,
         "hauteur": 48
       }
@@ -331,7 +331,7 @@
     },
     "page": {
       "largeur": 1194,
-      "hauteur": 1353
+      "hauteur": 1290
     },
     "debordement_horizontal": false,
     "blocs": [
@@ -346,47 +346,47 @@
       {
         "nom": "Situation, comparée à hier à la même heure",
         "haut": 81,
-        "bas": 289,
+        "bas": 236,
         "largeur": 1146,
-        "hauteur": 208,
+        "hauteur": 155,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 305,
-        "bas": 788,
+        "haut": 252,
+        "bas": 665,
         "largeur": 678,
-        "hauteur": 484,
+        "hauteur": 413,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 305,
-        "bas": 660,
+        "haut": 252,
+        "bas": 607,
         "largeur": 452,
         "hauteur": 355,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 804,
-        "bas": 1217,
+        "haut": 681,
+        "bas": 1094,
         "largeur": 678,
         "hauteur": 413,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 804,
-        "bas": 976,
+        "haut": 681,
+        "bas": 853,
         "largeur": 452,
         "hauteur": 172,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 1241,
-        "bas": 1352,
+        "haut": 1179,
+        "bas": 1289,
         "largeur": 1194,
         "hauteur": 110,
         "entier_au_premier_ecran": false
@@ -444,57 +444,57 @@
       },
       {
         "texte": "Prévenir le client",
-        "haut": 459,
-        "bas": 539,
+        "haut": 379,
+        "bas": 459,
         "largeur": 288,
         "hauteur": 80
       },
       {
         "texte": "Annuler",
-        "haut": 690,
-        "bas": 770,
+        "haut": 589,
+        "bas": 645,
         "largeur": 288,
-        "hauteur": 80
+        "hauteur": 56
       },
       {
         "texte": "LO-40330\n      Angers → Saumur · Céréale",
-        "haut": 852,
-        "bas": 908,
+        "haut": 728,
+        "bas": 785,
         "largeur": 676,
         "hauteur": 57
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
-        "haut": 909,
-        "bas": 985,
+        "haut": 786,
+        "bas": 862,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "LO-40350\n      Angers → Nantes · ChimieC",
-        "haut": 986,
-        "bas": 1062,
+        "haut": 863,
+        "bas": 939,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
-        "haut": 1063,
-        "bas": 1139,
+        "haut": 940,
+        "bas": 1016,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "LO-40343\n      Nantes → Le Mans · AcierA",
-        "haut": 1140,
-        "bas": 1216,
+        "haut": 1017,
+        "bas": 1093,
         "largeur": 676,
         "hauteur": 76
       },
       {
         "texte": "Trains à l'heure en circulation · 4expan",
-        "haut": 805,
-        "bas": 861,
+        "haut": 682,
+        "bas": 738,
         "largeur": 450,
         "hauteur": 56
       },
@@ -528,8 +528,8 @@
       },
       {
         "texte": "Trains arrivés aujourd'hui · 14expand_mo",
-        "haut": 862,
-        "bas": 918,
+        "haut": 739,
+        "bas": 795,
         "largeur": 450,
         "hauteur": 56
       },
@@ -633,15 +633,15 @@
       },
       {
         "texte": "Incidents résolus aujourd'hui · 4expand_",
-        "haut": 919,
-        "bas": 975,
+        "haut": 796,
+        "bas": 852,
         "largeur": 450,
         "hauteur": 56
       },
       {
         "texte": "Réinitialiser la démonstration",
-        "haut": 1284,
-        "bas": 1340,
+        "haut": 1221,
+        "bas": 1277,
         "largeur": 224,
         "hauteur": 56
       }
@@ -656,7 +656,7 @@
     },
     "page": {
       "largeur": 834,
-      "hauteur": 2169
+      "hauteur": 2118
     },
     "debordement_horizontal": false,
     "blocs": [
@@ -671,47 +671,47 @@
       {
         "nom": "Situation, comparée à hier à la même heure",
         "haut": 122,
-        "bas": 466,
+        "bas": 391,
         "largeur": 786,
-        "hauteur": 344,
+        "hauteur": 269,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Trains arrêtés · 1 client à prévenir",
-        "haut": 482,
-        "bas": 1176,
+        "haut": 407,
+        "bas": 1041,
         "largeur": 786,
-        "hauteur": 694,
+        "hauteur": 635,
         "entier_au_premier_ecran": true
       },
       {
         "nom": "Incidents ouverts · 4",
-        "haut": 1192,
-        "bas": 1471,
+        "haut": 1057,
+        "bas": 1336,
         "largeur": 786,
         "hauteur": 279,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Autres trains à surveiller · 5",
-        "haut": 1487,
-        "bas": 1823,
+        "haut": 1352,
+        "bas": 1689,
         "largeur": 786,
         "hauteur": 337,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "Le reste",
-        "haut": 1839,
-        "bas": 2011,
+        "haut": 1705,
+        "bas": 1877,
         "largeur": 786,
         "hauteur": 172,
         "entier_au_premier_ecran": false
       },
       {
         "nom": "FOOTER",
-        "haut": 2035,
-        "bas": 2168,
+        "haut": 1984,
+        "bas": 2117,
         "largeur": 834,
         "hauteur": 133,
         "entier_au_premier_ecran": false
@@ -769,57 +769,57 @@
       },
       {
         "texte": "Prévenir le client",
-        "haut": 745,
-        "bas": 825,
+        "haut": 662,
+        "bas": 742,
         "largeur": 750,
         "hauteur": 80
       },
       {
         "texte": "Annuler",
-        "haut": 1082,
-        "bas": 1162,
+        "haut": 971,
+        "bas": 1027,
         "largeur": 750,
-        "hauteur": 80
+        "hauteur": 56
       },
       {
         "texte": "LO-40330\n      Angers → Saumur · Céréale",
-        "haut": 1534,
-        "bas": 1591,
+        "haut": 1400,
+        "bas": 1457,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
-        "haut": 1592,
-        "bas": 1649,
+        "haut": 1458,
+        "bas": 1514,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40350\n      Angers → Nantes · ChimieC",
-        "haut": 1650,
-        "bas": 1707,
+        "haut": 1515,
+        "bas": 1572,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
-        "haut": 1708,
-        "bas": 1764,
+        "haut": 1573,
+        "bas": 1630,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "LO-40343\n      Nantes → Le Mans · AcierA",
-        "haut": 1765,
-        "bas": 1822,
+        "haut": 1631,
+        "bas": 1688,
         "largeur": 784,
         "hauteur": 57
       },
       {
         "texte": "Trains à l'heure en circulation · 4expan",
-        "haut": 1840,
-        "bas": 1896,
+        "haut": 1706,
+        "bas": 1762,
         "largeur": 784,
         "hauteur": 56
       },
@@ -853,8 +853,8 @@
       },
       {
         "texte": "Trains arrivés aujourd'hui · 14expand_mo",
-        "haut": 1897,
-        "bas": 1953,
+        "haut": 1763,
+        "bas": 1819,
         "largeur": 784,
         "hauteur": 56
       },
@@ -958,15 +958,15 @@
       },
       {
         "texte": "Incidents résolus aujourd'hui · 4expand_",
-        "haut": 1954,
-        "bas": 2010,
+        "haut": 1820,
+        "bas": 1876,
         "largeur": 784,
         "hauteur": 56
       },
       {
         "texte": "Réinitialiser la démonstration",
-        "haut": 2100,
-        "bas": 2156,
+        "haut": 2049,
+        "bas": 2105,
         "largeur": 224,
         "hauteur": 56
       }

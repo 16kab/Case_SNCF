@@ -18,6 +18,7 @@ Opus 5.5 · 12/12/2026
   4. **tous les fichiers**, en six groupes sur deux colonnes. Ajoutés depuis le gabarit : brief, synthèse du brief, provenance des skills, relevés et comparaison de la marque SNCF, construction du site d'Artefact, spécimens, annexes de l'audit, conception, mesures de contraste, extensions, captures de vérification du Pilote.
 - La rangée de chiffres passe dans `rendus.css`, commune à l'audit et au Process.
 - Les chiffres sont écrits en dur : à recompter juste avant la mise en ligne.
+- Corrigé à la demande du Pilote (16 h 17) : « 62 décisions, toutes tranchées par Alexis » était faux. La dernière colonne de `memoire/decisions.md` donne 6 décisions prises par le Pilote par délégation (D-026, D-030, D-033, D-037, D-050, D-059). Texte devenu : « décisions consignées, dont 6 prises par le Pilote sur délégation d'Alexis ». « Chacun tranché par Alexis » reste vrai pour les huit changements de direction : chaque entrée renvoie à une décision d'Alexis (D-035, D-038, D-044, D-045, D-053, D-054/D-055, D-057, D-058).
 
 **Point d'arrêt 5 : page d'entrée, tête de l'audit reprise** (12/12, 16 h)
 
@@ -269,6 +270,7 @@ Reçues par le Pilote avant ce point d'arrêt :
 - **Exposant « 9e »** détaché du chiffre dans la légende de la capture. Remplacé par du texte, puis la légende a été retirée (décision de 16 h).
 - **Process sur une colonne à 1440 px.** Deux colonnes de largeur courte (514 px) plus l'écart ne tiennent pas dans le bloc (1 042 px) : l'index des fichiers tombait sur une seule colonne, très longue. Vu sur la capture ; passé à deux colonnes fixes dès 870 px.
 - **Titres repris d'un fichier qui a changé.** J'ai monté la liste des échecs sur l'ancienne version de `ce-qui-na-pas-marche.md` (15 entrées) ; le Pilote l'avait réécrite à 16 h 08 à la demande d'Alexis. Refait avec les huit nouveaux titres. Les chiffres et les titres sont recopiés, pas lus en direct : ils sont à recompter avant la mise en ligne.
+- **Un chiffre affirmé sans vérifier.** J'ai écrit « 62 décisions, toutes tranchées par Alexis » en lisant le chapeau du registre (« Rien n'y entre sans l'accord d'Alexis »), sans lire la colonne « Tranché par ». Six sont du Pilote, par délégation. Relevé par le Pilote, corrigé.
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
