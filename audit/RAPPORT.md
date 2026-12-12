@@ -1,6 +1,6 @@
 # Rapport de l'agent 3 — Auditeur
 
-12/12/2026 · départ donné à 14 h 34 · point d'arrêt atteint : classement de l'audit, **en cours de validation par Alexis** (premières décisions en section 4).
+12/12/2026 · départ donné à 14 h 34 · point d'arrêt atteint : classement de l'audit, **validé par Alexis le 12/12/2026** (décisions en section 4).
 
 ## 1. Résultat
 
@@ -29,7 +29,9 @@
 
 ## 3. À trancher
 
-**3.1 — Le classement.** Dix premiers problèmes proposés :
+**État au 12/12/2026.** Les points 3.1, 3.2 et 3.3 sont tranchés (section 4) et 3.6 est réglé. Restent ouverts 3.4 et 3.5, qui ne relèvent pas de ma mission : ils se décideront à la conception (agent 4).
+
+**3.1 — Le classement.** Dix premiers problèmes, dans l'ordre validé :
 
 1. Tablette : page non prévue, statut hors champ, rien d'actionnable (verbatim 3) — bloquant sur le quai · *placé en 1 par Alexis*
 2. « Tout roule ! » et aucun problème au premier écran (verbatim 1) — bloquant
@@ -50,7 +52,7 @@ Hésitations sur l'ordre, avec ma recommandation :
 |---|---|---|
 | Place de la tablette | — | **Tranché : tablette en 1** (voir section 4). Je proposais le rang 3. |
 | Où placer les chiffres contradictoires (6) ? | A. En 6 · B. Les monter en 4, devant « pire qu'hier » | A : ils ne répondent à aucun verbatim et tiennent aux données d'exemple. |
-| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | Ouvert. B se défend (répété 30 à 40 fois par jour, et la revue indépendante la place juste après les quatre verbatims) ; depuis la reformulation d'Alexis, c'est une perte de temps et non une information fausse, ce qui plaide pour A. Le fichier garde A. |
+| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | **Tranché : reste en 7.** B se défendait (répété 30 à 40 fois par jour, et la revue indépendante la place juste après les quatre verbatims) ; depuis la reformulation d'Alexis, c'est une perte de temps et non une information fausse, ce qui plaide pour A. Le fichier garde A. |
 | Clavier et lecteurs d'écran (10) | A. En 10 · B. Plus haut | A, faute d'élément dans le brief ; à remonter si vous voulez en faire un engagement. |
 | Identité SNCF (11) | A. Hors des dix, en constat · B. Dans les dix | A : le classement suit l'impact sur l'utilisateur, et l'identité est traitée par la refonte entière. |
 
@@ -78,10 +80,16 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 |---|---|---|
 | 12/12/2026 | La tablette passe en 1 du classement (je proposais le rang 3). | « si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » |
 | 12/12/2026 | Le problème 7 est reformulé : il ne s'agit pas de chiffres faux mais d'une animation en cours, qui fait perdre du temps. | « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » |
+| 12/12/2026 | L'animation d'entrée reste au rang 7. | « on laisse en 7 » |
+| 12/12/2026 | Le reste de l'ordre est validé tel quel (rangs 5, 6, 8 à 12). | « je valide » |
+| 12/12/2026 | Dimensions de capture validées, conformément à ma recommandation : 1920 × 1080, 1194 × 834, 834 × 1194. Elles valent pour les agents 4 et 5. | « on garde la reco » |
+| 12/12/2026 | `PRODUCT.md` validé sans correction. | « je valide » |
+
+Lecture de l'auditeur : « on garde la reco » et « je valide » répondaient à une question qui groupait l'ordre, les dimensions et `PRODUCT.md` ; je les applique aux trois.
 
 Précision de l'auditeur sur la première décision, pour que le rendu reste exact : le brief donne 30 à 40 ouvertures par jour pour la page d'accueil, sans dire quelle part se fait sur tablette.
 
-Encore ouverts : le reste de l'ordre (rangs 5 à 7, 10 et 11), les dimensions de capture, `PRODUCT.md`.
+Plus rien d'ouvert dans ma mission. Les deux sujets à venir (données à ajouter, seuils pour le soleil et les gants) sont décrits en 3.4 et 3.5.
 
 ## 5. Ce qui n'a pas marché
 
@@ -101,6 +109,7 @@ Consignes d'Alexis dans cette session, mot pour mot :
 - « Lis CLAUDE.md puis agents/2a-marque-sncf.md, et dis moi qui tu es » — la ligne de lancement collée par erreur, à l'origine du mauvais rôle.
 - « mettons la tablette en 1 : si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » — a changé la tête du classement.
 - « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » — a corrigé le problème 7, que j'avais formulé trop fort.
+- « on laisse en 7, on garde la reco » puis « je valide » — a clos le point d'arrêt : ordre, dimensions et `PRODUCT.md` validés.
 - « pour 12, c'est quoi les 4 services exterieurs » — le problème 12 nomme maintenant les quatre services et ce que chacun fournit.
 
 Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qui ont changé mon travail :

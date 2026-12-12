@@ -6,7 +6,9 @@ Lire d'abord `CLAUDE.md`, `case/brief.md`, puis les entrées validées : `audit/
 
 Le design system du référent contient ce que la marque fournit. Ce qu'il te faut en plus pour un outil métier (sa rubrique « Manques » et les zones grises) est une extension : tu la proposes, Alexis tranche, et elle vit dans `design/`, nommée comme telle, sans jamais modifier `brand/`.
 
-Ne commence pas si l'audit ou le design system SNCF n'est pas validé par Alexis (voir `memoire/ETAT.md`). Dis-le et arrête-toi.
+Ne commence pas si l'audit n'est pas validé par Alexis (voir `memoire/ETAT.md`). Dis-le et arrête-toi.
+
+Modifié par le Pilote le 12/12 à 15 h 11 (D-037) : la structure de la page (points 1 à 4 et 6 de la phase A) ne dépend que de l'audit et du brief ; elle peut démarrer dès que l'audit est validé. Tout ce qui touche à la marque (point 5, toute couleur, toute police, tout rendu visuel) attend le design system SNCF validé. Avant cela, aucune valeur de marque, même provisoire.
 
 ## Pourquoi cette mission existe
 

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spécimen — design system Artefact 3000 (rendus du case)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Mise en page du spécimen : uniquement des rôles de tokens.css. */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: var(--police-texte);
+    font-size: var(--taille-texte);
+    line-height: var(--interligne-texte);
+    font-weight: var(--graisse-normale);
+  }
+  header, main, footer { padding-inline: var(--espace-4); }
+  header { display: flex; align-items: center; justify-content: space-between; padding-block: var(--espace-5); }
+  /* logo.svg est en currentColor ; chargé par <img>, il s'affiche en noir (couleur par défaut). En pied de page, filter: invert(1) le passe en blanc. */
+  header .logo { width: 181px; height: auto; }
+  main { display: grid; gap: var(--espace-8); padding-block: var(--espace-6); }
+  h1 { font-size: var(--taille-titre-1); line-height: var(--interligne-titre-1); font-weight: var(--graisse-normale); margin: 0; }
+  h2 { font-size: var(--taille-titre-3); line-height: var(--interligne-titre-3); font-weight: var(--graisse-normale); margin: 0 0 var(--espace-5); }
+  p { margin: 0 0 var(--espace-3); }
+  .secondaire { color: var(--couleur-texte-secondaire); }
+  .legende { font-size: var(--taille-legende); line-height: var(--interligne-legende); color: var(--couleur-texte-secondaire); }
+
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--espace-3); }
+  .nuancier { border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-petit); overflow: hidden; }
+  .nuancier .pastille { height: 96px; }
+  .nuancier .infos { padding: var(--espace-2); }
+  .p-fond { background: var(--couleur-fond); }
+  .p-texte { background: var(--couleur-texte); }
+  .p-texte-secondaire { background: var(--couleur-texte-secondaire); }
+  .p-bordure { background: var(--couleur-bordure); }
+
+  .echelle > div { display: grid; grid-template-columns: 200px 1fr; gap: var(--espace-3); align-items: baseline; border-bottom: 1px solid var(--couleur-bordure); padding-block: var(--espace-2); }
+  .t-titre-1 { font-size: var(--taille-titre-1); line-height: var(--interligne-titre-1); }
+  .t-titre-2 { font-size: var(--taille-titre-2); line-height: var(--interligne-titre-2); }
+  .t-titre-3 { font-size: var(--taille-titre-3); line-height: var(--interligne-titre-3); }
+  .t-citation { font-size: var(--taille-citation); line-height: var(--interligne-citation); }
+  .t-action { font-size: var(--taille-action); line-height: var(--interligne-action); }
+  .t-carte { font-size: var(--taille-carte); line-height: var(--interligne-carte); }
+  .t-texte { font-size: var(--taille-texte); line-height: var(--interligne-texte); }
+  .t-texte-petit { font-size: var(--taille-texte-petit); line-height: var(--interligne-texte-petit); }
+  .t-legende { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .graisses span { display: inline-block; margin-right: var(--espace-6); font-size: var(--taille-titre-3); line-height: var(--interligne-titre-3); }
+
+  .barres > div { display: flex; align-items: center; gap: var(--espace-3); margin-bottom: var(--espace-2); }
+  .barre { height: 16px; background: var(--couleur-texte); }
+  .rayons { display: flex; gap: var(--espace-5); flex-wrap: wrap; }
+  .rayons div { width: 96px; height: 96px; border: 1px solid var(--couleur-texte); display: grid; place-items: end start; padding: var(--espace-2); }
+
+  .composants { display: flex; flex-wrap: wrap; gap: var(--espace-5); align-items: center; }
+  .bouton-principal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 260px; height: 52px; padding-inline: var(--espace-6);
+    background: var(--couleur-surface); color: var(--couleur-texte-inverse);
+    border-radius: var(--rayon-moyen);
+    font-family: var(--police-texte); font-size: var(--taille-texte-petit); line-height: 1;
+    font-weight: var(--graisse-moyenne); text-transform: uppercase; text-decoration: none;
+  }
+  .etiquette {
+    display: inline-flex; align-items: center; height: 30px; padding-inline: var(--espace-2);
+    border: 1px solid var(--couleur-bordure); border-radius: var(--rayon-petit);
+    font-size: var(--taille-etiquette); line-height: var(--interligne-etiquette);
+    text-transform: uppercase; white-space: nowrap; color: var(--couleur-texte); text-decoration: none;
+  }
+  .etiquette:hover { border-color: var(--couleur-bordure-forte); }
+  .sombre { background: var(--couleur-surface); color: var(--couleur-texte-inverse); padding: var(--espace-6) var(--espace-4); border-radius: var(--rayon-petit); }
+  .bouton-pilule {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: var(--espace-2) var(--espace-4);
+    border: 1px solid var(--couleur-texte-inverse); border-radius: var(--rayon-pilule);
+    color: var(--couleur-texte-inverse); background: transparent; text-decoration: none;
+    font-size: var(--taille-action); line-height: var(--interligne-action);
+  }
+  .bouton-pilule:hover { background: var(--couleur-texte-inverse); color: var(--couleur-texte); }
+  a:focus-visible { outline: 2px solid var(--couleur-bordure-forte); outline-offset: 2px; }
+  .sombre a:focus-visible { outline-color: var(--couleur-texte-inverse); }
+
+  .carte img, .carte .visuel { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--rayon-petit); background: var(--couleur-bordure); }
+  .carte h3 { font-size: var(--taille-carte); line-height: var(--interligne-carte); font-weight: var(--graisse-normale); margin: var(--espace-2) 0 var(--espace-1); }
+  .mosaique { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espace-1); }
+  .mosaique div { aspect-ratio: 1; background: var(--couleur-texte); }
+  .mosaique div:nth-child(even) { background: var(--couleur-texte-secondaire); }
+
+  footer { background: var(--couleur-surface); color: var(--couleur-texte-inverse); padding-block: var(--espace-7); }
+  footer .logo { width: 181px; }
+  footer p { font-size: var(--taille-legende); line-height: var(--interligne-legende); margin-top: var(--espace-5); }
+  code { font-family: inherit; font-size: var(--taille-texte-petit); color: var(--couleur-texte-secondaire); }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.svg" alt="Artefact 3000">
+  <span class="legende">Spécimen du design system · rendus du case</span>
+</header>
+
+<main>
+  <section>
+    <h1>Design system Artefact 3000</h1>
+    <p class="secondaire">Relevé du site de l'agence (artefact3000.com) le 12/12/2026. Toutes les valeurs de cette page viennent des rôles de <code>tokens.css</code>.</p>
+  </section>
+
+  <section>
+    <h2>Couleurs</h2>
+    <div class="grille">
+      <div class="nuancier"><div class="pastille p-fond"></div><div class="infos"><strong>--couleur-fond</strong><br><span class="legende">artefact-white #fbf9f5</span></div></div>
+      <div class="nuancier"><div class="pastille p-texte"></div><div class="infos"><strong>--couleur-texte · surface · accent</strong><br><span class="legende">artefact-black #1c1a1a · 16,48:1</span></div></div>
+      <div class="nuancier"><div class="pastille p-texte-secondaire"></div><div class="infos"><strong>--couleur-texte-secondaire</strong><br><span class="legende">#6b6b6b · 5,07:1</span></div></div>
+      <div class="nuancier"><div class="pastille p-bordure"></div><div class="infos"><strong>--couleur-bordure</strong><br><span class="legende">#b9b9b9 · 1,87:1, décoratif</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Typographie : PP Neue Montreal</h2>
+    <div class="echelle">
+      <div><code>--taille-titre-1 · 60/66</code><span class="t-titre-1">Prompted by reality</span></div>
+      <div><code>--taille-titre-2 · 50/60</code><span class="t-titre-2">Ce qui ne va pas, en cinq secondes</span></div>
+      <div><code>--taille-titre-3 · 40/48</code><span class="t-titre-3">Les problèmes, classés</span></div>
+      <div><code>--taille-citation · 30/50</code><span class="t-citation">« Je veux savoir si c'est pire qu'hier. »</span></div>
+      <div><code>--taille-action · 20/24</code><span class="t-action">Nous contacter</span></div>
+      <div><code>--taille-carte · 18/19,2</code><span class="t-carte">Le streaming qui fait du bien</span></div>
+      <div><code>--taille-texte · 16/28</code><span class="t-texte">Toutes nos expertises partent du même point : un insight précis, tiré du réel.</span></div>
+      <div><code>--taille-texte-petit · 14/24</code><span class="t-texte-petit">Texte d'accompagnement, avant le pied de page.</span></div>
+      <div><code>--taille-legende · 12/17</code><span class="t-legende">19 Rue Pierre Sémard, 75009 Paris</span></div>
+    </div>
+    <div class="graisses" style="margin-top: var(--espace-6)">
+      <span style="font-weight: var(--graisse-legere)">Aa 300</span>
+      <span style="font-weight: var(--graisse-normale)">Aa 400</span>
+      <span style="font-weight: var(--graisse-normale); font-style: italic">Aa 400 i</span>
+      <span style="font-weight: var(--graisse-moyenne)">Aa 600</span>
+      <span style="font-weight: var(--graisse-forte)">Aa 800</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Espacements</h2>
+    <div class="barres">
+      <div><span class="barre" style="width: var(--espace-1)"></span><code>--espace-1 · 2 px</code></div>
+      <div><span class="barre" style="width: var(--espace-2)"></span><code>--espace-2 · 10 px</code></div>
+      <div><span class="barre" style="width: var(--espace-3)"></span><code>--espace-3 · 16 px</code></div>
+      <div><span class="barre" style="width: var(--espace-4)"></span><code>--espace-4 · 20 px</code></div>
+      <div><span class="barre" style="width: var(--espace-5)"></span><code>--espace-5 · 24 px</code></div>
+      <div><span class="barre" style="width: var(--espace-6)"></span><code>--espace-6 · 32 px</code></div>
+      <div><span class="barre" style="width: var(--espace-7)"></span><code>--espace-7 · 40 px</code></div>
+      <div><span class="barre" style="width: var(--espace-8)"></span><code>--espace-8 · 50 px</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rayons et filet</h2>
+    <div class="rayons">
+      <div style="border-radius: var(--rayon-petit)"><code>petit · 4</code></div>
+      <div style="border-radius: var(--rayon-moyen)"><code>moyen · 8</code></div>
+      <div style="border-radius: var(--rayon-pilule)"><code>pilule · 70</code></div>
+      <div style="border: 0; box-shadow: var(--ombre-filet-fort)"><code>filet · 2 px</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Composants relevés</h2>
+    <div class="composants">
+      <a class="bouton-principal" href="#">Toutes nos créations</a>
+      <a class="etiquette" href="#">360</a>
+      <a class="etiquette" href="#">Plateforme de marque</a>
+      <a class="etiquette" href="#">Tech, plateformes &amp; médias</a>
+    </div>
+    <div class="sombre" style="margin-top: var(--espace-5)">
+      <a class="bouton-pilule" href="#">Nous contacter</a>
+    </div>
+    <div class="grille" style="margin-top: var(--espace-6)">
+      <div class="carte"><div class="visuel" role="img" aria-label="Emplacement d'image"></div><h3>Le streaming qui fait du bien</h3><span class="legende">TF1+</span></div>
+      <div class="carte"><div class="mosaique" role="img" aria-label="Mosaïque, écart de 2 px"><div></div><div></div><div></div><div></div><div></div><div></div></div><h3>Mosaïque · --espace-1</h3><span class="legende">Écart de 2 px entre vignettes</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Manques</h2>
+    <p class="secondaire">Le site ne montre ni tableau, ni niveaux de gravité, ni listes, ni mise en page d'impression. Ils sont listés dans <code>design-system.md</code>, rubrique « Manques », et sont à trancher avec Alexis.</p>
+  </section>
+</main>
+
+<footer>
+  <img class="logo" src="logo.svg" alt="Artefact 3000" style="filter: invert(1)">
+  <p>Case réalisé par Alexis pour Artefact 3000. Document non officiel, ne constitue pas une publication du studio.</p>
+</footer>
+</body>
+</html>

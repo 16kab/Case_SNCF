@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> Statut : rédigé par l'agent 3 (Auditeur) le 12/12/2026, **en attente de validation d'Alexis**.
+> Statut : rédigé par l'agent 3 (Auditeur) le 12/12/2026, **validé par Alexis le 12/12/2026**.
 > Contenu : faits du brief (`case/brief.md`) uniquement. Aucune indication de style, aucune valeur de marque.
 > Les titres de rubrique restent en anglais : c'est le schéma que l'outil impeccable relit. Les autres agents lisent ce fichier sans le modifier.
 

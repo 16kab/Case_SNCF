@@ -1,6 +1,6 @@
 # Audit du prototype « Tableau de marche »
 
-Agent 3 (Auditeur) · 12/12/2026 · **classement en cours de validation par Alexis** (tablette placée en 1 par sa décision ; le reste de l'ordre attend sa réponse)
+Agent 3 (Auditeur) · 12/12/2026 · **classement validé par Alexis le 12/12/2026** (tablette placée en 1 par sa décision, reste de l'ordre validé tel quel)
 
 Objet : `case/prototype/index.html` et `case/prototype/data.js`, tels que livrés. Rien n'y a été modifié.
 
@@ -19,6 +19,8 @@ Chaque preuve renvoie à une ligne du code, à une capture de `audit/captures/` 
 | Écran 24″ en salle | 1920 × 1080 | Le brief ne donne que la diagonale. 1920 × 1080 est la définition la plus courante d'un moniteur 24″ : c'est une hypothèse, pas un fait du brief. |
 | Tablette 11″, paysage | 1194 × 834 | Surface d'affichage d'une tablette 11″ de type iPad. Le brief ne nomme pas le modèle : hypothèse. Une tablette Android 11″ donnerait environ 1280 × 800. |
 | Tablette 11″, portrait | 834 × 1194 | La même, tournée. |
+
+Ces trois dimensions ont été validées par Alexis le 12/12/2026 ; les agents 4 et 5 mesurent aux mêmes.
 
 Limites, à connaître avant de lire les preuves :
 
@@ -149,9 +151,11 @@ Limites, à connaître avant de lire les preuves :
 
 ## Sur quoi j'ai hésité pour l'ordre
 
+Tout est tranché : Alexis a placé la tablette en 1 et validé le reste de l'ordre tel quel, le 12/12/2026. Les hésitations restent écrites pour montrer ce qui a été pesé.
+
 1. **La place de la tablette — tranché par Alexis.** Je l'avais mise en 3, derrière le premier écran et le délai client, parce qu'elle ne concerne qu'un des deux lieux d'usage. Alexis l'a placée en 1.
 2. **La place du 6 (chiffres contradictoires).** Un taux de ponctualité faux mine tout le reste ; on peut le monter devant le 4. Je l'ai laissé après, parce qu'il ne correspond à aucun verbatim et relève des données d'exemple.
-3. **La place du 7 (animation d'entrée).** Deux secondes seulement, mais à chaque ouverture. Il peut monter en 5 : c'est ce que fait la revue indépendante (voir plus bas).
+3. **La place du 7 (animation d'entrée).** Deux secondes seulement, mais à chaque ouverture. Il pouvait monter en 5 : c'est ce que fait la revue indépendante (voir plus bas). Alexis l'a laissé en 7 : c'est du temps perdu, pas une information fausse.
 4. **Le 10 (clavier, lecteurs d'écran).** Classé bas faute d'élément dans le brief ; c'est pourtant le seul point qui exclut complètement des personnes.
 5. **Le 11 (identité).** Dernier des problèmes d'usage par construction du classement, alors que c'est un critère central du jury.
 
@@ -165,4 +169,4 @@ Un second regard, mené sans accès à mes mesures ni au détecteur (détail dan
 - **Apport.** Deux constats que je n'avais pas : le tonnage affiché, inférieur à celui d'un seul train ; les écarts du tableau, qui sont justes. Les deux ont été vérifiés par le calcul avant d'être repris.
 - **Non repris.** Son calcul d'un taux de ponctualité maximal de 93,6 % suppose un seuil de retard de 30 minutes que rien n'établit.
 
-Je n'ai pas réordonné le classement sur cette base : l'ordre se décide avec Alexis.
+Je n'ai pas réordonné le classement sur cette base. L'ordre final est celui qu'Alexis a validé.

@@ -2,7 +2,8 @@
 .claude/skills/
 node_modules/
 
-# Police PP Neue Montreal : jamais en ligne (licence d'essai, voir .gitignore)
-*Neue*Montreal*
-*NeueMontreal*
+# Police PP Neue Montreal : servie par le site, décision d'Alexis (D-035).
+# Les fichiers restent hors du dépôt git (.gitignore) : la mise en ligne se fait donc
+# par la CLI Vercel depuis le poste, pas par l'intégration GitHub.
+# Le fichier de licence n'est pas mis en ligne.
 EULA-PangramPangram*

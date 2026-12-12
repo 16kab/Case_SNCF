@@ -16,51 +16,59 @@
  */
 
 /* ------------------------------------------------------------------
- * POLICE : PP Neue Montreal, appelée UNIQUEMENT si elle est installée sur la machine.
+ * POLICE : PP Neue Montreal, fichiers d'essai officiels Pangram Pangram (version 2.700),
+ * servis depuis polices/ (5 graisses utilisées).
  *
- * Licence d'essai Pangram Pangram (EULA de mai 2021, fournie avec les fichiers) :
- * pas d'usage « on a publicly available platform such as a website » (2.1) ;
- * pas de dépôt des fichiers « on the internet » (2.6 ii) ; intégration dans un PDF permise (2.4).
- * Donc : aucun fichier de police dans le dépôt, aucune police encodée en base64, seulement local().
+ * Licence : décision d'Alexis du 12/12/2026 de les servir sur le site de rendus (non indexé,
+ * transmis au seul jury). Appui : FAQ Pangram Pangram (https://pangrampangram.com/faq), qui admet
+ * en usage personnel les « Client pitches » et le portfolio « (PDF, print or web!) ».
+ * Écart connu : l'EULA d'essai (mai 2021, 2.1 et 2.6 ii) exclut les sites publics et le dépôt
+ * des fichiers en ligne. Consigné dans zones-grises.md et RAPPORT.md.
  *
- * CONSÉQUENCE À CONNAÎTRE : en ligne, un visiteur qui n'a pas la police installée voit Arial
- * (le repli que le site du studio déclare lui-même, avec les mêmes corrections de métrique).
- * La police n'est visible que sur une machine où elle est installée, comme celle d'Alexis
- * pendant la restitution, et dans un PDF exporté depuis cette machine.
+ * local() en premier : la version installée sur la machine est utilisée si elle existe.
  *
- * Graisses du site [B] : 300, 450, 800. Graisses disponibles dans les fichiers d'essai :
- * 100, 300, 350 (Text Book), 400, 600, 800. La 450 n'existe pas : 400 la remplace.
- * Noms local() relevés dans les fichiers d'essai (nom complet, puis nom PostScript).
+ * Graisses du site [B] : 300, 450, 800. Graisses des fichiers d'essai : 100, 300, 350, 400, 600, 800.
+ * La 450 n'existe pas : 400 la remplace.
  * ------------------------------------------------------------------ */
 @font-face {
   font-family: "Artefact Neue Montreal";
-  src: local("PP Neue Montreal Light"), local("PPNeueMontreal-Light");
+  src: local("PP Neue Montreal Light"), local("PPNeueMontreal-Light"),
+       url("polices/PPNeueMontreal-Light.otf") format("opentype");
   font-weight: 300;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Artefact Neue Montreal";
-  src: local("PP Neue Montreal Regular"), local("PPNeueMontreal-Regular");
+  src: local("PP Neue Montreal Regular"), local("PPNeueMontreal-Regular"),
+       url("polices/PPNeueMontreal-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Artefact Neue Montreal";
-  src: local("PP Neue Montreal Italic"), local("PPNeueMontreal-Italic");
+  src: local("PP Neue Montreal Italic"), local("PPNeueMontreal-Italic"),
+       url("polices/PPNeueMontreal-Italic.otf") format("opentype");
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: "Artefact Neue Montreal";
-  src: local("PP Neue Montreal Semibold"), local("PPNeueMontreal-Semibold");
+  src: local("PP Neue Montreal Semibold"), local("PPNeueMontreal-Semibold"),
+       url("polices/PPNeueMontreal-Semibold.otf") format("opentype");
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: "Artefact Neue Montreal";
-  src: local("PP Neue Montreal Extrabold"), local("PPNeueMontreal-Extrabold");
+  src: local("PP Neue Montreal Extrabold"), local("PPNeueMontreal-Extrabold"),
+       url("polices/PPNeueMontreal-Extrabold.otf") format("opentype");
   font-weight: 800;
   font-style: normal;
+  font-display: swap;
 }
 /* Repli : Arial avec les corrections de métrique déclarées par le site [B] (__neueMontreal_Fallback) */
 @font-face {

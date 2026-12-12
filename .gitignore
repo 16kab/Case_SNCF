@@ -6,8 +6,8 @@
 .vercel/
 .impeccable/config.local.json
 
-# Police PP Neue Montreal : la licence d'essai interdit de déposer les fichiers sur internet
-# (EULA Pangram Pangram de mai 2021, art. 2.6 ii ; voir brand/artefact3000/zones-grises.md)
+# Police PP Neue Montreal : jamais dans le dépôt, qui est public (D-033, maintenu par D-035).
+# Le site de rendus la sert quand même : voir .vercelignore et brand/artefact3000/zones-grises.md.
 *Neue*Montreal*
 *NeueMontreal*
 EULA-PangramPangram*

@@ -73,3 +73,4 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 
 - **Pilote, avant le départ** : a tranché le bandeau du témoin et transmis à Alexis la question des valeurs observées. Effet : bandeau ajouté ; règle « une par une » inscrite dans CLAUDE.md.
 - **Pilote, après le point d'arrêt 1** : a exigé de lire chaque valeur sur le fichier brut et demandé une comparaison des quatre déclinaisons. Effet : téléchargement et comparaison par script, et `comparaison-declinaisons-wcs.md`.
+- **Pilote, 15 h 12** : nouvelle règle d'Alexis, les décisions se prennent dans la session du Pilote. Effet : mes points à trancher passent par cette rubrique et par un message au Pilote, et non plus par une question à Alexis dans ma session. Le Pilote présente mes points en cours (référentiel, police, logo, icônes, sources).

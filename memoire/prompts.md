@@ -139,3 +139,15 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > C'est parti, on commence l'exercice
 
 *Ce que ça a changé :* décisions D-027 et D-028. Chrono lancé à 14 h 34.
+
+### Prompt 12 — la police en ligne, et la posture
+
+> on fait le b, on est dans un cadre d'exercice pour une embauche, et je dois me faire passer pour un salarié de artefact qui bosse avec la sncf
+
+*Ce que ça a changé :* décision D-035 (police servie par le site, hors du dépôt), contre la recommandation du Pilote. Et une posture pour les rendus, à préciser avec l'agent 6 (O-25) : celle d'un livrable d'agence, alors que la fiche 2b demandait des rendus qui ne passent pas pour une publication du studio.
+
+### Prompt 13 — un seul endroit pour décider
+
+> demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation
+
+*Ce que ça a changé :* décision D-038. Les agents n'interrogent plus Alexis dans leur session ; le Pilote regroupe les points à trancher et relaie les réponses. `CLAUDE.md` modifié.

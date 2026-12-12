@@ -10,6 +10,8 @@ Case d'entretien Product Designer. Alexis doit auditer un prototype généré pa
 
 Chaque résultat et chaque décision passent par lui. Quand un choix est ouvert : présenter ce qui a été trouvé, deux ou trois options, une recommandation motivée, puis s'arrêter et attendre. Ne pas enchaîner sur l'étape suivante, ne pas arbitrer seul « pour avancer ». Regrouper les points à trancher plutôt que d'interrompre à chaque détail : le temps est compté (4 h conseillées, 5 h maximum).
 
+Depuis le 12/12 à 15 h 12, Alexis tranche dans la session du Pilote. Dans les fiches, « présente à Alexis » et « arrête-toi » se lisent donc : envoie tes points au Pilote, qui les lui présente, et attends sa réponse (voir « Communication entre sessions »). Cette règle prime sur les fiches.
+
 Si le brief est ambigu, le signaler avec une proposition ; le brief demande de trancher et de le dire.
 
 ## Règle 2 — Aucune valeur de marque sans source
@@ -125,8 +127,9 @@ Un seul projet Vercel, déployé depuis la racine du dépôt. Les pages s'ouvren
 Décidé par Alexis le 12/12 : les agents peuvent se parler directement, et chacun fait son rapport au Pilote. Les étapes clés et les décisions sur le projet passent par Alexis ; les questions banales, non.
 
 - **Entre agents, librement** : questions de fait, précisions, demandes de source (« d'où vient cette couleur ? », « quelle taille de capture as-tu retenue ? »). Pas besoin de déranger Alexis.
-- **Au Pilote, à chaque fois** : quand tu atteins un point d'arrêt, quand Alexis a tranché chez toi, quand tu es bloqué. Un message court : ce qui est fait, les fichiers, ce qui attend une décision.
-- **À Alexis, toujours** : tout ce qui est une étape clé ou une décision (choix de sources, classement de l'audit, device, structure de la page, arbitrage de marque, modification de données, ce qui part en ligne). Deux agents ne tranchent jamais cela entre eux, même s'ils sont d'accord.
+- **Les décisions se prennent dans la session du Pilote** (décidé par Alexis le 12/12 à 15 h 12 : « demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation »). À un point d'arrêt, tu n'interroges pas Alexis dans ta session : tu écris tes points dans la rubrique « À trancher » de ton `RAPPORT.md`, tu envoies au Pilote un message court (chaque point, ses options, ta recommandation), et tu attends. Le Pilote regroupe, présente à Alexis, puis te renvoie sa décision mot pour mot. Si Alexis t'écrit quand même directement, sa parole vaut : applique-la et rapporte-la au Pilote.
+- **Au Pilote, à chaque fois** : quand tu atteins un point d'arrêt, quand tu es bloqué. Un message court : ce qui est fait, les fichiers, ce qui attend une décision.
+- **À Alexis, toujours, par le Pilote** : tout ce qui est une étape clé ou une décision (choix de sources, classement de l'audit, device, structure de la page, arbitrage de marque, modification de données, ce qui part en ligne). Deux agents ne tranchent jamais cela entre eux, même s'ils sont d'accord.
 - **Trace** : un échange qui a changé ton travail se résume en deux lignes dans ton `RAPPORT.md` (qui, quoi, ce que ça a changé). Le reste n'a pas besoin d'être consigné.
 
 Deux précautions de méthode :
