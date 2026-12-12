@@ -155,7 +155,7 @@ try {
 
   // ------------------------------------------------------------------ 4. Menu, déplis, remise à zéro
   await cliquer(cle('menu-trains'));
-  verifier('menu : une entrée sans page répond', (await texte('#reponse-menu')) === 'La page « Trains » n\'est pas réalisée dans cet exercice.', await texte('#reponse-menu'));
+  verifier('menu : une entrée sans page répond', (await texte('#reponse-menu')) === 'La page « Trains » n\'est pas réalisée dans cet exercice', await texte('#reponse-menu'));
   await cliquer(cle('deplier-LO-40334'));
   verifier('une ligne de train se déplie', (await js(`document.querySelector('${cle('deplier-LO-40334')}').getAttribute('aria-expanded') === 'true' && !document.getElementById('detail-LO-40334').hidden`)) === true, null);
   verifier('le focus reste sur la ligne dépliée', (await js('document.activeElement?.dataset.cle')) === 'deplier-LO-40334', await js('document.activeElement?.dataset.cle'));
@@ -173,6 +173,13 @@ try {
     verifier(`${h} : contenu attendu dans le bloc des trains arrêtés`, attendu.test(await texte('#arretes')), (await texte('#arretes')).slice(0, 160));
     verifier(`${h} : pas de débordement horizontal`, (await js('document.documentElement.scrollWidth <= innerWidth')) === true, null);
     await photo(`essai-heure-${h.replace(':', 'h')}`);
+  }
+  // Hors des trois formats du brief : un écran de téléphone et une fenêtre zoomée à 200 % ne doivent rien casser.
+  for (const [largeur, hauteur, nom] of [[390, 844, 'téléphone 390 px'], [597, 417, 'tablette paysage zoomée à 200 %']]) {
+    await aller(url('11:48'), largeur, hauteur);
+    const etroit = await js('({ page: document.documentElement.scrollWidth, fenetre: innerWidth })');
+    verifier(`${nom} : pas de débordement horizontal`, etroit.page <= etroit.fenetre, etroit);
+    await photo(`essai-etroit-${largeur}px`);
   }
   await aller(`${adresse}?heure=25:99`);
   verifier('heure forcée invalide : la page suit l\'horloge du poste', (await js('document.getElementById("heure-forcee").hidden')) === true, await texte('#heure'));
@@ -222,6 +229,7 @@ try {
     ['Menu : entrée sans page', cle('menu-trains'), null],
     ['Ligne de train dépliable', cle('deplier-LO-40334'), null],
     ['Liste repliée', cle('repli-arrives'), null],
+    ['Bouton discret « Pas prévenu, corriger »', cle('annuler-LO-40339'), null],
     ['« Réinitialiser la démonstration »', cle('reinitialiser'), null],
   ];
   // Le bouton principal au repos n'existe que quand les choix sont fermés : on le prend sur l'autre état de la page.

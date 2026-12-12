@@ -125,10 +125,10 @@
         "hauteur": 48
       },
       {
-        "texte": "Annuler",
+        "texte": "Pas prévenu, corriger",
         "haut": 476,
         "bas": 524,
-        "largeur": 288,
+        "largeur": 205,
         "hauteur": 48
       },
       {
@@ -450,10 +450,10 @@
         "hauteur": 80
       },
       {
-        "texte": "Annuler",
+        "texte": "Pas prévenu, corriger",
         "haut": 589,
         "bas": 645,
-        "largeur": 288,
+        "largeur": 224,
         "hauteur": 56
       },
       {
@@ -775,10 +775,10 @@
         "hauteur": 80
       },
       {
-        "texte": "Annuler",
+        "texte": "Pas prévenu, corriger",
         "haut": 971,
         "bas": 1027,
-        "largeur": 750,
+        "largeur": 224,
         "hauteur": 56
       },
       {

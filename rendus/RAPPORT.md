@@ -9,6 +9,15 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
+**Avant / après** (12/12, 16 h 20, sur les captures remises par le Pilote à 16 h 14)
+
+- En tête de `rendus/audit.html`, sous les quatre chiffres, à l'écran seulement : « Le premier écran sur tablette, avant et après ». Tablette 11″ paysage, device de référence (D-049) :
+  - avant : `audit/captures/tablette-11p-paysage-1194x834-a-5s.png` (prototype, 5 s après l'ouverture, capture de l'Auditeur) ;
+  - après : `design/captures/refonte-1148-tablette-11p-paysage-1194x834-premier-ecran.png`, marquée « version en cours, pas encore validée ».
+- Images liées sur place, sans copie : un nouveau jet de captures de l'agent 4 met le bloc à jour. Leurs textes alternatifs décrivent les captures actuelles et seront à relire si elles changent.
+- Liens vers les autres formats (écran 24″, tablette portrait) et vers la page refondue.
+- Styles de l'ancienne légende a–d retirés de `audit.css`.
+
 **Point d'arrêt 6 : page Process, version finale** (12/12, 16 h 15)
 
 - `rendus/process.html` + `process.css`, en quatre blocs :
@@ -83,6 +92,11 @@ Opus 5.5 · 12/12/2026
 
 ## 2. Preuves
 
+**Avant / après**
+
+- `rendus/verification/rendus-audit-1440.png` (page entière) : les deux captures sont chargées, côte à côte. `rendus-audit-telephone.png` : l'une sous l'autre, pas de débordement à 390 px.
+- PDF toujours à 2 pages : le bloc n'apparaît qu'à l'écran. Liens des quatre pages : tous résolus.
+
 **Point d'arrêt 6**
 
 - `rendus/verification/rendus-process-1440.png` et `rendus-process-390.png` : document de la largeur de la fenêtre aux deux formats, pas de débordement.
@@ -147,6 +161,7 @@ Recommandation : (A). Le jury connaît les verbatims, puisqu'il les a écrits : 
 - page 1 : titre, chapeau, titres raccourcis des douze problèmes, constats et pistes des problèmes 1 à 6 ;
 - tête de page : titres raccourcis dans « Quatre plaintes, quatre problèmes », légende de la capture, textes des quatre chiffres, total de la bande ;
 - page 2 : phrase sur le device ; tableau des données modifiées (R-13) ; ligne de décision T-8a ; ligne « ce que le prototype fait correctement ».
+- avant / après : titre, légendes et textes alternatifs des deux captures ;
 - page Process : chapeau ; textes des quatre chiffres ; introductions des trois blocs ; rôles des agents 2a, 2b et 6, adaptés de `CLAUDE.md` (« Idem pour la DA des rendus », « Site de rendus à la DA Artefact 3000 ») ; seconde ligne de « ce qui reste non vérifié », qui renvoie à « qui a fait quoi » au lieu d'énumérer les dossiers ; libellés des quatre captures.
 
 **R-0. Plan du site et découpage du contenu.**

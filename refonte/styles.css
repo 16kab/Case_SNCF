@@ -90,6 +90,10 @@ button { font: inherit; color: inherit; }
   font-feature-settings: "liga";
   white-space: nowrap;
   text-transform: none;
+  /* Si la police d'icônes ne se charge pas, le nom de l'icône reste dans sa case. */
+  inline-size: 1em;
+  block-size: 1em;
+  overflow: hidden;
 }
 
 /* --------------------------------------------------------------------------
@@ -200,6 +204,12 @@ button { font: inherit; color: inherit; }
   .menu a, .menu button { flex: 1; min-block-size: var(--metier-cible); padding-inline: var(--espace-xs); border-radius: 0; }
 }
 
+/* Bandeau très étroit (hors des trois formats du brief) : le menu passe sur deux rangs plutôt que de déborder. */
+@container bandeau (max-width: 599px) {
+  .menu ul { flex-wrap: wrap; }
+  .menu li { flex: 1 1 30%; }
+}
+
 /* --------------------------------------------------------------------------
    Page
    -------------------------------------------------------------------------- */
@@ -305,13 +315,13 @@ button { font: inherit; color: inherit; }
   border: var(--bordure-fine) solid var(--couleur-bordure);
   border-radius: var(--rayon-base);
   background: var(--couleur-surface);
+  /* Le contenu suit le rayon du bloc (rayons emboîtés). */
+  overflow: clip;
 }
 
 .bloc > h2 {
   padding: var(--espace-m) var(--espace-l);
   border-block-end: var(--bordure-fine) solid var(--couleur-bordure);
-  border-start-start-radius: var(--rayon-base);
-  border-start-end-radius: var(--rayon-base);
   background: var(--couleur-surface-secondaire);
   font-family: var(--police-titre);
   font-size: var(--taille-titre-6);
@@ -398,6 +408,17 @@ button { font: inherit; color: inherit; }
   border-color: var(--couleur-bouton-secondaire-bordure-appui);
 }
 
+/* Bouton discret : mode « clear » de wcs-button (ni fond ni contour). Pour « Pas prévenu, corriger » :
+   un retour en arrière rare, qui ne doit ni peser comme une action ni offrir une grande cible aux gants. */
+.bouton-discret {
+  justify-self: center;
+  background: transparent;
+  color: var(--couleur-bouton-secondaire-texte);
+  font-size: var(--metier-texte);
+  text-decoration: underline;
+}
+.bouton-discret:active { background: var(--couleur-bouton-secondaire-fond-appui); color: var(--couleur-bouton-secondaire-texte-appui); }
+
 /* Le survol ne vaut que pour un pointeur qui survole : pas d'état collé après un appui au doigt. */
 @media (hover: hover) {
   .bouton-principal:hover:not(:active) { background: var(--couleur-bouton-principal-fond-survol); }
@@ -406,6 +427,7 @@ button { font: inherit; color: inherit; }
     color: var(--couleur-bouton-secondaire-texte-survol);
     border-color: var(--couleur-bouton-secondaire-bordure-survol);
   }
+  .bouton-discret:hover:not(:active) { background: var(--couleur-bouton-secondaire-fond-survol); color: var(--couleur-bouton-secondaire-texte-survol); }
 }
 
 /* « Téléphone » et « Mail » : l'icône, le moyen, et dessous ce que l'appui va faire. */
@@ -446,7 +468,7 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .ligne-bouton > .icone,
-.repli-bouton > .icone { color: var(--couleur-accent); }
+.repli-bouton > .icone { color: var(--couleur-texte-secondaire); }
 
 @media (hover: hover) {
   .ligne-bouton:hover,
@@ -493,7 +515,6 @@ button { font: inherit; color: inherit; }
   min-block-size: var(--metier-cible);
   padding: var(--espace-s) var(--espace-l);
   border: 0;
-  border-radius: var(--rayon-base);
   background: transparent;
   font-weight: var(--graisse-moyenne);
   text-align: start;

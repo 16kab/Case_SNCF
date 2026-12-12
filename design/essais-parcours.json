@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 16:11:23",
+  "date": "12/12/2026 16:17:40",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -68,7 +68,7 @@
     {
       "essai": "« Client prévenu » : la ligne le dit, avec le moyen et l'heure",
       "resultat": "réussi",
-      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Annuler"
+      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Pas prévenu, corriger"
     },
     {
       "essai": "le titre passe à « clients prévenus »",
@@ -83,7 +83,7 @@
     {
       "essai": "après rechargement, le client reste prévenu",
       "resultat": "réussi",
-      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Annuler"
+      "constat": "check_circleClient prévenu par mail à 11 h 48, 28 min après l'arrêt Pas prévenu, corriger"
     },
     {
       "essai": "si le jour a changé, la mémoire est effacée",
@@ -103,7 +103,7 @@
     {
       "essai": "menu : une entrée sans page répond",
       "resultat": "réussi",
-      "constat": "La page « Trains » n'est pas réalisée dans cet exercice."
+      "constat": "La page « Trains » n'est pas réalisée dans cet exercice"
     },
     {
       "essai": "une ligne de train se déplie",
@@ -128,7 +128,7 @@
     {
       "essai": "00:05 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "Aucun train arrêté à 0 h 05."
+      "constat": "Aucun train arrêté à 0 h 05"
     },
     {
       "essai": "00:05 : pas de débordement horizontal",
@@ -138,7 +138,7 @@
     {
       "essai": "12:32 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40346 · Rennes → Saint-Nazaire Granulats · client : Carrières du Couesnon errorArrêté depuis 1 h 12 à Messac-Guipry, depuis 11 h 20 Signalisation HS - PN 214"
+      "constat": "LO-40346 · Rennes → Saint-Nazaire Granulats · client : Carrières du Couesnon errorArrêté depuis 1 h 12 Messac-Guipry, arrêt à 11 h 20 Signalisation HS - PN 214,"
     },
     {
       "essai": "12:32 : pas de débordement horizontal",
@@ -148,7 +148,7 @@
     {
       "essai": "21:48 : contenu attendu dans le bloc des trains arrêtés",
       "resultat": "réussi",
-      "constat": "LO-40456 · Tours → Le Mans Automobiles · client : Logistique Auto Maine errorArrêté depuis 1 h 48 à Château-du-Loir, depuis 20 h 00 Rail cassé, à Château-du-Loi"
+      "constat": "LO-40456 · Tours → Le Mans Automobiles · client : Logistique Auto Maine errorArrêté depuis 1 h 48 Château-du-Loir, arrêt à 20 h 00 Rail cassé, à Château-du-Loir"
     },
     {
       "essai": "21:48 : pas de débordement horizontal",
@@ -156,9 +156,25 @@
       "constat": null
     },
     {
+      "essai": "téléphone 390 px : pas de débordement horizontal",
+      "resultat": "réussi",
+      "constat": {
+        "page": 390,
+        "fenetre": 390
+      }
+    },
+    {
+      "essai": "tablette paysage zoomée à 200 % : pas de débordement horizontal",
+      "resultat": "réussi",
+      "constat": {
+        "page": 597,
+        "fenetre": 597
+      }
+    },
+    {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "16 h 11"
+      "constat": "16 h 17"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -443,6 +459,49 @@
     },
     {
       "essai": "états : Liste repliée — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
+      "essai": "états : Bouton discret « Pas prévenu, corriger » — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 205
+        },
+        "survol": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 205
+        },
+        "appui": {
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 205
+        },
+        "focus": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 48,
+          "largeur": 205
+        }
+      }
+    },
+    {
+      "essai": "états : Bouton discret « Pas prévenu, corriger » — contour de focus visible",
       "resultat": "réussi",
       "constat": "2px dashed rgb(0, 45, 81)"
     },
@@ -775,6 +834,43 @@
       }
     },
     {
+      "element": "Bouton discret « Pas prévenu, corriger »",
+      "etats": {
+        "repos": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 205
+        },
+        "survol": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 205
+        },
+        "appui": {
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 205
+        },
+        "focus": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 48,
+          "largeur": 205
+        }
+      }
+    },
+    {
       "element": "« Réinitialiser la démonstration »",
       "etats": {
         "repos": {
@@ -856,10 +952,10 @@
       "l": 288
     },
     {
-      "texte": "Annuler",
+      "texte": "Pas prévenu, corriger",
       "parcours": false,
       "h": 48,
-      "l": 288
+      "l": 205
     },
     {
       "texte": "LO-40330\n      Angers → Saum",
@@ -972,10 +1068,10 @@
       "l": 288
     },
     {
-      "texte": "Annuler",
+      "texte": "Pas prévenu, corriger",
       "parcours": false,
       "h": 56,
-      "l": 288
+      "l": 224
     },
     {
       "texte": "LO-40330\n      Angers → Saum",

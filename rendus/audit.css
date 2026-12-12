@@ -85,8 +85,7 @@
   font-size: var(--taille-legende);
   line-height: var(--interligne-legende);
 }
-.capture-repere,
-.capture-lettre {
+.capture-repere {
   display: inline-grid;
   place-items: center;
   width: var(--espace-5);
@@ -110,18 +109,31 @@
   line-height: var(--interligne-texte-petit);
   color: var(--couleur-texte-secondaire);
 }
-.capture-legende {
-  list-style: none;
-  padding: 0;
-  margin-top: var(--espace-2);
-  display: grid;
-  gap: var(--espace-1);
-  font-size: var(--taille-texte-petit);
-  line-height: var(--interligne-texte-petit);
-}
-.capture-legende li { display: flex; align-items: center; gap: var(--espace-2); }
 
 /* Chiffres tirés de l'audit : composant commun, dans rendus.css */
+
+/* Avant / après (écran seulement, dans .apercu) : deux captures de même format, côte à côte dès 870 px */
+.avant-apres { grid-column: 1 / -1; }
+.avant-apres-paire {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-5) var(--espace-6);
+}
+@media (min-width: 870px) {
+  .avant-apres-paire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.avant-apres-etiquette {
+  margin-top: var(--espace-3);
+  font-size: var(--taille-action);
+  line-height: var(--interligne-action);
+}
+.avant-apres-etiquette + .capture-titre { margin-top: 0; }
+.avant-apres-autres {
+  margin-top: var(--espace-4);
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+}
 
 /* Bande des douze problèmes, par rang et par gravité (écran et impression) */
 .bande-gravite {

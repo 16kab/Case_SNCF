@@ -231,7 +231,7 @@ function gabaritAction(s) {
   if (info.etat === 'prevenu') {
     return `<p class="prevenu">${etiquette('succes', 'check_circle', 'Client prévenu')}<br>
       <span class="echeance-detail">par ${e(info.par)} à ${heure(info.a)}, ${duree(info.apres)} après l'arrêt</span></p>
-      ${bouton('annuler', 'Annuler', 'bouton-secondaire', ` aria-label="Annuler : client de ${id} prévenu"`)}`;
+      ${bouton('annuler', 'Pas prévenu, corriger', 'bouton-discret', ` aria-label="Corriger : le client de ${id} n\'a pas été prévenu"`)}`;
   }
   if (info.etat === 'en-cours') {
     return `${echeance}
@@ -254,7 +254,7 @@ function gabaritArrete(s) {
     <div class="arret-texte">
       <p class="arret-train">${e(train.id)} · ${e(train.de)} → ${e(train.vers)}</p>
       <p>${e(train.marchandise)} · client : ${e(client.nom)}</p>
-      <p>${etiquette('critique-plein', 'error', `Arrêté depuis ${duree(info.depuis)}`)} à ${e(arret.lieu)}, depuis ${heure(minutes(arret.debut))}</p>
+      <p>${etiquette('critique-plein', 'error', `Arrêté depuis ${duree(info.depuis)}`)} ${e(arret.lieu)}, arrêt à ${heure(minutes(arret.debut))}</p>
       <p>${e(incident.titre)}, à ${e(incident.lieu)}</p>
     </div>
     <div class="arret-action">${gabaritAction(s)}</div>
@@ -333,16 +333,16 @@ function afficher() {
   $('titre-arretes').textContent = etat.arretes.length
     ? `Trains arrêtés · ${aPrevenir ? pluriel(aPrevenir, 'client') + ' à prévenir' : 'clients prévenus'}`
     : 'Trains arrêtés';
-  $('arretes').innerHTML = etat.arretes.map(gabaritArrete).join('') || vide(`Aucun train arrêté à ${heure(t)}.`);
+  $('arretes').innerHTML = etat.arretes.map(gabaritArrete).join('') || vide(`Aucun train arrêté à ${heure(t)}`);
 
   // Incidents ouverts
   $('titre-incidents').textContent = `Incidents ouverts · ${nombre(etat.incidentsOuverts.length)}`;
-  $('incidents').innerHTML = etat.incidentsOuverts.map(gabaritIncident).join('') || vide(`Aucun incident ouvert à ${heure(t)}.`);
+  $('incidents').innerHTML = etat.incidentsOuverts.map(gabaritIncident).join('') || vide(`Aucun incident ouvert à ${heure(t)}`);
 
   // Autres trains à surveiller
   const aSurveiller = [...etat.annules, ...etat.enRetard];
   $('titre-trains').textContent = `Autres trains à surveiller · ${nombre(aSurveiller.length)}`;
-  $('trains').innerHTML = aSurveiller.map(gabaritTrain).join('') || vide('Aucun train annulé ni en retard.');
+  $('trains').innerHTML = aSurveiller.map(gabaritTrain).join('') || vide('Aucun train annulé ni en retard');
 
   // Le reste, replié
   $('reste').innerHTML = gabaritRepli('a-l-heure', 'Trains à l\'heure en circulation', etat.aLHeure.map(gabaritTrain))
@@ -351,7 +351,7 @@ function afficher() {
 
   // Pied de page : dire quand l'heure est forcée
   $('heure-forcee').hidden = heureForcee === null;
-  $('heure-forcee').textContent = heureForcee === null ? '' : `Heure forcée pour la démonstration : ${heure(t)}.`;
+  $('heure-forcee').textContent = heureForcee === null ? '' : `Heure forcée pour la démonstration : ${heure(t)}`;
 
   // Annonce aux lecteurs d'écran : seulement quand un délai vient d'être dépassé, pas à chaque minute.
   const depasses = etat.arretes.filter((s) => s.info.etat === 'depasse').map((s) => s.train.id);
@@ -400,18 +400,18 @@ const actions = {
   },
   // Le client reste à prévenir, même si le scénario le disait prévenu avant un « Annuler ».
   reessayer(train) { declarer(train, { etat: 'a-prevenir' }); vue.choixOuvert = train; afficher(); focusSur(`telephone-${train}`); },
-  // « Annuler » : le client n'est plus considéré comme prévenu, y compris si le scénario le prévoyait.
+  // « Pas prévenu, corriger » : le client n'est plus considéré comme prévenu, y compris si le scénario le prévoyait.
   annuler(train) {
     declarer(train, { etat: 'a-prevenir' });
     afficher(); focusSur(`prevenir-${train}`);
-    annoncer(`Annulé : le client de ${train} est de nouveau à prévenir.`);
+    annoncer(`Corrigé : le client de ${train} est de nouveau à prévenir.`);
   },
   deplier(train) { basculer(vue.lignesDepliees, train); afficher(); },
   repli(_, cible) { basculer(vue.replisOuverts, cible.dataset.repli); afficher(); },
   // Entrée de menu sans page : l'appui répond, et dit la vérité.
   menu(_, cible) {
     $('reponse-menu').hidden = false;
-    $('reponse-menu').textContent = `La page « ${cible.textContent.trim()} » n'est pas réalisée dans cet exercice.`;
+    $('reponse-menu').textContent = `La page « ${cible.textContent.trim()} » n'est pas réalisée dans cet exercice`;
   },
   reinitialiser() {
     vue.declarations = {}; vue.choixOuvert = null; ecrireMemoire({});
