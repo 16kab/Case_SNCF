@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spécimen du design system SNCF Groupe (WCS) — exercice fictif</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Spécimen du design system de la marque SNCF, déclinaison « SNCF Groupe » de WCS.
+     Agent 2a, 12/12/2026. N'utilise que les rôles de tokens.css.
+     Chaque composant reprend le code du composant WCS cité en commentaire
+     (copie du dépôt, commit cb2d573 du 17/09/2026), pas seulement les tokens.
+     Seules valeurs propres à la page : largeurs de mise en page en ch et en %. */
+
+  /* Icônes : Material Icons, copie locale, licence Apache 2.0 (D-051). */
+  @font-face { font-family: "Material Icons"; src: url("polices/material-icons/MaterialIcons-Regular.ttf") format("truetype"); font-display: block; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: var(--police-texte);
+    font-size: var(--taille-texte);
+    font-weight: var(--graisse-normale);
+    line-height: var(--interligne-large);
+  }
+  .conteneur { max-width: 120ch; margin-inline: auto; padding-inline: var(--espace-xl); }
+
+  /* En-tête */
+  .entete { border-bottom: var(--bordure-fine) solid var(--couleur-bordure); }
+  .entete .conteneur { display: flex; align-items: center; gap: var(--espace-xl); min-height: var(--hauteur-composant-xl); padding-block: var(--espace-m); flex-wrap: wrap; }
+  .entete img { height: var(--hauteur-composant-s); width: auto; display: block; }
+  .entete p { margin: 0; font-size: var(--taille-etiquette-petite); color: var(--couleur-texte-secondaire); }
+  .sommaire { display: flex; flex-wrap: wrap; gap: var(--espace-l); margin-left: auto; font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); }
+
+  /* Liens (text.link) et focus des actions (mixin focus-outline : 2px en tirets, décalé de 4px) */
+  a { color: var(--couleur-lien); text-underline-offset: var(--espace-2xs); }
+  a:hover { color: var(--couleur-lien-survol); }
+  a:focus-visible, .bouton:focus-visible, .table-cadre:focus-visible, th button:focus-visible {
+    outline: var(--bordure-moyenne) var(--bordure-style-focus) var(--couleur-focus);
+    outline-offset: var(--espace-xs);
+  }
+
+  /* Titres de section */
+  section { padding-block: var(--espace-3xl); }
+  section + section { border-top: var(--bordure-fine) solid var(--couleur-bordure); }
+  h1 { font-size: var(--taille-titre-2); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); color: var(--couleur-titre); }
+  h2 { font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: 0 0 var(--espace-s); color: var(--couleur-titre); }
+  h3 { font-size: var(--taille-titre-6); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); margin: var(--espace-xl) 0 var(--espace-m); color: var(--couleur-titre); }
+  .chapeau { color: var(--couleur-texte-secondaire); margin: 0 0 var(--espace-xl); max-width: 75ch; }
+  .note { color: var(--couleur-texte-tertiaire); font-size: var(--taille-etiquette-petite); margin: var(--espace-m) 0 0; max-width: 75ch; }
+  code { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(22ch, 1fr)); gap: var(--espace-m); }
+  .nuance { border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); overflow: hidden; font-size: var(--taille-etiquette-mini); }
+  .nuance i { display: block; block-size: var(--hauteur-composant-l); border-bottom: var(--bordure-fine) solid var(--couleur-bordure); }
+  .nuance span { display: block; padding: var(--espace-s); }
+  .nuance b { display: block; font-weight: var(--graisse-moyenne); color: var(--couleur-texte); }
+  .nuance .insuffisant { color: var(--couleur-critique); font-weight: var(--graisse-forte); }
+
+  /* Typographie */
+  .echelle { display: grid; gap: var(--espace-m); }
+  .echelle div { display: grid; grid-template-columns: 26ch 1fr; gap: var(--espace-l); align-items: baseline; border-bottom: var(--bordure-fine) solid var(--couleur-bordure); padding-bottom: var(--espace-m); }
+
+  /* Espacements, rayons, bordures, hauteurs */
+  .mesures { display: grid; gap: var(--espace-s); }
+  .mesures div { display: grid; grid-template-columns: 26ch 1fr; gap: var(--espace-l); align-items: center; }
+  .barre { display: block; block-size: var(--espace-l); background: var(--couleur-surface-marque); }
+  .formes { display: flex; flex-wrap: wrap; gap: var(--espace-xl); align-items: end; }
+  .forme { display: grid; gap: var(--espace-xs); justify-items: start; font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+  .forme i { display: block; inline-size: var(--hauteur-composant-xl); block-size: var(--hauteur-composant-xl); background: var(--couleur-surface-accent-legere); border: var(--bordure-fine) solid var(--couleur-accent); }
+  .hauteur { display: block; inline-size: var(--hauteur-composant-xl); background: var(--couleur-surface-accent-legere); border-radius: var(--rayon-base); }
+
+  /* Rangées de démonstration d'états */
+  .rangee { display: flex; flex-wrap: wrap; gap: var(--espace-l); align-items: end; margin-bottom: var(--espace-l); }
+  .etat { display: grid; gap: var(--espace-xs); justify-items: start; }
+  .etat > span { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+
+  /* Boutons — wcs-button (src/components/button/button.scss).
+     Tailles : s 32px (padding 1,5 × 8 = 12px, label-2 14px), m 40px (16px, label-1), l 48px (24px, label-1).
+     Graisse medium, rayon base, contour 1px en mode stroked. Trois modes : plain, stroked, clear. */
+  .bouton {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--espace-s);
+    min-height: var(--hauteur-composant-m); min-width: var(--hauteur-composant-m); padding-inline: var(--espace-l);
+    border-radius: var(--rayon-base); border: var(--bordure-fine) solid transparent;
+    font-family: var(--police-texte); font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne); line-height: var(--interligne-large);
+    text-decoration: none; cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bouton { transition: color var(--duree-base), background-color var(--duree-base), border-color var(--duree-base); }
+  }
+  .bouton.petit { min-height: var(--hauteur-composant-s); min-width: var(--hauteur-composant-s); padding-inline: var(--espace-m); font-size: var(--taille-etiquette-petite); }
+  .bouton.grand { min-height: var(--hauteur-composant-l); min-width: var(--hauteur-composant-l); padding-inline: var(--espace-xl); }
+  .bouton .icone { font-size: var(--espace-xl); }
+  .bouton.petit .icone { font-size: var(--taille-titre-5); }
+
+  .bouton-primaire { background: var(--couleur-bouton-principal-fond); color: var(--couleur-bouton-principal-texte); }
+  .bouton-primaire:hover, .bouton-primaire.force-survol { background: var(--couleur-bouton-principal-fond-survol); color: var(--couleur-bouton-principal-texte); }
+  .bouton-primaire:active, .bouton-primaire.force-appui { background: var(--couleur-bouton-principal-fond-appui); color: var(--couleur-bouton-principal-texte); }
+  .bouton-secondaire { background: transparent; border-color: var(--couleur-bouton-secondaire-bordure); color: var(--couleur-bouton-secondaire-texte); }
+  .bouton-secondaire:hover, .bouton-secondaire.force-survol { background: var(--couleur-bouton-secondaire-fond-survol); border-color: var(--couleur-bouton-secondaire-bordure-survol); color: var(--couleur-bouton-secondaire-texte-survol); }
+  .bouton-secondaire:active, .bouton-secondaire.force-appui { background: var(--couleur-bouton-secondaire-fond-appui); border-color: var(--couleur-bouton-secondaire-bordure-appui); color: var(--couleur-bouton-secondaire-texte-appui); }
+  .bouton-sans-fond { background: transparent; color: var(--couleur-accent); }
+  .bouton-sans-fond:hover, .bouton-sans-fond.force-survol { background: var(--couleur-accent-fond-survol); color: var(--couleur-accent-survol); }
+  .bouton-sans-fond:active, .bouton-sans-fond.force-appui { background: var(--couleur-accent-fond-appui); color: var(--couleur-accent-appui); }
+  .bouton:disabled { background: var(--couleur-action-desactivee); border-color: var(--couleur-action-desactivee); color: var(--couleur-texte-desactive); cursor: not-allowed; }
+  .bouton-secondaire:disabled { background: transparent; border-color: var(--couleur-bordure); }
+  .bouton-sans-fond:disabled { background: transparent; border-color: transparent; }
+  .bouton.force-focus { outline: var(--bordure-moyenne) var(--bordure-style-focus) var(--couleur-focus); outline-offset: var(--espace-xs); }
+
+  /* Champs — wcs-input (src/components/input/input.scss).
+     Fond transparent ; contour 1px border.primary tracé en outline intérieure ; focus : 2px plein
+     border.control.focus ; erreur : border.critical ; lecture seule : fond surface.secondary, sans contour.
+     Tailles s 32px (15px, marge 12px), m 40px (16px, marge 16px), l 48px (17px, marge 16px). */
+  .champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(30ch, 1fr)); gap: var(--espace-xl); }
+  .champ-bloc { display: grid; gap: var(--espace-xs); }
+  .champ-bloc label { font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); color: var(--couleur-texte); }
+  .champ-bloc .aide { font-size: var(--taille-etiquette-mini); color: var(--couleur-texte-tertiaire); }
+  .champ-bloc .erreur { font-size: var(--taille-etiquette-mini); color: var(--couleur-critique); }
+  .champ {
+    display: flex; align-items: center; gap: var(--espace-s);
+    min-height: var(--hauteur-composant-m); padding-inline: var(--espace-l);
+    border-radius: var(--rayon-base); background: transparent;
+    outline: var(--bordure-fine) solid var(--couleur-champ-bordure);
+    outline-offset: calc(var(--bordure-fine) * -1);
+  }
+  .champ input {
+    flex: 1; min-width: 0; border: none; padding: 0; background: transparent;
+    font-family: var(--police-texte); font-size: var(--taille-champ); font-weight: var(--graisse-moyenne);
+    color: var(--couleur-champ-texte); line-height: var(--interligne-large);
+  }
+  .champ input::placeholder { color: var(--couleur-champ-indication); font-weight: var(--graisse-normale); opacity: 1; }
+  .champ input:focus { outline: none; } /* le contour de focus est porté par le conteneur, comme dans wcs-input */
+  .champ:focus-within, .champ.force-focus {
+    outline: var(--bordure-moyenne) var(--bordure-style-focus-champ) var(--couleur-champ-bordure-focus);
+    outline-offset: calc(var(--bordure-moyenne) * -1);
+  }
+  .champ.en-erreur { outline-color: var(--couleur-champ-bordure-erreur); }
+  .champ.desactive { outline-color: var(--couleur-champ-bordure-desactivee); cursor: not-allowed; }
+  .champ.desactive input { color: var(--couleur-texte-desactive); cursor: not-allowed; }
+  .champ.lecture-seule { outline: none; background: var(--couleur-champ-fond-lecture-seule); }
+  .champ .icone { color: var(--couleur-accent); font-size: var(--espace-xl); }
+  .champ.petit { min-height: var(--hauteur-composant-s); padding-inline: var(--espace-m); }
+  .champ.petit input { font-size: var(--taille-champ-petit); }
+  .champ.grand { min-height: var(--hauteur-composant-l); }
+  .champ.grand input { font-size: var(--taille-champ-grand); }
+  .champ.avec-suffixe { padding-right: 0; }
+  .champ .suffixe {
+    align-self: stretch; display: flex; align-items: center; padding-inline: var(--espace-s);
+    background: var(--couleur-champ-affixe-fond); color: var(--couleur-champ-affixe-texte);
+    font-weight: var(--graisse-moyenne); border-radius: 0 var(--rayon-base) var(--rayon-base) 0;
+  }
+
+  /* Tableau — wcs-grid (src/components/grid/grid.scss).
+     En-tête : fond transparent, texte text.primary heavy label-1, interligne 1,4, marges 8 / 16px,
+     filet bas 1px border.secondary, survol et appui action.secondary. Cellules : text.secondary,
+     marges 8 / 16px, aucun filet entre lignes, lignes paires surface.accent.lightest, ligne sélectionnée accent.lighter. */
+  .table-cadre { overflow: auto; max-inline-size: 100%; }
+  table { inline-size: 100%; border-collapse: collapse; }
+  caption { text-align: start; font-size: var(--taille-etiquette-petite); color: var(--couleur-texte-secondaire); padding-bottom: var(--espace-s); }
+  thead { border-bottom: var(--bordure-fine) solid var(--couleur-bordure); }
+  th { text-align: start; padding: 0; color: var(--couleur-tableau-entete-texte); font-size: var(--taille-etiquette); font-weight: var(--graisse-forte); line-height: var(--interligne-large); }
+  th > span, th button { display: flex; align-items: center; gap: var(--espace-xs); padding: var(--espace-s) var(--espace-l); }
+  th button { inline-size: 100%; border: none; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+  th button:hover, th button.force-survol { background: var(--couleur-tableau-entete-survol); }
+  th button:active { background: var(--couleur-tableau-entete-appui); }
+  th .icone { font-size: var(--taille-titre-5); }
+  td { padding: var(--espace-s) var(--espace-l); color: var(--couleur-tableau-cellule-texte); }
+  tbody tr { background: var(--couleur-tableau-ligne); }
+  tbody tr:nth-child(even) { background: var(--couleur-tableau-ligne-paire); }
+  tbody tr.selectionnee { background: var(--couleur-tableau-ligne-selectionnee); }
+
+  /* Alertes — wcs-alert (src/components/alert/alert.scss) : contour 1px sur tout le pourtour (D-045 : pas de bordure latérale). */
+  .alertes { display: grid; gap: var(--espace-l); }
+  .alerte { display: grid; grid-template-columns: auto 1fr; gap: var(--espace-m); align-items: start; padding: var(--espace-m); border-radius: var(--rayon-base); border: var(--bordure-fine) solid; }
+  .alerte strong { display: block; color: var(--couleur-texte); font-size: var(--taille-texte); font-weight: var(--graisse-forte); }
+  .alerte p { margin: 0; color: var(--couleur-texte-secondaire); font-size: var(--taille-etiquette-petite); }
+  .alerte.critique { background: var(--couleur-critique-fond-alerte); border-color: var(--couleur-critique); }
+  .alerte.critique .icone { color: var(--couleur-critique-icone); }
+  .alerte.avertissement { background: var(--couleur-avertissement-fond-alerte); border-color: var(--couleur-avertissement); }
+  .alerte.avertissement .icone { color: var(--couleur-avertissement-icone); }
+  .alerte.succes { background: var(--couleur-succes-fond-alerte); border-color: var(--couleur-succes); }
+  .alerte.succes .icone { color: var(--couleur-succes-icone); }
+  .alerte.information { background: var(--couleur-information-fond-alerte); border-color: var(--couleur-information); }
+  .alerte.information .icone { color: var(--couleur-information-icone); }
+
+  /* Badges — wcs-badge : 24px, label-2, medium, marge 8px, rayon base ou plein ; deux couleurs seulement. */
+  .badges { display: flex; flex-wrap: wrap; gap: var(--espace-s); align-items: center; }
+  .badge { display: inline-flex; align-items: center; min-height: var(--hauteur-composant-xs); padding-inline: var(--espace-s); border-radius: var(--rayon-base); font-size: var(--taille-etiquette-petite); font-weight: var(--graisse-moyenne); background: var(--couleur-surface-marque); color: var(--couleur-texte-inverse); }
+  .badge.arrondi { border-radius: var(--rayon-plein); }
+  .badge.clair { background: var(--couleur-surface-accent-legere); color: var(--couleur-texte); }
+
+  /* Cartes — wcs-card mode flat (défaut) + wcs-card-body : contour 1px border.secondary, rayon base,
+     fond surface.primary, texte text.primary ; corps : marge 24px, écart 8px. Pas d'ombre (mode raised abandonné). */
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr)); gap: var(--espace-xl); }
+  .carte { background: var(--couleur-surface); color: var(--couleur-texte); border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); padding: var(--espace-xl); display: grid; gap: var(--espace-s); align-content: start; }
+  .carte h3 { margin: 0; }
+  .carte p { margin: 0; color: var(--couleur-texte-secondaire); }
+
+  /* Icônes */
+  .icone { font-family: "Material Icons"; font-style: normal; font-weight: var(--graisse-normale); line-height: 1; font-feature-settings: "liga"; font-size: var(--hauteur-composant-xs); display: inline-block; }
+  .icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(16ch, 1fr)); gap: var(--espace-m); }
+  .icones div { display: grid; gap: var(--espace-xs); justify-items: start; padding: var(--espace-m); border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); }
+  .icones code { font-size: var(--taille-etiquette-mini); }
+
+  /* Manques */
+  .manques { display: grid; gap: var(--espace-m); padding: 0; margin: 0; list-style: none; }
+  .manques li { border: var(--bordure-fine) solid var(--couleur-bordure); border-radius: var(--rayon-base); padding: var(--espace-l); background: var(--couleur-surface-secondaire); }
+  .manques strong { display: block; color: var(--couleur-titre); }
+  .manques p { margin: var(--espace-xs) 0 0; color: var(--couleur-texte-secondaire); }
+
+  /* Pied */
+  .pied { background: var(--couleur-pied-fond); color: var(--couleur-pied-texte); padding-block: var(--espace-2xl); font-size: var(--taille-etiquette-petite); }
+  .pied strong { color: var(--couleur-pied-titre); }
+  .pied p { margin: 0 0 var(--espace-s); max-width: 90ch; }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <img src="logo/sncf-groupe.svg" alt="SNCF Groupe">
+    <p>Spécimen du design system de la marque · exercice fictif, non affilié à SNCF</p>
+    <nav class="sommaire" aria-label="Sommaire du spécimen">
+      <a href="#couleurs">Couleurs</a>
+      <a href="#typographie">Typographie</a>
+      <a href="#mesures">Mesures</a>
+      <a href="#boutons">Boutons</a>
+      <a href="#champs">Champs</a>
+      <a href="#tableau">Tableau</a>
+      <a href="#alertes">Alertes</a>
+      <a href="#icones">Icônes</a>
+      <a href="#manques">Manques</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="conteneur">
+      <h1>Design system SNCF Groupe</h1>
+      <p class="chapeau">Ce que la marque fournit, et rien d'autre. Valeurs du design system WCS, déclinaison « SNCF Groupe », validées par Alexis le 12/12/2026. Chaque composant suit le code du composant WCS. Ce qui manque pour un outil de régulation est listé à la fin, sans proposition : ces choix se font dans <code>design/</code>.</p>
+    </div>
+  </section>
+
+  <section id="couleurs">
+    <div class="conteneur">
+      <h2>Couleurs</h2>
+      <p class="chapeau">Chaque pastille est un rôle de <code>tokens.css</code>. Le contraste est mesuré sur blanc (formule WCAG 2.x), sauf mention contraire.</p>
+
+      <h3>Fonds et surfaces</h3>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-fond)"></i><span><b>--couleur-fond</b>#ffffff</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-secondaire)"></i><span><b>--couleur-surface-secondaire</b>#f4f5f6</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-tertiaire)"></i><span><b>--couleur-surface-tertiaire</b>#d7d7d7</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-marque)"></i><span><b>--couleur-surface-marque</b>#003865 · blanc dessus 11,98:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-surface-accent-legere)"></i><span><b>--couleur-surface-accent-legere</b>#eaf2f9</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-fond-survol)"></i><span><b>--couleur-accent-fond-survol</b>#f5f9fc</span></div>
+      </div>
+
+      <h3>Textes</h3>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-texte)"></i><span><b>--couleur-texte</b>#333333 · 12,63:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-secondaire)"></i><span><b>--couleur-texte-secondaire</b>#4d4f53 · 8,21:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-tertiaire)"></i><span><b>--couleur-texte-tertiaire</b>#747678 · 4,56:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-desactive)"></i><span><b>--couleur-texte-desactive</b>#b9b9b9 · <span class="insuffisant">1,96:1</span></span></div>
+        <div class="nuance"><i style="background: var(--couleur-texte-inverse)"></i><span><b>--couleur-texte-inverse</b>#ffffff</span></div>
+      </div>
+
+      <h3>Accent (couleur de marque)</h3>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-accent)"></i><span><b>--couleur-accent</b>#003865 · 11,98:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-survol)"></i><span><b>--couleur-accent-survol</b>#002d51 · 14,05:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-accent-appui)"></i><span><b>--couleur-accent-appui</b>#001d33 · 17,16:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-focus)"></i><span><b>--couleur-focus</b>#002d51 · 14,05:1</span></div>
+      </div>
+
+      <h3>Bordures</h3>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-bordure)"></i><span><b>--couleur-bordure</b>#d7d7d7 · 1,44:1 (filet décoratif)</span></div>
+        <div class="nuance"><i style="background: var(--couleur-bordure-forte)"></i><span><b>--couleur-bordure-forte</b>#747678 · 4,56:1</span></div>
+      </div>
+
+      <h3>Statuts de la marque</h3>
+      <div class="palette">
+        <div class="nuance"><i style="background: var(--couleur-critique)"></i><span><b>--couleur-critique</b>#c80e0e · 5,96:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-avertissement)"></i><span><b>--couleur-avertissement</b>#daaa00 · <span class="insuffisant">2,16:1</span></span></div>
+        <div class="nuance"><i style="background: var(--couleur-avertissement-texte)"></i><span><b>--couleur-avertissement-texte</b>#4a412a · 10,09:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-succes)"></i><span><b>--couleur-succes</b>#00b388 · <span class="insuffisant">2,69:1</span></span></div>
+        <div class="nuance"><i style="background: var(--couleur-succes-surface)"></i><span><b>--couleur-succes-surface</b>#008566 · blanc dessus 4,62:1</span></div>
+        <div class="nuance"><i style="background: var(--couleur-information)"></i><span><b>--couleur-information</b>#002d51 · 14,05:1</span></div>
+      </div>
+      <p class="note">En rouge : sous 3:1, insuffisant même pour un élément graphique. Le désactivé est exempté par les WCAG ; le vert succès et l'ambre ne le sont pas.</p>
+    </div>
+  </section>
+
+  <section id="typographie">
+    <div class="conteneur">
+      <h2>Typographie</h2>
+      <p class="chapeau">Avenir, seule police de la marque (Monotype, WCS). Tailles et graisses des tokens WCS. Interlignages : 1 ; 1,2 ; 1,4.</p>
+      <div class="echelle">
+        <div><code>--taille-titre-1 · 42 px · 900</code><span style="font-size: var(--taille-titre-1); font-weight: var(--graisse-tres-forte); line-height: var(--interligne-moyen)">Titre de niveau 1</span></div>
+        <div><code>--taille-titre-2 · 36 px · 800</code><span style="font-size: var(--taille-titre-2); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen)">Titre de niveau 2</span></div>
+        <div><code>--taille-titre-3 · 30 px · 800</code><span style="font-size: var(--taille-titre-3); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen)">Titre de niveau 3</span></div>
+        <div><code>--taille-titre-4 · 24 px · 800</code><span style="font-size: var(--taille-titre-4); font-weight: var(--graisse-forte)">Titre de niveau 4</span></div>
+        <div><code>--taille-titre-5 · 20 px · 800</code><span style="font-size: var(--taille-titre-5); font-weight: var(--graisse-forte)">Titre de niveau 5</span></div>
+        <div><code>--taille-titre-6 · 18 px · 800</code><span style="font-size: var(--taille-titre-6); font-weight: var(--graisse-forte)">Titre de niveau 6</span></div>
+        <div><code>--taille-texte-grand · 20 px</code><span style="font-size: var(--taille-texte-grand)">Texte courant, grand corps.</span></div>
+        <div><code>--taille-texte-moyen · 18 px</code><span style="font-size: var(--taille-texte-moyen)">Texte courant, corps moyen.</span></div>
+        <div><code>--taille-texte · 16 px</code><span style="font-size: var(--taille-texte)">Texte courant, corps de base.</span></div>
+        <div><code>--taille-etiquette · 16 px</code><span style="font-size: var(--taille-etiquette); font-weight: var(--graisse-moyenne)">Étiquette, bouton, en-tête de tableau.</span></div>
+        <div><code>--taille-etiquette-petite · 14 px</code><span style="font-size: var(--taille-etiquette-petite)">Étiquette, badge, sous-titre d'alerte.</span></div>
+        <div><code>--taille-etiquette-mini · 12 px</code><span style="font-size: var(--taille-etiquette-mini)">Plus petite taille de la marque.</span></div>
+      </div>
+      <div class="rangee" style="margin-top: var(--espace-xl); font-size: var(--taille-titre-5)">
+        <span style="font-weight: var(--graisse-legere)">Book 300</span>
+        <span style="font-weight: var(--graisse-normale)">Roman 400</span>
+        <span style="font-weight: var(--graisse-moyenne)">Medium 500</span>
+        <span style="font-weight: var(--graisse-forte)">Heavy 800</span>
+        <span style="font-weight: var(--graisse-tres-forte)">Black 900</span>
+      </div>
+      <p class="note">WCS fournit aussi une graisse 100 (Light), non reprise en rôle.</p>
+    </div>
+  </section>
+
+  <section id="mesures">
+    <div class="conteneur">
+      <h2>Espacements, hauteurs, rayons, bordures</h2>
+      <p class="chapeau">Unité de base : 8 px. Pas d'ombre : WCS déclare l'élévation abandonnée.</p>
+      <h3>Espacements</h3>
+      <div class="mesures">
+        <div><code>--espace-2xs · 2 px</code><i class="barre" style="inline-size: var(--espace-2xs)"></i></div>
+        <div><code>--espace-xs · 4 px</code><i class="barre" style="inline-size: var(--espace-xs)"></i></div>
+        <div><code>--espace-s · 8 px</code><i class="barre" style="inline-size: var(--espace-s)"></i></div>
+        <div><code>--espace-m · 12 px</code><i class="barre" style="inline-size: var(--espace-m)"></i></div>
+        <div><code>--espace-l · 16 px</code><i class="barre" style="inline-size: var(--espace-l)"></i></div>
+        <div><code>--espace-xl · 24 px</code><i class="barre" style="inline-size: var(--espace-xl)"></i></div>
+        <div><code>--espace-2xl · 32 px</code><i class="barre" style="inline-size: var(--espace-2xl)"></i></div>
+        <div><code>--espace-3xl · 40 px</code><i class="barre" style="inline-size: var(--espace-3xl)"></i></div>
+        <div><code>--espace-4xl · 48 px</code><i class="barre" style="inline-size: var(--espace-4xl)"></i></div>
+        <div><code>--espace-5xl · 64 px</code><i class="barre" style="inline-size: var(--espace-5xl)"></i></div>
+      </div>
+      <h3>Hauteurs de composant</h3>
+      <div class="formes">
+        <div class="forme"><i class="hauteur" style="block-size: var(--hauteur-composant-xs)"></i>xs · 24 px</div>
+        <div class="forme"><i class="hauteur" style="block-size: var(--hauteur-composant-s)"></i>s · 32 px</div>
+        <div class="forme"><i class="hauteur" style="block-size: var(--hauteur-composant-m)"></i>m · 40 px</div>
+        <div class="forme"><i class="hauteur" style="block-size: var(--hauteur-composant-l)"></i>l · 48 px</div>
+        <div class="forme"><i class="hauteur" style="block-size: var(--hauteur-composant-xl)"></i>xl · 56 px</div>
+      </div>
+      <h3>Rayons et épaisseurs</h3>
+      <div class="formes">
+        <div class="forme"><i style="border-radius: var(--rayon-aucun)"></i>--rayon-aucun · 0</div>
+        <div class="forme"><i style="border-radius: var(--rayon-base)"></i>--rayon-base · 10 px</div>
+        <div class="forme"><i style="border-radius: var(--rayon-plein)"></i>--rayon-plein</div>
+        <div class="forme"><i style="border-width: var(--bordure-fine)"></i>--bordure-fine · 1 px</div>
+        <div class="forme"><i style="border-width: var(--bordure-moyenne)"></i>--bordure-moyenne · 2 px</div>
+        <div class="forme"><i style="border-width: var(--bordure-epaisse)"></i>--bordure-epaisse · 4 px</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="boutons">
+    <div class="conteneur">
+      <h2>Boutons et liens</h2>
+      <p class="chapeau">Trois modes seulement (plein, contour, sans fond), aucun sur fond de marque. Les états sont forcés pour être vus d'un coup d'œil ; les vrais boutons réagissent aussi au survol, à l'appui et au clavier. Le focus est un contour de 2 px <em>en tirets</em>, décalé de 4 px.</p>
+      <div class="rangee">
+        <div class="etat"><button class="bouton bouton-primaire">Valider</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-survol">Valider</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-appui">Valider</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-primaire force-focus">Valider</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-primaire" disabled>Valider</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee">
+        <div class="etat"><button class="bouton bouton-secondaire">Annuler</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-survol">Annuler</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-appui">Annuler</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire force-focus">Annuler</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire" disabled>Annuler</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee">
+        <div class="etat"><button class="bouton bouton-sans-fond">Plus tard</button><span>repos</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-survol">Plus tard</button><span>survol</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-appui">Plus tard</button><span>appui</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond force-focus">Plus tard</button><span>focus clavier</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond" disabled>Plus tard</button><span>désactivé</span></div>
+      </div>
+      <div class="rangee">
+        <div class="etat"><button class="bouton bouton-primaire petit">Valider</button><span>s · 32 px</span></div>
+        <div class="etat"><button class="bouton bouton-primaire">Valider</button><span>m · 40 px</span></div>
+        <div class="etat"><button class="bouton bouton-primaire grand">Valider</button><span>l · 48 px</span></div>
+        <div class="etat"><button class="bouton bouton-secondaire"><i class="icone" aria-hidden="true">refresh</i>Actualiser</button><span>avec icône</span></div>
+        <div class="etat"><button class="bouton bouton-sans-fond" aria-label="Rechercher"><i class="icone" aria-hidden="true">search</i></button><span>icône seule</span></div>
+      </div>
+      <p>Un paragraphe avec <a href="#champs">un lien dans le texte</a> : couleur <code>--couleur-lien</code>, survol <code>--couleur-lien-survol</code>.</p>
+      <p class="note">Contrastes, du repos à l'appui : plein 11,98 / 14,05 / 17,16:1 ; contour et sans fond 11,98 / 13,28 / 15,17:1 ; focus 14,05:1 ; désactivé 1,75 à 1,96:1. WCS écrit en dur une transition de 175 ms sur les boutons ; ici, <code>--duree-base</code> (150 ms), seulement si le poste n'a pas demandé de réduire les animations.</p>
+    </div>
+  </section>
+
+  <section id="champs">
+    <div class="conteneur">
+      <h2>Champs de saisie</h2>
+      <p class="chapeau">D'après <code>wcs-input</code> : fond transparent, contour fin gris foncé, focus plein de 2 px en bleu de marque, contour rouge en erreur, fond gris sans contour en lecture seule.</p>
+      <div class="champs">
+        <div class="champ-bloc">
+          <label for="c1">Repos, avec indication</label>
+          <div class="champ"><i class="icone" aria-hidden="true">search</i><input id="c1" type="text" placeholder="Numéro de train"></div>
+          <span class="aide">Indication : #747678, 4,56:1</span>
+        </div>
+        <div class="champ-bloc">
+          <label for="c2">Rempli</label>
+          <div class="champ"><input id="c2" type="text" value="47201"></div>
+        </div>
+        <div class="champ-bloc">
+          <label for="c3">Focus (forcé)</label>
+          <div class="champ force-focus"><input id="c3" type="text" value="47201"></div>
+          <span class="aide">Contour 2 px plein #003865 : 11,98:1</span>
+        </div>
+        <div class="champ-bloc">
+          <label for="c4">En erreur</label>
+          <div class="champ en-erreur"><input id="c4" type="text" value="4720" aria-invalid="true" aria-describedby="c4-erreur"></div>
+          <span class="erreur" id="c4-erreur">Le numéro compte cinq chiffres.</span>
+        </div>
+        <div class="champ-bloc">
+          <label for="c5">Désactivé</label>
+          <div class="champ desactive"><input id="c5" type="text" value="47201" disabled></div>
+        </div>
+        <div class="champ-bloc">
+          <label for="c6">Lecture seule</label>
+          <div class="champ lecture-seule"><input id="c6" type="text" value="47201" readonly></div>
+          <span class="aide">Fond #f4f5f6 sur blanc : 1,09:1, limites du champ peu visibles</span>
+        </div>
+        <div class="champ-bloc">
+          <label for="c7">Avec suffixe</label>
+          <div class="champ avec-suffixe"><input id="c7" type="text" value="12"><span class="suffixe">min</span></div>
+        </div>
+        <div class="champ-bloc">
+          <label for="c8">Tailles s et l</label>
+          <div class="champ petit"><input id="c8" type="text" value="Taille s · 32 px · 15 px"></div>
+          <div class="champ grand"><input aria-label="Taille l" type="text" value="Taille l · 48 px · 17 px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tableau">
+    <div class="conteneur">
+      <h2>Tableau de données</h2>
+      <p class="chapeau">D'après <code>wcs-grid</code> : en-tête souligné d'un filet, pas de filet entre les lignes, une ligne sur deux teintée en bleu très clair. Les données sont fictives.</p>
+      <div class="table-cadre" tabindex="0" role="region" aria-labelledby="legende-tableau">
+        <table>
+          <caption id="legende-tableau">Exemple de tableau à la marque (données fictives)</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" class="force-survol">Train <i class="icone" aria-hidden="true">expand_more</i></button></th>
+              <th scope="col"><span>Origine</span></th>
+              <th scope="col"><span>Destination</span></th>
+              <th scope="col"><span>Départ prévu</span></th>
+              <th scope="col"><span>État</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>47201</td><td>Woippy</td><td>Miramas</td><td>06 h 12</td><td>Texte libre</td></tr>
+            <tr><td>47203</td><td>Sibelin</td><td>Hourcade</td><td>06 h 40</td><td>Texte libre</td></tr>
+            <tr class="selectionnee" aria-selected="true"><td>47205</td><td>Le Bourget</td><td>Gevrey</td><td>07 h 05</td><td>Ligne sélectionnée</td></tr>
+            <tr><td>47207</td><td>Villeneuve</td><td>Saint-Jory</td><td>07 h 30</td><td>Texte libre</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Premier en-tête : survol forcé. Cellules #4d4f53 : 8,21:1 sur blanc, 7,75:1 sur ligne paire, 7,26:1 sur ligne sélectionnée. Hauteur de ligne non fixée par WCS : 8 px + texte + 8 px. La colonne « État » est laissée en texte : la marque ne définit aucun statut métier.</p>
+    </div>
+  </section>
+
+  <section id="alertes">
+    <div class="conteneur">
+      <h2>Alertes, badges, cartes</h2>
+      <p class="chapeau">Les quatre statuts de la marque, tels que <code>wcs-alert</code> les compose : fond du statut, contour fin sur tout le pourtour, icône colorée, titre et texte en gris de la marque.</p>
+      <div class="alertes">
+        <div class="alerte critique" role="note"><i class="icone" aria-hidden="true">error</i><div><strong>Critique</strong><p>Icône #c80e0e sur son fond : 5,46:1.</p></div></div>
+        <div class="alerte avertissement" role="note"><i class="icone" aria-hidden="true">warning</i><div><strong>Avertissement</strong><p>Icône #daaa00 sur son fond : 1,98:1, insuffisant. Contour #daaa00 : 2,16:1.</p></div></div>
+        <div class="alerte succes" role="note"><i class="icone" aria-hidden="true">check_circle</i><div><strong>Succès</strong><p>Icône #008566 sur son fond : 4,16:1. Contour #00b388 : 2,69:1.</p></div></div>
+        <div class="alerte information" role="note"><i class="icone" aria-hidden="true">info</i><div><strong>Information</strong><p>Icône #003865 sur son fond : 10,59:1.</p></div></div>
+      </div>
+
+      <h3>Badges</h3>
+      <div class="badges">
+        <span class="badge">Badge</span>
+        <span class="badge arrondi">Badge arrondi</span>
+        <span class="badge clair">Badge clair</span>
+        <span class="badge clair arrondi">Badge clair arrondi</span>
+      </div>
+      <p class="note">Deux couleurs seulement dans <code>wcs-badge</code> : 11,98:1 et 11,17:1. Aucun badge de statut.</p>
+
+      <h3>Cartes</h3>
+      <div class="cartes">
+        <article class="carte">
+          <h3>Carte (mode par défaut)</h3>
+          <p>Contour fin gris clair, rayon de base, fond blanc, marge intérieure de 24 px.</p>
+          <a href="#alertes">Lien dans une carte</a>
+        </article>
+        <article class="carte">
+          <h3>Sans ombre</h3>
+          <p>Le mode « raised », avec ombre, est marqué abandonné dans le code de WCS.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="icones">
+    <div class="conteneur">
+      <h2>Icônes</h2>
+      <p class="chapeau">Material Icons, style plein, en local (licence Apache 2.0, décision D-051). Taille de référence : 24 px. Une icône décorative porte <code>aria-hidden="true"</code> ; une icône seule dans un bouton exige un libellé accessible.</p>
+      <div class="icones">
+        <div><i class="icone" aria-hidden="true">error</i><code>error</code></div>
+        <div><i class="icone" aria-hidden="true">warning</i><code>warning</code></div>
+        <div><i class="icone" aria-hidden="true">check_circle</i><code>check_circle</code></div>
+        <div><i class="icone" aria-hidden="true">info</i><code>info</code></div>
+        <div><i class="icone" aria-hidden="true">train</i><code>train</code></div>
+        <div><i class="icone" aria-hidden="true">local_shipping</i><code>local_shipping</code></div>
+        <div><i class="icone" aria-hidden="true">schedule</i><code>schedule</code></div>
+        <div><i class="icone" aria-hidden="true">phone</i><code>phone</code></div>
+        <div><i class="icone" aria-hidden="true">search</i><code>search</code></div>
+        <div><i class="icone" aria-hidden="true">filter_list</i><code>filter_list</code></div>
+        <div><i class="icone" aria-hidden="true">refresh</i><code>refresh</code></div>
+        <div><i class="icone" aria-hidden="true">close</i><code>close</code></div>
+      </div>
+      <p class="note">Pas d'icône « retard » ni « perturbation » dans Material Icons.</p>
+    </div>
+  </section>
+
+  <section id="manques">
+    <div class="conteneur">
+      <h2>Ce que la marque ne fournit pas</h2>
+      <p class="chapeau">Constats, sans proposition. Les réponses sont des arbitrages : elles se proposent à Alexis et vivent dans <code>design/extensions.css</code>, préfixe <code>--metier-</code>.</p>
+      <ul class="manques">
+        <li><strong>Statuts métier</strong><p>WCS a quatre statuts génériques (critique, avertissement, succès, information). Rien pour « à l'heure », « en retard », « arrêté », « client à prévenir ». Les badges n'ont aucune couleur de statut.</p></li>
+        <li><strong>Trois contrastes de statut insuffisants</strong><p>Vert succès #00b388 sur blanc : 2,69:1. Bordure ambre #daaa00 sur blanc : 2,16:1. Icône d'avertissement #daaa00 sur son fond d'alerte : 1,98:1. Tous sous les 3:1 exigés pour un élément graphique.</p></li>
+        <li><strong>Densité de tableau</strong><p>WCS fixe les marges des cellules (8 / 16 px), pas de hauteur de ligne ni de variante dense ou aérée.</p></li>
+        <li><strong>Contraste en plein soleil</strong><p>Aucune règle. L'engagement publié de SNCF est le niveau AA des WCAG 2.0 (pacte RGAA de 2016), sans disposition pour l'extérieur.</p></li>
+        <li><strong>Cibles tactiles avec des gants</strong><p>La plus grande taille de composant est 56 px (xl) ; les boutons s'arrêtent à 48 px (l). Aucune règle pour un usage ganté.</p></li>
+        <li><strong>Graphiques</strong><p>Ni palette de données ni composant de graphique parmi les 74 composants de WCS 7.8.0.</p></li>
+        <li><strong>Thème sombre, ton de voix, règles d'usage du logo</strong><p>Non trouvés dans les sources publiques. Les chartes sont réservées aux employés SNCF.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <p><strong>Exercice fictif, non affilié à SNCF.</strong> Spécimen réalisé pour un case de design.</p>
+    <p>Valeurs : design system public WCS (github.com/SNCFdevelopers/wcs, licence MIT), déclinaison « SNCF Groupe », v7.8.0. Logo et police Avenir : fichiers du même dépôt, droits d'usage non établis. Icônes : Material Icons, Apache 2.0.</p>
+  </div>
+</footer>
+
+</body>
+</html>

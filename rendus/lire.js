@@ -174,6 +174,7 @@ function rendre(texte, base) {
     const titre = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
     if (titre) {
       const h = document.createElement(`h${Math.min(titre[1].length + 1, 6)}`); // le h1 de la page est le nom du fichier
+      h.dataset.niveau = titre[1].length;
       h.append(enLigne(titre[2], base)); sortie.append(h); i++; continue;
     }
 
@@ -222,6 +223,7 @@ async function ouvrir() {
   const url = cibleAutorisee(demande);
   if (!url) {
     refuser('Ce fichier ne peut pas être affiché : seuls les fichiers .md de ce site s’ouvrent ici.');
+    lienBrut.closest('p').hidden = true;
     if (cheminAffiche) cheminAffiche.textContent = '—';
     return;
   }
@@ -234,7 +236,14 @@ async function ouvrir() {
     const reponse = await fetch(url, { credentials: 'same-origin' });
     if (!reponse.ok) throw new Error(String(reponse.status));
     const texte = await reponse.text();
-    zone.replaceChildren(rendre(texte, url));
+    const contenu = rendre(texte, url);
+    // Le titre de niveau 1 du fichier devient le titre de la page ; le nom du fichier reste dans le fil d'Ariane.
+    const premier = contenu.firstElementChild;
+    if (premier && premier.dataset.niveau === '1') {
+      document.getElementById('titre-fichier').replaceChildren(...premier.childNodes);
+      premier.remove();
+    }
+    zone.replaceChildren(contenu);
   } catch {
     refuser(location.protocol === 'file:'
       ? 'La page de lecture ne fonctionne pas en ouvrant le fichier directement : passez par le serveur local (node rendus/outils/serveur.mjs).'

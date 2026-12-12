@@ -1,0 +1,468 @@
+/* ==========================================================================
+   Tableau de marche — page d'accueil refondue
+   Agent 4, 12/12/2026.
+
+   Règles de ce fichier :
+   - couleurs, polices, tailles, espacements, rayons et bordures viennent des
+     rôles de brand/sncf/tokens.css. Aucune valeur en dur, aucune variable --ref-.
+     Seules exceptions : les seuils des requêtes de conteneur, où CSS n'accepte
+     pas de variable ; ils reprennent un point de rupture de la marque.
+   - les formes reprennent le code des composants WCS cités en commentaire ;
+   - les statuts du métier se lisent par le mot et la forme : leur couleur
+     attend une décision (design/RAPPORT.md, Z-1) ;
+   - aucune animation : la page s'ouvre trente à quarante fois par jour.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte-moyen);
+  font-weight: var(--graisse-normale);
+  line-height: var(--interligne-large);
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+  overflow-wrap: break-word;
+}
+
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { text-wrap: balance; }
+button { font: inherit; color: inherit; }
+
+/* L'attribut hidden doit gagner sur les display posés plus bas. */
+[hidden] { display: none !important; }
+
+/* Focus : celui de WCS (src/style/focus-outline.scss), tirets de 2 px décalés de 4 px. */
+:focus-visible {
+  outline: var(--bordure-moyenne) dashed var(--couleur-focus);
+  outline-offset: var(--espace-xs);
+}
+
+.visuellement-cache {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Lien d'évitement : hors de la vue tant qu'il n'a pas le focus. */
+.evitement {
+  position: absolute;
+  inset-block-start: var(--espace-s);
+  inset-inline-start: var(--espace-s);
+  padding: var(--espace-s) var(--espace-l);
+  background: var(--couleur-surface);
+  color: var(--couleur-lien);
+  border-radius: var(--rayon-base);
+  transform: translateY(-200%);
+}
+.evitement:focus-visible { transform: none; }
+
+/* --------------------------------------------------------------------------
+   Bandeau : nom de l'outil, menu, date et heure
+   Hauteur de wcs-header : 8 × 8 px. Fond : rôle « bandeau » de tokens.css,
+   en attente de la décision Z-8 (blanc comme wcs-header, ou couleur de marque).
+   -------------------------------------------------------------------------- */
+
+.bandeau {
+  container: bandeau / inline-size;
+  background: var(--couleur-bandeau-fond);
+  color: var(--couleur-bandeau-texte);
+}
+
+.bandeau-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espace-xl);
+  min-block-size: var(--espace-5xl);
+  padding-inline: var(--espace-xl);
+}
+
+/* Sur le fond du bandeau, le focus prend la couleur de son texte pour rester visible. */
+.bandeau :focus-visible { outline-color: var(--couleur-bandeau-texte); }
+
+.bandeau-nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-5);
+  font-weight: var(--graisse-forte);
+  line-height: var(--interligne-moyen);
+  color: var(--couleur-bandeau-titre);
+  white-space: nowrap;
+}
+
+.menu ul { display: flex; flex-wrap: wrap; gap: var(--espace-xs); }
+
+.menu a,
+.menu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--hauteur-composant-xl);
+  padding-inline: var(--espace-l);
+  /* Le trait du bas marque la page courante ; celui du haut, transparent, garde le texte centré. */
+  border: 0 solid transparent;
+  border-block-width: var(--bordure-epaisse);
+  background: transparent;
+  font-weight: var(--graisse-moyenne);
+  text-decoration: none;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Page courante : trait de 4 px (indicateur de wcs-tabs) et graisse forte, pas la couleur seule. */
+.menu [aria-current="page"] {
+  border-block-end-color: currentColor;
+  font-weight: var(--graisse-forte);
+}
+
+@media (hover: hover) {
+  .menu a:hover,
+  .menu button:hover { background: var(--couleur-accent-survol); }
+}
+.menu a:active,
+.menu button:active { background: var(--couleur-accent-appui); }
+
+.horloge {
+  margin-inline-start: auto;
+  text-align: end;
+  line-height: var(--interligne-moyen);
+  font-size: var(--taille-texte);
+}
+.horloge time {
+  display: block;
+  font-size: var(--taille-titre-4);
+  font-weight: var(--graisse-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.reponse-menu {
+  flex-basis: 100%;
+  order: 4;
+  padding-block: var(--espace-s);
+  font-size: var(--taille-texte);
+}
+
+/* Bandeau étroit (tablette en portrait) : le menu passe sous le nom et l'heure, sur toute la largeur. */
+@container bandeau (max-width: 899px) {
+  .menu { order: 3; flex-basis: 100%; }
+  .menu ul { flex-wrap: nowrap; }
+  .menu li { flex: 1; display: flex; }
+  .menu a, .menu button { flex: 1; padding-inline: var(--espace-xs); }
+}
+
+/* --------------------------------------------------------------------------
+   Page
+   -------------------------------------------------------------------------- */
+
+.page {
+  container: page / inline-size;
+  padding: var(--espace-l) var(--espace-xl) var(--espace-xl);
+}
+
+.page-contenu { display: grid; gap: var(--espace-l); }
+
+/* --------------------------------------------------------------------------
+   Compteurs comparés à hier (carte : wcs-card en mode « flat »)
+   -------------------------------------------------------------------------- */
+
+.situation { display: grid; gap: var(--espace-s); }
+
+.compteurs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--espace-m); }
+
+.compteur {
+  padding: var(--espace-m) var(--espace-l);
+  border: var(--bordure-fine) solid var(--couleur-bordure);
+  border-radius: var(--rayon-base);
+  background: var(--couleur-surface);
+}
+
+.compteur-nom { font-size: var(--taille-texte); font-weight: var(--graisse-moyenne); color: var(--couleur-texte-secondaire); }
+
+.compteur-valeur {
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-2);
+  font-weight: var(--graisse-forte);
+  line-height: var(--interligne-moyen);
+  font-variant-numeric: tabular-nums;
+}
+.compteur-rapport { font-size: var(--taille-texte); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+
+.compteur-hier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-xs) var(--espace-s);
+  margin-block-start: var(--espace-xs);
+  font-size: var(--taille-texte);
+}
+
+/* Sens de la comparaison : par le mot et la forme (plein, contour, tirets). */
+.sens {
+  padding-inline: var(--espace-s);
+  border: var(--bordure-moyenne) solid transparent;
+  border-radius: var(--rayon-base);
+  font-weight: var(--graisse-forte);
+  white-space: nowrap;
+}
+.sens-degradation { background: var(--couleur-texte); color: var(--couleur-texte-inverse); }
+.sens-amelioration { border-color: var(--couleur-texte); }
+.sens-stable { border: var(--bordure-fine) dashed var(--couleur-bordure-forte); font-weight: var(--graisse-normale); }
+
+.legende { font-size: var(--taille-texte); color: var(--couleur-texte-secondaire); }
+
+/* --------------------------------------------------------------------------
+   Blocs
+   -------------------------------------------------------------------------- */
+
+.blocs { display: grid; gap: var(--espace-l); align-items: start; }
+
+.bloc {
+  border: var(--bordure-fine) solid var(--couleur-bordure);
+  border-radius: var(--rayon-base);
+  background: var(--couleur-surface);
+}
+
+.bloc > h2 {
+  padding: var(--espace-m) var(--espace-l);
+  border-block-end: var(--bordure-fine) solid var(--couleur-bordure);
+  border-start-start-radius: var(--rayon-base);
+  border-start-end-radius: var(--rayon-base);
+  background: var(--couleur-surface-secondaire);
+  font-family: var(--police-titre);
+  font-size: var(--taille-titre-5);
+  font-weight: var(--graisse-forte);
+  line-height: var(--interligne-moyen);
+  color: var(--couleur-titre);
+}
+
+/* Le bloc des trains arrêtés est le plus appuyé de la page : contour fort, titre inversé. */
+.bloc-arretes { border: var(--bordure-moyenne) solid var(--couleur-texte); }
+.bloc-arretes > h2 {
+  border-radius: 0;
+  border-block-end-color: var(--couleur-texte);
+  background: var(--couleur-texte);
+  color: var(--couleur-texte-inverse);
+}
+
+.vide, .repli-vide { padding: var(--espace-m) var(--espace-l); color: var(--couleur-texte-secondaire); }
+
+/* --------------------------------------------------------------------------
+   Trains arrêtés et « Prévenir le client »
+   -------------------------------------------------------------------------- */
+
+.arret {
+  display: grid;
+  gap: var(--espace-m) var(--espace-l);
+  align-items: center;
+  padding: var(--espace-m) var(--espace-l);
+}
+.arret + .arret { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
+
+.arret-train { font-size: var(--taille-texte-grand); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); }
+
+.arret-action { display: grid; gap: var(--espace-s); text-align: center; }
+
+.echeance, .prevenu { font-size: var(--taille-texte-grand); font-weight: var(--graisse-forte); line-height: var(--interligne-moyen); }
+.echeance-detail { font-size: var(--taille-texte); font-weight: var(--graisse-normale); color: var(--couleur-texte-secondaire); }
+
+/* Étiquette : forme de wcs-badge (rayon, graisse). Sans couleur de statut pour l'instant. */
+.etiquette {
+  display: inline-block;
+  padding-inline: var(--espace-s);
+  border: var(--bordure-fine) solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-base);
+  font-weight: var(--graisse-moyenne);
+  white-space: nowrap;
+}
+.etiquette-forte { border-color: var(--couleur-texte); background: var(--couleur-texte); color: var(--couleur-texte-inverse); }
+
+/* Boutons : wcs-button (rayon de base, graisse medium, marge de 3 × 8 px en grande taille).
+   Hauteur : la plus grande taille de composant de la marque, en attente de la décision Z-4. */
+.bouton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--hauteur-composant-xl);
+  padding: var(--espace-xs) var(--espace-xl);
+  border: var(--bordure-fine) solid transparent;
+  border-radius: var(--rayon-base);
+  font-size: var(--taille-texte-moyen);
+  font-weight: var(--graisse-moyenne);
+  line-height: var(--interligne-moyen);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton-principal { background: var(--couleur-bouton-principal-fond); color: var(--couleur-bouton-principal-texte); }
+.bouton-principal:active { background: var(--couleur-bouton-principal-fond-appui); }
+
+.bouton-secondaire {
+  background: transparent;
+  color: var(--couleur-bouton-secondaire-texte);
+  border-color: var(--couleur-bouton-secondaire-bordure);
+}
+.bouton-secondaire:active {
+  background: var(--couleur-bouton-secondaire-fond-appui);
+  color: var(--couleur-bouton-secondaire-texte-appui);
+  border-color: var(--couleur-bouton-secondaire-bordure-appui);
+}
+
+/* Le survol ne vaut que pour un pointeur qui survole : pas d'état collé après un appui au doigt. */
+@media (hover: hover) {
+  .bouton-principal:hover:not(:active) { background: var(--couleur-bouton-principal-fond-survol); }
+  .bouton-secondaire:hover:not(:active) {
+    background: var(--couleur-bouton-secondaire-fond-survol);
+    color: var(--couleur-bouton-secondaire-texte-survol);
+    border-color: var(--couleur-bouton-secondaire-bordure-survol);
+  }
+}
+
+/* « Téléphone » et « Mail » : le moyen, et dessous ce qu'il va faire. */
+.bouton-double span { font-size: var(--taille-texte); font-weight: var(--graisse-normale); }
+
+/* --------------------------------------------------------------------------
+   Lignes (incidents, trains) : wcs-list-item (filet de 1 px, titre en heavy,
+   fond d'action secondaire au survol)
+   -------------------------------------------------------------------------- */
+
+.ligne + .ligne { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
+
+.ligne-bouton,
+.ligne-incident {
+  display: grid;
+  grid-template-columns: 9ch 1fr auto;
+  gap: var(--espace-xs) var(--espace-m);
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: var(--hauteur-composant-xl);
+  padding: var(--espace-s) var(--espace-l);
+  line-height: var(--interligne-moyen);
+}
+
+.ligne-bouton {
+  grid-template-columns: 9ch 1fr auto auto;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+/* Repère du dépli, en attendant les icônes : plus (fermé), moins (ouvert). */
+.ligne-bouton::after,
+.repli-bouton::after { content: "+"; inline-size: 1ch; font-weight: var(--graisse-forte); text-align: center; }
+.ligne-bouton[aria-expanded="true"]::after,
+.repli-bouton[aria-expanded="true"]::after { content: "−"; }
+
+@media (hover: hover) {
+  .ligne-bouton:hover,
+  .repli-bouton:hover { background: var(--couleur-accent-fond-survol); }
+}
+.ligne-bouton:active,
+.repli-bouton:active { background: var(--couleur-accent-fond-appui); }
+
+/* Le contour de focus reste à l'intérieur de la ligne, pour ne pas être coupé par le bloc. */
+.ligne-bouton:focus-visible,
+.repli-bouton:focus-visible { outline-offset: calc(-1 * var(--espace-xs)); }
+
+.ligne-repere { font-weight: var(--graisse-forte); }
+.ligne-detail { display: block; font-size: var(--taille-texte); color: var(--couleur-texte-secondaire); }
+.ligne-statut { font-weight: var(--graisse-forte); text-align: end; white-space: nowrap; }
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s) var(--espace-xl);
+  padding: var(--espace-m) var(--espace-l);
+  background: var(--couleur-surface-secondaire);
+  font-size: var(--taille-texte);
+}
+.detail dt { color: var(--couleur-texte-secondaire); }
+.detail dd { font-weight: var(--graisse-forte); }
+
+/* --------------------------------------------------------------------------
+   Le reste, replié
+   -------------------------------------------------------------------------- */
+
+.repli + .repli,
+.repli + .repli-vide,
+.repli-vide + .repli,
+.repli-vide + .repli-vide { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
+
+.repli-bouton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-m);
+  inline-size: 100%;
+  min-block-size: var(--hauteur-composant-xl);
+  padding: var(--espace-s) var(--espace-l);
+  border: 0;
+  background: transparent;
+  font-weight: var(--graisse-moyenne);
+  text-align: start;
+  cursor: pointer;
+}
+.repli .lignes { border-block-start: var(--bordure-fine) solid var(--couleur-bordure); }
+
+/* --------------------------------------------------------------------------
+   Pied de page
+   -------------------------------------------------------------------------- */
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s) var(--espace-xl);
+  padding: var(--espace-m) var(--espace-xl);
+  background: var(--couleur-pied-fond);
+  color: var(--couleur-pied-texte);
+  font-size: var(--taille-texte);
+}
+
+.lien-bouton {
+  min-block-size: var(--hauteur-composant-l);
+  padding-inline: var(--espace-s);
+  border: 0;
+  background: transparent;
+  color: var(--couleur-lien);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (hover: hover) { .lien-bouton:hover { color: var(--couleur-lien-survol); } }
+
+/* --------------------------------------------------------------------------
+   Page large : tablette en paysage et écran 24 pouces.
+   Seuil : « tablette paysage dès 900 px » (WCS, src/style/breakpoints.scss).
+   -------------------------------------------------------------------------- */
+
+@container page (min-width: 900px) {
+  .compteurs { grid-template-columns: repeat(4, 1fr); }
+
+  .blocs {
+    grid-template-columns: 3fr 2fr;
+    grid-template-areas:
+      "arretes incidents"
+      "trains  reste";
+  }
+  .bloc-arretes { grid-area: arretes; }
+  .bloc-incidents { grid-area: incidents; }
+  .bloc-trains { grid-area: trains; }
+  .bloc-reste { grid-area: reste; }
+
+  /* Le texte à gauche, l'échéance et l'action à droite, sous le pouce. */
+  .arret { grid-template-columns: 1fr minmax(calc(4 * var(--espace-5xl)), auto); }
+}

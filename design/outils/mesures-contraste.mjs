@@ -28,6 +28,10 @@ const C = {
   'bleu-800': '#002d51',
   'critical-100': '#fcf3f3',
   'critical-500': '#c80e0e',
+  'critical-600': '#960b0b',
+  'logo-violet': '#822266',
+  'logo-magenta': '#af1173',
+  'logo-rouge': '#dc0e0e',
   'ambre-200': '#fcf5e1',
   'ambre-500': '#daaa00',
   'ambre-700': '#4a412a',
@@ -112,6 +116,7 @@ sortie.push(
 titre('1. Texte ou icône sur son fond');
 const couples = [
   ['Étiquette pleine critique', 'blanc', 'critical-500'],
+  ['Étiquette pleine critique, rouge 600 de la palette (sans rôle sémantique)', 'blanc', 'critical-600'],
   ['Étiquette pleine avertissement, texte primaire', 'neutral-800', 'ambre-500'],
   ['Étiquette pleine avertissement, texte ambre foncé', 'ambre-700', 'ambre-500'],
   ['Étiquette pleine avertissement, texte blanc (à écarter)', 'blanc', 'ambre-500'],
@@ -155,6 +160,11 @@ const bords = [
   ['Focus WCS sur un bandeau à la couleur de marque', 'bleu-800', 'bleu-700'],
   ['Focus blanc sur un bandeau à la couleur de marque', 'blanc', 'bleu-700'],
   ['Indicateur d’onglet (marque) sur blanc', 'bleu-700', 'blanc'],
+  ['Logo SNCF Groupe, extrémité violette, sur blanc', 'logo-violet', 'blanc'],
+  ['Logo SNCF Groupe, extrémité rouge, sur blanc', 'logo-rouge', 'blanc'],
+  ['Logo SNCF Groupe, extrémité violette, sur la couleur de marque', 'logo-violet', 'bleu-700'],
+  ['Logo SNCF Groupe, milieu magenta, sur la couleur de marque', 'logo-magenta', 'bleu-700'],
+  ['Logo SNCF Groupe, extrémité rouge, sur la couleur de marque', 'logo-rouge', 'bleu-700'],
 ];
 tableau(
   ['Usage', 'Élément', 'Voisin', 'WCAG', 'Passe 3:1 ?'],
@@ -187,6 +197,7 @@ const soleil = [
   ['Blanc sur neutre foncé', 'blanc', 'neutral-800'],
   ['Texte secondaire sur blanc', 'neutral-700', 'blanc'],
   ['Blanc sur critique', 'blanc', 'critical-500'],
+  ['Blanc sur rouge 600 de la palette', 'blanc', 'critical-600'],
   ['Critique en texte sur son fond clair', 'critical-500', 'critical-100'],
   ['Texte primaire sur ambre', 'neutral-800', 'ambre-500'],
   ['Blanc sur vert 600', 'blanc', 'vert-600'],

@@ -1,0 +1,63 @@
+/*
+ * Page d'entrée : trois rendus en liste, comme la liste des campagnes du site (une ligne par entrée, filets, grand titre).
+ * Agent 6, 12/12/2026. Rôles de tokens.css et extensions --rendu- de rendus.css uniquement.
+ * Survol : le bouton pilule s'inverse et passe en Salted (seul usage de Salted ici, comme sur le site).
+ */
+
+.rendus { list-style: none; padding: 0; margin-top: var(--rendu-espace-section); }
+
+.rendu { border-top: var(--rendu-trait) solid var(--couleur-bordure-forte); }
+.rendu:last-child { border-bottom: var(--rendu-trait) solid var(--couleur-bordure-forte); }
+
+.rendu-lien {
+  display: grid;
+  grid-template-columns: var(--rendu-marge-numero) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--espace-5);
+  padding-block: var(--espace-6);
+  text-decoration: none;
+  color: inherit;
+}
+
+.rendu-numero {
+  align-self: start;
+  font-size: var(--taille-texte-petit);
+  line-height: var(--interligne-texte-petit);
+  color: var(--couleur-texte-secondaire);
+  padding-top: var(--espace-2);
+}
+
+.rendu-corps { display: grid; gap: var(--espace-2); max-width: var(--largeur-lecture); }
+
+.rendu-titre {
+  font-size: var(--taille-titre-3);
+  line-height: var(--interligne-titre-3);
+}
+@media (min-width: 1024px) {
+  .rendu-titre { font-size: var(--taille-titre-2); line-height: var(--interligne-titre-2); }
+}
+
+.rendu-texte {
+  font-size: var(--taille-texte);
+  line-height: var(--interligne-texte);
+  color: var(--couleur-texte-secondaire);
+}
+
+/* La pilule réagit au survol et au focus de toute la ligne */
+@media (hover: hover) {
+  .rendu-lien:hover .rendu-action {
+    background: var(--couleur-surface);
+    color: var(--couleur-texte-inverse);
+    font-family: var(--police-accent);
+    font-size: var(--taille-texte);
+  }
+}
+.rendu-lien:focus-visible .rendu-action {
+  background: var(--couleur-surface);
+  color: var(--couleur-texte-inverse);
+}
+
+@media (max-width: 639px) {
+  .rendu-lien { grid-template-columns: minmax(0, 1fr); row-gap: var(--espace-3); }
+  .rendu-action { justify-self: start; }
+}

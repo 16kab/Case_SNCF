@@ -16,6 +16,7 @@
 
   <!-- Bandeau : nom de l'outil, menu, date et heure -->
   <header class="bandeau">
+   <div class="bandeau-contenu">
     <h1 class="bandeau-nom">Tableau de marche</h1>
 
     <nav class="menu" aria-label="Principal">
@@ -33,9 +34,11 @@
 
     <p class="horloge"><span id="date"></span> <time id="heure"></time></p>
     <p class="reponse-menu" id="reponse-menu" role="status" hidden></p>
+   </div>
   </header>
 
   <main class="page" id="contenu">
+   <div class="page-contenu">
     <noscript><p class="vide">Cette page calcule la situation à partir de l'heure : elle a besoin de JavaScript.</p></noscript>
 
     <!-- 1. Combien, et par rapport à hier ? (verbatims 1 et 2) -->
@@ -72,6 +75,7 @@
       </section>
 
     </div>
+   </div>
   </main>
 
   <footer class="pied">

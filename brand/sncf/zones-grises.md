@@ -18,13 +18,14 @@ Base : la déclinaison « SNCF Groupe » de WCS (voir `referentiel.md`).
 - b. Garder les quatre teintes WCS, mais n'utiliser que leurs variantes qui passent le contraste. Il faut alors un arbitrage pour le vert et l'ambre (point 2).
 - c. Ajouter des états métier sans couleur nouvelle : icône, libellé ou forme, en plus de la couleur.
 
-## 2. Deux couleurs de statut de la marque échouent au contraste
+## 2. Trois contrastes de statut de la marque échouent
 
 **Mesuré.**
 - Succès en texte, `#00b388` sur blanc : 2,69:1.
 - Avertissement en bordure, `#daaa00` sur blanc : 2,16:1.
+- Icône d'avertissement de `wcs-alert`, `#daaa00` sur son fond `#fcf5e1` : 1,98:1 (mesuré après lecture du composant).
 
-Ni l'une ni l'autre n'atteint 3:1, le minimum pour un élément graphique, encore moins 4,5:1 pour du texte. L'engagement SNCF est le niveau AA des WCAG 2.0 au minimum.
+Aucune n'atteint 3:1, le minimum pour un élément graphique, encore moins 4,5:1 pour du texte. L'engagement SNCF est le niveau AA des WCAG 2.0 au minimum.
 
 **Options.**
 - a. Utiliser les autres valeurs de la même gamme WCS : `vert.600` `#008566` (blanc dessus : 4,62:1) ; `ambre.700` `#4a412a` pour le texte (10,09:1) ; l'ambre seulement en surface, avec du texte foncé dessus (5,85:1).
@@ -55,6 +56,8 @@ Ni l'une ni l'autre n'atteint 3:1, le minimum pour un élément graphique, encor
 - Un composant de tableau (`grid`, avec pagination).
 - Une échelle de texte qui descend à 12 px.
 - Un espacement sur une base de 8 px.
+
+Lu ensuite dans le code de `wcs-grid` : marges de cellule 8 × 16 px, aucun filet entre les lignes, une ligne sur deux en `#f5f9fc` (détail dans `design-system.md`).
 
 Rien sur la densité : hauteur de ligne, nombre de lignes visibles, écran 24″ face à tablette 11″.
 
@@ -119,6 +122,4 @@ Décision d'Alexis du 12/12/2026 : option (b), le fichier `sncf-groupe.svg` du d
 
 ### Icônes
 
-Pas encore tranché. Comparatif : `comparatif-icones.html`.
-- Police d'icônes SNCF : licence non trouvée.
-- Material Icons : Apache License 2.0.
+Décision d'Alexis du 12/12/2026 (D-051) : Material Icons, police copiée en local avec sa licence (Apache License 2.0). La police d'icônes SNCF, dont la licence n'a pas été trouvée, n'est pas utilisée ; elle ne sert qu'au comparatif (`comparatif-icones.html`).

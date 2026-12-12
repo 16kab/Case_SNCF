@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Extensions de l'outil métier — Tableau de marche
+   Agent 4, 12/12/2026.
+
+   Ce que la marque ne fournit pas et que l'outil ajoute : statuts du métier,
+   cibles tactiles, densité. Préfixe --metier-. Chaque rôle pointe vers un rôle
+   de brand/sncf/tokens.css et porte en commentaire la décision d'Alexis qui
+   le fonde. Rien ici ne modifie la marque.
+
+   ÉTAT : vide. Les points Z-1 à Z-8 (design/RAPPORT.md, § 3) sont envoyés à
+   Alexis ; aucun rôle n'est écrit avant sa décision. D'ici là, la page ne
+   distingue les statuts que par le mot et la forme.
+   ========================================================================== */
+
+:root {
+}

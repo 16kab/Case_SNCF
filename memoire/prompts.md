@@ -230,3 +230,14 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > je te suis sur tous les R, fait que ca soit quand meme visuel, compréhensible et digest pour quelquun qui vient a peine d'ouvrir l'audit
 
 *Ce que ça a changé :* décision D-055. La page d'audit était exacte mais entièrement en texte ; elle est reprise pour qu'un lecteur qui arrive saisisse l'essentiel d'un coup d'œil. C'est la même exigence que le verbatim 1 des régulateurs, appliquée à notre propre rendu.
+
+### Prompt 23 — l'audit relu comme une interface
+
+> tries les plaintes par ordre (1 2 3 4 )
+> sur la capture, mets plutot 1 2 3 4 plutot que abcd et retire les notation abcd e ndessous.
+> Très bien (a)
+
+> ajoute aussi plus d'espaces en dessous de gravité bloquant mmajeur mineur.
+> Et classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup
+
+*Ce que ça a changé :* décisions D-056 et D-057. En regardant la page plutôt que le texte, Alexis a vu qu'un problème mineur était classé avant un majeur : le classement de l'audit, pourtant validé, est corrigé dans tous les fichiers.

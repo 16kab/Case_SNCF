@@ -13,7 +13,8 @@ for (const page of process.argv.slice(2)) {
       if (!ids.has(href.slice(1))) { console.log(`${page} : ancre absente ${href}`); manquants++; }
       continue;
     }
-    let cible = join(dirname(page), href.split('#')[0]);
+    const lecture = href.match(/^lire\.html\?f=([^#]+)/);
+    let cible = lecture ? decodeURI(lecture[1]) : join(dirname(page), href.split('#')[0]); // page de lecture : chemin depuis la racine
     if (existsSync(cible) && statSync(cible).isDirectory()) cible = join(cible, 'index.html');
     if (!existsSync(cible)) { console.log(`${page} : introuvable ${href}`); manquants++; }
   }

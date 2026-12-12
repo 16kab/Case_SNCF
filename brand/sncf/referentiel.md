@@ -1,12 +1,15 @@
 # Référentiel de marque SNCF
 
-Agent 2a, 12/12/2026. **En attente de validation par Alexis.** Tant qu'il n'est pas validé, aucune valeur de ce fichier ne doit entrer dans le code.
+Agent 2a, 12/12/2026. **Validé par Alexis le 12/12/2026**, sur la déclinaison WCS « SNCF Groupe », bleu `#003865` compris : « Gardons les valeurs WCS alors, cloturons le point. »
 
 ## Décisions qui fondent ce référentiel
 
 Décisions d'Alexis du 12/12/2026 :
 - **Base** : le design system officiel WCS, déclinaison « SNCF Groupe ».
-- **Rail Logistics Europe** (l'entité qui porte aujourd'hui le fret) : documentée, pas appliquée.
+- **Police** : option (a), les fichiers Avenir du dépôt WCS, hors git, l'écart de droits consigné.
+- **Logo** : option (b), le fichier du dépôt WCS, avec la mention « exercice fictif, non affilié à SNCF ».
+- **Icônes** : Material Icons, en local (D-051).
+- **Rail Logistics Europe** (l'entité qui porte aujourd'hui le fret) : le relevé du site rle-group.com a été fait ; ses valeurs, seulement observées, **ne sont pas retenues** (« Gardons les valeurs WCS alors, cloturons le point. »). Détail dans `releve-sites.md`, preuve dans `rle-non-retenu.css` et `page-test-rle-non-retenue.html`.
 
 ## Où viennent les valeurs
 
@@ -157,7 +160,8 @@ Les états désactivés sont sous 3:1. Les WCAG exemptent les composants inactif
 **Droits sur la police : non résolus.**
 - Le guide de démarrage WCS dit : « Download the **Avenir** font from the Angular example project » ; les fichiers `.woff` sont dans le dépôt public.
 - Mais la licence MIT couvre le code du dépôt, et rien ne dit qu'elle couvre la police. Avenir est vendue par Monotype, et Monotype décrit un déploiement interne à SNCF (S3).
-- Aucune licence d'usage externe trouvée. → À trancher.
+- Aucune licence d'usage externe trouvée.
+- **Décision d'Alexis (12/12/2026)** : option (a), utiliser les fichiers du dépôt WCS ; l'écart de droits reste consigné (`zones-grises.md`, section 10).
 
 ---
 
@@ -185,7 +189,7 @@ Les états désactivés sont sous 3:1. Les WCAG exemptent les composants inactif
 | Zone de protection, taille minimale, fonds autorisés | **non trouvé** : les chartes sont réservées aux employés SNCF (S1) | — |
 | Droit de l'afficher dans un exercice fictif | **non trouvé** : la licence MIT du code ne vaut pas licence de marque. Les CGU de SNCF Voyageurs interdisent le téléchargement « sauf autorisation expresse de l'Éditeur ». | — |
 
-→ À trancher.
+**Décision d'Alexis (12/12/2026)** : option (b), afficher `sncf-groupe.svg` du dépôt WCS, avec la mention « Exercice fictif, non affilié à SNCF ».
 
 ## 5. Iconographie
 
@@ -207,7 +211,9 @@ Composants WCS de la version 7.8.0 (`src/components/`), utiles pour un outil mé
 
 Confirmé (S4).
 
-Leur aspect exact (hauteur de ligne du tableau, forme des badges) n'a pas été lu : il est dans le code de chaque composant, pas dans les tokens. Bootstrap Métier (S5) liste aussi des tableaux, badges et graphiques, mais il est abandonné depuis 2019 et ne donne aucune valeur.
+Six composants ont été relus dans leur code (`.scss`) : bouton, champ de saisie, tableau (`grid`), alerte, badge, carte. Leurs valeurs et leurs états sont dans `design-system.md` et `specimen.html`. Les autres n'ont pas été lus. Bootstrap Métier (S5) liste aussi des tableaux, badges et graphiques, mais il est abandonné depuis 2019 et ne donne aucune valeur.
+
+Fait relevé à cette lecture : le focus des actions (bouton, lien, cellule de tableau) est un contour de 2 px **en tirets** (`semantic.border.style.focus.base` = `dashed`, mixin `src/style/focus-outline.scss`, décalé de `spacing.small`, 4 px) ; celui des champs est **plein** (`focus.control` = `solid`). Confirmé (S4).
 
 ## 7. Ton de voix
 
@@ -228,12 +234,12 @@ Seuls éléments, de communication institutionnelle et pas de règle d'écriture
 
 ## 9. Contexte de l'entité fret (pour mémoire, non appliqué)
 
-Fret SNCF a été remplacé le 01/01/2025 par Hexafret et Technis, dans Rail Logistics Europe (S6, S7). RLE a sa propre identité, réservée aux employés (S1), sans valeur publique (S7). Décision d'Alexis du 12/12/2026 : la documenter, ne pas l'appliquer.
+Fret SNCF a été remplacé le 01/01/2025 par Hexafret et Technis, dans Rail Logistics Europe (S6, S7). RLE a sa propre identité, réservée aux employés (S1), sans design system public.
+
+**RLE : relevé fait, valeurs observées, non retenues.** Alexis a d'abord désigné rle-group.com comme référence de DA ; le relevé de son CSS (vert `#00894f`, vert foncé `#005b35`, fond `#e0f1ed`, noir, logos) est dans `releve-sites.md`. Ces valeurs n'étaient qu'observées. Décision finale d'Alexis, le 12/12/2026 : « Gardons les valeurs WCS alors, cloturons le point. »
 
 ---
 
-## À trancher (résumé, détail dans le message de présentation)
+## À trancher
 
-1. **Police** : utiliser les fichiers Avenir du dépôt WCS, ou seulement la pile de repli déclarée par WCS.
-2. **Logo** : l'afficher (fichier du dépôt WCS, avec la mention « exercice fictif »), ou ne pas l'afficher.
-3. **Icônes** : police d'icônes SNCF (licence non trouvée) ou Material Icons, que WCS utilise aussi.
+Rien. Les zones où la marque ne dit rien pour un outil métier sont dans `zones-grises.md` ; elles se tranchent avec les propositions de l'agent 4.

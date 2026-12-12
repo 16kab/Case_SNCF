@@ -6,6 +6,23 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
+**Point d'arrêt 4 : page de lecture des fichiers .md** (D-054)
+
+- `rendus/lire.html` + `lire.js` + `lire.css`. Adresse : `lire.html?f=memoire/decisions.md`, chemin depuis la racine du site. La page lit le fichier là où il est et le met en forme dans le navigateur : pas de copie, pas d'étape de fabrication.
+- **Mise en forme écrite à la main, sans bibliothèque**, environ 200 lignes : titres, paragraphes, listes imbriquées, tableaux, blocs de code, citations, filets, gras, italique, code, liens. Raisons :
+  - aucune dépendance ni licence à porter ;
+  - on maîtrise ce qui est inséré ;
+  - les fichiers du projet n'utilisent que ces formes.
+- Le titre de niveau 1 du fichier devient le titre de la page ; le chemin reste visible au-dessus (« Process / memoire/decisions.md »), avec le bouton **« Voir le fichier brut »**.
+- **Sécurité** :
+  - seul un fichier `.md` de la même origine s'ouvre ; une adresse extérieure, un `//`, un `javascript:` ou un `.html` sont refusés avec un message ;
+  - le contenu est inséré par `textContent` et `createElement`, jamais par `innerHTML` : aucun HTML ni script d'un fichier ne s'exécute ;
+  - les liens d'un fichier ne sont actifs que s'ils sont relatifs ou en http(s) ; un lien vers un autre `.md` passe par la page de lecture.
+- **Tableaux** : seul le tableau défile, la page jamais (zone défilante atteignable au clavier, avec un nom pour les lecteurs d'écran, d'après le guide « responsive-table » de Modern Web Guidance). Un tableau peut sortir de la colonne de lecture jusqu'à la largeur du bloc.
+- **Code** : en police de marque. Le référentiel n'a pas de police à chasse fixe, donc celle du navigateur n'est pas reprise.
+- Les liens vers des `.md` de `process.html` (29) et de `audit.html` (1) passent par la page de lecture (`rendus/outils/liens-lecture.mjs`). `tokens.css` reste en lien brut.
+- **En local**, la page ne fonctionne qu'à travers le serveur : `node rendus/outils/serveur.mjs`, puis http://127.0.0.1:8086/rendus/. En ouvrant le fichier directement, elle l'explique au lieu de rester vide.
+
 **Point d'arrêt 3 : un audit lisible d'un coup d'œil** (demande d'Alexis, 12/12)
 
 - En tête de `rendus/audit.html`, à l'écran, quatre éléments tirés de `audit/audit.md` et `audit/mesures.json` :
@@ -40,6 +57,14 @@ Opus 5.5 · 12/12/2026
 - Pas encore faits, comme convenu : page d'entrée, page Process, partie « arbitrages ».
 
 ## 2. Preuves
+
+**Point d'arrêt 4**
+
+- `rendus/verification/lire-ce-qui-na-pas-marche-1440.png`, `-390.png`, `lire-decisions-1440.png`, `-1440-haut.png`, `-390.png` : rendu par le serveur local. Largeur du document égale à celle de la fenêtre aux deux formats : le tableau de `decisions.md` défile seul.
+- `lire-refus-externe.png` (`?f=https://exemple.org/x.md`) et `lire-refus-html.png` (`?f=rendus/audit.html`) : refus affiché, rien n'est chargé.
+- Liens : tous résolus, sauf `./` (la page d'entrée, étape suivante).
+- Audit : toujours 2 pages A4 à l'impression.
+- Non vérifié : un fichier `.md` contenant du HTML malveillant n'a pas été essayé en vrai ; la protection repose sur `textContent`, qui n'interprète rien.
 
 **Point d'arrêt 2**
 

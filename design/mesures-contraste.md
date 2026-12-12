@@ -7,6 +7,7 @@ Produit par `design/outils/mesures-contraste.mjs` le 12/12/2026. Les couleurs so
 | Usage | Texte ou icône | Fond | WCAG | Niveau | APCA (Lc) |
 |---|---|---|---|---|---|
 | Étiquette pleine critique | blanc `#ffffff` | critical-500 `#c80e0e` | 5,96:1 | AA | 83 |
+| Étiquette pleine critique, rouge 600 de la palette (sans rôle sémantique) | blanc `#ffffff` | critical-600 `#960b0b` | 8,94:1 | AAA | 93 |
 | Étiquette pleine avertissement, texte primaire | neutral-800 `#333333` | ambre-500 `#daaa00` | 5,85:1 | AA | 54 |
 | Étiquette pleine avertissement, texte ambre foncé | ambre-700 `#4a412a` | ambre-500 `#daaa00` | 4,68:1 | AA | 49 |
 | Étiquette pleine avertissement, texte blanc (à écarter) | blanc `#ffffff` | ambre-500 `#daaa00` | 2,16:1 | insuffisant | 47 |
@@ -46,6 +47,11 @@ Produit par `design/outils/mesures-contraste.mjs` le 12/12/2026. Les couleurs so
 | Focus WCS sur un bandeau à la couleur de marque | bleu-800 `#002d51` | bleu-700 `#003865` | 1,17:1 | **non** |
 | Focus blanc sur un bandeau à la couleur de marque | blanc `#ffffff` | bleu-700 `#003865` | 11,98:1 | oui |
 | Indicateur d’onglet (marque) sur blanc | bleu-700 `#003865` | blanc `#ffffff` | 11,98:1 | oui |
+| Logo SNCF Groupe, extrémité violette, sur blanc | logo-violet `#822266` | blanc `#ffffff` | 8,86:1 | oui |
+| Logo SNCF Groupe, extrémité rouge, sur blanc | logo-rouge `#dc0e0e` | blanc `#ffffff` | 5,11:1 | oui |
+| Logo SNCF Groupe, extrémité violette, sur la couleur de marque | logo-violet `#822266` | bleu-700 `#003865` | 1,35:1 | **non** |
+| Logo SNCF Groupe, milieu magenta, sur la couleur de marque | logo-magenta `#af1173` | bleu-700 `#003865` | 1,80:1 | **non** |
+| Logo SNCF Groupe, extrémité rouge, sur la couleur de marque | logo-rouge `#dc0e0e` | bleu-700 `#003865` | 2,35:1 | **non** |
 
 ## 3. Les aplats de statut entre eux
 
@@ -75,6 +81,7 @@ Même formule que WCAG, avec un terme de reflet plus fort. 0,05 est la valeur de
 | Blanc sur neutre foncé | 12,63:1 | 5,15:1 | 2,81:1 |
 | Texte secondaire sur blanc | 8,21:1 | 4,32:1 | 2,60:1 |
 | Blanc sur critique | 5,96:1 | 3,68:1 | 2,40:1 |
+| Blanc sur rouge 600 de la palette | 8,94:1 | 4,49:1 | 2,64:1 |
 | Critique en texte sur son fond clair | 5,46:1 | 3,41:1 | 2,26:1 |
 | Texte primaire sur ambre | 5,85:1 | 2,73:1 | 1,76:1 |
 | Blanc sur vert 600 | 4,62:1 | 3,18:1 | 2,21:1 |

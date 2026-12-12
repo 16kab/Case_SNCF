@@ -1,0 +1,890 @@
+{
+  "ecran-24p-1920x1080": {
+    "fenetre": {
+      "largeur": 1920,
+      "hauteur": 1080
+    },
+    "page": {
+      "largeur": 1920,
+      "hauteur": 1080
+    },
+    "debordement_horizontal": false,
+    "blocs": [
+      {
+        "nom": "Tableau de marche",
+        "haut": 0,
+        "bas": 64,
+        "largeur": 1920,
+        "hauteur": 64,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Situation, comparée à hier à la même heure",
+        "haut": 80,
+        "bas": 232,
+        "largeur": 1872,
+        "hauteur": 152,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Trains arrêtés · 1 client à prévenir",
+        "haut": 248,
+        "bas": 576,
+        "largeur": 1114,
+        "hauteur": 328,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Incidents ouverts · 4",
+        "haut": 248,
+        "bas": 529,
+        "largeur": 742,
+        "hauteur": 281,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Autres trains à surveiller · 1",
+        "haut": 592,
+        "bas": 700,
+        "largeur": 1114,
+        "hauteur": 108,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Le reste",
+        "haut": 592,
+        "bas": 764,
+        "largeur": 742,
+        "hauteur": 172,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "FOOTER",
+        "haut": 788,
+        "bas": 860,
+        "largeur": 1920,
+        "hauteur": 72,
+        "entier_au_premier_ecran": true
+      }
+    ],
+    "boutons": [
+      {
+        "texte": "Aller au contenu",
+        "haut": -74,
+        "bas": -33,
+        "largeur": 165,
+        "hauteur": 41
+      },
+      {
+        "texte": "Accueil",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 92,
+        "hauteur": 56
+      },
+      {
+        "texte": "Trains",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 79,
+        "hauteur": 56
+      },
+      {
+        "texte": "Incidents",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 106,
+        "hauteur": 56
+      },
+      {
+        "texte": "Clients",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 88,
+        "hauteur": 56
+      },
+      {
+        "texte": "Planning",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 102,
+        "hauteur": 56
+      },
+      {
+        "texte": "Carte réseau",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 136,
+        "hauteur": 56
+      },
+      {
+        "texte": "Prévenir le client",
+        "haut": 367,
+        "bas": 423,
+        "largeur": 256,
+        "hauteur": 56
+      },
+      {
+        "texte": "Annuler",
+        "haut": 506,
+        "bas": 562,
+        "largeur": 370,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40330\n      Angers → Saumur · Céréale",
+        "haut": 642,
+        "bas": 699,
+        "largeur": 1112,
+        "hauteur": 57
+      },
+      {
+        "texte": "Trains à l'heure en circulation · 2",
+        "haut": 593,
+        "bas": 649,
+        "largeur": 740,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40352\n      Le Mans → Nantes · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40360\n      Rennes → Saint-Nazaire · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "Trains arrivés aujourd'hui · 16",
+        "haut": 650,
+        "bas": 706,
+        "largeur": 740,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40250\n      Angers → Saint-Nazaire · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40256\n      Angers → Saumur · Contene",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40262\n      Angers → Nantes · Granula",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40268\n      Rennes → Nantes · AcierAc",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40274\n      Saumur → Angers · Contene",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40280\n      Nantes → Le Mans · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40286\n      Nantes → Rennes · Automob",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40292\n      Saint-Nazaire → Rennes · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40298\n      Le Mans → Nantes · Chimie",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40304\n      Le Mans → Tours · AcierAc",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40312\n      Nantes → Le Mans · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40318\n      Saint-Nazaire → Angers · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40321\n      Rennes → Nantes · Granula",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40325\n      Le Mans → Tours · Automob",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "Incidents résolus aujourd'hui · 4",
+        "haut": 707,
+        "bas": 763,
+        "largeur": 740,
+        "hauteur": 56
+      },
+      {
+        "texte": "Réinitialiser la démonstration",
+        "haut": 800,
+        "bas": 848,
+        "largeur": 224,
+        "hauteur": 48
+      }
+    ],
+    "plus_petit_texte_px": 16
+  },
+  "tablette-11p-paysage-1194x834": {
+    "fenetre": {
+      "largeur": 1194,
+      "hauteur": 834
+    },
+    "page": {
+      "largeur": 1194,
+      "hauteur": 1062
+    },
+    "debordement_horizontal": false,
+    "blocs": [
+      {
+        "nom": "Tableau de marche",
+        "haut": 0,
+        "bas": 64,
+        "largeur": 1194,
+        "hauteur": 64,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Situation, comparée à hier à la même heure",
+        "haut": 80,
+        "bas": 281,
+        "largeur": 1146,
+        "hauteur": 201,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Trains arrêtés · 1 client à prévenir",
+        "haut": 297,
+        "bas": 747,
+        "largeur": 678,
+        "hauteur": 450,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Incidents ouverts · 4",
+        "haut": 297,
+        "bas": 636,
+        "largeur": 452,
+        "hauteur": 339,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Autres trains à surveiller · 1",
+        "haut": 763,
+        "bas": 871,
+        "largeur": 678,
+        "hauteur": 108,
+        "entier_au_premier_ecran": false
+      },
+      {
+        "nom": "Le reste",
+        "haut": 763,
+        "bas": 935,
+        "largeur": 452,
+        "hauteur": 172,
+        "entier_au_premier_ecran": false
+      },
+      {
+        "nom": "FOOTER",
+        "haut": 959,
+        "bas": 1061,
+        "largeur": 1194,
+        "hauteur": 102,
+        "entier_au_premier_ecran": false
+      }
+    ],
+    "boutons": [
+      {
+        "texte": "Aller au contenu",
+        "haut": -74,
+        "bas": -33,
+        "largeur": 165,
+        "hauteur": 41
+      },
+      {
+        "texte": "Accueil",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 92,
+        "hauteur": 56
+      },
+      {
+        "texte": "Trains",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 79,
+        "hauteur": 56
+      },
+      {
+        "texte": "Incidents",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 106,
+        "hauteur": 56
+      },
+      {
+        "texte": "Clients",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 88,
+        "hauteur": 56
+      },
+      {
+        "texte": "Planning",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 102,
+        "hauteur": 56
+      },
+      {
+        "texte": "Carte réseau",
+        "haut": 4,
+        "bas": 60,
+        "largeur": 136,
+        "hauteur": 56
+      },
+      {
+        "texte": "Prévenir le client",
+        "haut": 435,
+        "bas": 491,
+        "largeur": 256,
+        "hauteur": 56
+      },
+      {
+        "texte": "Annuler",
+        "haut": 634,
+        "bas": 690,
+        "largeur": 370,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40330\n      Angers → Saumur · Céréale",
+        "haut": 813,
+        "bas": 870,
+        "largeur": 676,
+        "hauteur": 57
+      },
+      {
+        "texte": "Trains à l'heure en circulation · 2",
+        "haut": 764,
+        "bas": 820,
+        "largeur": 450,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40352\n      Le Mans → Nantes · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40360\n      Rennes → Saint-Nazaire · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "Trains arrivés aujourd'hui · 16",
+        "haut": 821,
+        "bas": 877,
+        "largeur": 450,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40250\n      Angers → Saint-Nazaire · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40256\n      Angers → Saumur · Contene",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40262\n      Angers → Nantes · Granula",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40268\n      Rennes → Nantes · AcierAc",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40274\n      Saumur → Angers · Contene",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40280\n      Nantes → Le Mans · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40286\n      Nantes → Rennes · Automob",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40292\n      Saint-Nazaire → Rennes · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40298\n      Le Mans → Nantes · Chimie",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40304\n      Le Mans → Tours · AcierAc",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40312\n      Nantes → Le Mans · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40318\n      Saint-Nazaire → Angers · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40321\n      Rennes → Nantes · Granula",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40325\n      Le Mans → Tours · Automob",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "Incidents résolus aujourd'hui · 4",
+        "haut": 878,
+        "bas": 934,
+        "largeur": 450,
+        "hauteur": 56
+      },
+      {
+        "texte": "Réinitialiser la démonstration",
+        "haut": 1001,
+        "bas": 1049,
+        "largeur": 224,
+        "hauteur": 48
+      }
+    ],
+    "plus_petit_texte_px": 16
+  },
+  "tablette-11p-portrait-834x1194": {
+    "fenetre": {
+      "largeur": 834,
+      "hauteur": 1194
+    },
+    "page": {
+      "largeur": 834,
+      "hauteur": 1777
+    },
+    "debordement_horizontal": false,
+    "blocs": [
+      {
+        "nom": "Tableau de marche",
+        "haut": 0,
+        "bas": 104,
+        "largeur": 834,
+        "hauteur": 104,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Situation, comparée à hier à la même heure",
+        "haut": 120,
+        "bas": 451,
+        "largeur": 786,
+        "hauteur": 331,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Trains arrêtés · 1 client à prévenir",
+        "haut": 467,
+        "bas": 1018,
+        "largeur": 786,
+        "hauteur": 551,
+        "entier_au_premier_ecran": true
+      },
+      {
+        "nom": "Incidents ouverts · 4",
+        "haut": 1034,
+        "bas": 1315,
+        "largeur": 786,
+        "hauteur": 281,
+        "entier_au_premier_ecran": false
+      },
+      {
+        "nom": "Autres trains à surveiller · 1",
+        "haut": 1331,
+        "bas": 1439,
+        "largeur": 786,
+        "hauteur": 108,
+        "entier_au_premier_ecran": false
+      },
+      {
+        "nom": "Le reste",
+        "haut": 1455,
+        "bas": 1627,
+        "largeur": 786,
+        "hauteur": 172,
+        "entier_au_premier_ecran": false
+      },
+      {
+        "nom": "FOOTER",
+        "haut": 1651,
+        "bas": 1776,
+        "largeur": 834,
+        "hauteur": 125,
+        "entier_au_premier_ecran": false
+      }
+    ],
+    "boutons": [
+      {
+        "texte": "Aller au contenu",
+        "haut": -74,
+        "bas": -33,
+        "largeur": 165,
+        "hauteur": 41
+      },
+      {
+        "texte": "Accueil",
+        "haut": 48,
+        "bas": 104,
+        "largeur": 128,
+        "hauteur": 56
+      },
+      {
+        "texte": "Trains",
+        "haut": 48,
+        "bas": 104,
+        "largeur": 128,
+        "hauteur": 56
+      },
+      {
+        "texte": "Incidents",
+        "haut": 48,
+        "bas": 104,
+        "largeur": 128,
+        "hauteur": 56
+      },
+      {
+        "texte": "Clients",
+        "haut": 48,
+        "bas": 104,
+        "largeur": 128,
+        "hauteur": 56
+      },
+      {
+        "texte": "Planning",
+        "haut": 48,
+        "bas": 104,
+        "largeur": 128,
+        "hauteur": 56
+      },
+      {
+        "texte": "Carte réseau",
+        "haut": 48,
+        "bas": 104,
+        "largeur": 128,
+        "hauteur": 56
+      },
+      {
+        "texte": "Prévenir le client",
+        "haut": 698,
+        "bas": 754,
+        "largeur": 750,
+        "hauteur": 56
+      },
+      {
+        "texte": "Annuler",
+        "haut": 948,
+        "bas": 1004,
+        "largeur": 750,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40330\n      Angers → Saumur · Céréale",
+        "haut": 1381,
+        "bas": 1438,
+        "largeur": 784,
+        "hauteur": 57
+      },
+      {
+        "texte": "Trains à l'heure en circulation · 2",
+        "haut": 1456,
+        "bas": 1512,
+        "largeur": 784,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40352\n      Le Mans → Nantes · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40360\n      Rennes → Saint-Nazaire · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "Trains arrivés aujourd'hui · 16",
+        "haut": 1513,
+        "bas": 1569,
+        "largeur": 784,
+        "hauteur": 56
+      },
+      {
+        "texte": "LO-40250\n      Angers → Saint-Nazaire · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40256\n      Angers → Saumur · Contene",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40262\n      Angers → Nantes · Granula",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40268\n      Rennes → Nantes · AcierAc",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40274\n      Saumur → Angers · Contene",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40280\n      Nantes → Le Mans · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40286\n      Nantes → Rennes · Automob",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40292\n      Saint-Nazaire → Rennes · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40298\n      Le Mans → Nantes · Chimie",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40304\n      Le Mans → Tours · AcierAc",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40312\n      Nantes → Le Mans · Céréal",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40318\n      Saint-Nazaire → Angers · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40321\n      Rennes → Nantes · Granula",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40325\n      Le Mans → Tours · Automob",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40334\n      Saint-Nazaire → Rennes · ",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "LO-40341\n      Tours → Le Mans · ChimieC",
+        "haut": 0,
+        "bas": 0,
+        "largeur": 0,
+        "hauteur": 0
+      },
+      {
+        "texte": "Incidents résolus aujourd'hui · 4",
+        "haut": 1570,
+        "bas": 1626,
+        "largeur": 784,
+        "hauteur": 56
+      },
+      {
+        "texte": "Réinitialiser la démonstration",
+        "haut": 1716,
+        "bas": 1764,
+        "largeur": 224,
+        "hauteur": 48
+      }
+    ],
+    "plus_petit_texte_px": 16
+  }
+}
