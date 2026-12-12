@@ -1,0 +1,144 @@
+/*
+ * Design system Artefact 3000 : variables
+ * Agent 2b, 12/12/2026. Destiné au site de rendus (agent 6).
+ *
+ * Source unique : le code du site de l'agence, https://artefact3000.com/, relevé le 12/12/2026
+ * (voir referentiel.md). Fichiers cités :
+ *   [A] /_next/static/css/d61339be3ab61088.css (styles)
+ *   [B] /_next/static/css/1833d3c33c9d4867.css (polices)
+ *   [H] HTML des pages /, /campagnes, /campagnes/tf1-le-streaming-qui-fait-du-bien, /contact, /presse, /expertises
+ *
+ * Décisions d'Alexis appliquées (12/12/2026) : DA de l'agence seule ; une seule police, PP Neue Montreal ;
+ * Salted écartée ; rouge --artefact-red non utilisé ; logo réutilisable (logo.svg).
+ *
+ * Convention (CLAUDE.md, « Convention des variables ») : les pages n'utilisent que les rôles,
+ * jamais une variable --ref- ni une valeur en dur.
+ */
+
+/* ------------------------------------------------------------------
+ * POLICE : PP Neue Montreal, appelée UNIQUEMENT si elle est installée sur la machine.
+ *
+ * Licence d'essai Pangram Pangram (EULA de mai 2021, fournie avec les fichiers) :
+ * pas d'usage « on a publicly available platform such as a website » (2.1) ;
+ * pas de dépôt des fichiers « on the internet » (2.6 ii) ; intégration dans un PDF permise (2.4).
+ * Donc : aucun fichier de police dans le dépôt, aucune police encodée en base64, seulement local().
+ *
+ * CONSÉQUENCE À CONNAÎTRE : en ligne, un visiteur qui n'a pas la police installée voit Arial
+ * (le repli que le site du studio déclare lui-même, avec les mêmes corrections de métrique).
+ * La police n'est visible que sur une machine où elle est installée, comme celle d'Alexis
+ * pendant la restitution, et dans un PDF exporté depuis cette machine.
+ *
+ * Graisses du site [B] : 300, 450, 800. Graisses disponibles dans les fichiers d'essai :
+ * 100, 300, 350 (Text Book), 400, 600, 800. La 450 n'existe pas : 400 la remplace.
+ * Noms local() relevés dans les fichiers d'essai (nom complet, puis nom PostScript).
+ * ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Artefact Neue Montreal";
+  src: local("PP Neue Montreal Light"), local("PPNeueMontreal-Light");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Artefact Neue Montreal";
+  src: local("PP Neue Montreal Regular"), local("PPNeueMontreal-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Artefact Neue Montreal";
+  src: local("PP Neue Montreal Italic"), local("PPNeueMontreal-Italic");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Artefact Neue Montreal";
+  src: local("PP Neue Montreal Semibold"), local("PPNeueMontreal-Semibold");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Artefact Neue Montreal";
+  src: local("PP Neue Montreal Extrabold"), local("PPNeueMontreal-Extrabold");
+  font-weight: 800;
+  font-style: normal;
+}
+/* Repli : Arial avec les corrections de métrique déclarées par le site [B] (__neueMontreal_Fallback) */
+@font-face {
+  font-family: "Artefact Neue Montreal Repli";
+  src: local("Arial");
+  ascent-override: 99.93%;
+  descent-override: 25.24%;
+  line-gap-override: 0%;
+  size-adjust: 95.87%;
+}
+
+:root {
+  /* ---------------- Valeurs de la marque, telles que relevées ---------------- */
+
+  /* Couleurs nommées par le site lui-même [A, :root] */
+  --ref-couleur-artefact-black: #1c1a1a; /* [A] :root --artefact-black ; texte par défaut de <html> [H] */
+  --ref-couleur-artefact-white: #fbf9f5; /* [A] :root --artefact-white ; fond par défaut de <html> [H] */
+  /* --artefact-red #fe0135 : déclaré dans [A] mais jamais utilisé par le site ; écarté par Alexis le 12/12. Non repris. */
+
+  /* Couleurs observées, sans nom de marque */
+  --ref-couleur-gris-bordure: #b9b9b9;   /* [A] .border-[#b9b9b9] ; contour des étiquettes, page de campagne [H] */
+  --ref-couleur-gris-texte: #6b6b6b;     /* [A] rgb(107 107 107), texte secondaire ; 5,07:1 sur artefact-white */
+  --ref-couleur-noir-filet: #000;        /* [A] --tw-shadow: 0 1px 0 0 #000 et 0 2px 0 0 #000 (soulignement) */
+
+  /* Police */
+  --ref-police-neue-montreal: "Artefact Neue Montreal", "Artefact Neue Montreal Repli", Arial, sans-serif; /* [B] ; voir l'en-tête */
+
+  /* ---------------- Rôles : les seules variables à utiliser dans les pages ---------------- */
+
+  /* Couleurs */
+  --couleur-fond: var(--ref-couleur-artefact-white);              /* fond de <html> [H] */
+  --couleur-surface: var(--ref-couleur-artefact-black);           /* surfaces sombres : pied de page, bouton principal [H] */
+  --couleur-texte: var(--ref-couleur-artefact-black);             /* 16,48:1 sur --couleur-fond */
+  --couleur-texte-inverse: var(--ref-couleur-artefact-white);     /* texte sur --couleur-surface [H] ; ajout au jeu de rôles de CLAUDE.md, voir design-system.md */
+  --couleur-texte-secondaire: var(--ref-couleur-gris-texte);      /* 5,07:1 sur --couleur-fond */
+  --couleur-accent: var(--ref-couleur-artefact-black);            /* le site n'a pas d'accent coloré : le noir porte l'action (bouton principal) [H] */
+  --couleur-bordure: var(--ref-couleur-gris-bordure);             /* 1,87:1 : contour décoratif seulement, jamais porteur de sens */
+  --couleur-bordure-forte: var(--ref-couleur-artefact-black);     /* contour des étiquettes au survol [H] ; ajout, voir design-system.md */
+
+  /* Polices : une seule (décision d'Alexis) */
+  --police-texte: var(--ref-police-neue-montreal);
+  --police-titre: var(--ref-police-neue-montreal);
+
+  /* Graisses [B] ; 450 remplacée par 400 (voir l'en-tête). Famille ajoutée, voir design-system.md */
+  --graisse-legere: 300;
+  --graisse-normale: 400;   /* toutes les classes de texte nommées du site sont en 400 [A] */
+  --graisse-moyenne: 600;   /* le bouton principal est en font-medium (500) [H] ; 500 n'existe pas dans les fichiers d'essai : 600 au plus près */
+  --graisse-forte: 800;
+
+  /* Tailles : classes nommées du site [A], taille / interlignage */
+  --taille-titre-1: 60px;  --interligne-titre-1: 66px;   /* text-agencyTitle, text-contactTitle */
+  --taille-titre-2: 50px;  --interligne-titre-2: 60px;   /* text-preFooterTitle */
+  --taille-titre-3: 40px;  --interligne-titre-3: 48px;   /* text-homeQuote */
+  --taille-citation: 30px; --interligne-citation: 50px;  /* text-caseQuote */
+  --taille-action: 20px;   --interligne-action: 24px;    /* text-cta */
+  --taille-carte: 18px;    --interligne-carte: 19.2px;   /* text-mediaCardTitle */
+  --taille-texte: 16px;    --interligne-texte: 28px;     /* text-contactDescription */
+  --taille-texte-petit: 14px; --interligne-texte-petit: 24px; /* text-preFooterDescription */
+  --taille-legende: 12px;  --interligne-legende: 17px;   /* text-footerAdresse */
+  --taille-etiquette: 12px; --interligne-etiquette: 20px; /* étiquettes de campagne : text-xs, leading-5 [H] */
+
+  /* Espacements les plus fréquents [H] (classes Tailwind ; 1 unité = 4 px) */
+  --espace-1: 2px;    /* gap-[2px] : mosaïque d'images, 97 occurrences */
+  --espace-2: 10px;   /* py-[10px], px-[10px] : boutons pilule, étiquettes */
+  --espace-3: 16px;   /* gap-x-4 */
+  --espace-4: 20px;   /* px-5 : marges latérales de page ; px-[20px] des boutons pilule */
+  --espace-5: 24px;   /* py-6 : blocs verticaux */
+  --espace-6: 32px;   /* lg:gap-x-8, lg:py-8 : grands écrans */
+  --espace-7: 40px;   /* mt-10, px-10 */
+  --espace-8: 50px;   /* gap-y-[50px] */
+
+  /* Rayons [A, H] */
+  --rayon-petit: 4px;     /* étiquettes, vignettes vidéo */
+  --rayon-moyen: 8px;     /* bouton principal */
+  --rayon-pilule: 70px;   /* boutons à contour */
+  --rayon-rond: 9999px;   /* rounded-full */
+
+  /* Ombres : le site n'a pas d'ombre portée, seulement un filet de soulignement [A] */
+  --ombre-filet: 0 1px 0 0 var(--ref-couleur-noir-filet);
+  --ombre-filet-fort: 0 2px 0 0 var(--ref-couleur-noir-filet);
+}

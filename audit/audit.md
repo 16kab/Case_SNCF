@@ -1,6 +1,6 @@
 # Audit du prototype « Tableau de marche »
 
-Agent 3 (Auditeur) · 12/12/2026 · **classement en attente de validation d'Alexis**
+Agent 3 (Auditeur) · 12/12/2026 · **classement en cours de validation par Alexis** (tablette placée en 1 par sa décision ; le reste de l'ordre attend sa réponse)
 
 Objet : `case/prototype/index.html` et `case/prototype/data.js`, tels que livrés. Rien n'y a été modifié.
 
@@ -29,23 +29,7 @@ Limites, à connaître avant de lire les preuves :
 
 ## Classement
 
-### 1. La page annonce « Tout roule ! » et ne montre aucun problème au premier écran — bloquant
-
-- **Ce qui se passe.** Le premier écran contient un bandeau d'accueil (« Welcome back, Admin! », « Tout roule ! 🚀 », deux boutons) et huit indicateurs. Aucun train, aucun incident. Le message « Tout roule ! » est écrit en dur : il s'affiche alors que les données contiennent un train bloqué, un train annulé, quatre trains en retard et un incident critique ouvert.
-- **Qui, quand.** Toute personne qui ouvre la page, à chaque ouverture, soit 30 à 40 fois par jour.
-- **Verbatim 1.** « Je veux savoir en cinq secondes ce qui ne va pas. »
-- **Preuves.** `index.html:73-74` (texte en dur). Captures `*-a-5s.png` des trois formats. Le tableau des trains commence à 1394 px du haut sur l'écran 24″ (fenêtre de 1080), à 1152 px en tablette paysage (fenêtre de 834) ; l'incident critique est à 1458 px et 1216 px ; le train bloqué à 1819 px et 1705 px (`mesures.json`, rubrique `blocs`).
-- **Piste.** Ce qui ne va pas occupe le premier écran ; un message d'état ne s'affiche que s'il est calculé à partir des données.
-
-### 2. Rien n'aide à prévenir le client dans l'heure quand un train est arrêté — bloquant
-
-- **Ce qui se passe.** Le train bloqué (LO-40346) est la neuvième ligne sur dix d'un tableau trié par heure de départ. Son statut est une pastille de 10 px, en violet, la couleur du décor. La page ne dit ni depuis quand il est arrêté, ni pour quel client il roule, ni si le client a été prévenu, ni combien de temps il reste. Le tableau a onze colonnes (locomotive, wagons, tonnage, conducteur…) et aucune pour le client. Aucun lien entre un incident et les trains qu'il touche.
-- **Qui, quand.** La régulatrice qui a un train arrêté : elle continue de tenir le délai de tête.
-- **Verbatim 4.** « Il faut que je prévienne le client dans l'heure. Aujourd'hui je le fais de tête. »
-- **Preuves.** `data.js:33` (train « Bloqué » : ni client, ni heure d'arrêt, ni état de l'information client) ; `index.html:111-113` (colonnes) ; `index.html:165` (violet) ; capture `ecran-24p-1920x1080-page-entiere.png`.
-- **Piste.** Chaque train arrêté porte son client, l'heure d'arrêt et le temps restant pour prévenir. Les données n'ont pas ces champs : il faut en ajouter, et le signaler (voir « À trancher » dans `RAPPORT.md`).
-
-### 3. Sur tablette, la page n'a pas été prévue et l'essentiel sort de l'écran — bloquant sur le quai
+### 1. Sur tablette, la page n'a pas été prévue et l'essentiel sort de l'écran — bloquant sur le quai
 
 - **Ce qui se passe.** La page n'a aucun point de rupture : c'est la mise en page de bureau, comprimée.
   - Le menu latéral garde 288 px, soit 24 % de la largeur en paysage et 35 % en portrait.
@@ -58,6 +42,23 @@ Limites, à connaître avant de lire les preuves :
 - **Verbatim 3.** « Sur le quai, avec le soleil et les gants, je n'arrive à rien faire sur la tablette. »
 - **Preuves.** Aucun préfixe adaptatif dans `index.html` (0 occurrence de `sm:`, `md:`, `lg:`, `xl:`) ; largeurs fixes `index.html:24`, `52`, `83`, `86`, `101`. Captures `tablette-11p-*-page-entiere.png`. `mesures.json` : `tableau`, `indicateurs_debordants`, `textes`, `cibles`, `clavier`.
 - **Piste.** Concevoir pour la tablette et non réduire le bureau : moins de choses, plus grandes, plus contrastées. Les seuils (taille de cible avec gants, contraste au soleil) sont un arbitrage à poser.
+- **Pourquoi ce rang.** Décision d'Alexis du 12/12, contre ma proposition initiale (rang 3) : un outil ouvert 30 à 40 fois par jour qui ne fonctionne pas sur l'un de ses deux supports, c'est le défaut le plus critique. Précision de l'auditeur : le brief donne ce chiffre pour la page, sans le répartir entre la salle et le quai.
+
+### 2. La page annonce « Tout roule ! » et ne montre aucun problème au premier écran — bloquant
+
+- **Ce qui se passe.** Le premier écran contient un bandeau d'accueil (« Welcome back, Admin! », « Tout roule ! 🚀 », deux boutons) et huit indicateurs. Aucun train, aucun incident. Le message « Tout roule ! » est écrit en dur : il s'affiche alors que les données contiennent un train bloqué, un train annulé, quatre trains en retard et un incident critique ouvert.
+- **Qui, quand.** Toute personne qui ouvre la page, à chaque ouverture, soit 30 à 40 fois par jour.
+- **Verbatim 1.** « Je veux savoir en cinq secondes ce qui ne va pas. »
+- **Preuves.** `index.html:73-74` (texte en dur). Captures `*-a-5s.png` des trois formats. Le tableau des trains commence à 1394 px du haut sur l'écran 24″ (fenêtre de 1080), à 1152 px en tablette paysage (fenêtre de 834) ; l'incident critique est à 1458 px et 1216 px ; le train bloqué à 1819 px et 1705 px (`mesures.json`, rubrique `blocs`).
+- **Piste.** Ce qui ne va pas occupe le premier écran ; un message d'état ne s'affiche que s'il est calculé à partir des données.
+
+### 3. Rien n'aide à prévenir le client dans l'heure quand un train est arrêté — bloquant
+
+- **Ce qui se passe.** Le train bloqué (LO-40346) est la neuvième ligne sur dix d'un tableau trié par heure de départ. Son statut est une pastille de 10 px, en violet, la couleur du décor. La page ne dit ni depuis quand il est arrêté, ni pour quel client il roule, ni si le client a été prévenu, ni combien de temps il reste. Le tableau a onze colonnes (locomotive, wagons, tonnage, conducteur…) et aucune pour le client. Aucun lien entre un incident et les trains qu'il touche.
+- **Qui, quand.** La régulatrice qui a un train arrêté : elle continue de tenir le délai de tête.
+- **Verbatim 4.** « Il faut que je prévienne le client dans l'heure. Aujourd'hui je le fais de tête. »
+- **Preuves.** `data.js:33` (train « Bloqué » : ni client, ni heure d'arrêt, ni état de l'information client) ; `index.html:111-113` (colonnes) ; `index.html:165` (violet) ; capture `ecran-24p-1920x1080-page-entiere.png`.
+- **Piste.** Chaque train arrêté porte son client, l'heure d'arrêt et le temps restant pour prévenir. Les données n'ont pas ces champs : il faut en ajouter, et le signaler (voir « À trancher » dans `RAPPORT.md`).
 
 ### 4. Impossible de savoir si c'est pire qu'hier : les variations sont toutes vertes, sans référence — majeur
 
@@ -89,13 +90,14 @@ Limites, à connaître avant de lire les preuves :
 - **Preuves.** `data.js:3`, `6`, `8`, `14`, `24-35`, `29`, `38-44` ; `index.html:161-166` ; aucune date ni heure courante dans `index.html`.
 - **Piste.** Des indicateurs calculés à partir des mêmes données que les listes ; des statuts qui s'excluent, dans le vocabulaire des régulateurs (à leur faire confirmer).
 
-### 7. À chaque ouverture, les chiffres sont faux pendant près de deux secondes — majeur
+### 7. Une animation d'entrée fait attendre près de deux secondes à chaque ouverture — majeur
 
-- **Ce qui se passe.** Les blocs apparaissent en fondu, l'un après l'autre, et les indicateurs comptent de zéro jusqu'à leur valeur. Une seconde après le chargement, l'écran 24″ affiche « Taux de ponctualité 64,8 % », « Incidents ouverts 8 », « Satisfaction client 2,9/5 ». Les valeurs justes n'arrivent qu'à 1,7 s environ ; le tableau et les incidents finissent d'apparaître au même moment.
-- **Qui, quand.** Tous, 30 à 40 fois par jour : un tiers des cinq secondes est consommé, avec des valeurs fausses à l'écran.
+- **Ce qui se passe.** Les blocs apparaissent en fondu, l'un après l'autre, et les indicateurs comptent de zéro jusqu'à leur valeur. Tant que l'animation tourne, la page ne se lit pas : une seconde après le chargement, le compteur de ponctualité de l'écran 24″ en est à « 64,8 % », en route vers 94,2 %. Les compteurs s'arrêtent vers 1,7 s ; le tableau et les incidents finissent d'apparaître au même moment.
+- **Qui, quand.** Tous, 30 à 40 fois par jour : près de deux secondes d'attente à chaque ouverture, sur les cinq que se donne la régulatrice.
 - **Verbatim 1 et fait du brief** (30 à 40 ouvertures par jour).
 - **Preuves.** Captures `*-a-1s.png` comparées à `*-a-5s.png` ; `index.html:14-15` (fondu de 0,8 s), `87`, `94`, `102`, `120` (retards jusqu'à 0,9 s), `146-158` (compteurs) ; aucune prise en compte de `prefers-reduced-motion`.
-- **Piste.** Afficher l'état juste, immédiatement, sans animation d'entrée.
+- **Piste.** Afficher l'état immédiatement, sans animation d'entrée.
+- **Formulation.** Corrigée par Alexis le 12/12 : j'avais écrit « les chiffres sont faux ». Ils ne le sont pas, une animation est en cours ; le défaut est le temps perdu.
 
 ### 8. Le décor et les fonctions sans objet occupent la place de l'information — majeur
 
@@ -128,7 +130,13 @@ Limites, à connaître avant de lire les preuves :
 
 ### 12. La page dépend de quatre services extérieurs — mineur, à vérifier
 
-- **Ce qui se passe.** Styles, graphiques, police et portrait sont chargés depuis quatre domaines publics. Si le réseau de la salle ou de la gare les filtre, ou si la tablette capte mal sur le quai, la page s'affiche sans mise en forme ou sans graphiques. Quinze surfaces en verre dépoli à l'écran (flou d'arrière-plan), coûteux sur tablette.
+- **Ce qui se passe.** Styles, graphiques, police et portrait sont chargés depuis quatre domaines publics :
+  - `cdn.tailwindcss.com` : Tailwind, qui fabrique toute la mise en forme dans le navigateur à chaque chargement (`index.html:7`) ;
+  - `cdnjs.cloudflare.com` : Chart.js, la bibliothèque qui dessine la courbe et le camembert (`index.html:8`) ;
+  - `fonts.googleapis.com` : Google Fonts, pour la police Inter (`index.html:9`) ;
+  - `i.pravatar.cc` : un service de portraits d'exemple, qui renvoie un visage au hasard pour l'utilisateur « Admin » (`index.html:65`).
+
+  Si le réseau de la salle ou de la gare les filtre, ou si la tablette capte mal sur le quai, la page s'affiche sans mise en forme ou sans graphiques. Quinze surfaces en verre dépoli à l'écran (flou d'arrière-plan), coûteux sur tablette.
 - **Preuves.** `index.html:7-9`, `65` ; `index.html:13` et les éléments `glass` (`57`, `61`, `64`, `87`, `94`, `102`, `120`, et les huit cartes de `135`). Non testé hors ligne ni mesuré en performance : c'est une lecture du code.
 - **Piste.** Une page autonome, sans dépendance extérieure à l'exécution.
 
@@ -141,9 +149,9 @@ Limites, à connaître avant de lire les preuves :
 
 ## Sur quoi j'ai hésité pour l'ordre
 
-1. **2 avant 3, ou l'inverse.** Le délai client (2) engage l'entreprise auprès d'un tiers et repose aujourd'hui sur la mémoire ; la tablette (3) rend tout le reste impossible, mais sur un seul des deux lieux d'usage. J'ai mis le délai client devant.
+1. **La place de la tablette — tranché par Alexis.** Je l'avais mise en 3, derrière le premier écran et le délai client, parce qu'elle ne concerne qu'un des deux lieux d'usage. Alexis l'a placée en 1.
 2. **La place du 6 (chiffres contradictoires).** Un taux de ponctualité faux mine tout le reste ; on peut le monter devant le 4. Je l'ai laissé après, parce qu'il ne correspond à aucun verbatim et relève des données d'exemple.
-3. **La place du 7 (animation d'entrée).** Deux secondes seulement, mais à chaque ouverture et avec des chiffres faux. Il peut monter en 5 : c'est ce que fait la revue indépendante (voir plus bas), et c'est désormais ma recommandation.
+3. **La place du 7 (animation d'entrée).** Deux secondes seulement, mais à chaque ouverture. Il peut monter en 5 : c'est ce que fait la revue indépendante (voir plus bas).
 4. **Le 10 (clavier, lecteurs d'écran).** Classé bas faute d'élément dans le brief ; c'est pourtant le seul point qui exclut complètement des personnes.
 5. **Le 11 (identité).** Dernier des problèmes d'usage par construction du classement, alors que c'est un critère central du jury.
 
@@ -151,7 +159,7 @@ Limites, à connaître avant de lire les preuves :
 
 Un second regard, mené sans accès à mes mesures ni au détecteur (détail dans `audit/annexes.md`, section B bis), aboutit à ceci :
 
-- **Accord** sur les quatre premiers problèmes et sur leur ordre : premier écran et « Tout roule ! », délai client, tablette, « pire qu'hier ».
+- **Accord** sur les quatre problèmes de tête, ceux des verbatims. Son ordre était celui de ma proposition initiale : premier écran et « Tout roule ! », délai client, tablette, « pire qu'hier ». Alexis a depuis placé la tablette en tête.
 - **Écart 1.** Il place l'animation d'entrée (mon 7) juste après les quatre verbatims, et les chiffres contradictoires (mon 6) avant l'absence de tri (mon 5).
 - **Écart 2.** Il fait entrer dans ses dix premiers l'absence d'heure de mise à jour, que je n'avais notée qu'en annexe. Je l'ai ajoutée au problème 6.
 - **Apport.** Deux constats que je n'avais pas : le tonnage affiché, inférieur à celui d'un seul train ; les écarts du tableau, qui sont justes. Les deux ont été vérifiés par le calcul avant d'être repris.

@@ -19,7 +19,7 @@ Notes de la session principale (heuristiques de Nielsen, de 0 à 4) :
 
 | # | Heuristique | Note | Problème principal |
 |---|---|---|---|
-| 1 | Visibilité de l'état du système | 1 | « Tout roule ! » en dur ; chiffres faux pendant 1,7 s ; aucune heure de mise à jour |
+| 1 | Visibilité de l'état du système | 1 | « Tout roule ! » en dur ; animation d'entrée de 1,7 s avant de pouvoir lire ; aucune heure de mise à jour |
 | 2 | Correspondance avec le monde réel | 1 | Anglais et français mêlés, formats américains, indicateurs hors métier, statuts ambigus |
 | 3 | Contrôle et liberté | 1 | Aucune action n'aboutit ; rien à annuler puisque rien ne se fait |
 | 4 | Cohérence et standards | 1 | Éléments d'apparence cliquable qui ne le sont pas ; flèches vertes pour des dégradations |
@@ -43,19 +43,19 @@ Le sous-agent a lu `PRODUCT.md`, la grille d'impeccable, le code du prototype et
 | Charge cognitive | 7 échecs sur 8 | 6 échecs sur 8 |
 | Verdict de spécificité | Gabarit de tableau de bord interchangeable, rempli de vocabulaire ferroviaire ; seuls le tableau et les incidents sont propres au métier, et ils sont sous le premier écran | Même verdict |
 
-Ses dix premiers, dans son ordre, avec le rang correspondant dans `audit.md` :
+Ses dix premiers, dans son ordre, avec le rang correspondant dans `audit.md` (rangs à jour de la décision d'Alexis de placer la tablette en 1) :
 
 | Rang | Défaut | Dans `audit.md` |
 |---|---|---|
-| 1 | Aucun train ni incident nommé au premier écran, aux trois formats | 1 |
-| 2 | « Tout roule ! » écrit en dur | 1 |
-| 3 | Rien pour prévenir le client dans l'heure | 2 |
-| 4 | Tablette : Écart et Statut hors écran | 3 |
+| 1 | Aucun train ni incident nommé au premier écran, aux trois formats | 2 |
+| 2 | « Tout roule ! » écrit en dur | 2 |
+| 3 | Rien pour prévenir le client dans l'heure | 3 |
+| 4 | Tablette : Écart et Statut hors écran | 1 |
 | 5 | Variations toutes vertes avec flèche vers le haut | 4 |
-| 6 | Compteurs animés : chiffres faux à chaque ouverture | 7 |
+| 6 | Compteurs animés à chaque ouverture (il écrit « chiffres faux » ; formulation écartée par Alexis) | 7 |
 | 7 | Tonnage et ponctualité contredits par la liste | 6 |
 | 8 | Gravité des incidents par la couleur seule | 5 |
-| 9 | Taille et contraste des statuts | 3 |
+| 9 | Taille et contraste des statuts | 1 |
 | 10 | Aucune date ni heure de mise à jour | 6 (ajouté) |
 
 Ce qu'il a apporté et que j'ai vérifié avant de le reprendre :

@@ -1,6 +1,6 @@
 # Rapport de l'agent 3 — Auditeur
 
-12/12/2026 · départ donné à 14 h 34 · point d'arrêt atteint : classement de l'audit, **en attente de validation d'Alexis**.
+12/12/2026 · départ donné à 14 h 34 · point d'arrêt atteint : classement de l'audit, **en cours de validation par Alexis** (premières décisions en section 4).
 
 ## 1. Résultat
 
@@ -18,7 +18,7 @@
 - **Dimensions.** 1920 × 1080 (écran 24″), 1194 × 834 et 834 × 1194 (tablette 11″). Ce sont des hypothèses : le brief ne donne que les diagonales.
 - **Vérifié par mesure dans la page** : position de chaque bloc, hauteur des pages, tailles de texte, contrastes (calculés sur fond blanc, cas favorable), tailles des cibles, largeur visible du tableau, cartes qui débordent, éléments atteignables au clavier.
 - **Vérifié par lecture du code** : chaque ligne citée dans `audit.md` a été relue dans `index.html` ou `data.js` ; les comptages (0 préfixe adaptatif, 14 entrées de menu, 0 attribut d'accessibilité, 4 domaines extérieurs) viennent d'une recherche dans le fichier.
-- **Vérifié par capture** : état à 1 s (chiffres faux) et à 5 s ; page entière aux trois formats.
+- **Vérifié par capture** : état à 1 s (animation en cours) et à 5 s ; page entière aux trois formats.
 - **Second regard.** Une revue de design a été confiée à un sous-agent isolé, sans accès aux mesures ni au détecteur. Elle confirme les quatre premiers problèmes et leur ordre ; elle classe plus haut l'animation d'entrée et les chiffres contradictoires. Trois de ses constats ont été recalculés puis repris (tonnage, absence d'heure de mise à jour, écarts exacts) ; un a été écarté faute de fondement. Détail dans `annexes.md`, section B bis.
 - **Non fait, à dire tel quel :**
   - aucun essai sur une vraie tablette, ni au soleil, ni avec des gants, ni au toucher ;
@@ -31,13 +31,13 @@
 
 **3.1 — Le classement.** Dix premiers problèmes proposés :
 
-1. « Tout roule ! » et aucun problème au premier écran (verbatim 1) — bloquant
-2. Rien pour prévenir le client dans l'heure (verbatim 4) — bloquant
-3. Tablette : page non prévue, statut hors champ, rien d'actionnable (verbatim 3) — bloquant sur le quai
+1. Tablette : page non prévue, statut hors champ, rien d'actionnable (verbatim 3) — bloquant sur le quai · *placé en 1 par Alexis*
+2. « Tout roule ! » et aucun problème au premier écran (verbatim 1) — bloquant
+3. Rien pour prévenir le client dans l'heure (verbatim 4) — bloquant
 4. « Pire qu'hier » introuvable, variations toutes vertes, camembert (verbatim 2) — majeur
 5. Rien n'est trié ni hiérarchisé — majeur
 6. Chiffres contradictoires et non datés, statuts ambigus — majeur
-7. Chiffres faux pendant près de deux secondes à chaque ouverture — majeur
+7. Animation d'entrée : près de deux secondes d'attente à chaque ouverture — majeur · *reformulé par Alexis*
 8. Décor et fonctions sans objet — majeur
 9. Langues et formats mélangés, contenus de remplissage — mineur
 10. Clavier et lecteurs d'écran — majeur pour les personnes concernées
@@ -48,9 +48,9 @@ Hésitations sur l'ordre, avec ma recommandation :
 
 | Question | Options | Recommandation |
 |---|---|---|
-| Délai client (2) ou tablette (3) en second ? | A. Délai client devant · B. Tablette devant | A : il engage l'entreprise envers un tiers et repose sur la mémoire ; la tablette ne concerne qu'un des deux lieux. |
+| Place de la tablette | — | **Tranché : tablette en 1** (voir section 4). Je proposais le rang 3. |
 | Où placer les chiffres contradictoires (6) ? | A. En 6 · B. Les monter en 4, devant « pire qu'hier » | A : ils ne répondent à aucun verbatim et tiennent aux données d'exemple. |
-| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | B : petit défaut, mais répété 30 à 40 fois par jour avec des chiffres faux, et la revue indépendante la place juste après les quatre verbatims. Le fichier garde l'ordre A tant que vous n'avez pas tranché. |
+| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | Ouvert. B se défend (répété 30 à 40 fois par jour, et la revue indépendante la place juste après les quatre verbatims) ; depuis la reformulation d'Alexis, c'est une perte de temps et non une information fausse, ce qui plaide pour A. Le fichier garde A. |
 | Clavier et lecteurs d'écran (10) | A. En 10 · B. Plus haut | A, faute d'élément dans le brief ; à remonter si vous voulez en faire un engagement. |
 | Identité SNCF (11) | A. Hors des dix, en constat · B. Dans les dix | A : le classement suit l'impact sur l'utilisateur, et l'identité est traitée par la refonte entière. |
 
@@ -74,12 +74,20 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 
 ## 4. Décisions d'Alexis
 
-*À remplir après sa réponse : date, décision, raison.*
+| Date | Décision | Raison donnée |
+|---|---|---|
+| 12/12/2026 | La tablette passe en 1 du classement (je proposais le rang 3). | « si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » |
+| 12/12/2026 | Le problème 7 est reformulé : il ne s'agit pas de chiffres faux mais d'une animation en cours, qui fait perdre du temps. | « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » |
+
+Précision de l'auditeur sur la première décision, pour que le rendu reste exact : le brief donne 30 à 40 ouvertures par jour pour la page d'accueil, sans dire quelle part se fait sur tablette.
+
+Encore ouverts : le reste de l'ordre (rangs 5 à 7, 10 et 11), les dimensions de capture, `PRODUCT.md`.
 
 ## 5. Ce qui n'a pas marché
 
 - **Mauvais rôle au lancement.** La première consigne reçue me désignait comme agent 2a. J'ai lu la fiche 2a et répondu en tant que Référent marque SNCF. Le Pilote a corrigé (ligne de lancement collée par erreur dans plusieurs sessions). Rien n'avait été écrit ni cherché.
 - **Premières captures inutilisables.** `impeccable shot` photographie la page avant la fin des animations : chiffres en train de défiler (« 9,4 % » au lieu de 94,2 %), cartes à moitié visibles. Deuxième essai avec Chromium et un budget de temps virtuel : capture encore plus précoce. Les deux séries ont été supprimées. Troisième essai, le bon : un script qui attend 1 s puis 5 s en temps réel. L'échec a fourni un constat : c'est le problème 7 du classement.
+- **Une formulation trop forte.** J'avais intitulé le problème 7 « les chiffres sont faux pendant près de deux secondes ». Alexis a corrigé : les chiffres ne sont pas faux, une animation est en cours ; le défaut est le temps perdu. Titre et texte réécrits.
 - **Une mesure fausse.** Le contraste du pied de page ressortait à 10,31:1 : mon sélecteur attrapait l'incident « Lorem ipsum » au lieu du pied de page. Corrigé : 1,47:1.
 - **Un comptage faux.** J'avais écrit « neuf surfaces en verre dépoli » en comptant les occurrences du mot dans le code, définition comprise. Recompté : quinze surfaces à l'écran.
 - **La skill impeccable n'a pas été suivie à la lettre.** `critique` demande deux sous-agents isolés, une surcouche dans le navigateur et un rapport enregistré dans `.impeccable/critique/`. J'ai fait un sous-agent pour la revue de design et gardé les mesures dans la session principale, sans surcouche ni enregistrement. `init` demande une validation avant d'écrire `PRODUCT.md` : je l'ai écrit avant.
@@ -91,6 +99,9 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 Consignes d'Alexis dans cette session, mot pour mot :
 
 - « Lis CLAUDE.md puis agents/2a-marque-sncf.md, et dis moi qui tu es » — la ligne de lancement collée par erreur, à l'origine du mauvais rôle.
+- « mettons la tablette en 1 : si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » — a changé la tête du classement.
+- « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » — a corrigé le problème 7, que j'avais formulé trop fort.
+- « pour 12, c'est quoi les 4 services exterieurs » — le problème 12 nomme maintenant les quatre services et ce que chacun fournit.
 
 Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qui ont changé mon travail :
 
