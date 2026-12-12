@@ -1,0 +1,862 @@
+{
+  "date": "12/12/2026 16:05:45",
+  "essais": [
+    {
+      "essai": "11 h 48 : la page affiche l'heure forcée",
+      "resultat": "réussi",
+      "constat": "11 h 48"
+    },
+    {
+      "essai": "11 h 48 : titre du bloc",
+      "resultat": "réussi",
+      "constat": "Trains arrêtés · 1 client à prévenir"
+    },
+    {
+      "essai": "11 h 48 : deux trains arrêtés",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "« Prévenir le client » ouvre deux choix",
+      "resultat": "réussi",
+      "constat": [
+        {
+          "texte": "Téléphone02 61 91 00 25",
+          "href": "tel:+33261910025"
+        },
+        {
+          "texte": "Mailmessage déjà rédigé",
+          "href": "mailto:regulation@cdc.example?subject=Train%20LO-40346%20arr"
+        }
+      ]
+    },
+    {
+      "essai": "le focus passe sur « Téléphone »",
+      "resultat": "réussi",
+      "constat": "telephone-LO-40346"
+    },
+    {
+      "essai": "« Retour » referme les choix",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "« Téléphone » : la page reste ouverte et note l'appel",
+      "resultat": "réussi",
+      "constat": "À prévenir avant 12 h 20Reste 32 min Appel lancé à 11 h 48 Client prévenu Pas joint, réessayer"
+    },
+    {
+      "essai": "le décompte continue pendant l'appel",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "le titre compte toujours un client à prévenir",
+      "resultat": "réussi",
+      "constat": "Trains arrêtés · 1 client à prévenir"
+    },
+    {
+      "essai": "« Pas joint, réessayer » rouvre les deux choix",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "« Mail » : la page note le mail ouvert",
+      "resultat": "réussi",
+      "constat": "À prévenir avant 12 h 20Reste 32 min Mail ouvert à 11 h 48 Client prévenu Pas joint, réessayer"
+    },
+    {
+      "essai": "« Client prévenu » : la ligne le dit, avec le moyen et l'heure",
+      "resultat": "RATÉ",
+      "constat": "Client prévenu par téléphone à 9 h 40 28 min après l'arrêt Annuler"
+    },
+    {
+      "essai": "le titre passe à « clients prévenus »",
+      "resultat": "réussi",
+      "constat": "Trains arrêtés · clients prévenus"
+    },
+    {
+      "essai": "l'annonce pour lecteur d'écran est écrite",
+      "resultat": "réussi",
+      "constat": "Client de LO-40346 noté comme prévenu."
+    },
+    {
+      "essai": "après rechargement, le client reste prévenu",
+      "resultat": "RATÉ",
+      "constat": "Client prévenu par téléphone à 9 h 40 28 min après l'arrêt Annuler"
+    },
+    {
+      "essai": "si le jour a changé, la mémoire est effacée",
+      "resultat": "réussi",
+      "constat": "À prévenir avant 12 h 20Reste 32 minPrévenir le client"
+    },
+    {
+      "essai": "« Annuler » sur un client prévenu par le scénario : délai dépassé affiché",
+      "resultat": "réussi",
+      "constat": "Délai dépassé depuis 1 h 36Limite : 10 h 12Prévenir le client"
+    },
+    {
+      "essai": "le titre compte deux clients à prévenir",
+      "resultat": "réussi",
+      "constat": "Trains arrêtés · 2 clients à prévenir"
+    },
+    {
+      "essai": "menu : une entrée sans page répond",
+      "resultat": "réussi",
+      "constat": "La page « Trains » n'est pas réalisée dans cet exercice."
+    },
+    {
+      "essai": "une ligne de train se déplie",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "le focus reste sur la ligne dépliée",
+      "resultat": "réussi",
+      "constat": "deplier-LO-40334"
+    },
+    {
+      "essai": "une liste repliée s'ouvre",
+      "resultat": "réussi",
+      "constat": 14
+    },
+    {
+      "essai": "« Réinitialiser » remet la démonstration à zéro",
+      "resultat": "réussi",
+      "constat": "Trains arrêtés · 1 client à prévenir"
+    },
+    {
+      "essai": "00:05 : contenu attendu dans le bloc des trains arrêtés",
+      "resultat": "réussi",
+      "constat": "Aucun train arrêté à 0 h 05."
+    },
+    {
+      "essai": "00:05 : pas de débordement horizontal",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "12:32 : contenu attendu dans le bloc des trains arrêtés",
+      "resultat": "réussi",
+      "constat": "LO-40346 · Rennes → Saint-Nazaire · Granulats Client : Carrières du Couesnon Arrêté depuis 11 h 20 à Messac-Guipry, soit 1 h 12 Cause : Signalisation HS - PN 21"
+    },
+    {
+      "essai": "12:32 : pas de débordement horizontal",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "21:48 : contenu attendu dans le bloc des trains arrêtés",
+      "resultat": "réussi",
+      "constat": "LO-40456 · Tours → Le Mans · Automobiles Client : Logistique Auto Maine Arrêté depuis 20 h 00 à Château-du-Loir, soit 1 h 48 Cause : Rail cassé, à Château-du-Lo"
+    },
+    {
+      "essai": "21:48 : pas de débordement horizontal",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "heure forcée invalide : la page suit l'horloge du poste",
+      "resultat": "réussi",
+      "constat": "16 h 05"
+    },
+    {
+      "essai": "sans heure forcée : la page s'affiche",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "ordre de tabulation : évitement, menu, puis l'action la plus urgente",
+      "resultat": "réussi",
+      "constat": [
+        "Aller au contenu",
+        "Accueil",
+        "menu-trains",
+        "menu-incidents",
+        "menu-clients",
+        "menu-planning",
+        "menu-carte",
+        "prevenir-LO-40346",
+        "annuler-LO-40339",
+        "deplier-LO-40330",
+        "deplier-LO-40334",
+        "deplier-LO-40350"
+      ]
+    },
+    {
+      "essai": "au clavier : Entrée sur « Prévenir le client » ouvre les choix",
+      "resultat": "réussi",
+      "constat": null
+    },
+    {
+      "essai": "états : Bouton principal (ici « Téléphone », lien natif) — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "survol": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 14.05,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "appui": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 17.16,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "focus": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        }
+      }
+    },
+    {
+      "essai": "états : Bouton principal (ici « Téléphone », lien natif) — contour de focus visible",
+      "resultat": "RATÉ",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
+      "essai": "états : Bouton secondaire « Retour » — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "survol": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "appui": {
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "focus": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        }
+      }
+    },
+    {
+      "essai": "états : Bouton secondaire « Retour » — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
+      "essai": "états : Menu : page courante — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "RATÉ",
+      "constat": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 92
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 1.11,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 92
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 1.36,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 92
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(51, 51, 51)",
+          "hauteur": 56,
+          "largeur": 92
+        }
+      }
+    },
+    {
+      "essai": "états : Menu : page courante — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(51, 51, 51)"
+    },
+    {
+      "essai": "états : Menu : entrée sans page — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "RATÉ",
+      "constat": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 79
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 1.11,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 79
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 1.36,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 79
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(51, 51, 51)",
+          "hauteur": 56,
+          "largeur": 79
+        }
+      }
+    },
+    {
+      "essai": "états : Menu : entrée sans page — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(51, 51, 51)"
+    },
+    {
+      "essai": "états : Ligne de train dépliable — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 76,
+          "largeur": 676
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 11.94,
+          "contour": null,
+          "hauteur": 76,
+          "largeur": 676
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 11.17,
+          "contour": null,
+          "hauteur": 76,
+          "largeur": 676
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 76,
+          "largeur": 676
+        }
+      }
+    },
+    {
+      "essai": "états : Ligne de train dépliable — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
+      "essai": "états : Liste repliée — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 450
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 11.94,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 450
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 11.17,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 450
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 450
+        }
+      }
+    },
+    {
+      "essai": "états : Liste repliée — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
+      "essai": "états : « Réinitialiser la démonstration » — texte lisible dans tous les états (4,5:1 au moins)",
+      "resultat": "réussi",
+      "constat": {
+        "repos": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 10.97,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 224
+        },
+        "survol": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 12.88,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 224
+        },
+        "appui": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 12.88,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 224
+        },
+        "focus": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 10.97,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 48,
+          "largeur": 224
+        }
+      }
+    },
+    {
+      "essai": "états : « Réinitialiser la démonstration » — contour de focus visible",
+      "resultat": "réussi",
+      "constat": "2px dashed rgb(0, 45, 81)"
+    },
+    {
+      "essai": "cibles : toutes à 48 px au moins dans les deux sens (hors lien d'évitement)",
+      "resultat": "réussi",
+      "constat": [
+        {
+          "texte": "Aller au contenu",
+          "h": 41,
+          "l": 165
+        }
+      ]
+    },
+    {
+      "essai": "aucune erreur dans la console pendant les essais",
+      "resultat": "réussi",
+      "constat": []
+    }
+  ],
+  "etats": [
+    {
+      "element": "Bouton principal (ici « Téléphone », lien natif)",
+      "etats": {
+        "repos": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "survol": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 14.05,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "appui": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 17.16,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "focus": {
+          "texte": "rgb(255, 255, 255)",
+          "fond": "rgb(0, 56, 101)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        }
+      }
+    },
+    {
+      "element": "Bouton secondaire « Retour »",
+      "etats": {
+        "repos": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "survol": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 13.28,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "appui": {
+          "texte": "rgb(0, 29, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 15.17,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 288
+        },
+        "focus": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 11.98,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 288
+        }
+      }
+    },
+    {
+      "element": "Menu : page courante",
+      "etats": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 92
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 1.11,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 92
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 1.36,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 92
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(51, 51, 51)",
+          "hauteur": 56,
+          "largeur": 92
+        }
+      }
+    },
+    {
+      "element": "Menu : entrée sans page",
+      "etats": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 79
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 45, 81)",
+          "contraste": 1.11,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 79
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(0, 29, 51)",
+          "contraste": 1.36,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 79
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(51, 51, 51)",
+          "hauteur": 56,
+          "largeur": 79
+        }
+      }
+    },
+    {
+      "element": "Ligne de train dépliable",
+      "etats": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 76,
+          "largeur": 676
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 11.94,
+          "contour": null,
+          "hauteur": 76,
+          "largeur": 676
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 11.17,
+          "contour": null,
+          "hauteur": 76,
+          "largeur": 676
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 76,
+          "largeur": 676
+        }
+      }
+    },
+    {
+      "element": "Liste repliée",
+      "etats": {
+        "repos": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 450
+        },
+        "survol": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(245, 249, 252)",
+          "contraste": 11.94,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 450
+        },
+        "appui": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(234, 242, 249)",
+          "contraste": 11.17,
+          "contour": null,
+          "hauteur": 56,
+          "largeur": 450
+        },
+        "focus": {
+          "texte": "rgb(51, 51, 51)",
+          "fond": "rgb(255, 255, 255)",
+          "contraste": 12.63,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 56,
+          "largeur": 450
+        }
+      }
+    },
+    {
+      "element": "« Réinitialiser la démonstration »",
+      "etats": {
+        "repos": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 10.97,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 224
+        },
+        "survol": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 12.88,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 224
+        },
+        "appui": {
+          "texte": "rgb(0, 45, 81)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 12.88,
+          "contour": null,
+          "hauteur": 48,
+          "largeur": 224
+        },
+        "focus": {
+          "texte": "rgb(0, 56, 101)",
+          "fond": "rgb(244, 245, 246)",
+          "contraste": 10.97,
+          "contour": "2px dashed rgb(0, 45, 81)",
+          "hauteur": 48,
+          "largeur": 224
+        }
+      }
+    }
+  ],
+  "cibles": [
+    {
+      "texte": "Aller au contenu",
+      "h": 41,
+      "l": 165
+    },
+    {
+      "texte": "Accueil",
+      "h": 56,
+      "l": 92
+    },
+    {
+      "texte": "Trains",
+      "h": 56,
+      "l": 79
+    },
+    {
+      "texte": "Incidents",
+      "h": 56,
+      "l": 106
+    },
+    {
+      "texte": "Clients",
+      "h": 56,
+      "l": 88
+    },
+    {
+      "texte": "Planning",
+      "h": 56,
+      "l": 102
+    },
+    {
+      "texte": "Carte réseau",
+      "h": 56,
+      "l": 136
+    },
+    {
+      "texte": "Prévenir le client",
+      "h": 56,
+      "l": 288
+    },
+    {
+      "texte": "Annuler",
+      "h": 56,
+      "l": 288
+    },
+    {
+      "texte": "LO-40330\n      Angers → Saum",
+      "h": 57,
+      "l": 676
+    },
+    {
+      "texte": "LO-40334\n      Saint-Nazaire",
+      "h": 76,
+      "l": 676
+    },
+    {
+      "texte": "LO-40350\n      Angers → Nant",
+      "h": 76,
+      "l": 676
+    },
+    {
+      "texte": "LO-40341\n      Tours → Le Ma",
+      "h": 76,
+      "l": 676
+    },
+    {
+      "texte": "LO-40343\n      Nantes → Le M",
+      "h": 76,
+      "l": 676
+    },
+    {
+      "texte": "Trains à l'heure en circulat",
+      "h": 56,
+      "l": 450
+    },
+    {
+      "texte": "Trains arrivés aujourd'hui ·",
+      "h": 56,
+      "l": 450
+    },
+    {
+      "texte": "Incidents résolus aujourd'hu",
+      "h": 56,
+      "l": 450
+    },
+    {
+      "texte": "Réinitialiser la démonstrati",
+      "h": 48,
+      "l": 224
+    }
+  ]
+}

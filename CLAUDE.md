@@ -113,6 +113,8 @@ La même pour les deux marques, pour que ceux qui construisent n'aient qu'une lo
 - **Ajouts validés par Alexis le 12/12** (D-039), pour les deux marques : `--couleur-texte-inverse` (texte sur surface sombre), `--couleur-bordure-forte`, `--graisse-<nom>`, `--interligne-<nom>`, et des tailles nommées par usage (`--taille-titre-1`, `--taille-texte`…) quand la marque en fournit.
 - **Seconde série d'ajouts, validée le 12/12** (D-046) : `--police-accent`, `--largeur-<nom>`, `--hauteur-entete`, `--duree-<nom>`, `--courbe-<nom>`. Les durées et les courbes ne servent qu'aux survols ; toute animation respecte le réglage « réduire les animations » du poste.
 
+- **Troisième série, validée le 12/12** (D-061), pour les rôles tirés d'un composant de la marque : `--couleur-<composant>-<nom>` (`--couleur-champ-*`, `--couleur-tableau-*`, `--couleur-bandeau-*`, `--couleur-bouton-*`), `--taille-champ-<échelon>`, `--bordure-style-<nom>`. Chaque ligne cite en commentaire le composant et la variable d'origine.
+
 Les pages n'utilisent que les rôles, jamais une valeur `--ref-` ni une valeur en dur. Les rôles propres à l'outil métier (statuts, alertes, densité) sont des extensions : fichier `design/extensions.css`, préfixe `--metier-`, chaque ligne commentée avec la décision d'Alexis qui la fonde.
 
 ## Mise en ligne

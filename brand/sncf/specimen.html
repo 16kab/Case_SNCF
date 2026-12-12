@@ -29,7 +29,8 @@
   .conteneur { max-width: 120ch; margin-inline: auto; padding-inline: var(--espace-xl); }
 
   /* En-tête */
-  .entete { border-bottom: var(--bordure-fine) solid var(--couleur-bordure); }
+  /* En-tête — wcs-header (src/components/header/header.scss) : fond blanc, filet bas 1px, logo 32px. */
+  .entete { background: var(--couleur-bandeau-fond); color: var(--couleur-bandeau-texte); border-bottom: var(--bordure-fine) solid var(--couleur-bandeau-bordure); }
   .entete .conteneur { display: flex; align-items: center; gap: var(--espace-xl); min-height: var(--hauteur-composant-xl); padding-block: var(--espace-m); flex-wrap: wrap; }
   .entete img { height: var(--hauteur-composant-s); width: auto; display: block; }
   .entete p { margin: 0; font-size: var(--taille-etiquette-petite); color: var(--couleur-texte-secondaire); }
