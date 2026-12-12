@@ -352,6 +352,6 @@ Mesures de la page construite (tactile simulé sur les deux formats tablette) :
 
 | Format | Entièrement visible à l'ouverture, à 11 h 48 |
 |---|---|
-| Tablette paysage 1194 × 834 | Bandeau, compteurs (236 px), trains arrêtés (665 px), incidents ouverts (607 px). Avec trois trains arrêtés : 832 px, sans marge |
+| Tablette paysage 1194 × 834 | Bandeau, compteurs (236 px), trains arrêtés (665 px), incidents ouverts (607 px). Avec trois trains arrêtés : 834 px, au pixel près |
 | Tablette portrait 834 × 1194 | Bandeau et menu (106 px), compteurs (391 px), trains arrêtés (1041 px) |
 | Écran 24″ 1920 × 1080 | Toute la page (998 px) |

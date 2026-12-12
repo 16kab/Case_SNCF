@@ -57,8 +57,8 @@ button { font: inherit; color: inherit; }
 
 .visuellement-cache {
   position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
+  inline-size: var(--bordure-fine);
+  block-size: var(--bordure-fine);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -204,8 +204,9 @@ button { font: inherit; color: inherit; }
   .menu a, .menu button { flex: 1; min-block-size: var(--metier-cible); padding-inline: var(--espace-xs); border-radius: 0; }
 }
 
-/* Bandeau très étroit (hors des trois formats du brief) : le menu passe sur deux rangs plutôt que de déborder. */
-@container bandeau (max-width: 599px) {
+/* Bandeau très étroit (hors des trois formats du brief ; seuil « téléphone » de WCS) :
+   le menu passe sur deux rangs plutôt que de déborder. */
+@container bandeau (max-width: 575px) {
   .menu ul { flex-wrap: wrap; }
   .menu li { flex: 1 1 30%; }
 }

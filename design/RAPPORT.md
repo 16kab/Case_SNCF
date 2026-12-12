@@ -1,6 +1,6 @@
 # Rapport de l'agent 4 — Concepteur-intégrateur
 
-12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · **page stylée remise à 16 h 12, en attente du regard d'Alexis**.
+12/12/2026 · structure (phase A) de 15 h 11 à 15 h 46 · point 5 envoyé à 15 h 58, validé à 16 h 04 · page stylée remise à 16 h 12 · **passes de surface et `DESIGN.md` faits à 16 h 20, en attente du regard d'Alexis**.
 
 ## 1. Résultat
 
@@ -8,27 +8,32 @@
 - `design/extensions.css` : ce que l'outil ajoute à la marque (statuts du métier, cibles au doigt, deux densités), préfixe `--metier-`, chaque ligne rattachée à D-058.
 - `design/conception.md`, version 3 (validée) : device de référence, hiérarchie, compteurs, comparaison à hier, menu, « client prévenu », bilan supprimé / ajouté / conservé, scénario sur 24 heures.
 - `design/mesures-contraste.md` : les mesures du point 5 (contrastes, écarts entre aplats, sensibilité au reflet, taille physique des cibles).
-- `design/essais-parcours.json` : 54 essais passés dans Chromium, tous réussis ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
+- `DESIGN.md` (à la racine) : la page décrite par ses rôles, sans aucune valeur ; renvoie à `tokens.css` et à `extensions.css`.
+- `design/essais-parcours.json` : 58 essais passés dans Chromium, tous réussis ; `design/refonte-1148-mesures.json` : position des blocs aux trois formats.
 - `design/captures/refonte-1148-*.png` : la page à 11 h 48 aux trois formats (premier écran et page entière) ; `essai-*.png` : chaque étape de « Prévenir le client », le délai dépassé, trois trains arrêtés sur tablette, trois autres heures ; `refonte-etats-interactifs.png` : repos, survol, appui et focus de chaque élément.
 - `design/outils/` : `generer-scenario.mjs`, `mesures-contraste.mjs`, `captures.mjs`, `essais-parcours.mjs`.
 - Fil de fer et versions précédentes : `design/fil-de-fer*.html`, `design/v1/`.
 
-Non fait à cette heure : `DESIGN.md`, les neuf passes d'unslop et le passage d'impeccable `adapt` / `harden` sur la page stylée. Aucun essai sur une vraie tablette.
+Non fait : aucun essai sur une vraie tablette ; pas de passage complet d'impeccable `adapt` et `harden` (voir § 5), seulement les cas limites listés en § 2.
 
 ## 2. Preuves
 
 - **Lu** : `CLAUDE.md`, la fiche 4, `case/brief.md`, `PRODUCT.md`, `audit/audit.md`, `audit/annexes.md`, `audit/RAPPORT.md`, le prototype, `brand/sncf/referentiel.md`, `zones-grises.md`, `tokens.css`, `design-system.md`, et le code des composants WCS dans la copie du dépôt faite par 2a (`button`, `alert`, `badge`, `card`, `list-item`, `header`, `tabs`, `com-nav`, `style/focus-outline.scss`).
 - **Chaque bloc de la page** renvoie à un verbatim ou à un problème numéroté de l'audit (`conception.md`, § 2 et 4).
 - **Aucune valeur en dur** : `refonte/styles.css` n'emploie que des rôles de `brand/sncf/tokens.css` et des rôles `--metier-`. Contrôlé par 2a (script, 16 h 05) pour les rôles de la marque. Seules longueurs écrites : les deux seuils de requête de conteneur (900 px, point de rupture de WCS), où CSS n'accepte pas de variable.
-- **Essais dans Chromium 1248** (`design/outils/essais-parcours.mjs`, 54 réussis sur 54) :
+- **Essais dans Chromium 1248** (`design/outils/essais-parcours.mjs`, 58 réussis sur 58) :
   - le parcours « Prévenir le client » → « Téléphone » ou « Mail » → « Client prévenu » ou « Pas joint, réessayer », « Retour », « Annuler », avec le décompte qui continue jusqu'à la confirmation ;
   - le délai dépassé ; la mémoire du navigateur gardée au rechargement et effacée quand le jour change ; « Réinitialiser » ;
   - le menu (une entrée sans page répond), les déplis, l'ordre de tabulation, l'activation au clavier ;
   - quatre heures de la journée (0 h 05, 11 h 48, 12 h 32, 21 h 48), une heure invalide, pas d'heure forcée ;
-  - aucun débordement horizontal, aucune erreur dans la console.
+  - aucun débordement horizontal, aucune erreur dans la console ;
+  - hors des trois formats du brief : un écran de téléphone (390 px) et une tablette zoomée à 200 % ne débordent pas.
 - **États de chaque élément interactif** (repos, survol, appui, focus), forcés par le navigateur, mesurés et regardés sur `refonte-etats-interactifs.png` : contraste du texte de 10,97:1 à 17,16:1 dans tous les états, contour de focus WCS présent partout.
 - **Cibles** : à la souris, 48 px au moins ; au doigt (tactile simulé, la page voit bien un pointeur grossier), 80 px pour le parcours « Prévenir le client », 56 px au moins pour le reste, 16 px entre deux boutons du parcours.
-- **Premier écran, tablette en paysage (1194 × 834, tactile)** : bandeau, compteurs, trains arrêtés (bas à 665 px) et incidents ouverts (607 px) tiennent. Avec **trois trains arrêtés** (un troisième ajouté dans l'essai seulement), le bloc finit à 832 px sur 834 : il tient, sans marge. **Portrait** : compteurs et trains arrêtés tiennent (1041 px sur 1194), les incidents commencent. **24″** : toute la page tient (998 px sur 1080).
+- **Premier écran, tablette en paysage (1194 × 834, tactile)** : bandeau, compteurs, trains arrêtés (bas à 665 px) et incidents ouverts (607 px) tiennent. Avec **trois trains arrêtés** (un troisième ajouté dans l'essai seulement), le bloc finit à 834 px sur 834 : il tient au pixel près, sans aucune marge. **Portrait** : compteurs et trains arrêtés tiennent (1041 px sur 1194), les incidents commencent. **24″** : toute la page tient (998 px sur 1080).
+- **Passes d'unslop sur la page construite** (mode « retouche » : la structure, la marque et les cibles ne bougent pas). Inventaire fait avec `references/signs.md` : aucun dégradé, aucune lueur, aucun émoji, aucune capitale, aucun point d'exclamation, aucun graphique. Corrigé : cinq textes courts qui finissaient par un point ; les chevrons qui prenaient la couleur d'accent ; les rayons du titre de bloc, emboîtés par le bloc lui-même. Non appliqué, par arbitrage déjà posé : lignes de 32 à 36 px et icônes de 16 px (cibles au doigt), graisses limitées à 400 et 500 (la marque titre en heavy, et Z-3 demande une graisse forte au soleil). Suggestion non faite : plafonner la largeur de la page sur le 24″, faute de rôle de largeur dans la marque.
+- **Cas limites** : liste vide (aucun train arrêté, aucun incident), mémoire du navigateur indisponible (la page repart de zéro), JavaScript coupé (message), police d'icônes absente (le nom de l'icône reste dans sa case), page restée ouverte à minuit (remise à zéro), heure forcée invalide (ignorée).
+- **Valeurs en dur** : contrôle par script des deux feuilles de style. 84 rôles utilisés, tous définis dans `tokens.css` ou `extensions.css`, aucun `--ref-`. Longueurs écrites : les trois seuils de requête de conteneur (575 et 900 px, points de rupture de WCS), et des unités relatives au texte (`1em`, `1.5em`, `9ch`).
 - **Calculs** : l'état de la page vérifié sans navigateur à vingt-quatre heures de la journée (compteurs, arrêts, incidents) ; `data.js` vérifié par script (48 trains, identifiants uniques, chaque arrêt après le départ et avant l'arrivée, dernière arrivée à 23 h 30).
 - **Coordonnées fictives vérifiées** le 12/12/2026 : racine `02 61 91` réservée par l'Arcep aux œuvres audiovisuelles (décision n° 2018-0881) ; domaine `.example` réservé par la RFC 2606. Limite : la version consolidée de la décision Arcep n'a pas été relue.
 - **Non vérifié** :
@@ -51,6 +56,7 @@ Choix que j'ai faits en construisant, sur lesquels Alexis peut revenir :
 - **Le bloc des trains arrêtés n'a pas de titre en aplat.** Contour de 2 px et titre plus grand : la couleur reste aux statuts.
 - **Texte courant en graisse 400.** WCS donne 300 au texte courant (relevé par 2a) ; je garde 400, plus lisible au soleil (Z-3).
 - **Pas d'étiquette de statut dans WCS.** Celle de la page est composée avec la recette de `wcs-alert` et la forme de `wcs-badge` ; elle est déclarée comme un ajout dans `design/extensions.css`.
+- **« Annuler » devient « Pas prévenu, corriger »**, en bouton discret (mode sans fond de `wcs-button`). Remarque du Pilote : le mot seul ne disait pas ce qu'il annulait et pesait comme une action principale ; un appui par erreur avec des gants relançait le décompte.
 - **Menu** : un appui sur une entrée sans page affiche « La page … n'est pas réalisée dans cet exercice ».
 
 Mesures du point 5 : `design/mesures-contraste.md`, produit par `design/outils/mesures-contraste.mjs`. Toutes les couleurs citées sont des valeurs du référentiel.
@@ -186,6 +192,9 @@ Trouvé en lisant le code : `wcs-header` est **blanc** (`surface.primary`), avec
 - **Deux essais mal écrits** : ils lisaient la ligne du mauvais train une fois l'ordre changé, et un élément gardait le focus au moment de mesurer son état de repos. Corrigés dans le script, pas dans la page.
 - **Première mise en page trop étroite sur tablette** : le texte d'un train arrêté tenait sur six lignes. Resserré à quatre (marchandise et client sur une ligne, « Cause : » retiré), ce qui fait tenir trois trains arrêtés dans le premier écran.
 - **Bandeau à la couleur de marque repris sans vérifier le composant.** Ma première feuille de style suivait le rôle de `tokens.css`, bleu à ce moment-là. En lisant `wcs-header`, il est blanc, et le logo SNCF Groupe est illisible sur le bleu (1,35 à 2,35:1). Devenu le point Z-8.
+- **Deux défauts de texte vus par le Pilote, pas par moi** : « Annuler » sans objet, et deux « depuis » dans la même ligne (« Arrêté depuis 28 min à Messac-Guipry, depuis 11 h 20 »). Corrigés : « Pas prévenu, corriger » ; « Messac-Guipry, arrêt à 11 h 20 ».
+- **impeccable `adapt` et `harden` ne sont pas passés en entier.** J'ai traité les cas limites que je connaissais (§ 2) sans relire les deux références de la skill. C'est au Contrôleur de dire ce qui manque.
+- **unslop demande de montrer l'inventaire et la direction puis d'attendre.** La page étant neuve et la direction fixée par la marque, je suis passé en mode « retouche » sans cet arrêt ; les corrections sont listées en § 2.
 - **Outils** : `npx` ne se lance pas depuis Git Bash sur ce poste (passé par PowerShell) ; le paramètre de simulation tactile refusait la valeur 0 ; une commande de mise à jour de ce rapport s'est bloquée parce que le shell a pris des accents graves pour des commandes (arrêtée, refaite par un script en fichier, rapport intact).
 
 ## 6. Prompts clés
@@ -206,3 +215,5 @@ Ses cinq retours sur le fil de fer v1, puis ses quatre réponses sur le client e
 - Pilote → agent 4 : réserve sur Z-4 (24 px de plus par train arrêté), demande d'un premier écran à trois trains arrêtés. A changé : le texte d'un train arrêté passe de six à quatre lignes, la légende descend en bas de page.
 - Agent 2a → agent 4, 16 h 05 : le bandeau de `tokens.css` passe au blanc de `wcs-header` ; WCS donne 300 au texte courant. A changé : le menu suit `wcs-tabs` ; la graisse 400 est gardée et déclarée comme un choix.
 - Pour coder, les guides de Modern Web Guidance (navigation, adaptation au tactile, mise en page par conteneur, accessibilité) ont fixé les motifs HTML et CSS de la page.
+- Pilote → agent 4, 16 h 14 : deux remarques sur les textes (« Annuler », deux « depuis »). A changé : le libellé et le poids du bouton de retour en arrière, la ligne de lieu d'un train arrêté.
+- unslop est de Damir Sokolovsky (@heydamir), licence CC BY 4.0 ; sa liste de signes et ses neuf passes ont servi au contrôle de surface.

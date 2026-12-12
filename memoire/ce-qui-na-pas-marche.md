@@ -6,17 +6,17 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 
 ## 2026-12-12 — Les changements de direction
 
-**1. La police des rendus, choisie avant d'avoir lu sa licence** (14 h 57, tranché à 15 h 11).
-- Ce qui était parti : Alexis avait retenu PP Neue Montreal pour le site de rendus, sur recommandation du Pilote. Personne n'avait lu la licence.
-- Ce qui a coincé : le référent de la marque Artefact a lu la licence des fichiers d'essai. Elle interdit de déposer les fichiers sur internet, et le dépôt du projet est public.
-- Ce qu'Alexis a décidé : la police est servie par le site, mais ses fichiers n'entrent jamais dans le dépôt (D-035). Un agent avait demandé au Pilote de lever le filtre en s'appuyant sur une décision rapportée ; le Pilote a refusé et reposé la question à Alexis.
-- Ce qu'on en retient : la licence se lit avant le choix, pas après.
+**1. La police des rendus : l'outil a bloqué, Alexis a dû insister** (14 h 57, tranché à 15 h 11).
+- Ce qu'Alexis voulait : un site de rendus à la DA d'Artefact 3000, donc dans sa police, PP Neue Montreal, à partir des fichiers d'essai de l'éditeur. Il connaissait la limite de ces fichiers et l'assumait, dans le cadre d'un exercice de recrutement.
+- Ce qui a coincé : l'outil s'est arrêté sur la licence. Le référent de marque a relevé la clause, le Pilote a posé un filtre qui refusait les fichiers, puis a recommandé de ne rien mettre en ligne. Alexis a donné sa consigne dans la session du référent ; le Pilote n'a pas levé le filtre sur une consigne rapportée et lui a reposé la question.
+- Ce qu'Alexis a décidé, contre la recommandation de l'outil : la police est servie par le site, et ses fichiers n'entrent pas dans le dépôt public (D-035).
+- Ce qu'on en retient : l'outil signale un risque et s'arrête, mais la décision revient à Alexis. Il a dû la dire deux fois pour qu'elle soit appliquée, quatorze minutes après l'alerte.
 
 **2. Trois sessions qui attendaient chacune une réponse** (15 h 12).
 - Ce qui était prévu : chaque agent présentait ses points à trancher à Alexis dans sa propre session.
 - Ce qui a coincé : trois agents se sont arrêtés en même temps, et Alexis passait d'une fenêtre à l'autre.
 - Ce qu'Alexis a décidé : « demande a chaque agent de faire valider les décisions à trancher ici plutot que sur chaque conversation » (D-038). Depuis, les agents envoient leurs points au Pilote, qui les regroupe et renvoie la réponse mot pour mot.
-- Ce qu'on en retient : la méthode écrite avant le départ a tenu moins de quarante minutes ; elle a été changée dans `CLAUDE.md` en cours de route.
+- Ce qu'on en retient : la méthode a tenu. Il lui manquait une précision pour qu'Alexis puisse rester dans la seule session du Pilote ; elle a été ajoutée dans `CLAUDE.md` en cours de route.
 
 **3. La structure de la page : « option A partout », quatre points renversés** (15 h 29).
 - Ce qui était proposé : le concepteur avait posé treize points, et le Pilote recommandait de suivre l'option A sur tous.
@@ -39,7 +39,7 @@ Les incidents de préparation (installation des outils, lecture du brief, régla
 - Le doute : Alexis a ouvert le site du groupe dans son navigateur. « la page du groupe sncf n'a rien à voir avec la DA que tu m'as filé » : le vert y domine.
 - Le changement de cap : Alexis a désigné le site de Rail Logistics Europe, l'entité fret, comme référence (D-048, 15 h 42). Une seconde page d'essai, verte, a été montée.
 - Le retour : Alexis a demandé qui était vraiment l'auteur de WCS. Une fois prouvé que c'est SNCF (extension `.sncf`, registre de l'IANA) et les deux pages d'essai comparées : « Gardons les valeurs WCS alors, cloturons le point » (D-053, 15 h 52).
-- Ce que ça a coûté : cinquante-cinq minutes, pour un référentiel final identique au premier. Ce que ça a apporté : la preuve de l'auteur, et une version verte documentée mais non retenue.
+- Ce que ça a coûté : cinq allers-retours, étalés sur cinquante-cinq minutes pendant lesquelles l'audit, la structure de la page et la DA des rendus avançaient en parallèle. La page n'a pas attendu : sa construction a commencé à 15 h 44, sur les seuls noms des variables. Le référentiel final est identique au premier. Ce que ça a apporté : la preuve de l'auteur, et une version verte documentée mais non retenue.
 - Ce qu'on en retient : une source officielle ne suffit pas, il faut la confronter à ce que la marque montre. Et la question de l'auteur aurait dû être réglée avant de recommander.
 
 **6. Un audit exact, mais illisible d'un coup d'œil** (15 h 53 à 16 h 00).

@@ -1,0 +1,92 @@
+# Design de la page refondue — Tableau de marche (accueil)
+
+Agent 4, 12/12/2026. Ce fichier décrit `refonte/index.html`, la page d'accueil refondue dans l'identité SNCF. Il ne vaut pas pour le site de rendus, qui suit la direction artistique d'Artefact 3000.
+
+**Aucune valeur n'est écrite ici.** Les couleurs, polices, tailles, espacements, rayons et bordures vivent dans `brand/sncf/tokens.css` (la marque : design system WCS, déclinaison « SNCF Groupe ») et dans `design/extensions.css` (ce que l'outil ajoute, préfixe `--metier-`). Ce fichier ne cite que des noms de rôles. Le format demandé par la skill impeccable prévoit un en-tête de valeurs : il est volontairement absent, pour qu'il n'y ait qu'une source (`CLAUDE.md`, règle 2).
+
+Sources des décisions : `memoire/` (registre), `design/conception.md` (structure), `design/RAPPORT.md` § 3 (points Z-1 à Z-8, avec les options écartées), `design/mesures-contraste.md` (mesures).
+
+## Vue d'ensemble
+
+Un outil de salle de régulation et de gare de triage, ouvert trente à quarante fois par jour. La page répond à une question : qu'est-ce qui ne va pas, là, maintenant. Elle montre d'abord les trains arrêtés et le client à prévenir dans l'heure, puis les incidents ouverts, puis les autres trains à surveiller. Le reste est replié.
+
+Le device de référence est la tablette de 11 pouces en paysage, utilisée au soleil avec des gants. L'écran de 24 pouces reçoit la même page, plus dense.
+
+La page est calme : fond blanc, texte foncé, filets fins. La couleur est réservée à ce qui ne va pas.
+
+## Couleurs
+
+- **Fond et surfaces** : `--couleur-fond`, `--couleur-surface`, `--couleur-surface-secondaire` (titre des blocs, détail déplié, pied de page).
+- **Texte** : trois rôles, `--couleur-texte`, `--couleur-texte-secondaire`, et `--metier-calme-texte` pour ce qui va bien. Le texte tertiaire de la marque n'est pas utilisé : il ne tient pas au soleil.
+- **Accent** : la couleur de marque (`--couleur-accent`, rôles `--couleur-bouton-*`). Elle marque l'action principale, le menu et les liens. Rien d'autre.
+- **Statuts** : les rôles `--metier-*` de `design/extensions.css`, tous dérivés des quatre statuts de WCS.
+
+### Règles
+
+- **Un statut n'est jamais une couleur seule.** Il porte toujours un mot et une icône.
+- **Le rouge plein est rare** : train arrêté, délai dépassé, incident critique. La version claire sert aux incidents de gravité haute et à la comparaison « Dégradation ».
+- **Pas d'aplat ambre.** C'est le couple qui s'efface le premier au reflet. Le retard est en étiquette claire, texte foncé.
+- **Pas de vert pour « à l'heure ».** Le vert n'apparaît que comme icône : client prévenu, incident résolu, amélioration.
+- **Deux valeurs de la marque ne sont jamais employées en texte ni en icône** : le vert `--couleur-succes` et l'ambre `--couleur-avertissement`, qui échouent au contraste sur blanc.
+- **Pas de thème sombre, pas de mode « extérieur ».** Une seule page, contrastée pour tous.
+
+## Typographie
+
+- Une famille, celle de la marque : `--police-texte`, `--police-titre`.
+- Trois graisses : `--graisse-normale` pour le texte, `--graisse-moyenne` pour les libellés, `--graisse-forte` pour ce qui se lit pour agir (numéro du train, temps qui reste, action principale, chiffres des compteurs). WCS donne une graisse plus légère au texte courant ; elle n'est pas reprise, pour la lisibilité au soleil.
+- Tailles : `--metier-texte`, `--metier-texte-secondaire`, `--metier-texte-essentiel`, qui changent selon le pointeur (voir Densité). Titres de bloc en `--taille-titre-6` et `--taille-titre-5`, chiffres des compteurs en `--taille-titre-2`, heure en `--taille-titre-4`.
+- La plus petite taille de la marque (`--taille-etiquette-mini`) n'est jamais utilisée.
+- Chiffres alignés (`tabular-nums`). Heures et durées au format français, insécables : « 11 h 48 », « 28 min ».
+- Pas de capitales, pas d'italique.
+
+## Mise en page
+
+- **Ordre** : bandeau ; quatre compteurs comparés à hier ; trains arrêtés ; incidents ouverts ; autres trains à surveiller ; le reste, replié ; légende ; pied de page.
+- **Deux colonnes** dès que le conteneur de la page atteint le seuil « tablette paysage » de WCS ; une colonne en dessous. Les requêtes portent sur le conteneur, pas sur la fenêtre.
+- **Premier écran de la tablette en paysage** : bandeau, compteurs, trains arrêtés et incidents ouverts. Jusqu'à trois trains arrêtés tiennent sans défiler.
+- **Deux densités, selon le pointeur et non selon la largeur** : à la souris, lignes et boutons à `--hauteur-composant-l` ; au doigt, lignes à `--hauteur-composant-xl` et actions du parcours « Prévenir le client » à `--metier-cible-parcours`, séparées par `--metier-ecart-cibles`.
+- Espacements : uniquement les rôles `--espace-*` de la marque.
+
+## Profondeur
+
+Aucune ombre : la marque n'en a plus. Les blocs se distinguent par un filet (`--bordure-fine`, `--couleur-bordure`), un titre sur `--couleur-surface-secondaire` et l'espace entre eux. Le bloc des trains arrêtés a un contour plus marqué (`--bordure-moyenne`, `--metier-contour-action`).
+
+Aucun bandeau, carte ou alerte ne porte de filet d'accent épais sur un côté (décision D-045).
+
+## Formes
+
+- Un seul rayon, `--rayon-base`, pour les cartes, les boutons et les étiquettes. `--rayon-plein` ne sert qu'au trait de la page courante dans le menu.
+- Icônes : Material Icons, style plein, police locale. Elles prennent la couleur de leur texte ; seule l'icône de succès a sa couleur.
+
+## Composants
+
+Chaque composant reprend un composant WCS, lu dans son code. L'étiquette de statut est le seul ajout.
+
+| Composant de la page | Modèle WCS | Particularité |
+|---|---|---|
+| Bandeau | `wcs-header` | Fond blanc, filet bas, logo, nom de l'outil, menu, date et heure |
+| Menu | `wcs-tabs` | Trait sous la page courante ; une entrée sans page répond par un message |
+| Compteur | `wcs-card`, mode plat | Nom, chiffre, sens de la comparaison, écart avec hier en mots |
+| Bouton principal, secondaire, discret | `wcs-button`, modes plein, contour, sans fond | Le bouton discret sert au seul retour en arrière, « Pas prévenu, corriger » |
+| Ligne de train, ligne d'incident | `wcs-list-item` | La ligne de train se déplie |
+| Étiquette de statut | aucun (ajout) | Recette de couleur de `wcs-alert`, forme de `wcs-badge` ; cinq formes : critique pleine, critique claire, avertissement, neutre, succès |
+| Focus | `focus-outline.scss` | Contour en tirets, décalé |
+
+États : chaque élément actionnable a un repos, un survol (pointeur qui survole seulement), un appui et un focus visible. Ils sont essayés et photographiés (`design/captures/refonte-etats-interactifs.png`).
+
+## À faire, à ne pas faire
+
+À faire :
+
+- Écrire le temps qui reste avant l'heure limite : « Reste 32 min ».
+- Dire à quoi un écart se compare : « 2 de plus qu'hier ».
+- Nommer l'action par ce qu'elle fait : « Prévenir le client », « Pas joint, réessayer ».
+- Garder la mention « Exercice fictif, non affilié à SNCF » en pied de page.
+
+À ne pas faire :
+
+- Ajouter une couleur qui n'est pas un rôle de `tokens.css` ou d'`extensions.css`.
+- Colorer ce qui va bien.
+- Ajouter un graphique, un camembert ou une courbe dans un compteur.
+- Animer l'ouverture de la page ou la mise à jour de chaque minute.
+- Donner une action à un élément qui ne s'obtient qu'au survol, par un geste ou par un appui long.

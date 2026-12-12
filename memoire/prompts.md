@@ -247,3 +247,13 @@ Les consignes d'Alexis qui ont orienté le travail, mot pour mot (fautes de frap
 > Ce qui n'a pas marché : retire toute la partie préparation, ce qui les intéresse  c'est mes décisions prisent avec toi, la où on est revenu sur notre travail par exemple, nos changements de directions
 
 *Ce que ça a changé :* le fichier listait surtout des pannes d'outillage. Il raconte maintenant les huit moments où Alexis a renversé une proposition ou changé de cap, avec ses mots.
+
+### Prompt 25 — relire ce que l'outil écrit sur soi
+
+> c'est aps vrai, tu m'as bloqu_é directement et j'ai du forcé pour l'utiliser, je sais que télécharger des polices en free on est pas censé les utiliser
+
+> c'est dur : […] elle a tenu juste ca manquait de précision pour que je puisse rester uniquemment sur pilote
+
+> ca a pas pris 55 minutes en tout, on faisait autre chose a coté
+
+*Ce que ça a changé :* trois entrées de « Ce qui n'a pas marché » réécrites. Le premier jet du Pilote racontait la police comme une erreur d'Alexis et grossissait deux autres points ; Alexis a rétabli les faits.
