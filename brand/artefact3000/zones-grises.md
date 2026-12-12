@@ -1,6 +1,19 @@
 # Zones grises — Artefact 3000
 
-Agent 2b · 12/12/2026. Rien n'est tranché ici : chaque point décrit des options pour Alexis.
+Agent 2b · 12/12/2026. Rien n'est tranché par l'agent : chaque point décrit des options pour Alexis.
+
+## Décisions d'Alexis (12/12/2026)
+
+- **Typographie** : une seule police, PP Neue Montreal (« c'est un document d'audit qu'on va rendre donc on n'utilise qu'une typo classique »). Salted est écartée.
+- **Logo** : réutilisé (« on peut le réutiliser vu que c'est un exercice pour cette entreprise »).
+- **Fichiers de police** : un premier lot venant de cufonfonts.com, un site tiers, a été écarté au profit des fichiers d'essai officiels, fournis par Alexis : `PP_Neue_Montreal_-_Free_for_Personal_Use_v3.0.zip`. Contrôle de l'agent : version 2.700, copyright Pangram Pangram Foundry, graisses 100, 300, 350 (Text Book), 400, 600 et 800, chacune avec son italique. Les graisses 300 et 800 du site sont présentes ; 450 n'y est pas (350 ou 400 au plus près).
+- **Licence de ces fichiers** (`EULA-PangramPangram-FreeForPersonalUse-MAY2021.pdf`, fourni dans le zip) :
+  - 2.1 : usage personnel sans gain financier, et sans usage « on a publicly available platform such as a website ».
+  - 2.4 : intégration permise dans un PDF, mais pas du jeu de caractères complet.
+  - 2.6 (ii) : interdiction de « Uploading […] the Fonts on the internet ».
+  - **Conséquence : les fichiers ne peuvent pas être mis sur Vercel**, et ne doivent donc pas entrer dans le dépôt, qui est déployé depuis sa racine. Le mode d'intégration est soumis à Alexis.
+- **Rouge** : non utilisé (Alexis : « on n'utilise pas le rouge »).
+- **Périmètre** : l'agence seule, pas de relevé du groupe Artefact (Alexis : « on se tient à l'agence »).
 
 ## 1. Se référer au studio sans se faire passer pour lui
 

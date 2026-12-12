@@ -19,7 +19,7 @@
 - **Vérifié par mesure dans la page** : position de chaque bloc, hauteur des pages, tailles de texte, contrastes (calculés sur fond blanc, cas favorable), tailles des cibles, largeur visible du tableau, cartes qui débordent, éléments atteignables au clavier.
 - **Vérifié par lecture du code** : chaque ligne citée dans `audit.md` a été relue dans `index.html` ou `data.js` ; les comptages (0 préfixe adaptatif, 14 entrées de menu, 0 attribut d'accessibilité, 4 domaines extérieurs) viennent d'une recherche dans le fichier.
 - **Vérifié par capture** : état à 1 s (chiffres faux) et à 5 s ; page entière aux trois formats.
-- **Second regard.** Une revue de design a été confiée à un sous-agent isolé, sans accès aux mesures ni au détecteur ; ses résultats et les écarts avec mon classement sont dans `annexes.md`, section B bis.
+- **Second regard.** Une revue de design a été confiée à un sous-agent isolé, sans accès aux mesures ni au détecteur. Elle confirme les quatre premiers problèmes et leur ordre ; elle classe plus haut l'animation d'entrée et les chiffres contradictoires. Trois de ses constats ont été recalculés puis repris (tonnage, absence d'heure de mise à jour, écarts exacts) ; un a été écarté faute de fondement. Détail dans `annexes.md`, section B bis.
 - **Non fait, à dire tel quel :**
   - aucun essai sur une vraie tablette, ni au soleil, ni avec des gants, ni au toucher ;
   - aucun essai avec un lecteur d'écran ; le parcours au clavier est déduit du code et du comptage, pas joué ;
@@ -36,7 +36,7 @@
 3. Tablette : page non prévue, statut hors champ, rien d'actionnable (verbatim 3) — bloquant sur le quai
 4. « Pire qu'hier » introuvable, variations toutes vertes, camembert (verbatim 2) — majeur
 5. Rien n'est trié ni hiérarchisé — majeur
-6. Chiffres contradictoires, statuts ambigus — majeur
+6. Chiffres contradictoires et non datés, statuts ambigus — majeur
 7. Chiffres faux pendant près de deux secondes à chaque ouverture — majeur
 8. Décor et fonctions sans objet — majeur
 9. Langues et formats mélangés, contenus de remplissage — mineur
@@ -50,7 +50,7 @@ Hésitations sur l'ordre, avec ma recommandation :
 |---|---|---|
 | Délai client (2) ou tablette (3) en second ? | A. Délai client devant · B. Tablette devant | A : il engage l'entreprise envers un tiers et repose sur la mémoire ; la tablette ne concerne qu'un des deux lieux. |
 | Où placer les chiffres contradictoires (6) ? | A. En 6 · B. Les monter en 4, devant « pire qu'hier » | A : ils ne répondent à aucun verbatim et tiennent aux données d'exemple. |
-| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | B se défend : petit défaut, mais répété 30 à 40 fois par jour. Je laisse A par défaut. |
+| Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | B : petit défaut, mais répété 30 à 40 fois par jour avec des chiffres faux, et la revue indépendante la place juste après les quatre verbatims. Le fichier garde l'ordre A tant que vous n'avez pas tranché. |
 | Clavier et lecteurs d'écran (10) | A. En 10 · B. Plus haut | A, faute d'élément dans le brief ; à remonter si vous voulez en faire un engagement. |
 | Identité SNCF (11) | A. Hors des dix, en constat · B. Dans les dix | A : le classement suit l'impact sur l'utilisateur, et l'identité est traitée par la refonte entière. |
 
@@ -70,10 +70,7 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 
 **3.6 — Télémétrie d'impeccable.** À son premier lancement, l'outil annonce qu'il collecte une donnée d'usage (le modèle visuel dont un design s'inspire ; ni code, ni fichiers, ni nom de projet, selon lui).
 
-- A. La couper (`impeccable telemetry off`), comme pour modern-web-guidance.
-- B. La laisser.
-
-Recommandation : A, par cohérence avec la décision déjà prise pour l'autre skill. Je n'ai rien changé.
+**Réglé, plus rien à trancher.** Le Pilote l'a coupée à 14 h 45 (`impeccable telemetry off`), en application de la décision déjà prise pour modern-web-guidance (D-030 du registre). Je n'ai rien changé moi-même. Mes lancements de l'outil entre 14 h 35 et 14 h 45 ont eu lieu avant la coupure.
 
 ## 4. Décisions d'Alexis
 
@@ -98,4 +95,5 @@ Consignes d'Alexis dans cette session, mot pour mot :
 Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qui ont changé mon travail :
 
 - Pilote → Auditeur : attribution du rôle d'agent 3 et annulation de la consigne 2a. A changé : toute la mission.
+- Sous-agent de revue → Auditeur : 41 défauts et un classement indépendant. A changé : le problème 6 (tonnage, heure de mise à jour), un point positif ajouté, et ma recommandation sur la place de l'animation d'entrée.
 - Pilote → Auditeur, 14 h 34 : départ, étape 0 ajoutée (`PRODUCT.md`), dimensions de capture partagées avec les agents 4 et 5, objectif de 30 à 35 minutes, « le classement compte plus que l'exhaustivité ». A changé : `PRODUCT.md` écrit en premier et gardé court ; audit construit autour du classement, détail renvoyé en annexe.

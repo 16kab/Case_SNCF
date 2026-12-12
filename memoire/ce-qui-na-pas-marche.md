@@ -49,3 +49,9 @@ Pendant la préparation, le Pilote a daté plusieurs entrées de la mémoire san
 - Auditeur : deux séries de captures prises trop tôt et supprimées, parce que la page affiche des chiffres faux pendant près de deux secondes à l'ouverture (c'est devenu un problème de l'audit) ; une mesure et un comptage faux, corrigés ; la skill impeccable pas suivie à la lettre (un sous-agent au lieu de deux, `PRODUCT.md` écrit avant validation) ; des consignes de l'outil non relayées (avis de télémétrie, invitation à installer son crochet automatique), soumises à Alexis à la place.
 - Référent SNCF : la page marque du groupe SNCF refuse la lecture automatisée ; premières valeurs rapportées par des sous-agents et non lues sur les fichiers d'origine, reprises ensuite par script sur les fichiers bruts.
 - Référent Artefact 3000 : lecture du code du site refusée par le contrôle des permissions, puis autorisée par Alexis dans sa session ; le site du groupe répond « trop de requêtes ».
+
+**13. Une police choisie avant d'avoir lu sa licence** (14 h 57).
+- Alexis a retenu PP Neue Montreal pour les rendus. Un premier lot de fichiers venait d'un site tiers (cufonfonts.com) : écarté par 2b au profit des fichiers d'essai officiels de l'éditeur.
+- En lisant la licence fournie avec ces fichiers, 2b a relevé qu'elle interdit l'usage sur un site public et le dépôt des fichiers sur internet. Or les rendus sont un site Vercel, déployé depuis un dépôt public.
+- Corrigé avant tout dégât : aucun fichier de police n'est entré dans le dépôt ; `.gitignore` et `.vercelignore` les refusent désormais (D-033). Le mode d'intégration est soumis à Alexis.
+- Ce que le Pilote en retient : sa recommandation initiale (« sans embarquer de police payante ») ne disait pas de lire la licence avant de choisir. La vérification de licence aurait dû figurer dans la fiche de 2b.

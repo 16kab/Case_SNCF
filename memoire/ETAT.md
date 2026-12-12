@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 14 h 45, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 14 h 57, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -9,8 +9,8 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 **Phase : exercice en cours, étape 1 (marques et audit).** Chrono lancé à 14 h 34 le 12/12 (`temps.md`). Dépôt git initialisé.
 
 En cours :
-- 2a est à son premier point d’arrêt (sources : design system WCS trouvé) et attend Alexis.
-- 2b est à son deuxième point d’arrêt (référentiel et zones grises) et attend Alexis.
+- 2a est à son deuxième point d'arrêt (référentiel et zones grises) et attend Alexis : validation du référentiel, police, logo, icônes.
+- 2b a reçu les décisions d'Alexis (D-031) et attend sa réponse sur le mode d'intégration de la police avant d'écrire `tokens.css`.
 - 3 est à son point d’arrêt (classement de l’audit) et attend Alexis.
 
 ## Prochaine action
@@ -23,8 +23,8 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | **2a attend** : sources SNCF à retenir ; déclinaison du design system WCS (groupe, voyageurs, holding, réseau) ; lancer ou non le relevé de sites (niveau 3) ; place d’Hexafret, qui a remplacé Fret SNCF en 2025. | Retenir WCS comme source principale, déclinaison « groupe » après comparaison rapide des quatre ; l’ancien kit métier pour l’intention et l’accessibilité ; niveau 3 limité à la police de repli et au logo ; garder l’identité SNCF comme le demande le brief et signaler Hexafret au jury |
-| O-21 | **2b attend** (référentiel Artefact 3000) : polices de repli (les deux polices du site sont payantes) ; usage du logo ; usage du rouge déclaré mais jamais utilisé par le site ; autoriser la lecture du site du groupe (artefact.com). | Polices de repli libres proposées par 2b, sans embarquer de police payante ; pas de logo, une mention en texte ; rouge écarté ou réservé à de grands éléments non textuels ; autoriser la lecture du site du groupe |
+| O-20 | **2a attend** (point d'arrêt 2). Tranché : base WCS, déclinaison « SNCF Groupe », Rail Logistics Europe documentée sans être appliquée (D-032). Reste : valider `brand/sncf/referentiel.md` ; police ; logo ; icônes ; et confirmer les sources retenues et le relevé dans le code des sites, sur lesquels 2a a suivi ses propres recommandations faute de réponse explicite. | Suivre 2a : Avenir en premier choix sans fournir les fichiers, avec la pile de repli de WCS ; logo du dépôt WCS avec la mention « exercice fictif » ; Material Icons. Confirmer les sources d'un mot. |
+| O-21 | **2b attend** : mode d'intégration de PP Neue Montreal. La licence d'essai interdit l'usage sur un site public et le dépôt des fichiers sur internet ; elle permet l'intégration dans un PDF. Le reste est tranché (D-031). | Proposition de 2b : appeler la police seulement si elle est installée sur le poste, Arial corrigé en repli. À savoir : le jury verra alors Arial en ligne. La vraie police peut apparaître dans le PDF de l'audit envoyé directement, et à l'écran d'Alexis pendant la restitution. Autre voie : acheter la licence web. |
 | O-22 | **3 attend** (audit) : ordre du classement (cinq hésitations, `audit/RAPPORT.md` 3.1) ; dimensions de capture ; validation de `PRODUCT.md`. | Classement tel que proposé, en montant l’animation d’entrée (7) en 5 ; dimensions A ; valider `PRODUCT.md` après lecture |
 | O-23 | À poser avant la conception : données à ajouter (client, heure d’arrêt, client prévenu, valeurs de la veille) ; seuils de contraste et de taille de cible pour le soleil et les gants. | Sera proposé par l’agent 4 en phase A |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
@@ -35,8 +35,8 @@ En cours :
 | Agent | Modèle · effort | Fiche | Statut |
 |---|---|---|---|
 | 1. Pilote | Fable 5.2 · high | `agents/1-pilote.md` | Actif |
-| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Point d’arrêt 1 atteint à 14 h 39, attend Alexis** |
-| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | **Point d’arrêt 2 atteint à 14 h 43 (référentiel), attend Alexis** |
+| 2a. Référent marque SNCF | Opus 5.5 · high | `agents/2a-marque-sncf.md` | **Point d'arrêt 2 atteint à 14 h 57 (référentiel, zones grises), attend Alexis** |
+| 2b. Référent marque Artefact 3000 | Opus 5.5 · medium | `agents/2b-marque-artefact3000.md` | **Décisions reçues (D-031) ; attend Alexis sur l'intégration de la police (14 h 57)** |
 | 3. Auditeur | Fable 5.2 · high | `agents/3-auditeur.md` | **Point d’arrêt atteint à 14 h 46 (classement), attend Alexis** |
 | 4. Concepteur-intégrateur | Fable 5.2 · xhigh puis high | `agents/4-concepteur-integrateur.md` | Rôle confirmé ; attend le design system SNCF et l’audit validés |
 | 5. Contrôleur | Opus 5.5 · high | `agents/5-controleur.md` | Rôle confirmé ; attend 4 |
@@ -44,8 +44,8 @@ En cours :
 
 ## Points d'arrêt prévus
 
-1. Référentiels de marque, puis design systems (2a, 2b) — non atteint
-2. Classement de l'audit (3) — non atteint
+1. Référentiels de marque, puis design systems (2a, 2b) — référentiels remis, en cours de validation ; design systems à faire
+2. Classement de l'audit (3) — atteint à 14 h 46, attend Alexis
 3. Conception : device, hiérarchie, supprimé / ajouté (4, phase A) — non atteint
 4. Page construite, après contrôle (4 et 5) — non atteint
 5. Rendus finaux et déploiements (6, Pilote) — non atteint
@@ -53,7 +53,7 @@ En cours :
 ## Repères
 
 - Dépôt : https://github.com/16kab/Case_SNCF (public, D-024 et D-027). taste-skill n'y va pas (D-013).
-- Vercel : CLI installée et connectée. Un seul projet, déployé depuis la racine : `/refonte/` et `/rendus/` (D-026). Page refondue : mention « exercice fictif, non affilié à SNCF », pas d'indexation (D-012).
+- Vercel : CLI installée et connectée. Un seul projet, déployé depuis la racine : `/refonte/` et `/rendus/` (D-026). Page refondue : mention « exercice fictif, non affilié à SNCF », pas d'indexation (D-012). Les fichiers de la police PP Neue Montreal ne vont ni dans le dépôt ni en ligne (D-033).
 - GitHub CLI (`gh`) et Python : non installés.
 - Communication : messages directs entre sessions autorisés, rapport au Pilote, décisions par Alexis (D-018). Noms des sessions : Référent marque SNCF, Référent marque Artefact, Auditeur, Concepteur-intégrateur, Contrôleur, Intégrateur des rendus.
 - Captures des échanges : prises par Alexis, dans `memoire/captures/` (D-022). Le Pilote signale les moments.

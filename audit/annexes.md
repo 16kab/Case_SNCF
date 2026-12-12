@@ -35,7 +35,37 @@ Charge cognitive (liste de huit points d'impeccable) : 6 échecs sur 8 — pas d
 
 ### B bis. Revue indépendante (sous-agent isolé)
 
-*À compléter au retour du sous-agent : notes, défauts, et écarts avec le classement.*
+Le sous-agent a lu `PRODUCT.md`, la grille d'impeccable, le code du prototype et les neuf captures. Il n'a ouvert ni `mesures.json` ni la sortie du détecteur. Il a rendu 41 défauts (4 bloquants, 16 majeurs, 18 mineurs, 3 de finition).
+
+| Point | Sous-agent | Session principale |
+|---|---|---|
+| Heuristiques de Nielsen | 7 / 40 (récupération des erreurs notée 0) | 7 / 36 (récupération des erreurs sans objet) |
+| Charge cognitive | 7 échecs sur 8 | 6 échecs sur 8 |
+| Verdict de spécificité | Gabarit de tableau de bord interchangeable, rempli de vocabulaire ferroviaire ; seuls le tableau et les incidents sont propres au métier, et ils sont sous le premier écran | Même verdict |
+
+Ses dix premiers, dans son ordre, avec le rang correspondant dans `audit.md` :
+
+| Rang | Défaut | Dans `audit.md` |
+|---|---|---|
+| 1 | Aucun train ni incident nommé au premier écran, aux trois formats | 1 |
+| 2 | « Tout roule ! » écrit en dur | 1 |
+| 3 | Rien pour prévenir le client dans l'heure | 2 |
+| 4 | Tablette : Écart et Statut hors écran | 3 |
+| 5 | Variations toutes vertes avec flèche vers le haut | 4 |
+| 6 | Compteurs animés : chiffres faux à chaque ouverture | 7 |
+| 7 | Tonnage et ponctualité contredits par la liste | 6 |
+| 8 | Gravité des incidents par la couleur seule | 5 |
+| 9 | Taille et contraste des statuts | 3 |
+| 10 | Aucune date ni heure de mise à jour | 6 (ajouté) |
+
+Ce qu'il a apporté et que j'ai vérifié avant de le reprendre :
+
+- Tonnage affiché de 1 284,5 t, inférieur au seul train LO-40312 (1 452 t) ; somme des dix trains listés : 11 919,1 t (recalculée).
+- Aucune date, heure ni fraîcheur des données à l'écran (relu dans `index.html`).
+- Les écarts du tableau sont exacts : départ réel moins départ prévu, recalculé sur les neuf trains partis.
+- La date répétée deux fois par ligne prend la largeur qui manque aux colonnes Écart et Statut sur tablette.
+
+Ce que je n'ai pas repris : le taux de ponctualité maximal de 93,6 %, qui suppose un seuil de retard de 30 minutes que rien n'établit ; ses positions de blocs estimées à l'œil (1 430 px, 1 840 px), remplacées par les mesures (1 394 px, 1 819 px).
 
 ## C. Audit technique — impeccable `audit`
 
@@ -140,6 +170,9 @@ Inventaire seul, rien n'est corrigé. Niveau : **fort** (signes dans toutes les 
 | « Incidents ouverts 12 » contre 7 listés (3 « Ouvert », 1 « En cours », 3 « Résolu ») | `data.js:6`, `38-44` |
 | « Trains en circulation 47 » : seuls 10 trains sont listés, « Voir plus → » ne mène nulle part | `data.js:4`, `index.html:105` |
 | « Retard cumulé 312 min » : invérifiable ; les 9 trains partis de la liste totalisent 165 min | `data.js:5`, `25-34` |
+| « Tonnage transporté 1 284,5 t » : moins que le seul train LO-40312 (1 452 t) ; les dix trains listés totalisent 11 919,1 t | `data.js:8`, `25-34` |
+| Aucune date ni heure courante à l'écran ; graphique jusqu'à 14 h, dernier départ à 11 h 04, dernier incident à 10 h 47 | `data.js:14`, `34`, `38` |
+| Écarts exacts : départ réel moins départ prévu, sur les neuf trains partis | `data.js:25-34` |
 | Train annulé : écart « 0 min », départ réel « - », conducteur « - » | `data.js:29` |
 | Statuts qui ne s'excluent pas ; seuil de « Retard » non dit (4 min « En route », 11 min « Retard ») | `data.js:25-34` |
 | « Bloqué » : seul statut proche du « train arrêté » du verbatim 4, sans heure ni lieu d'arrêt | `data.js:33` |

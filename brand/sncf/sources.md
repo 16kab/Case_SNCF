@@ -28,7 +28,26 @@ Types :
 | Accès | **Refusé (HTTP 403)** aux deux adresses : le serveur bloque la lecture automatisée. Aucune valeur n'a pu en être tirée directement. |
 | Ce qu'elle établit | D'après l'extrait du moteur de recherche (non lu en entier) : chaque société du groupe a désormais sa propre identité visuelle, avec son univers de marque, sa photothèque et sa charte, qui n'est pas publique (« proprietary brand guidelines »). |
 
-Une lecture à la main par Alexis dans son navigateur reste possible ; voir « À trancher ».
+Alexis l'a ouverte dans son navigateur le 12/12/2026 et en a fourni une capture d'écran. Sur cette capture :
+- l'identité Groupe « s'appuie sur un élément iconique de notre ADN : la forme de notre logo, une motrice de train » ;
+- la page présente cinq identités, chacune avec son bouton : Groupe SNCF, SNCF Gares & Connexions, SNCF Réseau, SNCF Voyageurs, Rail Logistics Europe ;
+- Rail Logistics Europe « déploie sa nouvelle plateforme de marque et de nouvelles identités, mettant en avant les spécificités et complémentarités de ses 6 sociétés » ;
+- les chartes derrière ces boutons demandent un compte d'employé SNCF. Alexis n'y a pas accès non plus.
+
+### S7. Rail Logistics Europe, site du groupe
+
+| | |
+|---|---|
+| URL | https://rle-group.com/ ; https://rle-group.com/fr/nos-actualites/presse ; https://rle-group.com/en/rail-logistics-europe-formalizes-creation-two-new-companies |
+| Consultée | 12/12/2026 |
+| Éditeur | Rail Logistics Europe (groupe SNCF) |
+| Type | officielle |
+| Ce qu'elle établit | RLE réunit une holding et six sociétés : Hexafret, Captrain, Forwardis, Naviland Cargo, VIIA, Technis. Signature : « Committed together: We care, We connect, We deliver ». **Aucune charte, aucun kit de logo, aucune couleur chiffrée, aucune police** sur les pages lues. Le seul élément graphique trouvé est un fichier image du logo Hexafret dans un communiqué. |
+
+Sources indirectes non lues en entier :
+- VIIA a changé d'identité « in the RLE group colors » (https://viia.com/en/viias-blog/viia-changed-its-visual-identity-in-the-rle-group-colors) ;
+- Captrain a fait de même (railmarket.com).
+Elles montrent qu'il existe une palette commune au groupe RLE, sans la chiffrer.
 
 ### S2. CB News, « Une nouvelle identité corporate pour la SNCF »
 

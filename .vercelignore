@@ -1,3 +1,8 @@
 # Les copies de skills tierces ne sont pas mises en ligne (voir .claude/skills-provenance.md)
 .claude/skills/
 node_modules/
+
+# Police PP Neue Montreal : jamais en ligne (licence d'essai, voir .gitignore)
+*Neue*Montreal*
+*NeueMontreal*
+EULA-PangramPangram*
