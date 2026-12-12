@@ -41,8 +41,8 @@
 6. Chiffres contradictoires et non datés, statuts ambigus — majeur
 7. Animation d'entrée : près de deux secondes d'attente à chaque ouverture — majeur · *reformulé par Alexis*
 8. Décor et fonctions sans objet — majeur
-9. Langues et formats mélangés, contenus de remplissage — mineur
-10. Clavier et lecteurs d'écran — majeur pour les personnes concernées
+9. Clavier et lecteurs d'écran — majeur pour les personnes concernées · *remonté de 10 en 9 par Alexis*
+10. Langues et formats mélangés, contenus de remplissage — mineur
 
 Hors des dix : 11. identité SNCF absente (constat) ; 12. dépendances extérieures.
 
@@ -53,7 +53,7 @@ Hésitations sur l'ordre, avec ma recommandation :
 | Place de la tablette | — | **Tranché : tablette en 1** (voir section 4). Je proposais le rang 3. |
 | Où placer les chiffres contradictoires (6) ? | A. En 6 · B. Les monter en 4, devant « pire qu'hier » | A : ils ne répondent à aucun verbatim et tiennent aux données d'exemple. |
 | Où placer l'animation d'entrée (7) ? | A. En 7 · B. La monter en 5 | **Tranché : reste en 7.** B se défendait (répété 30 à 40 fois par jour, et la revue indépendante la place juste après les quatre verbatims) ; depuis la reformulation d'Alexis, c'est une perte de temps et non une information fausse, ce qui plaide pour A. Le fichier garde A. |
-| Clavier et lecteurs d'écran (10) | A. En 10 · B. Plus haut | A, faute d'élément dans le brief ; à remonter si vous voulez en faire un engagement. |
+| Clavier et lecteurs d'écran | A. En 10 · B. Plus haut | **Tranché : remonté en 9** (section 4). Je recommandais A, faute d'élément dans le brief. |
 | Identité SNCF (11) | A. Hors des dix, en constat · B. Dans les dix | A : le classement suit l'impact sur l'utilisateur, et l'identité est traitée par la refonte entière. |
 
 **3.2 — Les dimensions de capture.** Elles serviront aussi aux agents 4 et 5.
@@ -84,6 +84,7 @@ Recommandation : A. Sans information sur le matériel, un jeu court et stable va
 | 12/12/2026 | Le reste de l'ordre est validé tel quel (rangs 5, 6, 8 à 12). | « je valide » |
 | 12/12/2026 | Dimensions de capture validées, conformément à ma recommandation : 1920 × 1080, 1194 × 834, 834 × 1194. Elles valent pour les agents 4 et 5. | « on garde la reco » |
 | 12/12/2026 | `PRODUCT.md` validé sans correction. | « je valide » |
+| 12/12/2026, 16 h 00 | Les problèmes 9 et 10 échangent leur rang : « Clavier et lecteurs d'écran » (majeur) devient le 9, « Langues et formats mélangés » (mineur) devient le 10. Décision prise dans la session du Pilote, qui me l'a transmise ; le contenu des deux problèmes ne change pas. | « classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup » |
 
 Lecture de l'auditeur : « on garde la reco » et « je valide » répondaient à une question qui groupait l'ordre, les dimensions et `PRODUCT.md` ; je les applique aux trois.
 
@@ -110,6 +111,7 @@ Consignes d'Alexis dans cette session, mot pour mot :
 - « mettons la tablette en 1 : si c'est utilisé toute la journée, 30 a 40 fois, c'est le plus critique » — a changé la tête du classement.
 - « C'est pas que les chiffres sont faux, c'est qu'il y a une animation en cours, mais ca fait perdre du temps » — a corrigé le problème 7, que j'avais formulé trop fort.
 - « on laisse en 7, on garde la reco » puis « je valide » — a clos le point d'arrêt : ordre, dimensions et `PRODUCT.md` validés.
+- « classe la 10 en 9 pour la regrouper avec les autres majeur. Fais de meme dans les docs du coup » — dit dans la session du Pilote à 16 h 00 et transmis par lui ; a échangé les rangs 9 et 10.
 - « pour 12, c'est quoi les 4 services exterieurs » — le problème 12 nomme maintenant les quatre services et ce que chacun fournit.
 
 Les autres consignes sont venues du Pilote, à la demande d'Alexis. Échanges qui ont changé mon travail :

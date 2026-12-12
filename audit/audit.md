@@ -1,6 +1,6 @@
 # Audit du prototype « Tableau de marche »
 
-Agent 3 (Auditeur) · 12/12/2026 · **classement validé par Alexis le 12/12/2026** (tablette placée en 1 par sa décision, reste de l'ordre validé tel quel)
+Agent 3 (Auditeur) · 12/12/2026 · **classement validé par Alexis le 12/12/2026** (tablette placée en 1 par sa décision ; clavier et lecteurs d'écran remonté en 9 à 16 h 00 ; reste de l'ordre validé tel quel)
 
 Objet : `case/prototype/index.html` et `case/prototype/data.js`, tels que livrés. Rien n'y a été modifié.
 
@@ -109,19 +109,19 @@ Limites, à connaître avant de lire les preuves :
 - **Preuves.** `index.html:30-48`, `57`, `62`, `64`, `70-79`, `126` ; `mesures.json` (`emojis_dans_la_page`, `boutons_sans_action`).
 - **Piste.** Retirer tout ce qui ne sert pas l'une des quatre tâches des verbatims.
 
-### 9. Langues et formats mélangés, contenus de remplissage — mineur
-
-- **Ce qui se passe.** Page déclarée en anglais (`lang="en"`) ; « Welcome back, Admin! », « Overview », « Search anything… », « Dashboard », « Analytics », « Settings », « Help Center », « Upgrade to Pro » au milieu du français. Nombres au format américain (« 1,284.5 t », « 1,452 », « 412.8 »). La date complète « 11/08/2026 » est répétée deux fois par ligne alors que tous les trains sont du même jour ; les incidents n'ont que l'heure. L'outil s'appelle « RailFlow AI » et non Tableau de marche. Deux « Lorem ipsum », dont un parmi les incidents. Utilisateur « Admin », avec un portrait tiré au hasard à chaque chargement.
-- **Qui, quand.** Tous ; un nombre mal lu (virgule ou point) est une erreur possible.
-- **Preuves.** `index.html:2`, `6`, `27`, `42-43`, `46`, `57`, `65`, `73`, `82`, `126`, `153`, `174` ; `data.js:25-34`, `43`.
-- **Piste.** Tout en français, formats français, vocabulaire du métier, aucune donnée de remplissage.
-
-### 10. Clavier et lecteurs d'écran : la page est fermée — majeur pour les personnes concernées
+### 9. Clavier et lecteurs d'écran : la page est fermée — majeur pour les personnes concernées
 
 - **Ce qui se passe.** L'indicateur de focus est supprimé pour toute la page. Sur 46 éléments d'apparence interactive, 4 seulement sont atteignables au clavier. Aucune zone de page déclarée (ni navigation, ni contenu principal), aucun attribut d'accessibilité, image sans texte de remplacement, émojis lus à voix haute, gravité des incidents donnée par la couleur seule.
 - **Qui, quand.** En salle, toute personne qui navigue au clavier ou utilise une aide technique. Le brief ne dit rien de ces usages : je classe ce point après les quatre verbatims.
 - **Preuves.** `index.html:12` (`outline: none !important`) ; `mesures.json` (`clavier`, `images_sans_alt`) ; 0 balise `nav`, `main`, `header` ; 0 attribut `aria-` ou `role`.
 - **Piste.** Éléments natifs, focus visible, structure déclarée, information jamais portée par la couleur seule.
+
+### 10. Langues et formats mélangés, contenus de remplissage — mineur
+
+- **Ce qui se passe.** Page déclarée en anglais (`lang="en"`) ; « Welcome back, Admin! », « Overview », « Search anything… », « Dashboard », « Analytics », « Settings », « Help Center », « Upgrade to Pro » au milieu du français. Nombres au format américain (« 1,284.5 t », « 1,452 », « 412.8 »). La date complète « 11/08/2026 » est répétée deux fois par ligne alors que tous les trains sont du même jour ; les incidents n'ont que l'heure. L'outil s'appelle « RailFlow AI » et non Tableau de marche. Deux « Lorem ipsum », dont un parmi les incidents. Utilisateur « Admin », avec un portrait tiré au hasard à chaque chargement.
+- **Qui, quand.** Tous ; un nombre mal lu (virgule ou point) est une erreur possible.
+- **Preuves.** `index.html:2`, `6`, `27`, `42-43`, `46`, `57`, `65`, `73`, `82`, `126`, `153`, `174` ; `data.js:25-34`, `43`.
+- **Piste.** Tout en français, formats français, vocabulaire du métier, aucune donnée de remplissage.
 
 ### 11. Aucune trace de l'identité SNCF — constat
 
@@ -151,12 +151,12 @@ Limites, à connaître avant de lire les preuves :
 
 ## Sur quoi j'ai hésité pour l'ordre
 
-Tout est tranché : Alexis a placé la tablette en 1 et validé le reste de l'ordre tel quel, le 12/12/2026. Les hésitations restent écrites pour montrer ce qui a été pesé.
+Tout est tranché, le 12/12/2026 : Alexis a placé la tablette en 1, validé le reste de l'ordre, puis échangé les rangs 9 et 10 à 16 h 00. Les hésitations restent écrites pour montrer ce qui a été pesé.
 
 1. **La place de la tablette — tranché par Alexis.** Je l'avais mise en 3, derrière le premier écran et le délai client, parce qu'elle ne concerne qu'un des deux lieux d'usage. Alexis l'a placée en 1.
 2. **La place du 6 (chiffres contradictoires).** Un taux de ponctualité faux mine tout le reste ; on peut le monter devant le 4. Je l'ai laissé après, parce qu'il ne correspond à aucun verbatim et relève des données d'exemple.
 3. **La place du 7 (animation d'entrée).** Deux secondes seulement, mais à chaque ouverture. Il pouvait monter en 5 : c'est ce que fait la revue indépendante (voir plus bas). Alexis l'a laissé en 7 : c'est du temps perdu, pas une information fausse.
-4. **Le 10 (clavier, lecteurs d'écran).** Classé bas faute d'élément dans le brief ; c'est pourtant le seul point qui exclut complètement des personnes.
+4. **Le 9 (clavier, lecteurs d'écran).** Je l'avais proposé en 10, faute d'élément dans le brief ; c'est pourtant le seul point qui exclut complètement des personnes. Alexis l'a remonté en 9, pour le regrouper avec les autres problèmes majeurs ; « Langues et formats », mineur, passe en 10.
 5. **Le 11 (identité).** Dernier des problèmes d'usage par construction du classement, alors que c'est un critère central du jury.
 
 ## Ce que dit la revue indépendante

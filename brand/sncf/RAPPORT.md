@@ -1,14 +1,12 @@
 # Rapport de l'agent 2a, Référent marque SNCF
 
-**État au 12/12/2026, vers 16 h : RLE désigné comme référence de DA par Alexis.**
-- 8 valeurs observées attendent sa validation une par une (« À trancher »).
-- `page-test.html` : version verte. `page-test-wcs-groupe.html` : version bleue.
+**État au 12/12/2026, fin de mission : les six étapes sont faites.**
+- Référentiel validé par Alexis sur WCS « SNCF Groupe » : « Gardons les valeurs WCS alors, cloturons le point. »
+- Le relevé RLE n'est pas retenu ; il est gardé comme preuve, hors de `tokens.css`.
+- Design system livré : `tokens.css`, `design-system.md`, `specimen.html`.
+- Je reste disponible pour les questions de fait de l'agent 4.
 
-**Avant (15 h 30) : étapes 1 à 5 faites.**
-- Le référentiel n'est pas validé : Alexis veut d'abord juger la charte sur une page.
-- `tokens.css` (provisoire), `page-test.html` et `comparatif-icones.html` sont faits.
-- Le relevé dans le code des sites (niveau 3) est fait, mais un seul site sur six a pu être lu.
-- Restent `design-system.md` et `specimen.html`, après validation.
+Étapes précédentes, pour mémoire : vers 16 h, RLE désigné comme référence de DA (8 valeurs observées à valider) ; à 15 h 30, étapes 1 à 5 faites, référentiel en attente d'une page de test.
 
 ## 1. Résultat
 
@@ -18,10 +16,13 @@
 - `referentiel.md` : couleurs, rôles, statuts, contrastes mesurés, typographie, espacements, rayons, logo, icônes, composants, accessibilité. Chaque ligne porte sa source et son niveau de confiance.
 - `reflexes-vs-verifie.md` : sur 8 codes couleur « connus » du modèle, un seul est en usage (dans un autre rôle), un est abandonné depuis 2019, six n'existent pas.
 - `zones-grises.md` : 9 zones où la marque ne dit rien pour un outil métier, avec leurs options, et l'écart de droits sur Avenir.
-- `tokens.css` : valeurs `--ref-` et rôles, selon la convention de CLAUDE.md, avec les ajouts D-039. Provisoire tant que le référentiel n'est pas validé.
-- `page-test.html` : page générique à la charte « SNCF Groupe », pour juger à l'œil. Elle n'utilise que les rôles.
+- `tokens.css` : **validé**. Valeurs `--ref-` et rôles, selon la convention de CLAUDE.md (ajouts D-039 et D-046). Une seule déclinaison active, WCS « SNCF Groupe ».
+- `design-system.md` : fondations, six composants relus dans le code WCS (bouton, champ, tableau, alerte, badge, carte) avec leurs états et leurs contrastes, règles d'usage, rubrique « Manques ».
+- `specimen.html` : chaque rôle et chaque composant, avec ses états ; n'utilise que les rôles.
+- `page-test.html` : page générique à la charte « SNCF Groupe » ; n'utilise que les rôles.
 - `comparatif-icones.html` : 14 pictos dans la police d'icônes SNCF et dans Material Icons, à 16, 24 et 32 px, tout en local.
-- `releve-sites.md` : niveau 3, écrit par un sous-agent. Cinq sites sur six bloqués (403) ; rle-group.com lu.
+- `releve-sites.md`, `releve-sites-elargi.md` : niveau 3. Huit sites lus sur 26 ; rle-group.com relevé en entier.
+- **Non retenus, gardés comme preuve** : `rle-non-retenu.css` (valeurs observées de RLE) et `page-test-rle-non-retenue.html`. Ne jamais les lier à la page refondue.
 - `polices/` (ignoré par git) : Avenir en 6 graisses, police d'icônes SNCF, Material Icons et sa licence. `logo/sncf-groupe.svg`.
 
 ## 2. Preuves
@@ -36,18 +37,27 @@
 - **Material Icons** : police, table des noms et licence (Apache 2.0) téléchargées depuis google/material-design-icons. Chaque nom utilisé a été vérifié dans la table.
 - **Police d'icônes SNCF** : 192 glyphes, noms et points de code lus dans le fichier SVG de la police.
 
+- **Composants** : `button.scss`, `button-interface.ts`, `input.scss`, `grid.scss`, `alert.scss`, `badge.scss`, `card.scss`, `card-body.scss` et `style/focus-outline.scss` lus dans la copie du dépôt. Contrastes des nouveaux couples (champs, tableau) calculés par script.
+- **Spécimen et page de test** : contrôle par script (Node) : aucune variable non définie, aucune valeur `--ref-`, aucune couleur ni taille en dur dans les styles. Survols vérifiés en Chromium piloté par `playwright-core` sur la page locale : les 19 éléments réels changent d'état au survol, le texte garde au moins 13,28:1 sur son fond ; focus clavier en tirets 2 px décalé de 4 px ; focus de champ plein 2 px. Avenir et Material Icons chargées. Captures relues.
+- **modern-web-guidance** consultée avant le spécimen (requêtes génériques) : tableau avec `caption`, `th scope`, cadre défilant `role="region"` et `tabindex="0"` ; focus par `:focus-visible` ; transitions de couleur seulement si le poste n'a pas demandé de réduire les animations ; `aria-invalid` et `aria-describedby` sur le champ en erreur.
+
 Non vérifié :
 - les pages de documentation Storybook de WCS (elles ne s'affichent pas sans navigateur ; leur source `.mdx` a été lue à la place) ;
-- l'aspect de chaque composant WCS ;
+- le code des composants WCS autres que les six relus ;
 - la licence de la police Avenir et de la police d'icônes SNCF ;
 - les couleurs de WCS sur un site SNCF en ligne : aucun site à la marque SNCF n'a pu être lu (403).
-- `modern-web-guidance` n'a pas été consultée avant d'écrire les deux pages de test (urgence de dix minutes). Ce sont des motifs simples, mais le contrôle prévu par CLAUDE.md n'a pas été fait.
+- `modern-web-guidance` n'a pas été consultée avant d'écrire les deux pages de test (urgence de dix minutes). Elle l'a été avant le spécimen.
+- Le rendu sur tablette 11″ et sur écran 24″ : le spécimen n'a été capturé qu'en 1 280 px de large.
 
 ## 3. À trancher
 
-### Valeurs RLE à valider une par une (proposition du 12/12/2026)
+Rien n'attend de décision de la marque. Les points ci-dessous sont **clos**, gardés pour la trace.
 
-Toutes sont de l'**observation** (rle-group.com/fr, CSS servi le 12/12/2026 ; détail dans `releve-sites.md`). Elles sont dans le bloc `[data-accent="rle"]` de `tokens.css` et visibles dans `page-test.html` ; la version bleue est dans `page-test-wcs-groupe.html`.
+Un fait à porter à la connaissance du Pilote, sans décision à prendre : des **rôles ont été ajoutés** à `tokens.css`, aucun renommé ni retiré (voir « Échanges »).
+
+### ~~Valeurs RLE à valider une par une~~ : non retenues (décision d'Alexis du 12/12/2026, « Gardons les valeurs WCS alors, cloturons le point. »)
+
+Toutes étaient de l'**observation** (rle-group.com/fr, CSS servi le 12/12/2026 ; détail dans `releve-sites.md`). Elles sont désormais dans `rle-non-retenu.css` et visibles dans `page-test-rle-non-retenue.html`.
 
 | N° | Valeur | Rôle proposé | Source sur le site | Mesure |
 |---|---|---|---|---|
@@ -70,12 +80,14 @@ Toutes sont de l'**observation** (rle-group.com/fr, CSS servi le 12/12/2026 ; d�
 - c. Garder le bleu WCS en principal, et RLE seulement en logo et pied de page.
 - Je mesure, je ne dérive pas de couleur. Recommandation : b. Le vert foncé reste celui de RLE et passe le contraste AAA, et il se distingue du statut.
 
-1. **Valider le référentiel**, après avoir regardé `page-test.html`.
+Ce point est devenu sans objet avec le choix du bleu WCS (option c de fait).
+
+1. ~~**Valider le référentiel**~~ : validé le 12/12/2026.
 2. ~~**Icônes**~~, tranché le 12/12/2026 : Material Icons (D-051). Pour mémoire, les options présentées avec `comparatif-icones.html` :
    - a. Material Icons. Licence Apache 2.0, dessin régulier aux petites tailles, cinq styles. Mais pas d'icône « retard » ni « perturbation ».
    - b. Police d'icônes SNCF. Elle a les pictos ferroviaires (`circle-delay`, `circle-disruption`, `circle-cancelled`), mais pas de licence trouvée, un téléphone et un camion seulement en version « large », et rien pour le fret.
    - Recommandation : a. Les états du train se disent par le libellé et la couleur.
-3. **Niveau 3 bloqué** : les sites à la marque SNCF refusent la lecture automatisée.
+3. ~~**Niveau 3 bloqué**~~ : clos par le choix de WCS. Pour mémoire : les sites à la marque SNCF refusent la lecture automatisée.
    - a. En rester là : les couleurs de WCS ne sont pas recoupées en ligne, mais WCS est une source officielle.
    - b. Alexis ouvre deux ou trois pages SNCF dans son navigateur et relève quelques valeurs avec l'inspecteur (environ 5 minutes).
    - c. Chercher d'autres dépôts de code publics de SNCF.
@@ -100,7 +112,9 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 | 12/12/2026 | Convention des variables : cinq ajouts, valables pour les deux marques (D-039) | Proposés par l'agent 2b |
 | 12/12/2026 | Icônes : Material Icons, en local, licence Apache 2.0 ; la police d'icônes SNCF n'est pas retenue (D-051) | « pour les icones on prend material icons » |
 | 12/12/2026 | Pas de bordure latérale épaisse sur les alertes (D-045) | « les banners avec la bordure sur le coté un peu épaisse fait bcp bcp trop ia, retire moi ca » |
-| 12/12/2026 | Le site de RLE devient la référence de DA : D-032 (« RLE documentée, pas appliquée ») est renversé ; valeurs observées à valider une par une | « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr » |
+| 12/12/2026 | Le site de RLE devient la référence de DA : D-032 (« RLE documentée, pas appliquée ») est renversé ; valeurs observées à valider une par une (D-048) | « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr » |
+| 12/12/2026 | **Référentiel validé sur WCS « SNCF Groupe », bleu `#003865` compris. Les 8 valeurs RLE ne sont pas retenues ; D-048 est renversée (D-053).** Logo WCS avec mention (D-041), Avenir (D-040), Material Icons (D-051), pas de bordure latérale (D-045) | « Gardons les valeurs WCS alors, cloturons le point. » (transmis par le Pilote, après la question sur l'auteur de WCS) |
+| 12/12/2026 | WCS est bien l'œuvre de SNCF : preuve retenue, le domaine `.sncf` enregistré au nom de la Société Nationale SNCF (IANA) | Réponse à « c'est quoi exactement WCS, on est sur que l'auteur de ca c'est bien la sncf ? » |
 
 ## 5. Ce qui n'a pas marché
 
@@ -116,6 +130,8 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
   3. **Étiquettes pleines aux couleurs des statuts**, inventées. `wcs-badge` n'a que le bleu de marque et le bleu clair. Corrigé.
   4. **Bouton contour à 2 px et grand bouton à 56 px.** WCS donne 1 px de contour, et les tailles de bouton s, m et l (32, 40 et 48 px). Corrigé.
   - Cause : j'ai écrit la page à partir des tokens seuls, sans lire le code des composants, et j'ai comblé de réflexe. C'est la même erreur que le témoin des réflexes, au niveau des composants.
+- **Cinquième écart, trouvé en écrivant le spécimen** : le contour de focus des boutons était en trait plein, décalé de 2 px. WCS le dessine **en tirets**, décalé de 4 px (`focus-outline.scss`, token `border.style.focus.base` = `dashed`). Même cause que les quatre autres : je n'avais pas lu le mixin. Corrigé dans `page-test.html` et ajouté aux tokens.
+- **Détour par RLE** : temps passé à relever rle-group.com et à bâtir une déclinaison verte, puis abandonnée par Alexis. Le travail n'est pas jeté : il documente pourquoi le bleu WCS reste, et montre que le vert de RLE (`#00894f`) se serait confondu avec le vert de succès de WCS (ΔE 3,9).
 - **Niveau 3 presque vide** : groupe-sncf.com, sncf-voyageurs.com et sncf-connect.com (DataDome), sncf-reseau.com (Cloudflare) et hexafret.com (AWS) refusent tous la lecture automatisée. Nous n'avons rien contourné. Seul rle-group.com a été lu : il partage avec WCS la police Avenir et le rayon de 10 px, mais pas les couleurs (vert `#00894f`, statuts Bootstrap par défaut).
 - **Pas de Chrome ni d'Edge installés** : les captures de contrôle ont été faites avec le Chromium de Playwright déjà présent sur le poste. Il a affiché une erreur de bac à sable (sandbox), sans effet sur la capture.
 - **Modèle** : la session a démarré sur Fable 5.2 au lieu d'Opus 5.5 prévu par la fiche ; l'écart a été signalé, et Alexis a basculé sur Opus 5.5 avant le départ. Aucune recherche n'avait été faite avant la bascule.
@@ -129,9 +145,14 @@ Les zones grises (`zones-grises.md`) sont à trancher plus tard, avec les propos
 - Alexis, par le Pilote : « la page du groupe sncf n'a rien à voir avec la DA que tu m'as filé. Enfin si mais ils ont quand meme le vert en couleur principale. Tu sais quoi, navigue sur tous les sites de la sncf, et vérifie les constantes »
 - Alexis, par le Pilote : « pour la DA de la sncf y'a ce site qui correspond totalement à ce qu'on cherche je pense : https://rle-group.com/fr »
 - Alexis, par le Pilote : « de quand date l'ancien kit métier ? s'il est trop daté, on va récupérer les bonnes valeurs du DS dans les sites de la sncf »
+- Alexis, par le Pilote : « pour les icones on prend material icons »
+- Alexis, par le Pilote : « c'est quoi exactement WCS, on est sur que l'auteur de ca c'est bien la sncf ? »
+- Alexis, par le Pilote : « Gardons les valeurs WCS alors, cloturons le point. »
 
 ## Échanges avec d'autres agents
 
 - **Pilote, avant le départ** : a tranché le bandeau du témoin et transmis à Alexis la question des valeurs observées. Effet : bandeau ajouté ; règle « une par une » inscrite dans CLAUDE.md.
 - **Pilote, après le point d'arrêt 1** : a exigé de lire chaque valeur sur le fichier brut et demandé une comparaison des quatre déclinaisons. Effet : téléchargement et comparaison par script, et `comparaison-declinaisons-wcs.md`.
 - **Pilote, 15 h 12** : nouvelle règle d'Alexis, les décisions se prennent dans la session du Pilote. Effet : mes points à trancher passent par cette rubrique et par un message au Pilote, et non plus par une question à Alexis dans ma session. Le Pilote présente mes points en cours (référentiel, police, logo, icônes, sources).
+- **Pilote, après la validation** : liste de clôture (tokens WCS seuls, page de test en bleu, design system à partir du code des composants, rubrique « Manques »). Effet : bloc RLE sorti de `tokens.css`, `design-system.md` et `specimen.html` écrits.
+- **Rôles ajoutés à `tokens.css`, pour l'agent 4** (aucun renommé, aucun retiré) : `--couleur-champ-*` (9), `--couleur-tableau-*` (7), `--taille-champ-petit`, `--taille-champ`, `--taille-champ-grand`, `--bordure-style-focus`, `--bordure-style-focus-champ`, `--duree-rapide`, `--duree-base`, `--duree-lente`. Plus tôt dans la journée : `--couleur-titre`, `--couleur-bandeau-*`, `--couleur-pied-*`, `--couleur-bouton-*`, `--couleur-<statut>-fond-alerte` et `-icone`.
