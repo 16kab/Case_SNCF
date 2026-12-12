@@ -26,6 +26,12 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/brand/artefact3000/favicon.ico"
+    }
+  ],
   "git": {
     "deploymentEnabled": false
   }

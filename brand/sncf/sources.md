@@ -106,6 +106,8 @@ Ce qu'on y trouve (déclinaison `sncf-groupe`) :
 - une seule police nommée, dans le journal des versions 7.0.0 : « add `Avenir Heavy` font (weight 800) ». À la première recherche, aucun repli ni licence trouvés. Depuis : la pile de repli est relevée dans `src/style/global.scss`, ligne 9 (`referentiel.md`, section 2) ; la licence de la police reste introuvable ;
 - accessibilité : aucun niveau RGAA ou WCAG déclaré dans les fichiers lus. Le journal note en 5.0.0 un bleu passé de `#0088ce` à `#0074af` « for accessibility reasons (contrasts) ».
 
+Icône d'onglet : https://wcs.dev.sncf/sncf-logo.png, déclarée comme icône par la page d'accueil du site de documentation WCS. Consultée le 12/12/2026 à 18 h 17, par requête simple. PNG, 129 × 129 px, 9 084 octets, identique à `stories/assets/images/sncf-logo.png` du dépôt. Rangée dans `logo/icone-onglet-sncf.png`. C'est l'icône du site de documentation, pas celle de groupe-sncf.com (403). L'autre icône déclarée par ce site, `favicon.svg`, est l'icône par défaut de Storybook, écartée.
+
 Limites :
 - à la première recherche, la fin du fichier sémantique avait été résumée par l'outil, pas recopiée. **Levé le 12/12/2026** : fichier brut retéléchargé et relu par script, rôles de texte et espacements compris ;
 - les pages de documentation (fondations, typographie, accessibilité) n'ont pas pu être lues.

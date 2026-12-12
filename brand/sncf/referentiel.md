@@ -186,6 +186,7 @@ Les états désactivés sont sous 3:1. Les WCAG exemptent les composants inactif
 |---|---|---|
 | Forme | Le Groupe « s'appuie sur un élément iconique de notre ADN : la forme de notre logo, une motrice de train » | confirmé (S1, capture d'Alexis) |
 | Fichier | `stories/assets/images/sncf-groupe.svg` dans le dépôt WCS, en dégradé linéaire de `#822266` à `#AF1173` (25 %), puis `#DC0E0E` (81 à 100 %). Une autre version, `sncf.svg`, va de `#832C71` à `#E41F25`. | confirmé que SNCF publie ces fichiers dans sa documentation ; **ce n'est pas une règle d'usage** |
+| Icône d'onglet | `logo/icone-onglet-sncf.png` : PNG, 129 × 129 px, 9 084 octets, logo « SNCF » en dégradé sur fond blanc. C'est l'icône du **site de documentation de WCS** (https://wcs.dev.sncf/sncf-logo.png, déclarée par `<link rel="icon" type="image/png" href="/sncf-logo.png">`), consultée le 12/12/2026 à 18 h 17. Fichier identique, octet pour octet, à `stories/assets/images/sncf-logo.png` du dépôt WCS (v7.8.0). **Ce n'est pas l'icône du site du groupe** (groupe-sncf.com refuse la lecture, 403). Récupérée telle quelle, sans conversion. | confirmé que SNCF la publie (S4) ; droits comme le logo |
 | Zone de protection, taille minimale, fonds autorisés | **non trouvé** : les chartes sont réservées aux employés SNCF (S1) | — |
 | Droit de l'afficher dans un exercice fictif | **non trouvé** : la licence MIT du code ne vaut pas licence de marque. Les CGU de SNCF Voyageurs interdisent le téléchargement « sauf autorisation expresse de l'Éditeur ». | — |
 
