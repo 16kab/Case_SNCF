@@ -69,6 +69,7 @@ Le reste, replié : trains à l'heure en circulation, trains arrivés aujourd'hu
 - **Aucune animation**, ni à l'ouverture ni à la mise à jour de chaque minute (P7).
 - **Pas de défilement horizontal**, à aucun des trois formats (P1).
 - **Aucun filet d'accent épais sur le côté** d'un bandeau, d'une carte ou d'une alerte (décision D-045).
+- **Les incidents se lisent, ils ne se saisissent pas ici** (décision d'Alexis du 12/12 : « incidents : page de lecture »). Le brief ne dit pas qui saisit les incidents ni par quel outil ; la page d'accueil les lit dans les données, comme le prototype. Hypothèse : ils sont saisis ailleurs (page « Incidents » ou outil de signalement). Pas de bouton « Signaler un incident » : il ne mènerait nulle part, ce que l'audit reproche au prototype (P8).
 
 ### Les compteurs — T-9 (validé : quatre compteurs) [v2]
 
@@ -347,7 +348,7 @@ Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page 
 | Bandeau | Bandeau avec menu, 77 px en paysage | Bandeau blanc de `wcs-header`, 65 px, logo SNCF Groupe, menu sur le modèle de `wcs-tabs` | Z-8 |
 | Légende des compteurs | Sous les compteurs | En bas de page, puis retirée de l'écran (D-070) | Alexis, 16 h 51 : « retire Hier : vendredi 11 décembre, à la même heure. […] » |
 | Délai dépassé | Étiquette rouge « Délai dépassé » au-dessus du bouton | Sous le bouton, en petit et en rouge, « Délai dépassé depuis 12 min » ; « Reste … » disparaît dans cet état. Le bouton, passé au rouge à 16 h 55, est redevenu bleu vers 17 h 05 | Alexis, D-070 : « quand le délai est dépassé, le bouton devient rouge avec une mention délai dépassé en dessosu en petit » ; puis : « ok remet le bouton en bleu mais laisse le texte en rouge en dessous » |
-| Trains en retard | Ligne dépliable, sans action | Bouton à icône pour contacter le client, sur les trains en retard et sur le train annulé ; après contact, « Client contacté à 11 h 48 par mail » sur la ligne | Alexis, « le bouton aussi sur le train annulé », et D-071 : « rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté » |
+| Trains en retard | Ligne dépliable, sans action | Bouton à icône pour contacter le client, sur les trains en retard et sur le train annulé ; après contact, « Client contacté à 11 h 48 par mail » sur la ligne : sous le texte, à 8 px, sur tablette ; à côté de l'étiquette à partir de 1800 px (retour d'Alexis : « doit plus respiré que ca […] sur pc elle doit etre a cote du badge ») | Alexis, « le bouton aussi sur le train annulé », et D-071 : « rajoute une icone a coté de ceux qui sont en retard permettant de les contacter aussi, + motif apres comme quoi ils ont été contacté » |
 | Échéance | « À prévenir avant 12 h 20 · Reste 32 min » | « Reste 32 min », puis « avant 12 h 20 » sur la même ligne | Le temps qui reste se lit d'abord |
 | Texte d'un train arrêté | Train, marchandise, client, arrêt, cause sur cinq à six lignes | Quatre lignes : train et parcours ; étiquette « Arrêté depuis… » et lieu ; client et marchandise ; cause | Faire tenir trois trains arrêtés dans le premier écran de la tablette |
 | Incidents | Gravité, titre, état en trois colonnes | Gravité en étiquette, état dans la ligne de détail | Moins de retours à la ligne sur la colonne étroite |

@@ -46,7 +46,8 @@ La page est calme : fond blanc, texte foncé, filets fins. La couleur est réser
 - **Deux colonnes** dès que le conteneur de la page atteint le seuil « tablette paysage » de WCS ; une colonne en dessous. Les requêtes portent sur le conteneur, pas sur la fenêtre.
 - **Premier écran de la tablette en paysage** : bandeau, compteurs, trains arrêtés et incidents ouverts. Jusqu'à trois trains arrêtés tiennent sans défiler.
 - **Deux densités, selon le pointeur et non selon la largeur** : à la souris, lignes et boutons à `--hauteur-composant-l` ; au doigt, lignes à `--hauteur-composant-xl` et actions du parcours « Prévenir le client » à `--metier-cible-parcours`. Au doigt, deux cibles voisines sont toujours séparées par `--metier-ecart-cibles` : boutons du parcours, lignes de trains, lignes repliées (le filet reste, au milieu de l'écart), chevron et bouton téléphone d'une même ligne. Le menu fait exception : ses entrées n'ont pas de page.
-- **Colonnes des lignes de trains** : dans « Autres trains à surveiller », chaque ligne porte le bouton téléphone, dans une colonne de largeur fixe ; chevrons et étiquettes restent alignés.
+- **Colonnes des lignes de trains** : dans « Autres trains à surveiller », chaque ligne porte le bouton téléphone ; chevrons et étiquettes sont alignés, sans place vide réservée.
+- **Mention « Client contacté à … »** : une coche et des mots. Sous le texte de la ligne, séparée de lui par `--espace-s`, sur tablette ; à côté de l'étiquette, sur la même rangée, à partir du seuil « grand écran » de WCS (1800 px). L'étiquette, le chevron et le bouton ne bougent pas d'une ligne contactée à une ligne qui ne l'est pas.
 - **Texte immobile** : dans une ligne de train arrêté, le texte reste en haut ; l'action se centre à côté tant qu'elle est plus courte, et s'ouvre vers le bas sans le déplacer.
 - **Pied** : il touche le bas de la fenêtre quand la page est plus courte qu'elle.
 - **Interlignes** : `--interligne-moyen` pour les titres de ligne, `--interligne-large` (texte courant) pour les détails, qui passent sur deux lignes en tablette.
@@ -93,6 +94,8 @@ Chaque composant reprend un composant WCS, lu dans son code. L'étiquette de sta
 - Garder la mention « Exercice fictif, non affilié à SNCF » en pied de page.
 
 À ne pas faire :
+
+- Ajouter un bouton « Signaler un incident ». La page d'accueil lit les incidents dans les données et ne permet pas d'en saisir (décision d'Alexis du 12/12 : « incidents : page de lecture »). Le brief ne dit pas qui les saisit ni par quel outil ; hypothèse : ailleurs (page « Incidents » ou outil de signalement). Un bouton ici ne mènerait nulle part.
 
 - Ajouter une couleur qui n'est pas un rôle de `tokens.css` ou d'`extensions.css`.
 - Colorer ce qui va bien.
