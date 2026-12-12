@@ -26,21 +26,23 @@ Object.entries(clients).forEach(([code, c], i) => {
 const clientDe = Object.fromEntries(Object.entries(clients).map(([code, c]) => [c.marchandise, code]));
 
 // --- Parcours : ceux du prototype et leurs retours. Durées et gares intermédiaires : hypothèses.
+// Durées allongées le 12/12 à 16 h 10 : avec les premières (50 à 150 min), presque tous les trains
+// étaient arrivés en fin de matinée et la page ne montrait que 4 trains en circulation à 11 h 48.
 const parcours = [
-  { de: 'Nantes', vers: 'Le Mans', duree: 150, milieu: 'Sablé' },
-  { de: 'Le Mans', vers: 'Nantes', duree: 150, milieu: 'Sablé' },
-  { de: 'Saint-Nazaire', vers: 'Angers', duree: 135, milieu: 'Savenay' },
-  { de: 'Angers', vers: 'Saint-Nazaire', duree: 135, milieu: 'Ancenis' },
-  { de: 'Rennes', vers: 'Nantes', duree: 120, milieu: 'Redon' },
-  { de: 'Nantes', vers: 'Rennes', duree: 120, milieu: 'Redon' },
-  { de: 'Le Mans', vers: 'Tours', duree: 90, milieu: 'Château-du-Loir' },
-  { de: 'Tours', vers: 'Le Mans', duree: 90, milieu: 'Château-du-Loir' },
-  { de: 'Angers', vers: 'Saumur', duree: 50, milieu: 'Les Rosiers-sur-Loire' },
-  { de: 'Saumur', vers: 'Angers', duree: 50, milieu: 'Les Rosiers-sur-Loire' },
-  { de: 'Saint-Nazaire', vers: 'Rennes', duree: 150, milieu: 'Redon' },
-  { de: 'Rennes', vers: 'Saint-Nazaire', duree: 150, milieu: 'Messac-Guipry' },
-  { de: 'Nantes', vers: 'Angers', duree: 75, milieu: 'Ancenis' },
-  { de: 'Angers', vers: 'Nantes', duree: 75, milieu: 'Ancenis' },
+  { de: 'Nantes', vers: 'Le Mans', duree: 210, milieu: 'Sablé' },
+  { de: 'Le Mans', vers: 'Nantes', duree: 210, milieu: 'Sablé' },
+  { de: 'Saint-Nazaire', vers: 'Angers', duree: 190, milieu: 'Savenay' },
+  { de: 'Angers', vers: 'Saint-Nazaire', duree: 190, milieu: 'Ancenis' },
+  { de: 'Rennes', vers: 'Nantes', duree: 170, milieu: 'Redon' },
+  { de: 'Nantes', vers: 'Rennes', duree: 170, milieu: 'Redon' },
+  { de: 'Le Mans', vers: 'Tours', duree: 150, milieu: 'Château-du-Loir' },
+  { de: 'Tours', vers: 'Le Mans', duree: 150, milieu: 'Château-du-Loir' },
+  { de: 'Angers', vers: 'Saumur', duree: 70, milieu: 'Les Rosiers-sur-Loire' },
+  { de: 'Saumur', vers: 'Angers', duree: 70, milieu: 'Les Rosiers-sur-Loire' },
+  { de: 'Saint-Nazaire', vers: 'Rennes', duree: 200, milieu: 'Redon' },
+  { de: 'Rennes', vers: 'Saint-Nazaire', duree: 200, milieu: 'Messac-Guipry' },
+  { de: 'Nantes', vers: 'Angers', duree: 110, milieu: 'Ancenis' },
+  { de: 'Angers', vers: 'Nantes', duree: 110, milieu: 'Ancenis' },
 ];
 const dureeDe = (de, vers) => parcours.find((p) => p.de === de && p.vers === vers).duree;
 
@@ -59,26 +61,28 @@ const origine = [
 ].map(([id, de, vers, marchandise, loco, wagons, tonnage, depPrevu, depReel, conducteur]) =>
   ({ id, de, vers, marchandise, loco, wagons, tonnage, depPrevu, depReel, conducteur, origine: 'prototype' }));
 
-// --- Trente-huit trains ajoutés : départs prévus répartis sur la journée, hors du créneau du prototype.
+// --- Trente-quatre trains ajoutés : départs prévus répartis sur la journée, hors du créneau du prototype.
 const departsAjoutes = [
   '00:15', '00:50', '01:25', '02:00', '02:40', '03:15', '03:50', '04:25', '05:00', '05:20',
   '11:35', '12:05', '12:30', '12:55', '13:20', '13:45', '14:10', '14:35', '15:00', '15:25',
   '15:50', '16:15', '16:40', '17:05', '17:30', '17:55', '18:20', '18:45', '19:10', '19:35',
-  '19:55', '20:10', '20:20', '20:30', '20:40', '20:50', '21:00', '21:10',
+  '19:55', '20:10', '20:25', '20:40',
 ];
 // Retard au départ de chaque train ajouté, en minutes ; null = annulé. Table fixe.
 const retardsAjoutes = [
   0, 3, 1, 12, 0, 2, 0, 27, 1, 0,
   4, 0, 16, 2, 0, null, 1, 3, 41, 0,
   2, 0, 9, 0, 1, 33, 0, 2, 0, 6,
-  1, 0, 22, 0, 3, 0, 1, 0,
+  1, 0, 22, 0,
 ];
 const marchandises = ['Céréales', 'Conteneurs', 'Granulats', 'Acier', 'Conteneurs', 'Céréales', 'Automobiles', 'Granulats', 'Chimie', 'Acier'];
 const conducteurs = ['R. Leroy', 'D. Besnard', 'F. Tessier', 'H. Jouan', 'B. Ménard', 'T. Briand', 'V. Lucas', 'G. Poirier', 'O. Chauvin', 'K. Renaud', 'I. Bouvier', 'Y. Cadiou'];
 const ajoutes = departsAjoutes.map((depPrevu, i) => {
-  const p = parcours[(i * 5 + 3) % parcours.length];
-  const marchandise = marchandises[i % marchandises.length];
   const retard = retardsAjoutes[i];
+  // Le parcours suit une rotation fixe ; on passe au suivant si le train arrivait après 23 h 40.
+  const rang = (i * 5 + 3) % parcours.length;
+  const p = [...parcours.slice(rang), ...parcours.slice(0, rang)].find((x) => min(depPrevu) + (retard ?? 0) + x.duree <= 23 * 60 + 40);
+  const marchandise = marchandises[i % marchandises.length];
   const wagons = 12 + ((i * 7) % 15);
   return {
     id: `LO-4${String(i < 10 ? 250 + i * 6 : 360 + (i - 10) * 6).padStart(4, '0')}`,
@@ -91,7 +95,20 @@ const ajoutes = departsAjoutes.map((depPrevu, i) => {
   };
 });
 
-const trains = [...ajoutes.slice(0, 10), ...origine, ...ajoutes.slice(10)].map((t) => ({
+// --- Quatre trains ajoutés dans le créneau du prototype, pour que la fin de matinée (heure des
+// captures, 11 h 48) montre des trains en retard et en circulation. Numéros libres entre ceux du prototype.
+const matinee = [
+  ['LO-40343', 'Nantes', 'Le Mans', 'Acier', 'BB 75090', 17, '09:40', 9, 'A. Rolland'],
+  ['LO-40348', 'Saint-Nazaire', 'Angers', 'Conteneurs', 'BB 75091', 20, '10:20', 0, 'M. Kervella'],
+  ['LO-40350', 'Angers', 'Nantes', 'Chimie', 'BB 75092', 13, '10:40', 17, 'S. Daniel'],
+  ['LO-40355', 'Le Mans', 'Tours', 'Automobiles', 'BB 75093', 15, '11:15', 2, 'L. Hervé'],
+].map(([id, de, vers, marchandise, loco, wagons, depPrevu, retard, conducteur]) => ({
+  id, de, vers, marchandise, loco, wagons,
+  tonnage: Math.round(wagons * (marchandise === 'Automobiles' ? 29.5 : marchandise === 'Conteneurs' ? 53.3 : 66) * 10) / 10,
+  depPrevu, depReel: hhmm(min(depPrevu) + retard), conducteur, origine: 'ajouté',
+}));
+
+const trains = [...ajoutes, ...origine, ...matinee].sort((a, b) => min(a.depPrevu) - min(b.depPrevu)).map((t) => ({
   ...t,
   client: clientDe[t.marchandise],
   // Heure d'arrivée sans incident : départ réel + durée du parcours. Les arrêts la repoussent plus bas.
@@ -113,7 +130,7 @@ const incidents = [
   { id: 'INC-10', titre: 'Obstacle sur la voie', lieu: 'Ancenis', gravite: 'Critique', ouvert: '17:10', prisEnCharge: '17:25', resolu: '19:20', origine: 'ajouté' },
   { id: 'INC-11', titre: 'Passage à niveau en dérangement', lieu: 'Savenay', gravite: 'Moyenne', ouvert: '18:30', prisEnCharge: '19:00', resolu: '20:10', origine: 'ajouté' },
   { id: 'INC-12', titre: 'Rail cassé', lieu: 'Redon', gravite: 'Critique', ouvert: '19:55', prisEnCharge: '20:20', resolu: '22:15', origine: 'ajouté' },
-  { id: 'INC-13', titre: 'Défaut de signalisation', lieu: 'Sablé', gravite: 'Haute', ouvert: '22:00', prisEnCharge: '22:20', resolu: '23:10', origine: 'ajouté' },
+  { id: 'INC-13', titre: 'Défaut de signalisation', lieu: 'Sablé', gravite: 'Haute', ouvert: '21:25', prisEnCharge: '21:45', resolu: '22:25', origine: 'ajouté' },
 ];
 
 // --- Arrêts : environ un toutes les trois heures, pour qu'un décompte soit visible à toute heure.
@@ -127,7 +144,7 @@ const arretsPrevus = [
   { debut: '14:25', fin: '16:45', incident: 'INC-09', prevenuA: null },
   { debut: '17:15', fin: '19:25', incident: 'INC-10', prevenuA: '17:50', prevenuPar: 'téléphone' },
   { debut: '20:00', fin: '22:20', incident: 'INC-12', prevenuA: null },
-  { debut: '22:05', fin: '23:15', incident: 'INC-13', prevenuA: null },
+  { debut: '21:30', fin: '22:30', incident: 'INC-13', prevenuA: null },
 ];
 const dejaArretes = new Set(arretsPrevus.map((a) => a.train).filter(Boolean));
 const arrets = arretsPrevus.map((a) => {
@@ -153,13 +170,14 @@ const arrets = arretsPrevus.map((a) => {
 incidents.forEach((i) => { i.trains = i.trains || []; });
 trains.forEach((t) => { if (t.arrivee && min(t.arrivee) > 23 * 60 + 55) throw new Error(`${t.id} arrive après minuit`); });
 
-// --- La veille : relevé heure par heure, inventé, volontairement différent du jour.
+// --- La veille : relevé heure par heure, inventé, volontairement différent du jour :
+// tantôt meilleur, tantôt moins bon, pour que les trois sens de la comparaison se voient.
 // Colonnes : trains arrêtés, trains en retard, ponctualité au départ (%), trains en circulation.
 const hier = [
-  [0, 0, 100, 1], [0, 1, 67, 3], [1, 1, 75, 3], [1, 0, 83, 4], [0, 1, 75, 3], [0, 1, 80, 4],
-  [0, 2, 79, 5], [1, 3, 71, 6], [1, 3, 68, 6], [0, 4, 70, 5], [0, 3, 73, 4], [0, 2, 75, 3],
-  [1, 2, 76, 4], [1, 1, 78, 4], [0, 1, 79, 5], [0, 2, 78, 5], [1, 2, 77, 5], [0, 3, 76, 6],
-  [0, 2, 76, 6], [1, 1, 77, 5], [0, 1, 78, 5], [0, 2, 78, 6], [1, 2, 77, 5], [0, 1, 77, 2],
+  [0, 0, 100, 1], [0, 1, 67, 3], [1, 1, 75, 3], [1, 0, 83, 4], [0, 1, 75, 4], [0, 1, 80, 6],
+  [0, 2, 79, 7], [1, 3, 71, 6], [1, 3, 68, 6], [0, 4, 62, 6], [0, 4, 57, 7], [0, 5, 66, 8],
+  [1, 3, 62, 8], [1, 1, 58, 7], [0, 1, 60, 8], [0, 2, 64, 6], [1, 2, 66, 7], [0, 3, 61, 7],
+  [0, 2, 60, 8], [1, 1, 67, 7], [0, 1, 68, 9], [0, 2, 63, 7], [1, 2, 66, 4], [0, 1, 66, 1],
 ].map(([arretes, enRetard, ponctualite, enCirculation], heure) => ({ heure, arretes, enRetard, ponctualite, enCirculation }));
 
 // --- Écriture du fichier
@@ -177,7 +195,7 @@ process.stdout.write(`// Tableau de marche — scénario d'une journée type, su
 //  3. Chaque train reçoit un client ; les clients ont un téléphone et un courriel. Tout est inventé :
 //     noms fictifs, numéros dans la racine 02 61 91 réservée par l'Arcep aux œuvres audiovisuelles
 //     (décision n° 2018-0881), courriels sur le domaine .example réservé par la RFC 2606.
-//  4. ${ajoutes.length} trains sont ajoutés aux ${origine.length} du prototype (${trains.length} au total), pour couvrir la journée.
+//  4. ${ajoutes.length + matinee.length} trains sont ajoutés aux ${origine.length} du prototype (${trains.length} au total), pour couvrir la journée.
 //     Les ${origine.length} trains du prototype gardent leurs heures et leurs écarts : LO-40312 à LO-40352.
 //  5. Les arrêts sont décrits à part (heure de début, de reprise, lieu, incident en cause).
 //     « Bloqué » devient « Arrêté ». LO-40339 et LO-40318, « En route » et « Retard » dans le

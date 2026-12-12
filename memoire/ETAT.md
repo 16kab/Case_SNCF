@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 01, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 03, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -25,7 +25,7 @@ En cours :
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|
-| O-20 | Tranché (D-053) : marque SNCF = WCS « SNCF Groupe », bleu `#003865`, référentiel validé ; valeurs de RLE non retenues. Lecture du Pilote sur la portée à confirmer par Alexis. Reste : le design system de 2a à valider à sa remise. | Valider le spécimen après survol des éléments |
+| O-20 | Marque SNCF tranchée (D-053). **À valider : le design system livré par 2a** (`brand/sncf/design-system.md`, `specimen.html`) et une troisième série de rôles hors convention (`--couleur-champ-*`, `--couleur-tableau-*`, `--bordure-style-*`, `--taille-champ-*`). Présenté à Alexis à 16 h 03. | Valider les deux ; le rôle de fond du bandeau suit la réponse à Z-8 |
 | O-21 | Tranché (D-035) : la police est servie par le site Vercel, les fichiers restent hors du dépôt git. Reste à vérifier au déploiement que les cinq fichiers répondent bien en ligne. | — |
 | O-24 | Tranché (D-039) : cinq ajouts à la convention, dans `CLAUDE.md`. | — |
 | O-22 | Tranché (D-036) : classement validé (l'animation d'entrée reste au rang 7), dimensions de capture validées, `PRODUCT.md` validé. | — |

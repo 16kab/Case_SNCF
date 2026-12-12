@@ -204,7 +204,7 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Courbe « Activité » et sélecteur « Aujourd'hui / 7 jours » | Deux séries sans nom ni unité (P4) |
 | Tableau à onze colonnes, date répétée deux fois par ligne, lien « Voir plus » | Colonnes utiles hors champ sur tablette (P1) |
 | Animations d'entrée, compteurs qui défilent, effets au survol | Près de deux secondes perdues à chaque ouverture (P7) |
-| Émojis, « Lorem ipsum », nom « RailFlow AI », anglais, formats américains | P8, P9 |
+| Émojis, « Lorem ipsum », nom « RailFlow AI », anglais, formats américains | P8, P10 |
 | Tailwind, Chart.js, Google Fonts, service de portraits | Quatre dépendances extérieures (P12) |
 
 ### Ajouté
@@ -215,7 +215,7 @@ Question que je ne tranche pas : un train annulé oblige-t-il aussi à prévenir
 | Écart avec hier à la même heure, en mots, avec une étiquette de sens **[v2]** | V2, P4 |
 | Bloc « Trains arrêtés » : client, heure d'arrêt, heure limite, temps restant | V4, P3 |
 | Action « Prévenir le client », puis téléphone ou mail, avec annulation **[v3]** | V4, V3 ; décision d'Alexis |
-| Tri par urgence, gravité en mots | P5, P10 |
+| Tri par urgence, gravité en mots | P5, P9 |
 | Lien entre un incident et les trains qu'il touche | P3 |
 | Définition de chaque compteur et seuil du retard écrits en légende | P6 |
 | États vides calculés (« Aucun train arrêté ») | P2 |
@@ -259,7 +259,7 @@ Conséquence : `data.js` ne décrit plus un instant mais **une journée type**, 
 | 4 | Ajout de trains sur le reste de la journée (voir T-4a) | Le prototype n'a que dix départs, entre 5 h 40 et 11 h 04 : avant et après, la page serait vide | Inventé |
 | 5 | Arrêts décrits à part, avec heure, lieu, reprise ; « Bloqué » devient « Arrêté » | V4, P3, P6 | Renommé et complété |
 | 6 | Incidents : ajout d'un identifiant, d'une heure de résolution, des trains touchés ; ajout d'incidents sur le reste de la journée | P3 ; scénario sur 24 heures | Complété et inventé |
-| 7 | Incident « Lorem ipsum dolor sit amet » supprimé | P9 | Supprimé |
+| 7 | Incident « Lorem ipsum dolor sit amet » supprimé | P10 | Supprimé |
 | 8 | Train annulé : écart « 0 min » devient vide | P6 | Corrigé |
 | 9 | Statut « à l'heure » ou « en retard » calculé à partir de l'écart et du seuil | P6 | Règle ajoutée |
 | 10 | Ajout d'une série de la veille, avec des chiffres différents de ceux du jour **[v3]** | V2 ; décision d'Alexis | Inventé |
@@ -308,9 +308,9 @@ Dans le fil de fer, les quatre compteurs portent des **chiffres d'illustration**
 | Valeurs de marque | `../brand/sncf/tokens.css` puis `../design/extensions.css` | Déjà décidé (`CLAUDE.md`) |
 | Graphiques | Aucun | V2 ; pas de bibliothèque |
 | Adaptation | Deux colonnes en paysage et sur 24″, une colonne en portrait ; mêmes blocs, même ordre | P1 |
-| Accessibilité | Éléments natifs, focus visible, zones de page déclarées, page en français, aucune information portée par la couleur seule ; la mise à jour de chaque minute n'est pas annoncée aux lecteurs d'écran, sauf un délai qui passe à « dépassé » | P10 |
+| Accessibilité | Éléments natifs, focus visible, zones de page déclarées, page en français, aucune information portée par la couleur seule ; la mise à jour de chaque minute n'est pas annoncée aux lecteurs d'écran, sauf un délai qui passe à « dépassé » | P9 |
 | États interactifs **[v2]** | Repos, survol, appui, focus, désactivé : chacun contrôlé par capture en phase B | Consigne relayée par le Pilote |
-| Nombres et heures | Formats français (« 1 452 », « 11 h 48 ») | P9 |
+| Nombres et heures | Formats français (« 1 452 », « 11 h 48 ») | P10 |
 
 **T-10 — Forcer l'heure (validé : A) [v2].** Les captures du Contrôleur et la restitution ont besoin d'une heure reproductible.
 - A. Un paramètre dans l'adresse, par exemple `?heure=11:48` (recommandé). Rien à l'écran pour l'utilisateur ; quand l'heure est forcée, le pied de page le dit (« Heure forcée pour la démonstration »).

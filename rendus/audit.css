@@ -12,6 +12,7 @@
   align-items: center;
   gap: var(--espace-2) var(--espace-3);
   margin-top: var(--espace-5);
+  margin-bottom: var(--espace-7); /* plus d'air avant la liste (Alexis, 12/12, 16 h) */
   font-size: var(--taille-texte-petit);
   line-height: var(--interligne-texte-petit);
   color: var(--couleur-texte-secondaire);
@@ -308,7 +309,7 @@
   .bande .etiquette { min-height: 0; min-width: var(--espace-5); padding-block: 0; font-size: var(--taille-legende); line-height: var(--interligne-legende); }
   .bande-total { font-size: var(--taille-legende); line-height: var(--interligne-legende); }
   .correct { margin-top: var(--espace-1); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
-  .legende-gravite { margin-top: var(--espace-2); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
+  .legende-gravite { margin-top: var(--espace-2); margin-bottom: var(--espace-3); font-size: var(--taille-legende); line-height: var(--interligne-legende); }
   .probleme {
     grid-template-columns: var(--espace-5) minmax(0, 1fr);
     column-gap: var(--espace-2);
