@@ -1,6 +1,6 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 16 h 33, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 16 h 34, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
@@ -35,7 +35,7 @@ En cours :
 | O-28 | Rendus : audit, entrée, lecture et Process montés. **En reprise (D-065)** : la page Process et la page de lecture, à rendre plus digestes (agent 6). Restent ensuite : mention « version en cours » à retirer, rapports du Contrôleur, captures des échanges, recomptage des chiffres, relecture par Alexis des textes reformulés. Après déploiement : vérifier `/.claude/skills-provenance.md`. | — |
 | O-30 | **Passe de cohérence sur les `.md`** (D-065), confiée à l'Auditeur : relevé dans `audit/coherence-dossier.md`, puis corrections par chaque propriétaire ; `memoire/`, `agents/` et `CLAUDE.md` sont au Pilote. | Corriger les fichiers d'état ; ne pas réécrire le journal ni les prompts |
 | O-29 | Fait : page de lecture des fichiers `.md` (`rendus/lire.html`), contrôlée à 1440 px sur `ce-qui-na-pas-marche.md`. Non regardé : 390 px, écrans de refus. À vérifier en ligne après déploiement. | — |
-| O-26 | **En reprise chez l'agent 4** (D-064) : hiérarchie et taille du bloc « Trains arrêtés » sur tablette, étiquettes de comparaison plus discrètes, « Pas prévenu », bandeau foncé. Remise attendue : premier écran tablette avant / après. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur en attente. | Relancer le Contrôleur quand Alexis a vu la reprise |
+| O-26 | **À voir par Alexis : la reprise de la page** (D-064), avant / après dans `design/captures/reprise-1624-avant-apres-tablette-paysage.png`. Trois choix de l'agent 4 à confirmer : heure d'arrêt plutôt que durée dans l'étiquette rouge ; « pour prévenir le client » retiré ; rôles `--metier-` modifiés. Deux choix toujours ouverts : largeur sur le 24 pouces, quatrième train arrêté. Contrôleur en attente. | Valider la reprise ; garder l'heure d'arrêt ; relancer le Contrôleur aussitôt |
 | O-15 | Mise en ligne en un seul projet Vercel depuis la racine (D-026, pris par le Pilote au titre de D-025) : confirmé ? | Oui |
 | O-17 | Séparation entre ce que la marque fournit (`brand/`) et les extensions pour l’outil métier (`design/extensions.css`) : confirmée ? | Oui |
 
