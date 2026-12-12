@@ -1,12 +1,12 @@
 # État du projet
 
-Dernière mise à jour : 2026-12-12, 17 h 44, heure lue à l'horloge (Pilote).
+Dernière mise à jour : 2026-12-12, 17 h 47, heure lue à l'horloge (Pilote).
 
 Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la main. Le Pilote le met à jour à la fin de chaque tour ; il doit rester sur un écran.
 
 ## Où on en est
 
-**Phase : exercice terminé le 12/12 à 17 h 42, en 3 h 08 (chrono lancé à 14 h 34, `temps.md`). Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).**
+**Phase : exercice rouvert à 17 h 47 par Alexis (D-084), après un arrêt du chrono à 17 h 42. En cours : entrée « Analyse » au menu (D-083) et passe finale de cohérence. Le site est en ligne sur `https://casesncf.vercel.app` : page refondue (`/refonte/`), audit et Process (`/rendus/`).** Chrono lancé à 14 h 34 (`temps.md`).
 
 - Page refondue validée par Alexis (D-079 ; portrait, D-080), contrôlée deux fois (`controle/rapport-1.md`, `rapport-2.md`).
 - Rendus relus par Alexis : audit en langage clair sur 2 pages avec son verdict en tête (D-075 à D-078, D-082), Process (82 décisions dont 9 du Pilote, 38 prompts, 11 changements de direction).
@@ -15,12 +15,12 @@ Ce fichier se lit en premier. Il dit où on en est, ce qui attend, et qui a la m
 
 ## Prochaine action
 
-0. En cours depuis 17 h 44, hors chrono : entrée « Analyse » dans le menu (D-083), chez l'agent 4 ; puis bilan et captures chez l'agent 6, Process à 83 / 39 / 11, envoi en ligne.
+0. En cours : entrée « Analyse » (agent 4), puis bilan et captures (agent 6) ; passe finale par l'Auditeur (`audit/coherence-finale.md`) et le Contrôleur (`controle/rapport-3.md`) ; corrections par chaque propriétaire ; dernier recomptage du Process, heure de fin, envoi en ligne.
 1. Rien ne bouge sans une demande d'Alexis. Après toute modification : commit, puis envoi par la CLI, puis vérifier en ligne qu'une police répond.
 2. Restitution, à préparer par Alexis avant l'entretien : 45 minutes dont 10 de modification en direct. Avant de montrer la page : « Réinitialiser la démonstration » ; `?heure=11:48` ou `?heure=12:32` pour choisir le moment.
 3. À dire en restitution : les limites ci-dessus ; la légende retirée (le problème 6 n'a plus de réponse à l'écran sur les définitions) ; « Délai dépassé » à 5,96:1 ; le bleu de la marque repose sur le design system WCS seul.
 
-## Points ouverts (tous clos au 12/12 à 17 h 42)
+## Points ouverts (clos au 12/12 à 17 h 42, sauf la passe finale en cours)
 
 | N° | Question | Recommandation du Pilote |
 |---|---|---|

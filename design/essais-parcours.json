@@ -1,5 +1,5 @@
 {
-  "date": "12/12/2026 17:32:43",
+  "date": "12/12/2026 17:46:03",
   "essais": [
     {
       "essai": "11 h 48 : la page affiche l'heure forcée",
@@ -104,6 +104,30 @@
       "essai": "menu : une entrée sans page répond",
       "resultat": "réussi",
       "constat": "La page « Trains » n'est pas réalisée dans cet exercice"
+    },
+    {
+      "essai": "menu : sept entrées, « Analyse » en dernier, un bouton et non un faux lien",
+      "resultat": "réussi",
+      "constat": {
+        "nom": "Analyse",
+        "balise": "BUTTON",
+        "href": null,
+        "desactive": "true",
+        "entrees": [
+          "Accueil",
+          "Trains",
+          "Incidents",
+          "Clients",
+          "Planning",
+          "Carte réseau",
+          "Analyse"
+        ]
+      }
+    },
+    {
+      "essai": "menu : « Analyse » répond, dit pour qui est la page et qu'elle est hors de l'exercice",
+      "resultat": "réussi",
+      "constat": "La page « Analyse », destinée au chef de salle (indicateurs sur la durée : ponctualité, causes des retards), n'est pas réalisée dans cet exercice"
     },
     {
       "essai": "une ligne de train se déplie",
@@ -257,7 +281,7 @@
     {
       "essai": "heure forcée invalide : la page suit l'horloge du poste",
       "resultat": "réussi",
-      "constat": "17 h 32"
+      "constat": "17 h 45"
     },
     {
       "essai": "sans heure forcée : la page s'affiche",
@@ -275,11 +299,11 @@
         "menu-clients",
         "menu-planning",
         "menu-carte",
+        "menu-analyse",
         "prevenir-LO-40346",
         "annuler-LO-40339",
         "deplier-LO-40330",
-        "contacter-LO-40330",
-        "deplier-LO-40334"
+        "contacter-LO-40330"
       ]
     },
     {
@@ -985,40 +1009,40 @@
         "train": {
           "g": 42,
           "d": 348,
-          "h": 647,
-          "b": 695
+          "h": 703,
+          "b": 751
         },
         "lignes_du_train": 1,
         "hauteur_train": 48,
         "etiquette": {
           "g": 42,
           "d": 252,
-          "h": 699,
-          "b": 729
+          "h": 755,
+          "b": 785
         },
         "lieu": {
           "g": 42,
           "d": 149,
-          "h": 731,
-          "b": 750
+          "h": 787,
+          "b": 806
         },
         "client": {
           "g": 42,
           "d": 348,
-          "h": 754,
-          "b": 774
+          "h": 810,
+          "b": 830
         },
         "texte": {
           "g": 42,
           "d": 348,
-          "h": 647,
-          "b": 797
+          "h": 703,
+          "b": 853
         },
         "action": {
           "g": 42,
           "d": 348,
-          "h": 805,
-          "b": 918
+          "h": 861,
+          "b": 974
         },
         "ordre": [
           "arret-train",
@@ -1335,6 +1359,274 @@
           16,
           16
         ]
+      }
+    },
+    {
+      "essai": "menu, écran 24 pouces : sept entrées sur 1 rang, sans débordement ni retour à la ligne, cibles de 48 px au moins",
+      "resultat": "réussi",
+      "constat": {
+        "entrees": [
+          {
+            "texte": "Accueil",
+            "h": 64,
+            "l": 86,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Trains",
+            "h": 64,
+            "l": 74,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Incidents",
+            "h": 64,
+            "l": 98,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Clients",
+            "h": 64,
+            "l": 82,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Planning",
+            "h": 64,
+            "l": 94,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Carte réseau",
+            "h": 64,
+            "l": 124,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Analyse",
+            "h": 64,
+            "l": 88,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          }
+        ],
+        "rangs": 1,
+        "page_deborde": false,
+        "bandeau": 65
+      }
+    },
+    {
+      "essai": "menu, tablette paysage au doigt : sept entrées sur 1 rang, sans débordement ni retour à la ligne, cibles de 56 px au moins",
+      "resultat": "réussi",
+      "constat": {
+        "entrees": [
+          {
+            "texte": "Accueil",
+            "h": 64,
+            "l": 92,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Trains",
+            "h": 64,
+            "l": 79,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Incidents",
+            "h": 64,
+            "l": 106,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Clients",
+            "h": 64,
+            "l": 88,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Planning",
+            "h": 64,
+            "l": 102,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Carte réseau",
+            "h": 64,
+            "l": 136,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Analyse",
+            "h": 64,
+            "l": 95,
+            "haut": 0,
+            "lignes_de_texte": 1,
+            "deborde": false
+          }
+        ],
+        "rangs": 1,
+        "page_deborde": false,
+        "bandeau": 65
+      }
+    },
+    {
+      "essai": "menu, tablette portrait au doigt : sept entrées sur 1 rang, sans débordement ni retour à la ligne, cibles de 56 px au moins",
+      "resultat": "réussi",
+      "constat": {
+        "entrees": [
+          {
+            "texte": "Accueil",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Trains",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Incidents",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Clients",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Planning",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Carte réseau",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Analyse",
+            "h": 56,
+            "l": 112,
+            "haut": 49,
+            "lignes_de_texte": 1,
+            "deborde": false
+          }
+        ],
+        "rangs": 1,
+        "page_deborde": false,
+        "bandeau": 106
+      }
+    },
+    {
+      "essai": "menu, téléphone 390 px au doigt : sept entrées sur 3 rangs, sans débordement ni retour à la ligne, cibles de 56 px au moins",
+      "resultat": "réussi",
+      "constat": {
+        "entrees": [
+          {
+            "texte": "Accueil",
+            "h": 56,
+            "l": 114,
+            "haut": 81,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Trains",
+            "h": 56,
+            "l": 114,
+            "haut": 81,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Incidents",
+            "h": 56,
+            "l": 114,
+            "haut": 81,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Clients",
+            "h": 56,
+            "l": 114,
+            "haut": 137,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Planning",
+            "h": 56,
+            "l": 114,
+            "haut": 137,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Carte réseau",
+            "h": 56,
+            "l": 114,
+            "haut": 137,
+            "lignes_de_texte": 1,
+            "deborde": false
+          },
+          {
+            "texte": "Analyse",
+            "h": 56,
+            "l": 342,
+            "haut": 193,
+            "lignes_de_texte": 1,
+            "deborde": false
+          }
+        ],
+        "rangs": 3,
+        "page_deborde": false,
+        "bandeau": 250
       }
     },
     {
@@ -1721,6 +2013,12 @@
       "l": 124
     },
     {
+      "texte": "Analyse",
+      "parcours": false,
+      "h": 64,
+      "l": 88
+    },
+    {
       "texte": "Prévenir le client",
       "parcours": true,
       "h": 48,
@@ -1865,6 +2163,12 @@
       "parcours": false,
       "h": 64,
       "l": 136
+    },
+    {
+      "texte": "Analyse",
+      "parcours": false,
+      "h": 64,
+      "l": 95
     },
     {
       "texte": "callTéléphone02 61 91 00 25",

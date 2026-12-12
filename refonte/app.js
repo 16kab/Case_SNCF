@@ -498,7 +498,8 @@ const actions = {
   // Entrée de menu sans page : l'appui répond, et dit la vérité.
   menu(_, cible) {
     $('reponse-menu').hidden = false;
-    $('reponse-menu').textContent = `La page « ${cible.textContent.trim()} » n'est pas réalisée dans cet exercice`;
+    const precision = cible.dataset.precision ? `, ${cible.dataset.precision},` : '';
+    $('reponse-menu').textContent = `La page « ${cible.textContent.trim()} »${precision} n'est pas réalisée dans cet exercice`;
   },
   reinitialiser() {
     vue.declarations = {}; vue.choixOuvert = null; vue.contactOuvert = null; ecrireMemoire({});

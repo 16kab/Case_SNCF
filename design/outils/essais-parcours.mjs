@@ -156,6 +156,12 @@ try {
   // ------------------------------------------------------------------ 4. Menu, déplis, remise à zéro
   await cliquer(cle('menu-trains'));
   verifier('menu : une entrée sans page répond', (await texte('#reponse-menu')) === 'La page « Trains » n\'est pas réalisée dans cet exercice', await texte('#reponse-menu'));
+  // « Analyse » : septième entrée, pour le chef de salle (demande d'Alexis du 12/12). Même comportement que les autres.
+  const analyse = await js(`(() => { const b = document.querySelector('${cle('menu-analyse')}'); const entrees = [...document.querySelectorAll('.menu li')].map((li) => li.textContent.trim()); return { nom: b.textContent.trim(), balise: b.tagName, href: b.getAttribute('href'), desactive: b.getAttribute('aria-disabled'), entrees }; })()`);
+  verifier('menu : sept entrées, « Analyse » en dernier, un bouton et non un faux lien', analyse.entrees.length === 7 && analyse.entrees[6] === 'Analyse' && analyse.nom === 'Analyse' && analyse.balise === 'BUTTON' && analyse.href === null && analyse.desactive === 'true', analyse);
+  await cliquer(cle('menu-analyse'));
+  verifier('menu : « Analyse » répond, dit pour qui est la page et qu\'elle est hors de l\'exercice', (await texte('#reponse-menu')) === 'La page « Analyse », destinée au chef de salle (indicateurs sur la durée : ponctualité, causes des retards), n\'est pas réalisée dans cet exercice', await texte('#reponse-menu'));
+  await cliquer(cle('menu-trains'));
   await cliquer(cle('deplier-LO-40334'));
   verifier('une ligne de train se déplie', (await js(`document.querySelector('${cle('deplier-LO-40334')}').getAttribute('aria-expanded') === 'true' && !document.getElementById('detail-LO-40334').hidden`)) === true, null);
   verifier('le focus reste sur la ligne dépliée', (await js('document.activeElement?.dataset.cle')) === 'deplier-LO-40334', await js('document.activeElement?.dataset.cle'));
@@ -246,7 +252,7 @@ try {
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     ordre.push(await js('(document.activeElement.dataset.cle || document.activeElement.textContent.trim()).slice(0, 30)'));
   }
-  verifier('ordre de tabulation : évitement, menu, puis l\'action la plus urgente', ordre[0] === 'Aller au contenu' && ordre[1] === 'Accueil' && ordre[7] === 'prevenir-LO-40346', ordre);
+  verifier('ordre de tabulation : évitement, menu, puis l\'action la plus urgente', ordre[0] === 'Aller au contenu' && ordre[1] === 'Accueil' && ordre[6] === 'menu-carte' && ordre[7] === 'menu-analyse' && ordre[8] === 'prevenir-LO-40346', ordre);
   await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
   await js(`document.querySelector('${cle('prevenir-LO-40346')}').focus()`);
   await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
@@ -467,6 +473,18 @@ try {
     await aller(url('11:48'), l, h);
     const p = await liensPied();
     verifier(`pied, tablette ${nom} au doigt : cibles de 56 px au moins, 16 px entre deux liens`, p.liens.length === 3 && p.liens.every((x) => x.l >= 56 && x.h >= 56) && p.ecarts.every((e) => e >= 16), p);
+  }
+  await tactile(false);
+  await aller(url('11:48'));
+
+  // Sept entrées de menu : elles tiennent sans débordement ni retour à la ligne, à la souris et au doigt.
+  const menu = () => js(`(() => { const c = [...document.querySelectorAll('.menu a, .menu button')].map((el) => { const r = el.getBoundingClientRect(); const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4; const s = document.createRange(); s.selectNodeContents(el); return { texte: el.textContent.trim(), h: Math.round(r.height), l: Math.round(r.width), haut: Math.round(r.top), lignes_de_texte: new Set([...s.getClientRects()].map((x) => Math.round(x.top))).size, deborde: el.scrollWidth > el.clientWidth + 1 }; }); return { entrees: c, rangs: new Set(c.map((x) => x.haut)).size, page_deborde: document.documentElement.scrollWidth > innerWidth, bandeau: Math.round(document.querySelector('.bandeau').getBoundingClientRect().height) }; })()`);
+  for (const [l, h, doigt, nom, rangs] of [[1920, 1080, false, 'écran 24 pouces', 1], [1194, 834, true, 'tablette paysage au doigt', 1], [834, 1194, true, 'tablette portrait au doigt', 1], [390, 844, true, 'téléphone 390 px au doigt', 3]]) {
+    await tactile(doigt);
+    await aller(url('11:48'), l, h);
+    const m = await menu();
+    const cible = doigt ? 56 : 48;
+    verifier(`menu, ${nom} : sept entrées sur ${rangs} rang${rangs > 1 ? 's' : ''}, sans débordement ni retour à la ligne, cibles de ${cible} px au moins`, m.entrees.length === 7 && m.rangs === rangs && !m.page_deborde && m.entrees.every((x) => x.lignes_de_texte === 1 && !x.deborde && x.h >= cible && x.l >= cible), m);
   }
   await tactile(false);
   await aller(url('11:48'));

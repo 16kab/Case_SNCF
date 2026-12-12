@@ -18,7 +18,7 @@ Trois versions : la 1 et la 2 sont conservées dans `design/v1/`. Les changement
 | T-4c | Heure entièrement dynamique | Alexis, contre ma recommandation (heure figée) |
 | T-4f | Relevé de la veille, distinct du scénario du jour | Alexis |
 | T-5 | HTML, CSS et JavaScript sans bibliothèque | Alexis, sur recommandation |
-| T-6 | Menu dans le bandeau du haut ; six entrées, dont Planning et Carte réseau ajoutées par lui | Alexis |
+| T-6 | Menu dans le bandeau du haut ; six entrées, dont Planning et Carte réseau ajoutées par lui ; une septième, « Analyse », ajoutée par lui le 12/12 après la fin du chrono | Alexis |
 | T-7 | « Dégradation · 2 de plus qu'hier » : étiquette de sens, puis écart en mots. Remplacé sur la page par un glyphe nu et l'écart (D-064, D-069, § 8) | Alexis, sur recommandation |
 | T-8 | « Prévenir le client », puis mail ou téléphone | Alexis, contre mes trois options |
 | T-9 | Quatre compteurs, sans le retard cumulé. Depuis D-066, le retard cumulé remplace la ponctualité au départ (§ 8) | Alexis, sur recommandation, puis D-066 |
@@ -52,7 +52,7 @@ Chaque bloc renvoie à un verbatim (V) ou à un problème de l'audit (P).
 
 | Ordre | Bloc | Ce qu'il dit | Fondé sur |
 |---|---|---|---|
-| 0 | **Bandeau** **[v2]** | Nom de l'outil, menu de six entrées, date du jour et heure réelle. | P6 (rien n'est daté) ; menu : décision d'Alexis |
+| 0 | **Bandeau** **[v2]** | Nom de l'outil, menu de sept entrées (six jusqu'à l'ajout d'« Analyse »), date du jour et heure réelle. | P6 (rien n'est daté) ; menu : décision d'Alexis |
 | 1 | **Quatre compteurs comparés à hier** **[v2]** | Trains arrêtés, trains en retard, retard cumulé (ponctualité au départ jusqu'à D-066), trains en circulation. Sous chaque nombre : l'écart avec hier à la même heure et son sens. Les définitions sont dans une ligne de légende sous les compteurs. | V1, V2, P4, P6 |
 | 2 | **Trains arrêtés · clients à prévenir** | Un train par ligne : numéro, parcours, marchandise, client, heure et lieu d'arrêt, cause. À droite : « À prévenir avant 12 h 20 · reste 32 min » et le bouton « Prévenir le client » (§ 3). | V4, V1, P3 |
 | 3 | **Incidents ouverts** | Du plus grave au moins grave, gravité en toutes lettres, lieu, heure, trains touchés. | V1, P5 |
@@ -111,6 +111,8 @@ Principe proposé : **l'écart est dit avec les mots du régulateur, et le sens 
 
 **Décidé par Alexis** : il y a un menu, même sans pages derrière ; il est dans le bandeau du haut ; il a six entrées, dont Planning et Carte réseau, qu'il a ajoutées (« un onglet planning et carte réseau serait intéressant a avoir je pense dans le menu »).
 
+**Septième entrée, « Analyse », en dernière position.** Le chef de salle n'est pas un utilisateur du brief : c'est un ajout d'Alexis du 12/12 (« rajoute un onglet analyse dans les menus pour le chef de salle »). L'entrée « Analyse » donne une place à ce que la refonte a sorti de l'accueil parce que ce n'est pas du temps réel (ponctualité, causes des retards). La page n'a ni comptes ni rôles : l'entrée est visible de tous, sans page derrière, et sa réponse dit à qui elle est destinée.
+
 Ordre proposé, du plus consulté en cours de service au plus ponctuel :
 
 | Entrée | Pourquoi là |
@@ -132,7 +134,7 @@ Ordre proposé, du plus consulté en cours de service au plus ponctuel :
 
 L'audit comptait 42 éléments d'apparence cliquable qui ne font rien : ici, l'entrée répond et dit la vérité. C'est mon choix de conception ; l'autre possibilité est de les rendre inertes et grisées, ce qui est plus discret mais laisse un appui sans réponse.
 
-Mesuré : les six entrées tiennent sur une ligne dans le bandeau en paysage (bandeau de 77 px) et sur un rang de six entrées égales en portrait (bandeau de 141 px). Entrées de 56 px de haut (hypothèse de travail).
+Mesuré : les six entrées tiennent sur une ligne dans le bandeau en paysage (bandeau de 77 px) et sur un rang de six entrées égales en portrait (bandeau de 141 px). Entrées de 56 px de haut (hypothèse de travail). Mesuré sur la page construite, avec sept entrées : un seul rang aux trois formats, sans débordement ni retour à la ligne ; en portrait, sept entrées égales de 112 px, « Carte réseau » y tient avec quelques pixels de marge (une entrée plus longue ne tiendrait pas) ; à 390 px, hors des formats du brief, trois rangs.
 
 ### Ce que disent les mesures du fil de fer v3
 
@@ -233,7 +235,7 @@ Un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle
 |---|---|
 | « Trains en circulation » **[v2]** | Gardé à la demande d'Alexis, recalculé à partir des données ; définition retirée de l'écran (D-070) |
 | « Retard cumulé » **[D-066]** | Repris à la demande d'Alexis, à la place de la ponctualité ; recalculé (minutes de retard au départ des trains partis depuis minuit), comparé à la veille ; définition retirée de l'écran (D-070) |
-| Un menu **[v2]** | Réduit à six entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau |
+| Un menu **[v2]** | Réduit à sept entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau, Analyse (six jusqu'au 12/12 ; « Analyse » ajoutée par Alexis pour le chef de salle) |
 | Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart | Gardés tels quels dans le scénario ; les écarts sont exacts |
 | Locomotive, wagons, tonnage, conducteur | Dans le détail dépliable de chaque train, hors trains arrêtés |
 | Les incidents : titre, lieu, heure, gravité, statut | Affichés, triés ; les résolus sont repliés |

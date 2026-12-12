@@ -118,6 +118,13 @@
         "hauteur": 64
       },
       {
+        "texte": "Analyse",
+        "haut": 0,
+        "bas": 64,
+        "largeur": 88,
+        "hauteur": 64
+      },
+      {
         "texte": "Prévenir le client",
         "haut": 310,
         "bas": 358,
@@ -492,6 +499,13 @@
         "hauteur": 64
       },
       {
+        "texte": "Analyse",
+        "haut": 0,
+        "bas": 64,
+        "largeur": 95,
+        "hauteur": 64
+      },
+      {
         "texte": "Prévenir le client",
         "haut": 310,
         "bas": 390,
@@ -827,42 +841,49 @@
         "texte": "Accueil",
         "haut": 49,
         "bas": 105,
-        "largeur": 131,
+        "largeur": 112,
         "hauteur": 56
       },
       {
         "texte": "Trains",
         "haut": 49,
         "bas": 105,
-        "largeur": 131,
+        "largeur": 112,
         "hauteur": 56
       },
       {
         "texte": "Incidents",
         "haut": 49,
         "bas": 105,
-        "largeur": 131,
+        "largeur": 112,
         "hauteur": 56
       },
       {
         "texte": "Clients",
         "haut": 49,
         "bas": 105,
-        "largeur": 131,
+        "largeur": 112,
         "hauteur": 56
       },
       {
         "texte": "Planning",
         "haut": 49,
         "bas": 105,
-        "largeur": 131,
+        "largeur": 112,
         "hauteur": 56
       },
       {
         "texte": "Carte réseau",
         "haut": 49,
         "bas": 105,
-        "largeur": 131,
+        "largeur": 112,
+        "hauteur": 56
+      },
+      {
+        "texte": "Analyse",
+        "haut": 49,
+        "bas": 105,
+        "largeur": 112,
         "hauteur": 56
       },
       {

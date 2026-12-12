@@ -216,7 +216,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Bandeau très étroit (hors des trois formats du brief ; seuil « téléphone » de WCS) :
-   le menu passe sur deux rangs plutôt que de déborder. */
+   le menu passe sur plusieurs rangs de trois plutôt que de déborder. */
 @container bandeau (max-width: 575px) {
   .menu ul { flex-wrap: wrap; }
   .menu li { flex: 1 1 30%; }
