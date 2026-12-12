@@ -70,7 +70,7 @@ Télémétrie déjà coupée (D-030).
 
 | # | Dimension | Note | Constat principal |
 |---|---|---|---|
-| 1 | Accessibilité | 3 | AA tenu partout ; clavier, focus et noms accessibles bons (passage 1). Manques : 7:1 non tenu sur les statuts (M2, non tranché), lecteur d'écran non essayé. |
+| 1 | Accessibilité | 3 | AA tenu partout ; clavier, focus et noms accessibles bons (passage 1). Manques : 7:1 non tenu sur les statuts (M2 : non tranché quand ces lignes ont été écrites, vers 17 h 01 ; tranché depuis par D-074, option (a) : les statuts sont hors du périmètre du 7:1), lecteur d'écran non essayé. |
 | 2 | Performance | 3 | Aucune bibliothèque, aucune image hors du logo SVG, polices en local. La police d'icônes est un TTF complet de 357 Ko (`MaterialIcons-Regular.ttf`), ni WOFF2 ni sous-ensemble, pour une dizaine de glyphes. P3. |
 | 3 | Thèmes | 3 | Tout passe par les rôles (pas de valeur en dur au passage 1, à revérifier). Pas de thème sombre, mais c'est une décision (D-058 : ni mode extérieur, ni thème sombre), pas un oubli. |
 | 4 | Adaptatif | 3 | Trois formats sans défilement horizontal, requêtes de conteneur, deux densités selon le pointeur. Cibles de 56 et 80 px. Reste l'écart entre cibles voisines (M1, en cours de correction) et le bouton téléphone collé à la ligne (*provisoire*, **N4**). Agrandissement du texte non essayé. |
@@ -84,7 +84,7 @@ Télémétrie déjà coupée (D-030).
 
 ### Constats classés (échelle d'impeccable P0 à P3)
 
-Il n'y a ni P0 ni nouveau P1. Les P1 déjà connus restent M1 (en correction) et M2 (non tranché).
+Il n'y a ni P0 ni nouveau P1. Les P1 déjà connus, au moment de l'écriture (vers 17 h 01), restaient M1 (en correction) et M2 (non tranché à cette heure-là). Depuis, M1 est corrigé et mesuré (partie C bis), et M2 est tranché par D-074, option (a), comme le dit la rubrique « Décisions d'Alexis ».
 
 **N1 [P2] Colonnes rompues dans « Autres trains à surveiller »** (*provisoire*, D-071)
 - *Où* : lignes sans bouton téléphone (train annulé). Les chevrons et les étiquettes ne sont plus dans la même colonne.

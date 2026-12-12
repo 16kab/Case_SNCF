@@ -174,7 +174,7 @@ Tout se passe sur la ligne du train, sans fenêtre par-dessus la page et sans ri
    - **Mail** ouvre un message déjà rédigé dans la messagerie de l'appareil : destinataire, objet (« Train LO-40346 arrêté à Messac-Guipry depuis 11 h 20 »), corps avec le train, le parcours, la marchandise, le lieu et l'heure d'arrêt, la cause. Avec des gants, il ne reste qu'à envoyer.
 3. **Client prévenu.** La ligne affiche « Client prévenu par téléphone à 11 h 50, 30 min après l'arrêt » et un bouton « Annuler ». Le décompte est arrêté ; le train passe sous ceux qui restent à prévenir.
 
-Si l'heure est passée sans que personne ait prévenu : « Délai dépassé depuis 12 min · limite 12 h 20 », et le même bouton « Prévenir le client ». La ligne reste en tête de liste.
+Si l'heure est passée sans que personne ait prévenu : le même bouton « Prévenir le client » et, dessous, en petit et en rouge, « Délai dépassé depuis 12 min », qui prend la place de « Reste … ». La ligne reste en tête de liste. (Le fil de fer d'origine écrivait « Délai dépassé depuis 12 min · limite 12 h 20 » au-dessus du bouton ; les libellés de la page construite sont au § 8, qui fait foi : « Client prévenu à 11 h 50 », « Pas prévenu » à la place d'« Annuler ».)
 
 Coût en place : pendant l'étape 2, la ligne grandit d'une centaine de pixels (trois boutons au lieu d'un) et pousse le reste vers le bas, le temps du choix.
 
@@ -201,7 +201,7 @@ Un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle
 |---|---|
 | Bandeau « Welcome back, Admin! », « Tout roule ! », boutons « Exporter le rapport » et « insights IA » | Message faux écrit en dur, 228 px au premier écran (P2, P8) |
 | Huit entrées de menu sur quatorze, recherche, cloche « 99+ », bascule de thème, portrait, encart « Upgrade to Pro » **[v2]** | Sans lien avec les quatre verbatims, ou fonctions inexistantes (P8) |
-| Indicateur « Taux de ponctualité » **[D-066]** | Alexis, 12/12 à 16 h 41 : remplacé par le retard cumulé, « vu que ca parle de la meme chose globalement » |
+| Indicateur « Taux de ponctualité » **[D-066]** | Alexis, 12/12 à 16 h 43 : remplacé par le retard cumulé, « vu que ca parle de la meme chose globalement » |
 | Indicateurs « Incidents ouverts », « Wagons disponibles », « Tonnage transporté », « CO2 évité » **[v2]** | Doublon du bloc des incidents, ou sans rapport avec la régulation en temps réel (P5, P6) |
 | Indicateur « Satisfaction client » **[v3]** | Alexis, 12/12 : « la satisfaction client n'est pas nécessaire dans un train de marchandises » |
 | Variations en pourcentage, toutes en vert avec une flèche vers le haut | Sans référence et de sens faux (P4) |
@@ -236,7 +236,7 @@ Un train annulé oblige-t-il aussi à prévenir le client ? Le verbatim ne parle
 | « Trains en circulation » **[v2]** | Gardé à la demande d'Alexis, recalculé à partir des données ; définition retirée de l'écran (D-070) |
 | « Retard cumulé » **[D-066]** | Repris à la demande d'Alexis, à la place de la ponctualité ; recalculé (minutes de retard au départ des trains partis depuis minuit), comparé à la veille ; définition retirée de l'écran (D-070) |
 | Un menu **[v2]** | Réduit à sept entrées, dans le bandeau : Accueil, Trains, Incidents, Clients, Planning, Carte réseau, Analyse (six jusqu'au 12/12 ; « Analyse » ajoutée par Alexis pour le chef de salle) |
-| Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart | Gardés tels quels dans le scénario ; les écarts sont exacts |
+| Les dix trains d'origine : numéro, parcours, marchandise, heures de départ, écart | Numéro, parcours, marchandise, heures de départ et écarts gardés (comparés au prototype par script, train par train). Deux trains changent d'état : LO-40339 (« En route », écart 0 dans le prototype) et LO-40318 (« Retard », 34 min) sont arrêtés une partie de la matinée dans le scénario, de 9 h 12 à 12 h 30 et de 7 h 10 à 8 h 50 (modification n° 5) |
 | Locomotive, wagons, tonnage, conducteur | Dans le détail dépliable de chaque train, hors trains arrêtés |
 | Les incidents : titre, lieu, heure, gravité, statut | Affichés, triés ; les résolus sont repliés |
 | Statuts en toutes lettres | Gardés et agrandis |
@@ -265,7 +265,7 @@ Conséquence : `data.js` ne décrit plus un instant mais **une journée type**, 
 | 2 | Ajout d'une heure d'arrivée à chaque train | Sans elle, pas de « trains en circulation » | Inventé |
 | 3 | Ajout d'un client à chaque train, avec un numéro de téléphone et une adresse de courriel **[v3]** | V4 ; décision d'Alexis (mail ou téléphone) | Inventé : noms fictifs, numéros dans la tranche réservée à la fiction, adresses sur un domaine réservé aux exemples |
 | 4 | Ajout de trains sur le reste de la journée (voir T-4a) | Le prototype n'a que dix départs, entre 5 h 40 et 11 h 04 : avant et après, la page serait vide | Inventé |
-| 5 | Arrêts décrits à part, avec heure, lieu, reprise ; « Bloqué » devient « Arrêté » | V4, P3, P6 | Renommé et complété |
+| 5 | Arrêts décrits à part, avec heure, lieu, reprise ; « Bloqué » devient « Arrêté ». Deux trains du prototype changent d'état : LO-40339 (« En route », écart 0 dans le prototype) et LO-40318 (« Retard », 34 min) sont arrêtés une partie de la matinée dans le scénario, de 9 h 12 à 12 h 30 et de 7 h 10 à 8 h 50 | V4, P3, P6 ; scénario sur 24 heures | Renommé et complété ; les deux arrêts ajoutés sont inventés |
 | 6 | Incidents : ajout d'un identifiant, d'une heure de résolution, des trains touchés ; ajout d'incidents sur le reste de la journée | P3 ; scénario sur 24 heures | Complété et inventé |
 | 7 | Incident « Lorem ipsum dolor sit amet » supprimé | P10 | Supprimé |
 | 8 | Train annulé : écart « 0 min » devient vide | P6 | Corrigé |
@@ -273,7 +273,7 @@ Conséquence : `data.js` ne décrit plus un instant mais **une journée type**, 
 | 10 | Ajout d'une série de la veille, avec des chiffres différents de ceux du jour **[v3]** | V2 ; décision d'Alexis | Inventé |
 | 11 | Suppression de `kpis`, `activity`, `delayCauses` | Remplacés par des compteurs calculés | Supprimé |
 
-Les dix trains du prototype restent tels quels, à leurs heures, avec leurs écarts.
+Les dix trains du prototype gardent leur parcours, leur marchandise, leurs heures et leurs écarts ; le train annulé perd son « 0 min » (n° 8). Ils ne restent pas tous dans leur état : LO-40339 (« En route », écart 0 dans le prototype) et LO-40318 (« Retard », 34 min) sont arrêtés une partie de la matinée dans le scénario, de 9 h 12 à 12 h 30 et de 7 h 10 à 8 h 50 (n° 5). LO-40346, « Bloqué » dans le prototype, y est arrêté de 11 h 20 à 13 h 10.
 
 **Sous-choix :**
 
@@ -341,7 +341,7 @@ Elles dépendent du design system SNCF et seront chiffrées au point 5 :
 - Le fil de fer est écrit à la main, sans recherche modern-web-guidance : il sera jeté.
 - Non fait : aucun essai sur une vraie tablette, au soleil ou avec des gants ; aucun essai avec des régulateurs ; le scénario sur 24 heures n'était pas écrit à cette date (il l'est depuis : `refonte/data.js`).
 
-## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprises de 16 h 24, 16 h 41 et 16 h 51 comprises)
+## 8. Ce que la construction a changé (12/12/2026, 16 h 12 ; reprises de 16 h 24, 16 h 43 et 16 h 51 comprises)
 
 Les sections 1 à 6 décrivent la structure validée sur le fil de fer. La page construite s'en écarte sur les points suivants. Les premiers sont mes choix de construction ; les suivants répondent aux reprises demandées par Alexis (D-064, D-066, D-068, D-069).
 

@@ -15,7 +15,7 @@
    sont cités sur les lignes concernées, notées « D-064, reprise 16 h 24 ») : en-tête
    foncé du bloc des trains arrêtés, comparaisons à hier allégées.
 
-   Décisions D-066, D-068 et D-069 : second tour, 12/12/2026 de 16 h 41 à 16 h 47 : en-tête des
+   Décisions D-066, D-068 et D-069 : second tour, 12/12/2026 de 16 h 43 à 16 h 47 : en-tête des
    trains arrêtés en gris foncé, « Reste 32 min » ramené à la taille du train, un glyphe nu à la
    place du mot dans les comparaisons. Le menu en bleu, demandé (D-066) puis annulé (D-068),
    n'a laissé aucun rôle ici.
@@ -28,7 +28,8 @@
   /* ----- Statuts du métier (Z-1). WCS n'a pas d'étiquette de statut : celle-ci reprend
      la recette de wcs-alert (fond clair, contour de 1 px, icône, texte). ----- */
 
-  /* Train arrêté, délai dépassé, incident « Critique » : étiquette pleine. Blanc sur rouge, 5,96:1. */
+  /* Train arrêté, incident « Critique » : étiquette pleine. Blanc sur rouge, 5,96:1.
+     (Le délai dépassé n'est plus une étiquette : une mention en texte rouge, voir plus bas.) */
   --metier-critique-plein-fond: var(--couleur-critique);              /* D-058, Z-1 */
   --metier-critique-plein-texte: var(--couleur-texte-inverse);        /* D-058, Z-1 */
 

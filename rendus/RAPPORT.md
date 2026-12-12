@@ -12,12 +12,12 @@ Opus 5.5 · 12/12/2026
 
 ## 1. Résultat
 
-**Résultat final (12/12, 17 h 45 ; fin de l'exercice à 17 h 42, 3 h 08 depuis 14 h 34)**
+**Résultat final (12/12, passe finale après la réouverture du chrono à 17 h 47, D-084 ; heure de fin donnée par le Pilote au dernier signal)**
 
 En ligne sur casesncf.vercel.app (`/rendus/`), déployé par le Pilote depuis le poste (D-081). Quatre pages, aux couleurs d'Artefact 3000 :
 - `index.html` : accueil, trois rendus ;
 - `audit.html` : le verdict d'Alexis, les douze problèmes en langage clair, puis ce qui a été supprimé, ajouté ou conservé, et pourquoi. **2 pages A4 à l'impression**, mesurées (page 1 : 18 px de marge ; page 2 : 36 px) ;
-- `process.html` : méthode en schéma ; frise de 19 étapes jusqu'à 17 h 42 ; 11 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 82 décisions dont 9 du Pilote, 38 prompts ;
+- `process.html` : méthode en schéma ; frise de 21 étapes jusqu'à 17 h 47 ; 12 changements de direction ; trois consignes ; tous les fichiers. Chiffres recomptés dans la mémoire : 84 décisions dont 9 du Pilote, 39 prompts ;
 - `lire.html` : page de lecture des `.md`, avec sommaire et registre en fiches.
 
 Commun aux quatre pages : la pilule « Page refondue » ouvre la page dans un nouvel onglet ; le pied de page touche le bas de la fenêtre.
@@ -209,7 +209,7 @@ Commun aux quatre pages : la pilule « Page refondue » ouvre la page dans un no
 
 ## 3. À trancher
 
-**R-20.** **Tranché : (A)**, par le Pilote sur délégation, à relire par Alexis. Page 2 faite (voir § 4) ; page 1 en attente des constats raccourcis de l'Auditeur.
+**R-20.** **Tranché : (A)**, par le Pilote sur délégation, à relire par Alexis. Fait : constats raccourcis reçus de l'Auditeur à 17 h 14, PDF à 2 pages depuis 17 h 20 (voir § 4).
 
 *Texte soumis :* **L'audit fait 4 pages A4 ; le brief dit « 2 pages max ».** Page 1 : 247 px de trop, environ 14 lignes de 9 pt. Page 2 : 85 px, environ 10 lignes réparties sur deux colonnes. Le resserrage de la mise en page est déjà fait ; la taille du texte est au plancher (9 pt).
 - (A) **Raccourcir les textes.** Page 1 : l'Auditeur raccourcit ses constats d'une ligne chacun environ. Page 2 : je fusionne des lignes du bilan (camembert et graphique ; « Prévenir le client » et contact d'un train en retard ou annulé ; délai dépassé avec le bloc « Trains arrêtés »), et je raccourcis les plus longues.
@@ -398,6 +398,8 @@ Reçues par le Pilote avant ce point d'arrêt :
 - **Un chiffre affirmé sans vérifier.** J'ai écrit « 62 décisions, toutes tranchées par Alexis » en lisant le chapeau du registre tel qu'il était alors (« Rien n'y entre sans l'accord d'Alexis » ; il a été corrigé depuis), sans lire la colonne « Tranché par ». Six sont du Pilote, par délégation. Relevé par le Pilote, corrigé.
 - **L'audit ne tient plus sur deux pages.** Les textes en langage clair sont plus longs, et les cartes 7 à 12 ont reçu un constat : 4 pages A4. Le resserrage de la mise en page n'a gagné que 110 px. Rien n'est coupé ; la question est posée au Pilote (R-20).
 - **Un « 2 pages » faux, vu avant de l'annoncer.** Pendant le resserrage, l'export a donné 2 pages alors que la page 1 dépassait encore : la légende des gravités sortait du cadre à droite, et Chromium réduit alors toute la page pour la faire entrer. Vu sur la capture, la légende a été corrigée ; le vrai décompte est revenu à 3. Mon script de mesure oubliait aussi l'en-tête et le pied ; il les compte maintenant.
+- **Captures écrasées par des pages d'erreur.** Pendant la passe finale, j'ai relancé les captures alors que j'avais arrêté le serveur local : les fichiers `final-*.png` ont été remplacés par des pages « connexion refusée ». Le script le signalait (« page non chargée »). Serveur relancé, captures refaites et regardées.
+- **Une correction annoncée faite, qui ne l'était pas.** Mon script de remplacement a reçu une liste d'un seul élément, que PowerShell a aplatie : la carte « bandeau bleu » n'a pas été modifiée, alors que le script affichait « ok ». Vu à la relecture du message d'erreur, refait à la main et vérifié dans le fichier.
 - **Contrôle non fait** : rendu sur Safari et Firefox.
 
 ## 6. Prompts clés
@@ -413,7 +415,13 @@ Reçues par le Pilote avant ce point d'arrêt :
 
 **Échanges qui ont changé le travail**
 
-- Agent 4 → agent 6, 12/12, 17 h 48, après la fin de l'exercice : septième entrée de menu, « Analyse » (Alexis : « rajoute un onglet analyse dans les menus pour le chef de salle »). Bilan de l'audit : « six » devient « sept » ; captures liées, rien à recopier ; PDF toujours à 2 pages. Signalé au Pilote : la version en ligne dit encore « six ».
+- Pilote → agent 6, 12/12, vers 17 h 50, passe finale (Contrôleur `controle/rapport-3.md`, Auditeur `audit/coherence-finale.md`) :
+  - audit : deux trains du prototype sont arrêtés une partie de la matinée, ce qui est maintenant signalé dans « Conservé » et dans « Données modifiées » ; l'écart avec hier se lit « sous les compteurs » et non « pour chaque compteur » ;
+  - Process : 84 / 39 / 12, carte 12 ; heures de la frise reprises du journal (17 h 11, 17 h 29, 17 h 32) ; « 17 h 42 · chrono arrêté trop tôt » puis « 17 h 47 · chrono rouvert » ; carte « bandeau bleu » : 16 h 43, annulé trois minutes plus tard ;
+  - ce rapport : R-20, résultat final et entrée « Analyse » alignés.
+  - Vérifié : PDF à 2 pages ; liens ; pas de débordement à 1440 ni à 390 px.
+
+- Agent 4 → agent 6, 12/12, 17 h 48 : septième entrée de menu, « Analyse » (Alexis : « rajoute un onglet analyse dans les menus pour le chef de salle »). Bilan de l'audit : « six » devient « sept » ; captures liées, rien à recopier ; PDF toujours à 2 pages. Signalé au Pilote : la version en ligne dit encore « six ».
 
 - Pilote → agent 6, 12/12, vers 17 h 50 : verdict d'Alexis complété (« corrige ca […] en rajoutant qu'en plus y'a très peu d'informations à l'écran pour un outil technique et utilitaire, qui doit etre sa fonction première » ; seconde phrase mise en forme par le Pilote). Remplacé tel quel. Page 1 passée à 1 073 px : citation imprimée en 14 px, interligne 17, puis 1 px de moins en haut et en bas de chaque carte. PDF à 2 pages, 18 px de marge en page 1. Aucun texte coupé.
 
